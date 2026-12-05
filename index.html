@@ -1409,6 +1409,85 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
 .earn li.rkrow i::after { content: ''; position: absolute; left: 0; top: 0; right: 0; bottom: 0; transform-origin: left; transform: scaleX(var(--x, 0)); background: var(--tc, #fff); }
 .earn li.rkrow b { white-space: nowrap; }
 .earn li.rkrow.neg b { color: #ff7a6b; }
+/* ---------- v13.4: THE CHRISTMAS PASS ---------- */
+.mdpass {
+  position: absolute; left: 0; bottom: calc(100% + 50px); display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px 0 11px; border: 0; overflow: hidden;
+  background: linear-gradient(100deg, #b3172a, #d8283a 60%, #1f7a46); color: #fff; transform: skewX(-12deg); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); cursor: pointer; max-width: 100%;
+}
+.mdpass > * { transform: skewX(12deg); }
+.mdpass svg { width: 21px; height: 21px; color: #ffe27a; flex: none; }
+.mdpass .pt { display: grid; justify-items: start; line-height: 1.05; min-width: 0; }
+.mdpass b { font: italic 800 15px var(--font-ui); letter-spacing: 0.06em; white-space: nowrap; }
+.mdpass small { font: 700 10px var(--font-ui); letter-spacing: 0.12em; color: #ffe9c4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.mdpass i { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(0, 0, 0, 0.3); transform: none; }
+.mdpass i::after { content: ''; position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--x, 0)); background: #ffe27a; }
+@media (max-height: 330px) { .mdpass { height: 36px; bottom: calc(100% + 46px); } .mdpass small { display: none; } }
+.card.pass {
+  --ps: #e0303f; width: min(900px, 100%); max-height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
+  gap: clamp(6px, 1.4vmin, 10px); padding: clamp(10px, 2.2vmin, 20px); border-left-color: var(--ps);
+}
+.pshead { display: flex; align-items: flex-end; gap: 12px; min-width: 0; }
+.psme { display: grid; gap: 3px; min-width: 0; flex: 1; }
+.pss { font: italic 700 11px var(--font-ui); letter-spacing: 0.16em; color: #7fe0a6; }
+.psme b { font: italic 800 clamp(22px, 6vmin, 32px)/1 var(--font-ui); letter-spacing: 0.02em; }
+.psbar { position: relative; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.12); overflow: hidden; max-width: 460px; }
+.psbar::after { content: ''; position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--x, 0)); background: linear-gradient(90deg, #e0303f, #ffd23f); }
+.psme small { font: 700 11px var(--font-ui); letter-spacing: 0.12em; color: var(--md-slate); }
+.psend { display: grid; justify-items: end; gap: 4px; flex: none; text-align: right; }
+.psend small { font: 700 11px var(--font-ui); letter-spacing: 0.12em; color: #dbe4f3; }
+.psplus { padding: 2px 9px; transform: skewX(-12deg); background: linear-gradient(90deg, #ffd23f, #ff9a3c); color: #2a1408; font: italic 800 13px var(--font-ui); letter-spacing: 0.08em; }
+.pstrack { display: flex; gap: 6px; min-width: 0; }
+.pslbl { display: grid; grid-template-rows: 16px 1fr 1fr; gap: 4px; flex: none; }
+.pslbl span { display: flex; align-items: center; font: italic 800 10px var(--font-ui); letter-spacing: 0.1em; color: var(--md-slate); writing-mode: vertical-rl; transform: rotate(180deg); justify-content: center; }
+.psrow2 { display: flex; gap: 4px; overflow-x: auto; overscroll-behavior: contain; touch-action: pan-x; min-width: 0; flex: 1; padding-bottom: 4px; scrollbar-width: thin; }
+.pscol { display: grid; grid-template-rows: 16px auto auto; gap: 4px; flex: none; width: clamp(50px, 13vmin, 64px); }
+.psn { text-align: center; font: italic 800 11px/16px var(--font-ui); color: var(--md-slate); }
+.pscol.done .psn { color: #ffd23f; }
+.pscol.next .psn { color: #fff; }
+.pscell { position: relative; display: grid; place-items: center; align-content: center; aspect-ratio: 1; border-radius: 4px; background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); overflow: hidden; }
+.pscell.plus { background: rgba(255, 210, 63, 0.07); box-shadow: inset 0 0 0 1px rgba(255, 210, 63, 0.22); }
+.pscell canvas { width: 88%; height: 88%; }
+.pscell b { font: italic 800 clamp(12px, 3.4vmin, 15px)/1 var(--font-ui); color: #fff; }
+.pscell small { font: 700 8.5px var(--font-ui); letter-spacing: 0.1em; color: var(--md-slate); }
+.pscell.none { background: transparent; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04); }
+.pscell.got { background: rgba(127, 224, 166, 0.16); box-shadow: inset 0 0 0 2px rgba(127, 224, 166, 0.65); }
+.pscell.got::after { content: '✓'; position: absolute; right: 3px; top: 1px; font: 800 11px var(--font-ui); color: #7fe0a6; }
+.pscell.now { box-shadow: inset 0 0 0 2px #fff, 0 0 10px rgba(255, 255, 255, 0.35); }
+.pscell.lock canvas, .pscell.lock b { opacity: 0.55; }
+.pscell.lock::before { content: ''; position: absolute; right: 3px; top: 3px; width: 10px; height: 12px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 12'%3E%3Cpath d='M2.5 5.5V3.8a2.5 2.5 0 0 1 5 0v1.7' fill='none' stroke='%23ffd23f' stroke-width='1.6'/%3E%3Crect x='1' y='5.2' width='8' height='6.3' rx='1' fill='%23ffd23f'/%3E%3C/svg%3E") no-repeat center / contain; }
+.pschs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 5px 10px; }
+.pschs .pswk { grid-column: 1 / -1; font: italic 800 11px var(--font-ui); letter-spacing: 0.14em; color: #7fe0a6; margin-top: 2px; }
+.pschs .pswk.soon { color: var(--md-slate); }
+.pschs .psc { position: relative; display: flex; align-items: center; gap: 8px; padding: 6px 9px 9px; border-radius: 3px; background: rgba(255, 255, 255, 0.06); min-width: 0; }
+.psc span { flex: 1; min-width: 0; font: italic 800 12.5px var(--font-ui); letter-spacing: 0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.psc small { font: 700 10.5px var(--font-ui); letter-spacing: 0.08em; color: #dbe4f3; white-space: nowrap; }
+.psc b { font: italic 800 11px var(--font-ui); color: #ffd23f; white-space: nowrap; }
+.psc i { position: absolute; left: 9px; right: 9px; bottom: 3px; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+.psc i::after { content: ''; position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--x, 0)); background: #7fe0a6; }
+.psc.done { background: rgba(127, 224, 166, 0.12); }
+.psc.done span { color: #bff0d2; }
+.psmsg { margin: 0; }
+.psbtns { justify-content: flex-start; gap: 10px; flex-wrap: wrap; position: sticky; bottom: calc(-1 * clamp(10px, 2.2vmin, 20px)); z-index: 2; margin: 0 calc(-1 * clamp(10px, 2.2vmin, 20px)) calc(-1 * clamp(10px, 2.2vmin, 20px)); padding: 8px clamp(10px, 2.2vmin, 20px) clamp(10px, 2.2vmin, 20px); background: linear-gradient(rgba(16, 26, 46, 0), var(--md-navy) 28%); }   /* (always in reach, however far down you are) */
+.psbtns .big { padding: 6px 16px; font-size: clamp(14px, 3.8vmin, 19px); }
+.psbuy { display: inline-grid; justify-items: center; line-height: 1.05; }
+.psbtns .psbuy { background: linear-gradient(90deg, #ffd23f, #ff9a3c); color: #2a1408; }
+.psbuy small { font: 700 9.5px var(--font-ui); letter-spacing: 0.1em; opacity: 0.9; }
+/* the results: when there's a lot (a North Pole win can bring a pile of unlocks), the card scrolls and YOU WIN and its
+   buttons stay put at the top of it */
+.card.results { overflow-y: auto; overscroll-behavior: contain; }
+.card.results > .stack:first-child { align-self: start; position: sticky; top: 0; z-index: 1; background: var(--md-navy); }
+/* the story's court tabs: seven now (the North Pole in December): three across that fit the column, a name too long
+   for its tab ends in ... instead of the tabs running off past the crew's card */
+.tabs.courts, #pkPark { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tabs.courts button, #pkPark button { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+@media (max-height: 400px) { .tabs.courts button { font-size: 13px; padding-inline: 6px; } }
+.tabs.courts button:nth-child(7):last-child, #pkPark button:nth-child(7):last-child { grid-column: 1 / -1; }   /* (the North Pole: a row of its own, in Christmas colours) */
+.tabs.courts button:nth-child(7):last-child:not([aria-pressed="true"]):not(:disabled), #pkPark button:nth-child(7):last-child:not([aria-pressed="true"]):not(:disabled) { background: linear-gradient(90deg, rgba(179, 23, 42, 0.55), rgba(31, 122, 70, 0.55)); color: #fff; }
+/* the results' CHRISTMAS PASS row */
+.earn li.psrow { position: relative; color: #ffd8dc; padding-bottom: 7px; }
+.earn li.psrow i { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+.earn li.psrow i::after { content: ''; position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--x, 0)); background: linear-gradient(90deg, #e0303f, #ffd23f); }
+.earn li.psrow b { white-space: nowrap; color: #ffd23f; }
 
 /* ---------- COURTS: the map ---------- */
 .overlay.mdmap { display: block; padding: 0; background: radial-gradient(120% 140% at 30% 40%, rgba(10, 24, 50, 0.97), rgba(5, 11, 24, 0.99)); }
@@ -2071,6 +2150,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
       <button class="mdname" id="btnLegendCard" type="button" aria-label="My legend"><span class="lclogo"><canvas id="lcLogo" width="72" height="72" hidden aria-hidden="true"></canvas></span><span class="num" id="lcNum">#7</span><span class="nm"><b id="lcName">YOU</b><small id="lcMeta">LEVEL 0 · 0 PTS</small></span></button>
       <button class="mdloot" id="btnShop" type="button" aria-label="The Sweat Stop: Chai T's shop"><canvas id="bpShop" width="76" height="76" aria-hidden="true"></canvas><span class="lt"><b>SWEAT STOP</b><small id="bpMeta">CHAI T'S SHOP</small></span></button>
       <button class="mdinv" id="btnBalls" type="button" aria-label="Inventory"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h16v11H4zM9 8.5V5.5h6v3M4 13.5h16M11 12v3h2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>INVENTORY</span></button>
+      <button class="mdpass" id="btnPass" type="button" hidden aria-label="The Christmas pass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-1.5-3-5-3.6-5.4-1.6C6.2 7.2 9.6 7 12 7zm0 0c1.5-3 5-3.6 5.4-1.6.4 1.8-3 1.6-5.4 1.6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span class="pt"><b>CHRISTMAS PASS</b><small id="psBtnTier">TIER 0</small></span><i></i></button>
     </div>
   </div>
   <!-- v12.2: the tabs along the bottom of every menu screen, and the LOCKER's and SETTINGS' own tabs up top -->
@@ -2195,6 +2275,21 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
       </div>
       <div class="rkladder" id="rkLadder" aria-label="The ranks, and what each one gives the first time you reach it"></div>
       <div class="row rkbtns"><button class="big rkgo" id="rkAi" type="button"><span>PLAY VS AI</span><small id="rkAiSub"></small></button><button class="big hot" id="rkFind" type="button">FIND A MATCH</button><button class="big alt" id="rkBack" type="button">BACK</button></div>
+    </div>
+  </div>
+
+  <!-- v13.4: THE CHRISTMAS PASS: your tier, the thirty tiers (FREE and PASS+), the weekly challenges -->
+  <div class="overlay" id="passPanel" hidden>
+    <div class="card pass">
+      <div class="ctop"><h2 class="h2">CHRISTMAS PASS</h2><div class="pts"><b id="psPts">0</b>PTS</div></div>
+      <div class="pshead">
+        <div class="psme"><span class="pss">SEASON 1 · THE NORTH POLE</span><b id="psTier">TIER 0</b><div class="psbar" id="psBar"></div><small id="psXp"></small></div>
+        <div class="psend"><span class="psplus" id="psPlus" hidden>PASS+</span><small id="psEnds"></small></div>
+      </div>
+      <div class="pstrack" aria-label="The thirty tiers: what each gives, FREE on top, PASS+ underneath"><div class="pslbl"><span></span><span>FREE</span><span>PASS+</span></div><div class="psrow2" id="psTrack"></div></div>
+      <ul class="pschs" id="psCh" aria-label="This week's challenges"></ul>
+      <p class="sub left small psmsg" id="psMsg"></p>
+      <div class="row psbtns"><button class="big hot psbuy" id="psBuy" type="button"><span>GET PASS+</span><small>6,000 PTS</small></button><button class="big" id="psPole" type="button">PLAY THE NORTH POLE</button><button class="big alt" id="psBack" type="button">BACK</button></div>
     </div>
   </div>
 
@@ -2635,7 +2730,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
 (() => {
 'use strict';
 // The version: shown in SETTINGS and on the cover of the guide book. Raise it with every update, then rebuild the guide.
-const VERSION = '13.3';
+const VERSION = '13.4';
 const $ = (id) => document.getElementById(id);
 const errBox = $('err');
 function showError(msg) { errBox.textContent = msg; errBox.hidden = false; }
@@ -2685,7 +2780,7 @@ const htIn = (h) => Math.round(HT_MID + 3 * (Number(h) || 0));
 const inToH = (inch) => (clamp(Math.round(Number(inch) || HT_MID), HT_LO, HT_HI) - HT_MID) / 3;
 const CELEBRATIONS = ['flex', 'point', 'roof', 'spin', 'fist', 'guitar', 'bow', 'shimmy', 'pushups',   // v9: five more (add new ones at the end)
   'dab', 'lap', 'moonwalk',   // v11: Nick's dab, Chrome's victory lap, Sky-Kai's moonwalk
-  'robot', 'sprinkler', 'salute', 'shush', 'heart', 'airplane', 'archer', 'worm', 'kneeslide', 'backflip'];   // v12.4: the ten from duffle bags
+  'robot', 'sprinkler', 'salute', 'shush', 'heart', 'airplane', 'archer', 'worm', 'kneeslide', 'backflip', 'snowangel'];   // v12.4: the ten from duffle bags (v13.4: the snow angel, from the Christmas pass)
 // v12.3: a celebration for each moment (KILL is `celebrate`, the one older phones know); G.celebM says which it is
 const CELEB_MOMENTS = ['', 'kill', 'ace', 'block', 'win'];
 const CELEB_FIELD = { kill: 'celebrate', ace: 'celAce', block: 'celBlock', win: 'celWin' };
@@ -2728,6 +2823,239 @@ const LABELS = {
   thin: 'THIN MUSTACHE', bear: 'BEAR HAT', hoodie: 'HOODIE', sweat: 'SWEATSHIRT', pods: 'WIRELESS EARBUDS', phones: 'HEADPHONES',
   gold: 'LAYERED CHAINS', chrome: 'MEDAL CHAIN', earbuds: 'WIRED EARBUDS', mix: 'MIX IT UP', hump: 'HUMP DANCE', swivel: 'HIP SWIVEL', yawn: 'BIG YAWN', watch: 'CHECK THE WATCH',   // (v11.1: chains come in any metal now)
 };
+// ---- v13.4: CHRISTMAS LOOKS (Truss: "Make this one a christmas event"). Six hats (Santa's, an elf's, antlers, a top
+// hat, a nutcracker's tall hat, Krampus's horns), Santa's beard, elf ears and a scarf: you win them from the crews at
+// the North Pole. They go at the end of their lists, so online (which sends them by their place) a 13.3 phone gets the
+// nearest thing it has instead (see packLook). The North Pole's crews have looks of their own too (snow, gingerbread
+// and soot for skin, a carrot nose): crews only, never in your LOOK.
+const XM_HEADS = ['santa', 'elfhat', 'antlers', 'tophat', 'shako', 'horns'];
+HEADWEAR.push(...XM_HEADS); HAT_PICKS.push(...XM_HEADS);
+FACE_HAIR.push('santabeard'); EARS.push('elf'); CHAINS.push('scarf');
+Object.assign(LABELS, { santa: 'SANTA HAT', elfhat: 'ELF HAT', antlers: 'ANTLERS', tophat: 'TOP HAT', shako: 'NUTCRACKER HAT', horns: 'KRAMPUS HORNS',
+  santabeard: "SANTA'S BEARD", elf: 'ELF EARS', scarf: 'SCARF', snowangel: 'SNOW ANGEL' });
+const XM_COVER = { santa: true, elfhat: true, tophat: true, shako: true };   // (tall hair tucks under these; headphones go round your neck)
+const XM_OLD = { head: { santa: 'bear', elfhat: 'bucket', antlers: 'catears', tophat: 'bucket', shako: 'bucket', horns: 'catears' },
+  face: { santabeard: 'beard' }, ears: { elf: 'none' }, chain: { scarf: 'none' }, celebrate: { snowangel: 'worm' } };   // (what a 13.3 phone draws instead)
+// the shapes (sized to the head: its middle is (0, 0, 0), +y up, +z the way you face)
+const XG = {
+  band: new THREE.TorusGeometry(0.146, 0.032, 8, 24).rotateX(Math.PI / 2),
+  thin: new THREE.TorusGeometry(0.144, 0.011, 5, 22).rotateX(Math.PI / 2),
+  frust: new THREE.CylinderGeometry(0.052, 0.128, 0.17, 14, 1, true),
+  tip: new THREE.ConeGeometry(0.054, 0.15, 12),
+  elf: new THREE.ConeGeometry(0.128, 0.34, 14, 1, true),
+  pom: new THREE.SphereGeometry(0.046, 10, 8),
+  bell: new THREE.SphereGeometry(0.026, 8, 6),
+  crown: new THREE.CylinderGeometry(0.112, 0.118, 0.2, 18),
+  brimR: new THREE.CylinderGeometry(0.188, 0.188, 0.016, 22),
+  hband: new THREE.CylinderGeometry(0.1145, 0.119, 0.034, 18, 1, true),
+  shako: new THREE.CylinderGeometry(0.128, 0.118, 0.26, 18),
+  shakoTop: new THREE.CylinderGeometry(0.13, 0.13, 0.022, 18),
+  plate: new THREE.BoxGeometry(0.11, 0.1, 0.012),
+  plume: new THREE.SphereGeometry(0.04, 8, 6),
+  visor: new THREE.CylinderGeometry(0.13, 0.13, 0.012, 16, 1, false, -Math.PI / 2, Math.PI),
+  beam: new THREE.CylinderGeometry(0.011, 0.017, 1, 6).translate(0, 0.5, 0),
+  horn: new THREE.ConeGeometry(0.034, 1, 8).translate(0, 0.5, 0),
+  earTip: new THREE.ConeGeometry(0.036, 0.14, 6).translate(0, 0.07, 0),
+  carrot: new THREE.ConeGeometry(0.02, 0.11, 8).translate(0, 0.055, 0).rotateX(Math.PI / 2),
+  fluff: new THREE.SphereGeometry(0.05, 10, 8),
+  scarf: new THREE.TorusGeometry(0.098, 0.034, 7, 20).rotateX(Math.PI / 2),
+  tail: new THREE.BoxGeometry(0.075, 0.2, 0.026),
+  gum: new THREE.SphereGeometry(0.026, 8, 6),
+  smile: new THREE.TorusGeometry(0.036, 0.0075, 4, 12, Math.PI),
+};
+const _xc = (h) => new THREE.Color(h);
+// a stick from p to q on the head (antlers, horns): `geo` is one unit long, standing up from its foot
+function xmStick(H, geo, col, p, q, th) {
+  const S = segOf(p, q);
+  H(geo, col, p[0], p[1], p[2], { r: S.r, s: [th, S.len, th] });
+}
+// The hats (hw), drawn on the head
+function xmHat(H, hw, look, hat, hair, skin) {
+  const has = look.hatColor != null;
+  if (hw === 'santa') {   // red, the white fur band, the top flopping back to a pom-pom
+    const red = has ? hat : _xc(0xd8202c), fur = _xc(0xfbfaf6);
+    H(G2.dome, red, 0, 0.012, -0.006, { s: [0.97, 1.08, 1.03] });
+    H(XG.frust, red, 0.008, 0.2, -0.036, { r: [-0.42, 0, -0.12] });
+    H(XG.tip, red, 0.04, 0.27, -0.13, { r: [-1.7, 0, -0.35] });
+    H(XG.pom, fur, 0.07, 0.235, -0.205);
+    H(XG.band, fur, 0, 0.058, -0.004, { r: [-0.12, 0, 0], s: [0.97, 1, 1.0] });
+  } else if (hw === 'elfhat') {   // a tall green point (or your colour), a red band, a gold bell on the end
+    const g = has ? hat : _xc(0x1f9a4a);
+    H(G2.dome, g, 0, 0.012, -0.006, { s: [0.96, 1.05, 1.02] });
+    H(XG.elf, g, 0.0, 0.25, -0.07, { r: [-0.45, 0, 0.08] });
+    H(XG.bell, _xc(0xf2c230), -0.012, 0.395, -0.15);
+    H(XG.thin, _xc(0xd8202c), 0, 0.064, -0.004, { r: [-0.12, 0, 0], s: [0.98, 2.2, 1.01] });
+  } else if (hw === 'antlers') {   // a thin band, two branching antlers, two soft ears
+    const bark = has ? hat : _xc(0x8a5a2b), band = _xc(0x6b4423);
+    H(G2.thinband, band, 0, 0.05, -0.012, { r: [-0.55, 0, 0], s: [0.95, 1, 1.0] });
+    for (const sx of [1, -1]) {
+      const a = [0.085 * sx, 0.14, -0.01], b = [0.17 * sx, 0.36, -0.06], c = [0.21 * sx, 0.46, -0.03];
+      xmStick(H, XG.beam, bark, a, b, 1); xmStick(H, XG.beam, bark, b, c, 0.8);
+      xmStick(H, XG.beam, bark, [0.13 * sx, 0.26, -0.035], [0.1 * sx, 0.35, 0.03], 0.7);   // tines
+      xmStick(H, XG.beam, bark, [0.175 * sx, 0.38, -0.055], [0.25 * sx, 0.42, -0.1], 0.65);
+      xmStick(H, XG.beam, bark, b, [0.2 * sx, 0.4, -0.14], 0.6);
+      H(G2.catEar, bark, 0.14 * sx, 0.1, -0.02, { r: [0.2, 0, -1.1 * sx], s: [0.8, 0.9, 0.4] });
+    }
+  } else if (hw === 'tophat') {   // tall black, a red band (or your colour), a wide brim
+    const blk = _xc(0x1b1b22), bnd = has ? hat : _xc(0xc8202f);
+    H(XG.crown, blk, 0, 0.2, -0.012, { r: [-0.08, 0, 0.04] });
+    H(XG.hband, bnd, 0, 0.122, -0.006, { r: [-0.08, 0, 0.04], s: [1.02, 1, 1.02] });
+    H(XG.brimR, blk, 0, 0.098, -0.004, { r: [-0.08, 0, 0.04] });
+  } else if (hw === 'shako') {   // the nutcracker's: tall, a gold plate on the front, a plume, a black peak
+    const body = has ? hat : _xc(0x1b1b22), gold = _xc(0xf2c230), plume = _xc(0xd8202c);
+    H(XG.shako, body, 0, 0.17, -0.01, { r: [-0.06, 0, 0] });
+    H(XG.shakoTop, gold, 0, 0.3, -0.018, { r: [-0.06, 0, 0] });
+    H(XG.thin, gold, 0, 0.06, -0.004, { r: [-0.06, 0, 0], s: [0.9, 1.6, 0.92] });
+    H(XG.plate, gold, 0, 0.17, 0.118, { r: [-0.06, 0, 0] });
+    H(XG.plume, plume, 0, 0.35, 0.0, { s: [0.8, 1.5, 0.8] });
+    H(XG.visor, _xc(0x111114), 0, 0.045, 0.03, { r: [0.22, 0, 0] });
+  } else if (hw === 'horns') {   // Krampus's: two long horns, curling back
+    const hc = has ? hat : _xc(0x2a201c), tipC = _xc(0x4a3c34);
+    for (const sx of [1, -1]) {
+      const a = [0.07 * sx, 0.12, 0.02], b = [0.15 * sx, 0.27, -0.03], c = [0.19 * sx, 0.33, -0.16];
+      xmStick(H, XG.horn, hc, a, b, 1.15); xmStick(H, XG.horn, tipC, b, c, 0.7);
+    }
+  }
+}
+// Santa's beard: a big white one, all round the jaw and down onto the chest, and a white moustache (white whatever your hair)
+function xmBeard(H) {
+  const w = _xc(0xf6f5f0), sh = _xc(0xe2e0d8);
+  if (H.v2) H(G2X.jawFull, w, 0, -0.004, 0.004, { s: [1.1, 1.16, 1.12] }); else H(G2.shell, w, 0, -0.06, 0.024, { s: [0.95, 0.95, 1.04] });
+  for (const [x, y, z, k] of [[0, -0.15, 0.085, 1.5], [0.055, -0.125, 0.08, 1.15], [-0.055, -0.125, 0.08, 1.15], [0, -0.2, 0.07, 1.15], [0.095, -0.07, 0.07, 1.0], [-0.095, -0.07, 0.07, 1.0]])
+    H(XG.fluff, k > 1.2 ? w : sh, x, y, z, { k });
+  for (const sx of [1, -1]) H(XG.fluff, w, 0.034 * sx, -0.038, 0.128, { s: [0.95, 0.5, 0.6], r: [0, 0, 0.28 * sx], outline: false });
+}
+// Elf ears (points up out of your ears) and a snowman's carrot nose
+function xmFace(H, look, skin) {
+  if (look.ears === 'elf') for (const sx of [1, -1]) H(XG.earTip, skin, 0.121 * sx, 0.006, -0.02, { r: [-0.55, 0, -0.78 * sx], s: [0.5, 0.86, 0.8] });
+  if (look.nose === 'carrot') H(XG.carrot, _xc(0xf07a1f), 0, -0.01, 0.13, { r: [0.08, 0, 0] });
+  if (look.icing) {   // gingerbread: an icing smile and icing brows
+    const ic = _xc(0xfbf8f2);
+    H(XG.smile, ic, 0, -0.04, 0.136, { r: [0.25, 0, Math.PI], outline: false });
+    for (const sx of [1, -1]) H(G2.brow, ic, 0.047 * sx, 0.06, 0.124, { s: [1.15, 1.5, 1.3], r: [0, 0.3 * sx, -0.1 * sx], outline: false });
+  }
+}
+// Gingerbread's gumdrop buttons, down the front of the jersey
+function xmGumdrops(add, hips, fz) {
+  [[0.5, 0xd8202c], [0.42, 0x1f9a4a], [0.34, 0xf2c230]].forEach(([y, c]) => add(hips, XG.gum, _xc(c), 0, y, fz(y) + 0.014, { s: [1, 1, 0.7] }));
+}
+// A scarf round your neck (in your chain's colour), its two ends hanging down your chest, white stripes on them
+function xmScarf(add, hips, look, fz, wk, v2) {
+  const c = _xc(look.chainColor != null ? look.chainColor : 0xd8202c), st = _xc(0xf6f4ee), y0 = v2 ? 0.602 : 0.6;
+  add(hips, XG.scarf, c, 0, y0, v2 ? -0.004 : 0.0, { s: [0.95 * wk, 1, 1.0 * (v2 ? 1 : 1.1)] });
+  for (const [x, y, r] of [[0.045, 0.49, 0.12], [0.085, 0.47, -0.05]]) {
+    add(hips, XG.tail, c, x * wk, y, fz(y) + 0.03, { r: [-0.15, 0, r] });
+    for (const dy of [-0.05, -0.085]) add(hips, XG.tail, st, x * wk, y + dy, fz(y + dy) + 0.032, { r: [-0.15, 0, r], s: [1.04, 0.09, 1.1], outline: false });
+  }
+}
+// where each one comes from (the look editor says so when you tap one you haven't got)
+const XM_FROM = {
+  'head:elfhat': 'beating THE WORKSHOP ELVES at the NORTH POLE (in December)', 'ears:elf': 'beating THE WORKSHOP ELVES at the NORTH POLE (in December)',
+  'head:shako': 'beating THE NUTCRACKERS at the NORTH POLE (in December)',
+  'head:tophat': 'beating JACK FROST\'S FLURRIES at the NORTH POLE (in December)', 'chain:scarf': 'beating JACK FROST\'S FLURRIES at the NORTH POLE (in December)',
+  'head:antlers': 'beating THE REINDEER at the NORTH POLE (in December)',
+  'head:santa': 'beating SANTA\'S crew, THE NICE LIST, at the NORTH POLE (in December)', 'face:santabeard': 'beating SANTA\'S crew, THE NICE LIST, at the NORTH POLE (in December)',
+  'head:horns': 'beating KRAMPUS at the NORTH POLE (a secret match, after Santa)',
+  'celebrate:snowangel': 'the CHRISTMAS PASS (tier 20, free for everyone)',
+};
+const XM_TAG = { 'celebrate:snowangel': 'XMAS PASS' };
+/* ---- v13.4: COSTUMES (Truss: "Santa should be dressed in his out fit, not one in volleyball out fits all their
+   costumes"). The North Pole's crews wear what they really wear, not jerseys: a costume is a few look fields (the
+   shirt, trousers and shoes in its own colours, no number) and pieces the second rig adds: a coat's fur hem, a belt and
+   buckle, Santa's fur down the front, Mrs. Claus's skirt, an elf's zig-zag hem and collar and striped tights, a
+   reindeer's belly and tail, buttons (coal, gumdrops, brass), a nutcracker's epaulettes, gloves, boots, hooves, curly
+   elf shoes, snowball feet, Krampus's tongue. Crews only. ---- */
+const XG3 = {
+  strip: new THREE.BoxGeometry(0.052, 1, 0.014),
+  buckle: new THREE.BoxGeometry(0.06, 0.05, 0.012),
+  skirt: new THREE.CylinderGeometry(1, 1.34, 0.34, 20, 1, true),
+  skirtFur: new THREE.TorusGeometry(1, 0.035, 6, 24).rotateX(Math.PI / 2),
+  apron: new THREE.BoxGeometry(1, 1, 0.01),
+  zig: new THREE.ConeGeometry(0.034, 0.075, 3),
+  spike: new THREE.ConeGeometry(0.026, 0.09, 4),
+  belly: new THREE.SphereGeometry(1, 12, 8),
+  fluff: new THREE.SphereGeometry(0.045, 8, 6),
+  button: new THREE.SphereGeometry(0.017, 8, 6),
+  epaulet: new THREE.CylinderGeometry(0.05, 0.056, 0.022, 12),
+  fringe: new THREE.CylinderGeometry(0.004, 0.004, 0.04, 4),
+  boot: new THREE.CylinderGeometry(0.058, 0.066, 0.14, 12),
+  hoof: new THREE.CylinderGeometry(0.05, 0.062, 0.085, 10),
+  snowFoot: new THREE.SphereGeometry(0.075, 10, 8),
+  elfToe: new THREE.ConeGeometry(0.03, 0.12, 8).translate(0, 0.06, 0),
+  specs: new THREE.TorusGeometry(0.024, 0.0035, 4, 14),
+  cheek: new THREE.SphereGeometry(0.022, 8, 6),
+  tongue: new THREE.SphereGeometry(0.03, 8, 6),
+};
+const xmDir = (d) => segOf([0, 0, 0], d).r;   // (turns a piece's +y to point along d)
+// the torso's colour bands: a coat's fur hem, a belt, a gingerbread's icing belt (they go first: first match wins)
+function xmTorsoBands(look, tb, hem, C) {
+  if (look.coat != null) { const i = tb.findIndex((b) => b[0] === 0.06 && b[1] === 0.022); if (i >= 0) tb.splice(i, 1); }   // (no shorts' waistband under a coat)
+  if (look.belt != null) tb.unshift([0.128, 0.078, C(look.belt), 0.03]);
+  if (look.icingBelt != null) tb.unshift([0.074, 0.058, C(look.icingBelt), 0.012]);
+  if (look.fur != null && look.coat != null) tb.unshift([hem + 0.06, hem, C(look.fur), 0.075]);
+}
+// the pieces on the body
+function xmCostume(look, K) {
+  const { add, hips, fz, surf, ringOn, seg, w, hem, C, L, Rt } = K, small = { outline: false };
+  if (look.strip != null) {   // Santa's fur, down the front of the coat
+    const c = C(look.strip), ys = [0.556, 0.42, 0.26, 0.12, hem + 0.05];
+    for (let i = 0; i < ys.length - 1; i++) seg(hips, XG3.strip, c, [0, ys[i], fz(ys[i]) + 0.008], [0, ys[i + 1], fz(ys[i + 1]) + 0.012], 1, { outline: true });
+  }
+  if (look.buckle != null && look.belt != null) add(hips, XG3.buckle, C(look.buckle), 0, 0.103, fz(0.103) + 0.024, { s: [1.2 * w, 1, 1] });
+  if (look.skirt != null) {   // Mrs. Claus: a skirt to the knee, fur round the hem, an apron
+    const k = ringOn(1, -0.005, 0.014);
+    add(hips, XG3.skirt, C(look.skirt), 0, -0.175, k.z, { s: [k.sx, 1, k.sz] });
+    if (look.fur != null) add(hips, XG3.skirtFur, C(look.fur), 0, -0.345, k.z, { s: [k.sx * 1.34, 1, k.sz * 1.34] });
+    if (look.apron != null) add(hips, XG3.apron, C(look.apron), 0, -0.13, k.z + k.sz * 1.17 + 0.006, { s: [0.17 * w, 0.27, 1], r: [-0.13, 0, 0], outline: false });
+  }
+  if (look.zig != null) {   // an elf's tunic: a zig-zag hem
+    const k = ringOn(1, hem + 0.005, 0.012), c = C(look.zig), n = 16;
+    for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, x = Math.sin(a) * k.sx, z = k.z + Math.cos(a) * k.sz; add(hips, XG3.zig, c, x, hem - 0.03, z, { r: xmDir([Math.sin(a) * 0.35, -1, Math.cos(a) * 0.35]) }); }
+  }
+  if (look.collar != null) {   // points round the neck: an elf's collar (down and out), Jack Frost's icicles (up)
+    const up = !!look.icicles, k = ringOn(1, 0.57, 0.016), c = C(look.collar), n = up ? 12 : 10;
+    for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, x = Math.sin(a) * k.sx, z = k.z + Math.cos(a) * k.sz; add(hips, up ? XG3.spike : XG3.zig, c, x, up ? 0.6 : 0.56, z, { r: xmDir(up ? [Math.sin(a) * 0.5, 1, Math.cos(a) * 0.5] : [Math.sin(a), -0.55, Math.cos(a)]) }); }
+  }
+  if (look.belly != null) add(hips, XG3.belly, C(look.belly), 0, 0.25, fz(0.25) - 0.014, { s: [0.105 * w, 0.2, 0.05], outline: false });   // a reindeer's pale belly
+  if (look.tail != null) add(hips, XG3.fluff, C(look.tail), 0, -0.04, surf(0, -0.04, -1) - 0.025, { s: [0.9, 1.2, 0.9] });
+  if (look.furHips != null) {   // Krampus: shaggy fur round the waist
+    const k = ringOn(1, 0.02, 0.01), c = C(look.furHips), n = 14;
+    for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2; add(hips, XG3.fluff, c, Math.sin(a) * k.sx, 0.0 - (i % 2) * 0.02, k.z + Math.cos(a) * k.sz, { s: [1.1, 1.4, 1.1] }); }
+  }
+  if (look.buttons) {   // down the front: coal, gumdrops, brass (two rows of them)
+    const rows = look.buttons2 ? [-0.042 * w, 0.042 * w] : [0];
+    look.buttons.forEach((c, i) => { const y = 0.5 - i * 0.085; for (const x of rows) add(hips, XG3.button, C(c), x, y, surf(x, y, 1) + 0.01, { k: look.buttons2 ? 0.8 : 1.35, outline: !look.buttons2 }); });
+  }
+  if (look.epaulets != null) for (const A of [L, Rt]) {   // a nutcracker's: brass on each shoulder, a fringe
+    const c = C(look.epaulets);
+    add(A.arm, XG3.epaulet, c, 0, 0.042, 0, { s: [1, 1, 0.95] });
+    for (let i = 0; i < 7; i++) { const a = (i / 7) * Math.PI * 2; add(A.arm, XG3.fringe, c, Math.sin(a) * 0.05, 0.022, Math.cos(a) * 0.05, small); }
+  }
+}
+// the legs: an elf's striped tights; fur at the top of Santa's boots (these go first too)
+function xmLegBands(look, lb, T_, S_, C) {
+  if (look.bootFur != null) lb.unshift([S_(0.86), S_(0.76), C(look.bootFur), 0.12]);
+  if (look.tights) { const [a, b] = look.tights.map((x) => C(x)); for (let y = 0.09, i = 0; y > S_(1) - 0.05; y -= 0.05, i++) lb.unshift([y, y - 0.05, i % 2 ? b : a, 0.012]); }
+}
+// costume feet: boots, hooves, snowballs, curly elf shoes (with a bell)
+const XM_SHOES = { boot: true, hoof: true, snowball: true, elf: true };
+function xmShoe2(add, ft, type, shoe, white, small) {
+  if (type === 'boot') { add(ft, G2X.high, shoe, 0, 0, 0); add(ft, XG3.boot, shoe, 0, 0.05, -0.012, { s: [1, 1, 1.12] }); add(ft, G2X.sole, new THREE.Color(0x111114), 0, 0, 0, small); return; }
+  if (type === 'hoof') { add(ft, XG3.hoof, shoe, 0, -0.025, 0.02, { s: [1, 1, 1.15] }); add(ft, PG.box, new THREE.Color(0x0b0b0d), 0, -0.03, 0.08, { s: [0.008, 0.08, 0.03], outline: false }); return; }
+  if (type === 'snowball') { add(ft, XG3.snowFoot, shoe, 0, -0.02, 0.035, { s: [1, 0.72, 1.35] }); return; }
+  if (type === 'elf') {
+    add(ft, G2X.low, shoe, 0, 0, 0); add(ft, G2X.sole, new THREE.Color().copy(shoe).multiplyScalar(0.7), 0, 0, 0, small);
+    add(ft, XG3.elfToe, shoe, 0, -0.03, 0.13, { r: [0.95, 0, 0] });
+    add(ft, XG.bell, new THREE.Color(0xf2c230), 0, 0.05, 0.215, { k: 0.75 });
+  }
+}
+// on the face: Mrs. Claus's glasses, a nutcracker's painted cheeks, a reindeer's nose, Krampus's tongue
+function xmFace2(H, look) {
+  if (look.specs) { const g = _xc(0xd9a441); for (const sx of [1, -1]) H(XG3.specs, g, 0.047 * sx, 0.015, 0.142, { outline: false }); H(PG.box, g, 0, 0.02, 0.146, { s: [0.024, 0.004, 0.004], outline: false }); }
+  if (look.cheeks) for (const sx of [1, -1]) H(XG3.cheek, _xc(0xf0707a), 0.072 * sx, -0.028, 0.105, { s: [1, 0.8, 0.4], outline: false });
+  if (look.nose === 'deer') H(XG.fluff, _xc(0x1b1416), 0, -0.006, 0.136, { k: 0.5, outline: false });
+  if (look.tongue) H(XG3.tongue, _xc(0xd8384a), 0, -0.095, 0.125, { s: [0.75, 2.2, 0.4], r: [-0.25, 0, 0] });
+}
 const pick = (list, v, d) => (list.includes(v) ? v : d);
 /* =====================================================================
    v12.4: THE SWEAT STOP's stock (Truss's quiz). DUFFLE BAGS (3,000) hold the balls and bags, WALKING TRAILS (off your
@@ -2766,7 +3094,7 @@ const NEW_CELEBS = [
 ];
 const NEW_CELEB_BY = Object.fromEntries(NEW_CELEBS.map((c) => [c.id, c]));
 const CELEB_OLD_N = 12;   // (what a 12.3 phone has: it's sent one of those, close to the new one)
-const CELEB_OLD = { robot: 'shimmy', sprinkler: 'shimmy', salute: 'point', shush: 'bow', heart: 'point', airplane: 'lap', archer: 'flex', worm: 'pushups', kneeslide: 'fist', backflip: 'spin' };
+const CELEB_OLD = { robot: 'shimmy', sprinkler: 'shimmy', salute: 'point', shush: 'bow', heart: 'point', airplane: 'lap', archer: 'flex', worm: 'pushups', kneeslide: 'fist', backflip: 'spin', snowangel: 'pushups' };
 const celebOld = (c) => (CELEBRATIONS.indexOf(c) >= 0 && CELEBRATIONS.indexOf(c) < CELEB_OLD_N ? c : CELEB_OLD[c] || 'flex');
 // TRICK CARDS: twenty new tricks. Each plays by itself in its moment (`when`) once you have it, a look and a small edge:
 // k is the edge at level 1, 2 and 3 (a repeat card levels it up). Turn any of them off in INVENTORY.
@@ -3381,6 +3709,8 @@ Object.assign(SHOP_GEAR.celebrate, { dab: 400, lap: 500, moonwalk: 500 });
 SHOP_GEAR.hand = { ambi: 1000 };   // v12.4
 Object.assign(SHOP_GEAR.shirt, { flannel: -1 }); Object.assign(SHOP_GEAR.head, { trucker: -1 }); Object.assign(SHOP_GEAR.shoeType, { retro: -1 });   // (v12.5: from the walk to the Block)
 for (const c of NEW_CELEBS) SHOP_GEAR.celebrate[c.id] = -1;   // (v12.4: duffle bags only: -1 means it can't be bought)
+Object.assign(SHOP_GEAR.head, { santa: -1, elfhat: -1, antlers: -1, tophat: -1, shako: -1, horns: -1 }); SHOP_GEAR.face = { santabeard: -1 };   // (v13.4: from the North Pole)
+Object.assign(SHOP_GEAR.ears, { elf: -1 }); Object.assign(SHOP_GEAR.chain, { scarf: -1 }); SHOP_GEAR.celebrate.snowangel = -1;
 const gearId = (key, v) => key + ':' + v;
 const gearPrice = (key, v) => { const t = SHOP_GEAR[key]; return t && t[String(v)] != null ? t[String(v)] : 0; };
 const GEAR_IDS = Object.entries(SHOP_GEAR).flatMap(([k, t]) => Object.keys(t).map((v) => gearId(k, v)));
@@ -3523,6 +3853,59 @@ for (const x of RK_LOOKS) {
   else if (x.bag) { BAGS.push(it); BAG_BY[it.id] = it; BAG_IDS.push(it.id); LOOT_BY[it.id] = it; }
   else { BALLS.push(it); BALL_BY[it.id] = it; LOOT_BY[it.id] = it; }
 }
+// v13.4: Christmas looks (never in duffle bags or boxes: added after those were filled). Most come from the CHRISTMAS
+// PASS, two from the North Pole's crews; the snow angel is a celebration.
+const XM_LOOKS = [
+  { id: 'xmCandy', name: 'CANDY CANE', tier: 'rare', box: false, about: 'Christmas pass (FREE, tier 3): red and white stripes, round and round', ball: true },
+  { id: 'xmCocoa', name: 'HOT COCOA', tier: 'rare', box: false, about: 'Christmas pass (FREE, tier 10): cocoa brown, marshmallows on top', ball: true },
+  { id: 'xmFlake', name: 'SNOWFLAKE', tier: 'epic', box: false, about: 'Christmas pass (FREE, tier 30): ice blue, white snowflakes', ball: true },
+  { id: 'xmOrnament', name: 'ORNAMENT', tier: 'epic', box: false, about: 'Christmas pass (PASS+, tier 1): a shiny red bauble, a gold band', ball: true },
+  { id: 'xmLights', name: 'NORTHERN LIGHTS', tier: 'mythic', box: false, about: 'Christmas pass (PASS+, tier 30): the night sky, green and violet light across it', ball: true },
+  { id: 'xmGinger', name: 'GINGERBREAD', tier: 'epic', box: false, about: 'North Pole: beat the GINGERBREAD GANG. A cookie, iced, with gumdrops', ball: true },
+  { id: 'xmGift', name: 'GIFT WRAP', tier: 'rare', about: 'Christmas pass (FREE, tier 7): red paper, a gold ribbon and a bow', bag: true },
+  { id: 'xmKnit', name: 'UGLY SWEATER', tier: 'epic', about: 'Christmas pass (PASS+, tier 8): knitted, snowflakes and zigzags', bag: true },
+  { id: 'xmSack', name: "SANTA'S SACK", tier: 'epic', about: 'Christmas pass (PASS+, tier 15): burlap, roped shut, stamped NORTH POLE', bag: true },
+  { id: 'xmMint', name: 'PEPPERMINT', tier: 'legendary', about: 'Christmas pass (PASS+, tier 20): a red and white swirl', bag: true },
+  { id: 'xmSnow', name: 'SNOWFALL', tier: 'rare', about: 'Christmas pass (FREE, tier 15): flurries round your feet', c: [0xffffff, 0xeaf4ff, 0xcfe4ff], kind: 'bits', trail: true },
+  { id: 'xmTinsel', name: 'TINSEL', tier: 'epic', about: 'Christmas pass (PASS+, tier 5): gold, silver, red and green sparkle', c: [0xf2c230, 0xdfe6ee, 0xff4b3e, 0x3fd27a], kind: 'spark', trail: true },
+  { id: 'xmStripe', name: 'CANDY STRIPE', tier: 'epic', about: 'Christmas pass (PASS+, tier 12): a red and white stream', c: [0xd8202c, 0xffffff, 0xd8202c, 0xffffff, 0xd8202c, 0xffffff], kind: 'rainbow', trail: true },
+  { id: 'xmAurora', name: 'AURORA', tier: 'legendary', about: 'Christmas pass (PASS+, tier 25): the northern lights stream off you', c: [0x5affaa, 0x46dcbe, 0x8a6bff, 0x3fd27a, 0xb08aff, 0xffffff], kind: 'rainbow', trail: true },
+  { id: 'xmCoal', name: 'COAL DUST', tier: 'legendary', about: 'North Pole: beat KRAMPUS. Soot and embers off your heels', c: [0x2a2624, 0x4a403c, 0xff6a1f, 0x1b1716], kind: 'puff', trail: true },
+];
+for (const x of XM_LOOKS) {
+  const it = Object.assign({ xm: true }, x); delete it.trail; delete it.bag; delete it.ball;
+  if (x.trail) { TRAILS.push(it); TRAIL_BY[it.id] = it; TRAIL_IDS.push(it.id); }
+  else if (x.bag) { BAGS.push(it); BAG_BY[it.id] = it; BAG_IDS.push(it.id); LOOT_BY[it.id] = it; }
+  else { BALLS.push(it); BALL_BY[it.id] = it; LOOT_BY[it.id] = it; }
+}
+NEW_CELEBS.push({ id: 'snowangel', name: 'SNOW ANGEL', tier: 'epic', about: 'Christmas pass (FREE, tier 20): fall back in the snow and sweep your arms and legs', xm: true });
+NEW_CELEB_BY.snowangel = NEW_CELEBS[NEW_CELEBS.length - 1];
+/* ---- v13.4: THE CHRISTMAS PASS (Truss: "Yes build season pass"; "Make this one a christmas event"). Season 1, from
+   December 1 through January 4. Thirty tiers, 1,000 pass XP each: every match's XP counts (the same as your player
+   level's), a North Pole crew beaten the first time +500, each weekly challenge +750. Every tier has a PASS+ reward,
+   most have a FREE one; past tier 30, every 1,000 more is bonus points. PASS+ costs points for now (when the game's in
+   the app stores it'll be a purchase there): everything up to your tier comes at once. ---- */
+const PASS = {
+  id: 's1', name: 'CHRISTMAS PASS', season: 'SEASON 1',
+  start: new Date(2026, 11, 1).getTime(), end: new Date(2027, 0, 5).getTime(),   // (the device's own midnight: December 1 through January 4)
+  tiers: 30, per: 1000, price: 6000, bonusPts: 250, crewXp: 500, chXp: 750,
+};
+// what each tier gives: FREE on some, PASS+ on all ([kind, value]: points, or something to keep)
+const PASS_FREE = { 1: ['pts', 250], 3: ['item', 'xmCandy'], 5: ['pts', 400], 7: ['item', 'xmGift'], 10: ['item', 'xmCocoa'], 12: ['pts', 500], 15: ['item', 'xmSnow'],
+  18: ['pts', 600], 20: ['item', 'snowangel'], 23: ['pts', 750], 25: ['pts', 750], 28: ['pts', 1000], 30: ['item', 'xmFlake'] };
+const PASS_PLUS_ITEMS = { 1: 'xmOrnament', 5: 'xmTinsel', 8: 'xmKnit', 12: 'xmStripe', 15: 'xmSack', 20: 'xmMint', 25: 'xmAurora', 30: 'xmLights' };
+const passPlusAt = (t) => (PASS_PLUS_ITEMS[t] ? ['item', PASS_PLUS_ITEMS[t]] : ['pts', 250]);
+// three challenges a week (weeks from December 1); a week's stay open till the season ends
+const PASS_WEEKS = ['FIRST SNOW', 'DECK THE COURTS', 'THE NICE LIST', 'CHRISTMAS WEEK', 'NEW YEAR'];
+const PASS_CH = [
+  [{ id: 'w1win', n: 3, k: 'win', t: 'WIN 3 MATCHES' }, { id: 'w1kill', n: 15, k: 'kill', t: 'GET 15 KILLS' }, { id: 'w1pole', n: 1, k: 'polewin', t: 'WIN A MATCH AT THE NORTH POLE' }],
+  [{ id: 'w2play', n: 5, k: 'play', t: 'PLAY 5 MATCHES' }, { id: 'w2ace', n: 5, k: 'ace', t: 'SERVE 5 ACES' }, { id: 'w2pole', n: 2, k: 'polewin', t: 'WIN 2 MATCHES AT THE NORTH POLE' }],
+  [{ id: 'w3win', n: 4, k: 'win', t: 'WIN 4 MATCHES' }, { id: 'w3assist', n: 10, k: 'assist', t: 'SET UP 10 KILLS' }, { id: 'w3style', n: 2500, k: 'style', t: 'EARN 2,500 STYLE POINTS' }],
+  [{ id: 'w4win', n: 3, k: 'win', t: 'WIN 3 MATCHES' }, { id: 'w4stuff', n: 5, k: 'stuff', t: 'STUFF 5 BLOCKS' }, { id: 'w4dive', n: 10, k: 'divedig', t: 'MAKE 10 DIVING DIGS' }],
+  [{ id: 'w5play', n: 6, k: 'play', t: 'PLAY 6 MATCHES' }, { id: 'w5kill', n: 25, k: 'kill', t: 'GET 25 KILLS' }, { id: 'w5ranked', n: 2, k: 'rankedwin', t: 'WIN 2 RANKED MATCHES' }],
+];
+const PASS_CH_BY = Object.fromEntries(PASS_CH.flat().map((c) => [c.id, c]));
+const PASS0 = () => ({ id: PASS.id, xp: 0, plus: false, ft: 0, pt: 0, bt: 0, ch: {}, cd: [] });
 const BUYS = {
   duffle: { id: 'duffle', name: 'DUFFLE BAG', price: DUFFLE_PRICE, pool: DUFFLE_LOOT, what: 'balls, bags, walking trails and celebrations' },
   card: { id: 'card', name: 'TRICK CARD', price: CARD_PRICE, pool: SHOP_CARDS, what: 'seventy trick cards: a repeat levels one up' },
@@ -3750,8 +4133,121 @@ const CREWS = [
     intro: [['SKY-KAI', '...'], ['SKY-KAI', "You have your mother's eyes. And your father's bad footwork."], ['YOU', 'You knew my parents?'], ['SKY-KAI', 'Every summer they came out to the cliffs. Every summer they went home.'], ['SKY-KAI', '*checks his watch* Let\'s see if you last longer.']],
     outro: [['SKY-KAI', '...Shweeet.'], ['SKY-KAI', 'Twenty years I waited for somebody from the Block to beat me out here.'], ['SKY-KAI', "Tell your folks. ...No. I'll tell them myself."], ['DAD', 'Was that SKY-KAI?! You beat SKY-KAI?'], ['MOM', "Told you. That's our kid."]] },
 ];
+// ---- v13.4: THE NORTH POLE's crews (Truss: "add santa and Christmas related characters as the ai oponents"; "Santa
+// is the final boss of the new court"; a secret match against Krampus after him). A court of its own, open every
+// December through January 4 to anyone who's made their legend, wherever they are in the story: its own ladder, five
+// crews, then Santa's. Beat Santa and Krampus comes for you. They give the Christmas looks (and one a ball, one a
+// trail); recruit any of them. Folk figures only: Santa and Mrs. Claus, elves, the reindeer of the 1823 poem, Jack
+// Frost and his snowmen, gingerbread, nutcracker soldiers, Krampus.
+COURTS.push({ id: 'pole', park: 'pole', name: 'NORTH POLE', where: "SANTA'S WORKSHOP", event: 'xmas' });
+const XM_COURT = COURTS.length - 1;
+const XM_CREWS = [
+  { id: 'elves', name: 'THE WORKSHOP ELVES', color: 0x1f9a4a, alt: 0xc8202f, ai: 'normal', aiAt: 1.0, lvl: 2,
+    p: [['TINSEL', { hit: 1, speed: 1 }, { dress: 'elf', hair: 'bowl', hairColor: 3, skin: 1, head: 'elfhat', hatColor: 0xc8202f, ears: 'elf', height: -2.3, build: 'slim', face: 'none' }],
+      ['JINGLE', { set: 2 }, { dress: 'elf', hair: 'curly', hairColor: 4, skin: 3, head: 'elfhat', hatColor: 0xc8202f, ears: 'elf', height: -2.6, build: 'slim', face: 'none', shirtColor: 0xc8202f, zig: 0xc8202f, collar: 0x1f9a4a, shoe: 0xc8202f, tights: [0x1f9a4a, 0xf6f4ee] }],
+      ['SPRUCE', { pass: 1, speed: 1 }, { dress: 'elf', hair: 'ponytail', hairColor: 1, skin: 5, head: 'elfhat', hatColor: 0xf2c230, ears: 'elf', height: -2.4, face: 'none' }]],
+    reward: { gear: ['head:elfhat', 'ears:elf'] },
+    intro: [['JINGLE', "Toy quota's done, so the workshop gets the court till midnight."], ['TINSEL', "We're small. We're fast. And we've been wrapping presents for eleven months straight."]],
+    outro: [['JINGLE', "Okay, okay. You're good. Like, nice-list good."], ['JINGLE', 'The Gingerbread Gang plays out by the ovens. Careful: they crumble, then they get mad.']] },
+  { id: 'gingerbread', name: 'GINGERBREAD GANG', color: 0xd8342c, alt: 0x1f6b3a, ai: 'normal', aiAt: 1.3, lvl: 2,
+    p: [['SNAP', { hit: 1, speed: 1 }, { dress: 'ginger', skinHex: 0xc27a3a, hair: 'bald', face: 'none', head: 'none', eyeColor: 0x1b1410 }],
+      ['CRUMB', { set: 2 }, { dress: 'ginger', skinHex: 0xb86e30, hair: 'bald', face: 'none', head: 'none', eyeColor: 0x1b1410, height: -0.6 }],
+      ['GUMDROP', { pass: 2 }, { dress: 'ginger', skinHex: 0xc8823e, hair: 'bald', face: 'none', head: 'none', eyeColor: 0x1b1410, height: -1, build: 'big' }]],
+    reward: { loot: ['xmGinger'] },
+    intro: [['SNAP', 'Run, run, as fast as you can. ...No, really. We\'re quick.'], ['CRUMB', 'Spike it too hard and I lose an arm. I just glue it back on with icing.']],
+    outro: [['SNAP', 'Aw, crumbs.'], ['GUMDROP', 'The Nutcrackers drill down by the toy barracks. They take volleyball VERY seriously.']] },
+  { id: 'nutcrackers', name: 'THE NUTCRACKERS', color: 0x1f3a7a, alt: 0xc8202f, ai: 'normal', aiAt: 1.6, lvl: 3,
+    p: [['WALNUT', { hit: 2, block: 1 }, { dress: 'nutcracker', hair: 'buzz', hairColor: 5, face: 'mustache', head: 'shako', skin: 0, build: 'strong', height: 1.6 }],
+      ['PECAN', { set: 2 }, { dress: 'nutcracker', hair: 'buzz', hairColor: 0, face: 'mustache', head: 'shako', skin: 1, height: 1.2 }],
+      ['ALMOND', { pass: 1, block: 1 }, { dress: 'nutcracker', hair: 'buzz', hairColor: 2, face: 'none', head: 'shako', hatColor: 0xc8202f, skin: 2, height: 0.6, shirtColor: 0xc8202f }]],
+    reward: { gear: ['head:shako'] },
+    intro: [['WALNUT', 'TEN-HUT! We crack nuts. We crack serves. We do NOT crack under pressure.'], ['ALMOND', '...Sir, my jaw is stuck again.']],
+    outro: [['WALNUT', 'At ease, soldier. You earned it.'], ['WALNUT', 'Jack Frost has the snowmen out by the frozen pond. Mind your fingers.']] },
+  { id: 'flurries', name: "JACK FROST'S FLURRIES", color: 0x8fd0f5, alt: 0x1d4e9e, ai: 'hard', aiAt: 2.0, lvl: 3,
+    p: [['JACK FROST', { hit: 2, hops: 1 }, { dress: 'frost', skinHex: 0xe2eefa, hair: 'spiky', hairHex: 0xd6f0ff, eyeColor: 0x3fb2ff, build: 'slim', height: 1, head: 'none', face: 'none' }],
+      ['SLUSH', { set: 1, block: 1 }, { dress: 'snowman', skinHex: 0xf4f8fc, hair: 'bald', head: 'tophat', nose: 'carrot', chain: 'scarf', chainColor: 0xc8202f, gloves: 0xc8202f, eyeColor: 0x1b1b22, build: 'big', face: 'none' }],
+      ['POWDER', { pass: 2 }, { dress: 'snowman', skinHex: 0xf4f8fc, hair: 'bald', head: 'none', nose: 'carrot', chain: 'scarf', chainColor: 0x1f9a4a, gloves: 0x1f9a4a, eyeColor: 0x1b1b22, build: 'big', height: -1, face: 'none' }]],
+    reward: { gear: ['head:tophat', 'chain:scarf'] },
+    intro: [['JACK FROST', 'I painted frost on every window in the village last night.'], ['JACK FROST', "Your fingers are cold already, aren't they? That's me."], ['SLUSH', '...'], ['JACK FROST', "He says good luck. He doesn't mean it."]],
+    outro: [['JACK FROST', "Brr. Fine. You're warmer than you look."], ['JACK FROST', "The reindeer are warming up behind the stable. They don't run. They fly."]] },
+  { id: 'reindeer', name: 'THE REINDEER', color: 0x8a5a2b, alt: 0xf4f1ea, ai: 'hard', aiAt: 2.3, lvl: 4,
+    p: [['BLITZEN', { hit: 2, power: 1 }, { dress: 'reindeer', head: 'antlers', hair: 'shaggy', hairColor: 1, skin: 4, build: 'strong', height: 2, face: 'none' }],
+      ['DASHER', { set: 1, speed: 2 }, { dress: 'reindeer', head: 'antlers', hair: 'buzz', hairColor: 1, skin: 3, height: 1, face: 'none' }],
+      ['PRANCER', { pass: 1, hops: 1 }, { dress: 'reindeer', head: 'antlers', hair: 'bun', hairColor: 2, skin: 2, height: 0.5, face: 'none' }]],
+    reward: { gear: ['head:antlers'] },
+    intro: [['DASHER', 'Eight of us pull the sleigh. These three play volleyball.'], ['BLITZEN', 'Christmas Eve we go round the whole world in one night. One match? We won\'t even get warm.']],
+    outro: [['DASHER', 'Whoa. Okay. Nobody outruns Dasher.'], ['PRANCER', "The big man's been watching from the workshop. He's waiting for you by the tree."]] },
+  { id: 'santa', boss: true, star: 'SANTA', title: 'SANTA CLAUS', name: 'THE NICE LIST', color: 0xc8202f, alt: 0x7a0c18, ai: 'hard', aiAt: 2.6, lvl: 4,
+    p: [['SANTA', { hit: 2, power: 2 }, { dress: 'santa', hair: 'curly', hairColor: 5, face: 'santabeard', head: 'santa', build: 'big', height: 1.5, skin: 0 }],
+      ['MRS. CLAUS', { set: 2, control: 1 }, { dress: 'mrsclaus', hair: 'bun', hairColor: 5, skin: 1, head: 'none', face: 'none', height: -0.4 }],
+      ['NOEL', { pass: 2, speed: 1 }, { dress: 'elf', hair: 'braids', hairColor: 4, skin: 3, head: 'elfhat', hatColor: 0x1f9a4a, ears: 'elf', height: -2.4, build: 'slim', face: 'none', shirtColor: 0xc8202f, zig: 0xc8202f, collar: 0xf6f4ee, tights: [0x1f9a4a, 0xf6f4ee] }]],
+    reward: { gear: ['head:santa', 'face:santabeard'] },
+    intro: [['SANTA', 'Ho ho ho! Every December somebody thinks they can take my court.'], ['MRS. CLAUS', "Forty years of shoveling the workshop roof. Don't let the belly fool you."], ['SANTA', "Let's find out which list you're on, legend."], ['YOU', "Let's see what's in the sack, big man."]],
+    outro: [['SANTA', 'Ho... ho... whew! Nobody\'s beaten me since the Ice Age.'], ['SANTA', 'The nice list it is. Merry Christmas, legend!'], ['MRS. CLAUS', '...Dear? Do you hear chains?'], ['SANTA', 'Oh no. Not him. Not THIS year.']] },
+  { id: 'krampus', boss: true, secret: true, star: 'KRAMPUS', title: 'KRAMPUS', name: 'THE NAUGHTY LIST', color: 0x1b1416, alt: 0x5a1414, ai: 'veryhard', aiAt: 3.2, lvl: 5,
+    p: [['KRAMPUS', { hit: 2, power: 2, block: 1 }, { dress: 'krampus', skinHex: 0x3d302b, hair: 'shaggy', hairColor: 0, face: 'beard', head: 'horns', eyeColor: 0xff3a1a, chain: 'chrome', chainColor: 0x8a8f96, build: 'big', height: 3, tongue: true }],
+      ['SOOT', { set: 2, control: 1 }, { dress: 'krampus', skinHex: 0x4a3c36, hair: 'spiky', hairColor: 0, head: 'horns', eyeColor: 0xff3a1a, height: -1.5, build: 'slim', face: 'none', shirtColor: 0x3a2c27, shorts: 0x3a2c27, furHips: 0x30241f }],
+      ['CINDER', { pass: 2, speed: 1 }, { dress: 'krampus', skinHex: 0x52423a, hair: 'mohawk', hairColor: 4, head: 'none', eyeColor: 0xff8a1f, height: -1, face: 'none', shirtColor: 0x42332d, shorts: 0x42332d, furHips: 0x382a24 }]],
+    reward: { gear: ['head:horns'], loot: ['xmCoal'] },
+    intro: [['KRAMPUS', '*chains rattle* Ho. Ho. No.'], ['KRAMPUS', 'The jolly one hands out presents. I hand out coal.'], ['KRAMPUS', 'You beat Santa? Cute. Now try the naughty list.']],
+    outro: [['KRAMPUS', '...Fine. NICE. This year.'], ['KRAMPUS', "Back to the mountains with me. But I'm keeping a list too."], ['SANTA', 'Ho ho ho! Even Krampus! Now THAT is a Christmas miracle.']] },
+];
+// v13.4: their costumes (Truss: "Santa should be dressed in his out fit, not one in volleyball out fits all their
+// costumes"): what each one wears, in its own colours, no numbers (pieces: see xmCostume)
+const XM_PLAIN = { shirtNum: false, sleeves: 'none', knees: false, bands: false, tatArm: 'none', tatLeg: 'none', burns: 'none', eyes: 'none' };
+const XM_DRESS = {
+  santa: { shirt: 'longsleeve', shirtColor: 0xc8202f, coat: -0.13, fur: 0xfbfaf6, trimColor: 0xfbfaf6, strip: 0xfbfaf6, belt: 0x1b1b22, buckle: 0xf2c230, pants: 'sweats', shorts: 0xc8202f, shoeType: 'boot', shoe: 0x1b1b22, gloves: 0x1b1b22, bootFur: 0xfbfaf6 },
+  mrsclaus: { shirt: 'longsleeve', shirtColor: 0xc8202f, trimColor: 0xfbfaf6, skirt: 0xc8202f, fur: 0xfbfaf6, apron: 0xfbfaf6, pants: 'slacks', shorts: 0xa8162a, shoeType: 'boot', shoe: 0x1b1b22, specs: true },
+  elf: { shirt: 'longsleeve', shirtColor: 0x1f9a4a, coat: -0.07, trimColor: 0xf6f4ee, zig: 0x1f9a4a, collar: 0xc8202f, belt: 0x1b1b22, buckle: 0xf2c230, tights: [0xc8202f, 0xf6f4ee], pants: 'shorts', shorts: 0x1f9a4a, shoeType: 'elf', shoe: 0x1f9a4a },
+  reindeer: { shirt: 'longsleeve', shirtColor: 0x8a5a2b, trimColor: 0x7a4d24, pants: 'sweats', shorts: 0x8a5a2b, belly: 0xe2c49a, tail: 0xf1e3cf, shoeType: 'hoof', shoe: 0x2a1d14, gloves: 0x2a1d14, nose: 'deer' },
+  snowman: { shirt: 'longsleeve', shirtColor: 0xf4f8fc, trimColor: 0xf4f8fc, pants: 'sweats', shorts: 0xf4f8fc, buttons: [0x1b1b22, 0x1b1b22, 0x1b1b22], shoeType: 'snowball', shoe: 0xf4f8fc },
+  ginger: { shirt: 'tank', trimColor: 0xfbf8f2, pants: 'shorts', icingBelt: 0xfbf8f2, bands: true, accent: 0xfbf8f2, buttons: [0xd8202c, 0x1f9a4a, 0xf2c230], icing: true },   // (in the cookie's own colour)
+  nutcracker: { shirt: 'longsleeve', shirtColor: 0x1f3a7a, coat: -0.08, trimColor: 0xf2c230, buttons: [0xf2c230, 0xf2c230, 0xf2c230, 0xf2c230], buttons2: true, belt: 0xfbfaf6, buckle: 0xf2c230, epaulets: 0xf2c230, pants: 'slacks', shorts: 0xfbfaf6, shoeType: 'boot', shoe: 0x1b1b22, cheeks: true },
+  frost: { shirt: 'longsleeve', shirtColor: 0xbfe6ff, trimColor: 0xf4fbff, collar: 0xeaf8ff, icicles: true, pants: 'slacks', shorts: 0x9fd0f0, shoeType: 'low', shoe: 0xf4fbff },
+  krampus: { shirt: 'tank', shirtColor: 0x2a201c, trimColor: 0x2a201c, furHips: 0x241a17, pants: 'sweats', shorts: 0x2a201c, shoeType: 'hoof', shoe: 0x111111 },
+};
+for (const c of XM_CREWS) for (const p of c.p) {
+  const o = p[2];
+  if (!o.dress) continue;
+  p[2] = Object.assign({}, XM_PLAIN, XM_DRESS[o.dress], o);
+  if (o.dress === 'ginger') Object.assign(p[2], { shirtColor: o.skinHex, shorts: o.skinHex, shoe: o.skinHex });
+  delete p[2].dress;
+}
+for (const c of XM_CREWS) { c.court = XM_COURT; c.event = 'xmas'; CREWS.push(c); }
+// The calendar: open every December, and January up to the 4th (the device's clock; tests can set __grassNow)
+const xmNow = () => (typeof window.__grassNow === 'function' ? window.__grassNow() : Date.now());
+function xmasOn(t) { const d = new Date(t == null ? xmNow() : t), m = d.getMonth(); return m === 11 || (m === 0 && d.getDate() <= 4); }
+// Its own ladder: the next of the five, then Santa; after Santa, Krampus (a secret till then)
+const xmList = () => CREWS.filter((c) => c.event === 'xmas');
+function xmNext(L) {
+  L = L || legend;
+  if (!xmasOn()) return null;
+  const b = L.story.beaten, n = xmList().find((c) => !c.secret && !b.includes(c.id));
+  return n || xmList().find((c) => c.secret && !b.includes(c.id)) || null;
+}
+function xmOpen(c, L) {
+  L = L || legend;
+  if (!xmasOn()) return false;
+  const b = L.story.beaten;
+  if (c.secret) return b.includes('santa');
+  return b.includes(c.id) || xmNext(L) === c;
+}
+const xmShown = (c) => !c.secret || legend.story.beaten.includes('santa') || legend.story.beaten.includes(c.id);
+// the crew that counts as next for this one's ladder (the story's, or the North Pole's)
+const crewIsNext = (c) => (c && c.event ? xmNext() === c : nextCrew() === c);
+// where the ladder goes after a crew: the next on its own ladder
+const crewAfter = (c) => (c && c.event ? xmNext() || c : nextCrew() || c);
+// a North Pole crew's win: the looks it gives, and the ball or trail some of them have
+const XMS = { first: '' };
+function xmCrewWin(crew, unlocks) {
+  if (!crew || !crew.event) return;
+  XMS.first = crew.id;
+  for (const id of (crew.reward && crew.reward.loot) || []) if (SWEAT_BY[id] && !sweatN(id)) { sweatAdd(id, 1); unlocks.push('NEW ' + (isTrail(id) ? 'TRAIL' : 'BALL') + ': ' + SWEAT_BY[id].name); }
+  if (crew.id === 'santa') unlocks.push('SECRET MATCH: THE NAUGHTY LIST');
+}
 const STORY_OPEN = [['DRE', 'Well, well. Look who finally came back to the Block.'], ['DRE', 'Three summers off, and you think you can just walk onto my court? You want next, you earn next.'], ['DRE', 'Beat the regulars first. Then come see me.']];
 const SPEAKER_CREW = { DRE: 'dre', VEGA: 'crosstown', 'COACH HALE': 'oldguard', 'LADY K': 'oldguard', 'LIL NICK': 'kdj', HAN: 'kdj', CHROME: 'house', 'SKY-KAI': 'cliffhangers' };
+Object.assign(SPEAKER_CREW, { SANTA: 'santa', 'MRS. CLAUS': 'santa', KRAMPUS: 'krampus' });   // (v13.4)
 // v11: after the Old Guard, the story goes on: Nick finds you (a scene of its own, so a legend who'd already beaten the
 // Old Guard sees it too)
 const CH2_OPEN = [['LIL NICK', 'Yare yare daze...'], ['LIL NICK', 'So the parks have a new legend. Cute.'], ['LIL NICK', "In Neon City, nobody's heard of you. My court's called DOKJA. Come find out why."]];
@@ -3790,6 +4286,8 @@ function recruitDef(id) {
   const look = Object.assign(randomLook({ color: crew ? crew.color : 0xffffff, crew: !!crew }, role, new Set(), rnd), over || {});
   if (over && over.skin != null) look.skin = SKINS[over.skin];             // looks above use list positions
   if (over && over.hairColor != null) look.hairColor = HAIR_COLORS[over.hairColor];
+  if (over && over.skinHex != null) look.skin = over.skinHex;   // (v13.4: the North Pole's crews)
+  if (over && over.hairHex != null) look.hairColor = over.hairHex;
   look.number = 1 + (strHash(id + '#') % 98);
   const def = { id, name, role, stats, mastery, look, crew };
   recruitCache.set(id, def);
@@ -3798,9 +4296,9 @@ function recruitDef(id) {
 // Your next crew on the ladder (null once the story is done)
 function nextCrew(L) {
   const beaten = (L || legend).story.beaten;
-  return CREWS.find((c) => !beaten.includes(c.id)) || null;
+  return CREWS.find((c) => !c.event && !beaten.includes(c.id)) || null;   // (v13.4: the North Pole has a ladder of its own)
 }
-const crewOpen = (c, L) => { const n = nextCrew(L); return (L || legend).story.beaten.includes(c.id) || n === c; };
+const crewOpen = (c, L) => { if (c && c.event) return xmOpen(c, L); const n = nextCrew(L); return (L || legend).story.beaten.includes(c.id) || n === c; };
 
 // ---- The save
 const LEGEND_V = 1;
@@ -3817,7 +4315,8 @@ function freshLegend() {
     gbs: {}, gbEquip: 'heat',               // v10.2: Gamebreaker plays you have (TEAM HEAT is always yours), the one you run
     trails: {}, celebs: {}, cards: {}, holo: {}, cardOff: [],
     xp: 0, loadout: [], v13: false, sxp: {}, perk: {}, mtry: null, cmast: {}, rxp: {}, chem: {}, pxp: {}, v131: false,   // v13.1: levels while you play
-    rk: { r: 0, rp: 0, best: 0, got: [], w: 0, l: 0, games: 0 },   // v13.2: RANKED: your rank (BASIC 1 is 0, MYTHIC 4 19), RP toward the next, your best, the ranks you've had the rewards of
+    rk: { r: 0, rp: 0, best: 0, got: [], w: 0, l: 0, games: 0 },   // v13.2
+    pass: PASS0(),   // v13.4: the CHRISTMAS PASS: pass XP, PASS+, the tiers given (FREE, PASS+, bonus), challenges: RANKED: your rank (BASIC 1 is 0, MYTHIC 4 19), RP toward the next, your best, the ranks you've had the rewards of
       // v13.0: XP (your player level), your loadout, made for you once from what you had   // v12.4: the Sweat Stop: trails, celebrations and trick cards you have (holos too), cards switched off
     pity: { duffle: 0, card: 0, gb: 0 }, bought: { duffle: 0, card: 0, gb: 0 }, sweat: { seen: false, duffle: false, card: false, gb: false },   // (pulls since a LEGENDARY+, how many bought, firsts)
     prac: { day: '', pts: 0 },              // v10: practice points today (300 a day)
@@ -3923,6 +4422,14 @@ function cleanLegend(src) {
   L.rk = { r: num(rkS.r, 19), rp: num(rkS.rp, 99999), best: num(rkS.best, 19), got: [...new Set(rkGot.filter((x) => Number.isInteger(x) && x >= 0 && x <= 19))].slice(0, 20), w: num(rkS.w, 1e6), l: num(rkS.l, 1e6), games: num(rkS.games, 1e6) };
   if (L.rk.r < 19) L.rk.rp = Math.min(L.rk.rp, 999);
   L.rk.best = Math.max(L.rk.best, L.rk.r);
+  // v13.4: the CHRISTMAS PASS (a pass from another season starts over)
+  const ps = obj(src.pass);
+  if (ps.id === PASS.id) {
+    const chS = obj(ps.ch), ch = {};
+    for (const id of Object.keys(chS)) if (PASS_CH_BY[id]) ch[id] = num(chS[id], PASS_CH_BY[id].n);
+    L.pass = { id: PASS.id, xp: num(ps.xp, 1e7), plus: ps.plus === true, ft: num(ps.ft, PASS.tiers), pt: num(ps.pt, PASS.tiers), bt: num(ps.bt, 1e4), ch,
+      cd: Array.isArray(ps.cd) ? [...new Set(ps.cd.filter((x) => typeof x === 'string' && PASS_CH_BY[x]))] : [] };
+  }
   return L;
 }
 // The rest of the game holds `profile` (the legend's look), so the look object is never replaced, only refilled
@@ -4985,6 +5492,7 @@ const SURFACES = {
   wet: { name: 'WET ASPHALT', run: 1, jump: 0.97, grip: 0.14, bounce: 0.42, keep: 0.94, odd: 0, snd: 'wet' },
   cracked: { name: 'CRACKED CONCRETE', run: 1.03, jump: 1, grip: 1, bounce: 0.6, keep: 0.8, odd: 1, snd: 'hard' },
   wood: { name: 'HARDWOOD', run: 1.07, jump: 1.03, grip: 1, bounce: 0.8, keep: 0.88, odd: 0, snd: 'wood' },   // (v12.4: 0.72 until 12.3: a real gym's floor)
+  snow: { name: 'PACKED SNOW', run: 0.94, jump: 0.95, grip: 0.72, bounce: 0.2, keep: 0.38, odd: 0, snd: 'snow' },   // (v13.4: the North Pole)
   rock: { name: 'VOLCANIC ROCK', run: 1.04, jump: 1.01, grip: 1, bounce: 0.64, keep: 0.82, odd: 0.3, snd: 'rock' },
 };
 for (const k in SURFACES) SURFACES[k].id = k;
@@ -4993,6 +5501,7 @@ let SURF = SURFACES.grass;
 function surfTex(id) {
   const rnd = seededRandom(strHash('surf:' + id)), R = (a, b) => a + (b - a) * rnd();
   const mk = (w, h, draw, rx, ry) => { const t = canvasTex(w, h, draw); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); return t; };
+  if (id === 'snow') { const t = tile2('snowCourt').clone(); t.needsUpdate = true; t.repeat.set(16 / 5, 9 / 5); return t; }   // (v13.4)
   if (id === 'sand') { const t = tile2('sand').clone(); t.needsUpdate = true; t.repeat.set(16 / 8, 9 / 8); return t; }
   if (id === 'rock') { const t = tile2('rock').clone(); t.needsUpdate = true; t.repeat.set(16 / 7, 9 / 7); return t; }
   if (id === 'sport' || id === 'wet' || id === 'cracked') { const t = tile2(id === 'sport' ? 'courtSport' : id === 'wet' ? 'courtWet' : 'courtCracked').clone(); t.needsUpdate = true; t.repeat.set(16 / 6, 9 / 6); return t; }
@@ -5055,6 +5564,7 @@ const SURF_LOOK = {
   cracked: { apron: 0x75736c, line: 0xe2d9a8 },
   wood: { apron: 0xe3c18a, line: 0x1f2a52, apronTex: true },   // (v11.1: Vegas United: maple all round, navy lines)
   rock: { apron: 0x2b2624, line: 0xece6da },
+  snow: { apron: 0xe4ecf6, line: 0xd8202c },
 };
 const surfTexCache = {};
 // Put a court on a surface (rain makes any of them a bit slippery and skids the ball on)
@@ -6584,6 +7094,36 @@ function tile2(kind) {
     }
   };
   switch (kind) {
+    case 'snow': return mk(256, 256, (g, w, h) => {   // v13.4: fresh snow, soft drifts, a glitter
+      g.fillStyle = '#edf2fa'; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 36; i++) { const x = R(0, w), y = R(0, h), r = R(14, 46), gr = g.createRadialGradient(x, y, 1, x, y, r); gr.addColorStop(0, rnd() < 0.5 ? 'rgba(160,180,220,0.14)' : 'rgba(255,255,255,0.5)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); }
+      speck(g, w, h, 900, ['rgba(170,190,225,0.35)', 'rgba(255,255,255,0.9)', 'rgba(200,215,240,0.4)'], 1, 2);
+      speck(g, w, h, 60, ['rgba(255,255,255,1)', 'rgba(190,230,255,1)'], 1, 1.5);
+    });
+    case 'snowPath': return mk(256, 256, (g, w, h) => {   // packed down: bluer, boot prints and sled runs
+      g.fillStyle = '#dce5f1'; g.fillRect(0, 0, w, h);
+      speck(g, w, h, 1400, ['rgba(140,160,200,0.3)', 'rgba(255,255,255,0.6)'], 1, 2.5);
+      for (let i = 0; i < 22; i++) { const x = R(0, w), y = R(0, h), a = R(0, 6.28); g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = 'rgba(120,140,185,0.28)'; g.beginPath(); g.ellipse(-4, 0, 3, 6.5, 0, 0, 6.283); g.ellipse(5, 9, 3, 6.5, 0, 0, 6.283); g.fill(); g.restore(); }
+      g.strokeStyle = 'rgba(130,150,195,0.25)'; g.lineWidth = 2; for (const x of [70, 84, 180, 194]) { g.beginPath(); g.moveTo(x, 0); g.bezierCurveTo(x + 12, h * 0.3, x - 12, h * 0.7, x, h); g.stroke(); }
+    });
+    case 'ice': return mk(256, 256, (g, w, h) => {   // the frozen pond: blue ice, white streaks and cracks
+      g.fillStyle = '#b7dcef'; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 20; i++) { const x = R(0, w), y = R(0, h), r = R(20, 60), gr = g.createRadialGradient(x, y, 1, x, y, r); gr.addColorStop(0, rnd() < 0.5 ? 'rgba(90,150,200,0.25)' : 'rgba(240,250,255,0.4)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); }
+      g.strokeStyle = 'rgba(255,255,255,0.7)'; g.lineCap = 'round';
+      for (let i = 0; i < 26; i++) { const x = R(0, w), y = R(0, h), a = R(-0.4, 0.4); g.lineWidth = R(1, 3); g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * R(20, 70), y + Math.sin(a) * R(5, 20)); g.stroke(); }
+      g.strokeStyle = 'rgba(80,130,180,0.45)'; for (let i = 0; i < 8; i++) { let x = R(0, w), y = R(0, h), a = R(0, 6.28); g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 6; k++) { a += R(-0.9, 0.9); x += Math.cos(a) * R(6, 16); y += Math.sin(a) * R(6, 16); g.lineTo(x, y); } g.stroke(); }
+    });
+    case 'snowTrod': return mk(256, 256, (g, w, h) => {   // scuffed round the court
+      g.fillStyle = '#e1e9f4'; g.fillRect(0, 0, w, h);
+      speck(g, w, h, 1600, ['rgba(130,150,195,0.32)', 'rgba(255,255,255,0.7)', 'rgba(170,185,220,0.4)'], 1, 3);
+      for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(120,140,190,0.18)'; g.beginPath(); g.ellipse(R(0, w), R(0, h), R(3, 9), R(2, 5), R(0, 3), 0, 6.283); g.fill(); }
+    });
+    case 'snowCourt': return mk(256, 256, (g, w, h) => {   // the court: groomed smooth, faint lines from the groomer
+      g.fillStyle = '#f1f5fb'; g.fillRect(0, 0, w, h);
+      for (let y = 0; y < h; y += 8) { g.fillStyle = y % 16 ? 'rgba(170,190,225,0.12)' : 'rgba(255,255,255,0.5)'; g.fillRect(0, y, w, 3); }
+      speck(g, w, h, 700, ['rgba(160,180,220,0.25)', 'rgba(255,255,255,0.9)'], 1, 2);
+      speck(g, w, h, 40, ['rgba(255,255,255,1)', 'rgba(200,235,255,1)'], 1, 1.5);
+    });
     case 'grass': return mk(512, 512, (g, w, h) => {   // park grass, mown in two broad stripes (the tile repeats every few metres)
       g.fillStyle = '#3b7f35'; g.fillRect(0, 0, w, h / 2); g.fillStyle = '#36772f'; g.fillRect(0, h / 2, w, h / 2);
       blades(g, w, h, 7000, 'rgba(18,52,16,', 'rgba(140,200,95,');
@@ -7374,6 +7914,7 @@ const FX_SURF = {
   sport: { dust: 0xd0c8f8, da: 0.4, bits: null, n: 2, grav: 3 },
   wet: { dust: 0xeef4ff, da: 0.6, bits: [0xe0ecff, 0xb0c4ec, 0xffffff], n: 6, grav: 12, water: true },
   cracked: { dust: 0xdcd8d0, da: 0.65, bits: [0x7a766c, 0x5a564e], n: 4, grav: 9 },
+  snow: { dust: 0xffffff, da: 0.9, bits: [0xffffff, 0xeaf3ff, 0xd6e6fa], n: 7, grav: 9, heavy: true },   // (v13.4)
   rock: { dust: 0x9a8e86, da: 0.7, bits: [0x2a2422, 0x3a3230, 0x5a3a30], n: 4, grav: 10 },
 };
 const _fxc = new THREE.Color();
@@ -8752,6 +9293,244 @@ function buildNeon2() {
   return { group, loop, walkers: 5, dogs: [0x8a8f96, 0x1b1410], stages, stands, tick, mats };
 }
 
+/* =====================================================================
+   v13.4: THE NORTH POLE (Truss: "Make this one a christmas event and add santa and Christmas related characters").
+   A court on packed snow at Santa's village at dusk: the workshop past the far end with its sign and lit windows, a
+   giant tree in lights, the North Pole itself, the sleigh, elf cottages and a gingerbread house, lamps with wreaths
+   and lights strung between them, snowmen, candy canes, a frozen pond, snowy pines all round, white peaks behind and
+   the northern lights over it all; snow falling. Elves walk the path. Open every December, through January 4.
+   ===================================================================== */
+const XM_RED = 0xc8202f, XM_GREEN = 0x1f8a4c, XM_GOLD = 0xf2c230, XM_SNOW = 0xf4f8ff;
+const XM_LIGHTS = [0xff4b3e, 0xffd23f, 0x3fd27a, 0x4fa8ff, 0xff8ad8];
+const XG2 = {
+  wreath: new THREE.TorusGeometry(0.3, 0.1, 6, 14),
+  ring: new THREE.TorusGeometry(1, 0.08, 6, 20),
+  star: (() => {
+    const s = new THREE.Shape();
+    for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2 + Math.PI / 2, r = i % 2 ? 0.42 : 1; i ? s.lineTo(Math.cos(a) * r, Math.sin(a) * r) : s.moveTo(Math.cos(a) * r, Math.sin(a) * r); }
+    s.closePath();
+    return new THREE.ExtrudeGeometry(s, { depth: 0.3, bevelEnabled: false }).translate(0, 0, -0.15);
+  })(),
+  dome: new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2),
+};
+// snow on things: a pine with white on every tier
+function snowPine2(L, x, z, s, rnd, far) {
+  const list = far ? L.far : L.solid, base = partMatrix(null, x, 0, z, { k: s }), pal = TREE_PAL.pine;
+  list.push({ geo: PG2.cyl8, matrix: partMatrix(base, 0, 0.8, 0, { s: [0.32, 1.6, 0.32] }), color: jit(0x5b3d2b, rnd, 0.3) });
+  const tiers = far ? 3 : 5;
+  for (let k = 0; k < tiers; k++) {
+    const t = k / (tiers - 1), w = 1.9 - t * 1.35, h = 1.7 - t * 0.5, y = 1.5 + k * (far ? 1.6 : 1.0) + h / 2, ry = rnd() * 3;
+    list.push({ geo: far ? PG2.cone6 : PG2.cone8, matrix: partMatrix(base, 0, y, 0, { s: [w, h, w], r: [0, ry, 0] }), color: jit(pal[k % pal.length], rnd, 0.25) });
+    list.push({ geo: far ? PG2.cone6 : PG2.cone8, matrix: partMatrix(base, 0, y + h * 0.2, 0, { s: [w * 0.78, h * 0.62, w * 0.78], r: [0, ry + 0.3, 0] }), color: C3(k === tiers - 1 ? XM_SNOW : 0xe8f0fa) });
+  }
+  if (!far) L.blobs.push({ geo: blobGeo, matrix: partMatrix(null, x + 0.5 * s, 0.006, z - 0.3 * s, { k: 3.6 * s }), color: WHITE });
+}
+// the big tree: nine metres of it, baubles, lights spiralling up, a gold star on top, presents underneath
+function bigTree2(L, x, z, s, rnd) {
+  const base = partMatrix(null, x, 0, z, { k: s });
+  L.solid.push({ geo: PG2.cyl8, matrix: partMatrix(base, 0, 0.7, 0, { s: [0.7, 1.4, 0.7] }), color: C3(0x5b3d2b) });
+  const tiers = 7;
+  for (let k = 0; k < tiers; k++) {
+    const t = k / (tiers - 1), w = 3.6 - t * 2.9, h = 2.2 - t * 0.9, y = 1.3 + k * 1.05 + h / 2;
+    L.solid.push({ geo: PG2.cone8, matrix: partMatrix(base, 0, y, 0, { s: [w, h, w], r: [0, k * 0.4, 0] }), color: C3([0x1d5a36, 0x22673c, 0x1a5232][k % 3]) });
+    L.solid.push({ geo: PG2.cone8, matrix: partMatrix(base, 0, y + h * 0.28, 0, { s: [w * 0.55, h * 0.4, w * 0.55], r: [0, k * 0.4 + 0.2, 0] }), color: C3(0xeef4fb) });
+    const n = 6 + Math.round((1 - t) * 8);
+    for (let i = 0; i < n; i++) {   // baubles round the bottom edge of each tier
+      const a = (i / n) * Math.PI * 2 + k, r = w * 0.84, by = y - h * 0.38;
+      L.small.push({ geo: PG2.ball12, matrix: partMatrix(base, Math.cos(a) * r, by, Math.sin(a) * r, { k: 0.26 }), color: C3([XM_RED, XM_GOLD, 0x2f6fd0, 0xd8dde6][(i + k) % 4]) });
+    }
+  }
+  for (let i = 0; i < 70; i++) {   // the lights, spiralling up
+    const u = i / 70, y = 1.6 + u * 7.2, a = u * Math.PI * 2 * 5, r = (3.5 - u * 3.1) * 0.86;
+    L.glow.push({ geo: PG2.blob0, matrix: partMatrix(base, Math.cos(a) * r, y, Math.sin(a) * r, { k: 0.12 }), color: C3(XM_LIGHTS[i % XM_LIGHTS.length]) });
+  }
+  L.glow.push({ geo: XG2.star, matrix: partMatrix(base, 0, 9.55, 0, { k: 0.62, r: [0, Math.PI / 2, 0] }), color: C3(0xffe27a) });
+  for (let i = 0; i < 9; i++) present2(L, x + (rnd() - 0.5) * 3.6 * s, z + (rnd() - 0.5) * 3.6 * s, 0.45 + rnd() * 0.4, rnd() * 3, rnd);
+}
+// a present: a box, a ribbon both ways, a bow
+function present2(L, x, z, k, rotY, rnd) {
+  const cols = [XM_RED, XM_GREEN, 0x2f6fd0, 0xf2c230, 0xf4f1ea, 0x8b5cf6], c = cols[Math.floor(rnd() * cols.length)], rib = c === 0xf2c230 || c === 0xf4f1ea ? XM_RED : XM_GOLD;
+  const base = partMatrix(null, x, 0, z, { r: [0, rotY, 0] }), h = k * (0.7 + rnd() * 0.5);
+  L.small.push({ geo: PG2.box, matrix: partMatrix(base, 0, h / 2, 0, { s: [k, h, k * 0.9] }), color: C3(c) });
+  L.small.push({ geo: PG2.box, matrix: partMatrix(base, 0, h / 2, 0, { s: [k * 0.16, h + 0.01, k * 0.9 + 0.01] }), color: C3(rib) });
+  L.small.push({ geo: PG2.box, matrix: partMatrix(base, 0, h / 2, 0, { s: [k + 0.01, h + 0.01, k * 0.14] }), color: C3(rib) });
+  for (const sx of [1, -1]) L.small.push({ geo: PG2.ball12, matrix: partMatrix(base, sx * k * 0.12, h + k * 0.06, 0, { s: [k * 0.22, k * 0.14, k * 0.12] }), color: C3(rib) });
+}
+// a candy cane: a striped post with a hook on top
+function candyCane2(L, x, z, h, rotY) {
+  const base = partMatrix(null, x, 0, z, { r: [0, rotY || 0, 0] }), n = Math.round(h / 0.2), seg = h / n, R = 0.36;
+  for (let i = 0; i < n; i++) L.small.push({ geo: PG2.cyl8, matrix: partMatrix(base, 0, seg * (i + 0.5), 0, { s: [0.2, seg * 1.02, 0.2] }), color: C3(i % 2 ? XM_RED : 0xf6f4ee) });
+  for (let i = 0; i < 7; i++) {
+    const a0 = (i / 7) * Math.PI, a1 = ((i + 1) / 7) * Math.PI, p = [R - Math.cos(a0) * R, h + Math.sin(a0) * R, 0], q = [R - Math.cos(a1) * R, h + Math.sin(a1) * R, 0];
+    const S = segOf(p, q);
+    L.small.push({ geo: PG2.cyl8, matrix: partMatrix(base, S.m[0], S.m[1], S.m[2], { r: S.r, s: [0.2, S.len * 1.08, 0.2] }), color: C3(i % 2 ? 0xf6f4ee : XM_RED) });
+  }
+}
+// a snowman: three balls, coal eyes and buttons, a carrot, stick arms, a scarf and a hat
+function snowman2(L, x, z, k, rotY, rnd) {
+  const base = partMatrix(null, x, 0, z, { k, r: [0, rotY, 0] }), sn = C3(0xf6f9fc), coal = C3(0x1b1b22);
+  L.solid.push({ geo: PG2.blob, matrix: partMatrix(base, 0, 0.5, 0, { k: 0.55 }), color: sn });
+  L.solid.push({ geo: PG2.blob, matrix: partMatrix(base, 0, 1.25, 0, { k: 0.4 }), color: sn });
+  L.solid.push({ geo: PG2.blob, matrix: partMatrix(base, 0, 1.85, 0, { k: 0.29 }), color: sn });
+  for (const sx of [1, -1]) L.small.push({ geo: PG2.ball12, matrix: partMatrix(base, sx * 0.1, 1.92, 0.25, { k: 0.06 }), color: coal });
+  for (let i = 0; i < 3; i++) L.small.push({ geo: PG2.ball12, matrix: partMatrix(base, 0, 1.1 + i * 0.16, 0.39 - Math.abs(i - 1) * 0.02, { k: 0.07 }), color: coal });
+  L.small.push({ geo: PG2.cone8, matrix: partMatrix(base, 0, 1.85, 0.36, { s: [0.06, 0.28, 0.06], r: [Math.PI / 2, 0, 0] }), color: C3(0xf07a1f) });
+  for (const sx of [1, -1]) L.small.push({ geo: PG2.cyl8, matrix: partMatrix(base, sx * 0.62, 1.42, 0, { s: [0.04, 0.6, 0.04], r: [0, 0, sx * 1.0] }), color: C3(0x5b3d2b) });
+  L.small.push({ geo: XG2.ring, matrix: partMatrix(base, 0, 1.6, 0, { s: [0.27, 0.27, 0.6], r: [Math.PI / 2, 0, 0] }), color: C3(rnd() < 0.5 ? XM_RED : XM_GREEN) });
+  L.small.push({ geo: PG2.cyl12, matrix: partMatrix(base, 0, 2.28, 0, { s: [0.34, 0.34, 0.34] }), color: coal });
+  L.small.push({ geo: PG2.cyl12, matrix: partMatrix(base, 0, 2.11, 0, { s: [0.56, 0.03, 0.56] }), color: coal });
+  L.blobs.push({ geo: blobGeo, matrix: partMatrix(null, x, 0.006, z, { k: 1.6 * k }), color: WHITE });
+}
+// a lamp with a wreath on it (and a red bow)
+function wreathLamp2(L, x, z, face) {
+  lamp2(L, x, z, 0xffe6b0);
+  const base = partMatrix(null, x, 0, z, { r: [0, face || 0, 0] });
+  L.small.push({ geo: XG2.wreath, matrix: partMatrix(base, 0, 2.1, 0.14, {}), color: C3(0x1f6b3a) });
+  for (const sx of [1, -1]) L.small.push({ geo: PG2.box, matrix: partMatrix(base, sx * 0.09, 1.82, 0.2, { s: [0.16, 0.1, 0.05], r: [0, 0, sx * 0.5] }), color: C3(XM_RED) });
+  for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; L.glow.push({ geo: PG2.blob0, matrix: partMatrix(base, Math.cos(a) * 0.3, 2.1 + Math.sin(a) * 0.3, 0.24, { k: 0.05 }), color: C3(XM_LIGHTS[i % 5]) }); }
+}
+// the sleigh: red, gold runners, a sack of presents on the back
+function sleigh2(L, x, z, rotY, rnd) {
+  const base = partMatrix(null, x, 0, z, { r: [0, rotY, 0] }), red = C3(XM_RED), gold = C3(XM_GOLD);
+  L.solid.push({ geo: PG2.box, matrix: partMatrix(base, 0, 0.85, 0, { s: [1.5, 0.7, 2.6] }), color: red });
+  L.solid.push({ geo: PG2.box, matrix: partMatrix(base, 0, 1.3, -0.9, { s: [1.5, 0.9, 0.5] }), color: red });   // the high back
+  L.solid.push({ geo: PG2.halfCyl, matrix: partMatrix(base, 0, 1.0, 1.25, { s: [0.9, 1.5, 0.9], r: [0, 0, Math.PI / 2] }), color: red });   // the curled front
+  for (const sx of [1, -1]) {
+    L.small.push({ geo: PG2.box, matrix: partMatrix(base, sx * 0.6, 0.08, 0, { s: [0.08, 0.08, 3.0] }), color: gold });
+    for (const zz of [-0.9, 0.9]) L.small.push({ geo: PG2.box, matrix: partMatrix(base, sx * 0.6, 0.3, zz, { s: [0.06, 0.45, 0.06] }), color: gold });
+    L.small.push({ geo: PG2.box, matrix: partMatrix(base, sx * 0.76, 1.0, 0, { s: [0.02, 0.1, 2.5] }), color: gold });
+  }
+  L.solid.push({ geo: PG2.blob, matrix: partMatrix(base, 0, 1.55, -0.35, { s: [0.62, 0.6, 0.55] }), color: C3(0x8a5a2b) });   // the sack
+  L.small.push({ geo: PG2.cyl8, matrix: partMatrix(base, 0, 2.1, -0.35, { s: [0.24, 0.14, 0.24] }), color: C3(0x6b4423) });
+  for (let i = 0; i < 4; i++) present2(L, x + Math.sin(rotY) * (-1.6 - i * 0.5) + (rnd() - 0.5), z + Math.cos(rotY) * (-1.6 - i * 0.5) + (rnd() - 0.5), 0.4 + rnd() * 0.3, rnd() * 3, rnd);
+}
+// the North Pole itself: a striped pole with a gold ball on top, a sign
+function northPole2(group, L, x, z) {
+  const n = 18, h = 4.2;
+  for (let i = 0; i < n; i++) L.solid.push({ geo: PG2.cyl12, matrix: partMatrix(null, x, (h / n) * (i + 0.5), z, { s: [0.32, (h / n) * 1.02, 0.32], r: [0, i * 0.5, 0] }), color: C3(i % 2 ? XM_RED : 0xf6f4ee) });
+  L.small.push({ geo: PG2.ball12, matrix: partMatrix(null, x, h + 0.3, z, { k: 0.62 }), color: C3(XM_GOLD) });
+  const s = banner3d('NORTH POLE', '#f6f4ee', '#c8202f', 2.2, 0.55); s.position.set(x - 0.2, 2.6, z); s.rotation.y = -Math.PI / 2; group.add(s);
+}
+// a gingerbread house: cookie walls, an icing roof, sweets along it
+function gingerHouse2(L, x, z, rotY, rnd) {
+  house2(L, x, z, rotY, { w: 6.5, d: 5.5, h: 3.0, wall: 0xb8732e, roof: 0xfbf8f2, door: 0x6b3a1e, lit: 0.8 }, rnd);
+  const base = partMatrix(null, x, 0, z, { r: [0, rotY, 0] });
+  for (let i = 0; i < 9; i++) for (const sd of [-1, 1]) L.small.push({ geo: PG2.ball12, matrix: partMatrix(base, -3.0 + i * 0.75, 3.05, sd * 3.15, { k: 0.26 }), color: C3([XM_RED, XM_GREEN, 0xffd23f, 0x4fa8ff, 0xff8ad8][(i + (sd > 0 ? 2 : 0)) % 5]) });
+  for (let i = 0; i < 6; i++) L.small.push({ geo: PG2.box, matrix: partMatrix(base, -2.6 + i * 1.04, 1.6, -2.8, { s: [0.3, 0.06, 0.04] }), color: C3(0xfbf8f2) });   // icing piped along the front
+}
+// an igloo: a dome of snow blocks and a tunnel in
+function igloo2(L, x, z, rotY) {
+  const base = partMatrix(null, x, 0, z, { r: [0, rotY, 0] }), sn = C3(0xeef4fb), line = C3(0xc8d8ea);
+  L.solid.push({ geo: XG2.dome, matrix: partMatrix(base, 0, 0, 0, { s: [2.2, 1.9, 2.2] }), color: sn });
+  for (const y of [0.55, 1.1, 1.55]) { const r = Math.sqrt(Math.max(0.1, 1 - (y / 1.9) ** 2)) * 2.2; L.small.push({ geo: XG2.ring, matrix: partMatrix(base, 0, y, 0, { s: [r + 0.01, r + 0.01, 0.4], r: [Math.PI / 2, 0, 0] }), color: line }); }
+  L.solid.push({ geo: PG2.halfCyl, matrix: partMatrix(base, 0, 0, -2.3, { s: [1.3, 1.3, 1.6], r: [Math.PI / 2, 0, 0] }), color: sn });
+  L.small.push({ geo: PG2.box, matrix: partMatrix(base, 0, 0.45, -3.12, { s: [0.75, 0.9, 0.04] }), color: C3(0x2a3550) });
+}
+// the snow: flakes falling round the court (a Points cloud, wrapped round as they reach the ground)
+function makeSnow2(group, n) {
+  const pos = new Float32Array(n * 3), sp = [];
+  for (let i = 0; i < n; i++) { pos[i * 3] = rand(-46, 46); pos[i * 3 + 1] = rand(0, 26); pos[i * 3 + 2] = rand(-34, 34); sp.push({ v: rand(0.7, 1.5), ph: rand(0, 6.28), a: rand(0.2, 0.6) }); }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const tex = canvasTex2(32, 32, (g, w, h) => { const gr = g.createRadialGradient(16, 16, 0, 16, 16, 15); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.45, 'rgba(255,255,255,0.85)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.clearRect(0, 0, w, h); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const pts = new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.16, map: tex, transparent: true, depthWrite: false, color: 0xffffff, opacity: 0.95 }));
+  pts.frustumCulled = false; pts.userData.noShadow = true; group.add(pts);
+  return (dt) => {
+    const t = G.time, A = geo.attributes.position;
+    for (let i = 0; i < n; i++) {
+      const s = sp[i];
+      let y = A.getY(i) - s.v * dt;
+      if (y < 0) y += 26;
+      A.setXYZ(i, A.getX(i) + Math.sin(t * 0.9 + s.ph) * s.a * dt + 0.25 * dt, y, A.getZ(i) + Math.cos(t * 0.7 + s.ph) * s.a * 0.6 * dt);
+      if (A.getX(i) > 46) A.setX(i, -46);
+    }
+    A.needsUpdate = true;
+  };
+}
+// the northern lights: soft ribbons high over the far end, drifting
+function makeAurora2(group) {
+  const tex = canvasTex2(256, 128, (g, w, h) => {
+    g.clearRect(0, 0, w, h);
+    for (let x = 0; x < w; x++) {
+      const k = 0.55 + 0.45 * Math.sin(x * 0.11) * Math.sin(x * 0.037 + 1.3), gr = g.createLinearGradient(0, h, 0, 0);
+      gr.addColorStop(0, 'rgba(90,255,170,0)'); gr.addColorStop(0.12, `rgba(90,255,170,${(0.75 * k).toFixed(3)})`); gr.addColorStop(0.5, `rgba(70,220,190,${(0.35 * k).toFixed(3)})`); gr.addColorStop(1, 'rgba(170,110,255,0)');
+      g.fillStyle = gr; g.fillRect(x, 0, 1, h);
+    }
+  });
+  tex.wrapS = THREE.RepeatWrapping;
+  const ribbons = [];
+  for (const [y, z, rot, sc, ph] of [[62, -40, 0.25, 1, 0], [74, 30, -0.2, 0.8, 2]]) {
+    const geo = new THREE.PlaneGeometry(260, 46, 48, 1), p = geo.attributes.position, cols = [];
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i), k = Math.pow(Math.sin(Math.PI * clamp((x + 130) / 260, 0, 1)), 0.7); p.setZ(i, Math.sin(x * 0.03 + ph) * 22); cols.push(k, k, k); }   // (fading out at both ends)
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+    const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, vertexColors: true, transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false }));
+    m.position.set(190, y, z); m.rotation.set(0, Math.PI / 2 + rot, 0); m.scale.set(sc, sc, 1); m.renderOrder = -1; m.userData.noShadow = true;
+    group.add(m); ribbons.push(m);
+  }
+  return (dt) => { const t = G.time; tex.offset.x = (tex.offset.x + dt * 0.006) % 1; ribbons.forEach((m, i) => { m.material.opacity = 0.78 + 0.2 * Math.sin(t * 0.4 + i * 2); }); };
+}
+function buildPole2() {
+  const group = new THREE.Group(), L = newLists2(), rnd = K2.rnd('pole'), R = (a, b) => a + (b - a) * rnd(), pick = (a) => a[Math.floor(rnd() * a.length)];
+  flat(700, 700, toon(0xe8f0f8), -0.03, group);   // snow out to the haze
+  const loop = [[-21, 13], [19, 13], [19, -13], [-21, -13]];
+  // ---- the ground: fresh snow; the path round the court and the ways in packed down; the frozen pond; trodden
+  // snow round the court
+  const SX = 172, SZ = 132, M = groundMask(SX, SZ, 7);
+  M.loop(0, loop, 2.4);
+  for (const [a, b] of [[[19, 0], [31, 0]], [[-21, 0], [-40, 0]], [[-1, 13], [-1, 40]], [[-1, -13], [-1, -40]], [[19, 13], [27, 20]], [[19, -13], [24, -18]]]) M.line(0, [a, b], 2.0);
+  M.blob(1, -9, 27, 6.5, rnd, 1, 0.55);   // the pond
+  for (let k = 0; k < 10; k++) { const a = (k / 10) * Math.PI * 2; M.blob(2, Math.cos(a) * R(9.5, 11), Math.sin(a) * R(5.5, 6.5), R(0.8, 1.3), rnd, 0.5); }
+  M.rect(2, 26, -9, 32, 9, 0.6);   // the yard in front of the workshop
+  for (const [x, z, r] of [[26.5, -9.5, 4.5], [36, 0, 9]]) M.shade(x + 1, z - 0.6, r, 0.4);
+  const mask = M.done();
+  groundPlane(group, groundMat({ mask, tiles: [tile2('snow'), tile2('snowPath'), tile2('ice'), tile2('snowTrod')], size: [SX, SZ], tile: [6, 3, 5, 4] }), SX, SZ, 0, 0, 0.001);
+  // ---- past the far end: Santa's workshop, its sign, lights along the eaves, candy canes either side of the door
+  house2(L, 37, 0, Math.PI / 2, { w: 19, d: 10, h: 6.4, two: true, wall: 0xb02a2e, roof: 0xf6f9fc, door: 0x3a2214, doorX: 0, lit: 0.9 }, rnd);
+  { const s = banner3d("SANTA'S WORKSHOP", '#1f6b3a', '#ffe9a8', 9.5, 1.5); s.position.set(31.25, 7.45, 0); s.rotation.y = -Math.PI / 2; group.add(s); }
+  stringLights2(L, [31.45, 6.32, -9.8], [31.45, 6.32, 9.8], 40, 0.22, XM_LIGHTS);
+  for (const z of [-2.2, 2.2]) candyCane2(L, 31.2, z, 2.6, z < 0 ? Math.PI : 0);
+  for (const z of [-6.5, 6.5]) wreathLamp2(L, 30.6, z, -Math.PI / 2);
+  bigTree2(L, 26.5, -9.5, 1.0, rnd);
+  northPole2(group, L, 25.2, 6.2);
+  sleigh2(L, 29.5, 13.5, -0.4, rnd);
+  for (const [x, z] of [[27.5, 2.4], [27.6, -3.6], [28.6, -0.4]]) present2(L, x, z, R(0.5, 0.8), R(0, 3), rnd);
+  // ---- round the court: lamps with wreaths, lights strung between them, candy canes at the corners, benches, snowmen
+  const lamps = [[-14, 14.6], [0, 14.6], [14, 14.6], [-14, -14.6], [0, -14.6], [14, -14.6], [-22.6, -6], [-22.6, 6], [20.6, -6], [20.6, 6]];
+  for (const [x, z] of lamps) wreathLamp2(L, x, z, z > 0 ? Math.PI : z < 0 ? 0 : x < 0 ? Math.PI / 2 : -Math.PI / 2);
+  for (const side of [14.6, -14.6]) { stringLights2(L, [-14, 3.4, side], [0, 3.4, side], 24, 0.5, XM_LIGHTS); stringLights2(L, [0, 3.4, side], [14, 3.4, side], 24, 0.5, XM_LIGHTS); }
+  for (const [x, z, r] of [[-18, 11, 0.6], [16, 11, -0.6], [-18, -11, 2.5], [16, -11, -2.5]]) candyCane2(L, x, z, 2.2, r);
+  for (const [x, z, r] of [[-8, 14.6, Math.PI], [7, 14.6, Math.PI], [-8, -14.6, 0], [7, -14.6, 0]]) bench2(L, x, z, r, 0x8a5a2b);
+  for (const [x, z, r, k] of [[-25, 16, 0.7, 1.0], [22.5, -16.5, -0.6, 0.9], [-27, -17, 2.2, 1.1], [11, 19, -2.6, 0.85]]) snowman2(L, x, z, k, r, rnd);
+  // ---- the village: elf cottages (lit, white roofs), the gingerbread house, the reindeer stable, an igloo
+  const cottage = (x, z, rot, wall) => house2(L, x, z, rot, { w: R(6.5, 8), d: R(5.5, 6.5), h: R(3.0, 3.6), wall, roof: 0xf4f8ff, lit: 0.85 }, rnd);
+  for (const [x, z, rot, wall] of [[-30, 24, Math.PI, 0x2f7a4a], [-21, 34, Math.PI, 0xe8d8b8], [8, 32, Math.PI, 0x3a6aa8], [22, 27, Math.PI + 0.3, 0xc0392b],
+    [-31, -25, 0, 0xe8d8b8], [-14, -32, 0, 0xc0392b], [10, -30, 0, 0x2f7a4a], [-44, 8, Math.PI / 2, 0x8a5a9a], [-44, -9, Math.PI / 2, 0x2f7a4a]]) cottage(x, z, rot, wall);
+  gingerHouse2(L, 24, -26, -0.25, rnd);
+  { const base = partMatrix(null, -36, 0, 18, { r: [0, Math.PI / 2, 0] });   // the stable: a long low barn, hay, a sign over the door
+    house2(L, -36, 18, Math.PI / 2 + 0.2, { w: 11, d: 6, h: 3.4, wall: 0x7a4a2a, roof: 0xf4f8ff, door: 0x4a2c18, doorX: 0, lit: 0.6 }, rnd);
+    for (let i = 0; i < 3; i++) L.solid.push({ geo: PG2.cyl12, matrix: partMatrix(base, -1.5 + i * 1.5, 0.5, 4.2, { s: [1.0, 1.0, 1.0], r: [Math.PI / 2, 0, 0] }), color: C3(0xd8b45a) }); }
+  igloo2(L, -33, -9, 0.9);
+  // ---- trees: snowy pines all round (thicker past the edges), a few with lights
+  const busy = (x, z) => Math.abs(x) < 24 && Math.abs(z) < 17 || x > 23 && x < 46 && Math.abs(z) < 16 || Math.hypot(x + 9, z - 27) < 8;
+  for (let k = 0; k < 120; k++) {
+    const x = R(-60, 62), z = R(-46, 46);
+    if (busy(x, z)) continue;
+    snowPine2(L, x, z, R(0.9, 1.6), rnd, Math.abs(x) > 50 || Math.abs(z) > 38);
+  }
+  for (const [x, z] of [[-24, 20], [17, 20], [-24, -20], [17, -21]]) { snowPine2(L, x, z, 1.15, rnd); for (let i = 0; i < 16; i++) { const u = i / 16, a = u * Math.PI * 7, r = (1.9 - u * 1.4) * 1.1; L.glow.push({ geo: PG2.blob0, matrix: partMatrix(null, x + Math.cos(a) * r, 1.8 + u * 4.5, z + Math.sin(a) * r, { k: 0.09 }), color: C3(XM_LIGHTS[i % 5]) }); } }
+  finishPark2(group, L, [-40, -40, 50, 40]);
+  // ---- far off: white peaks, then a dark line of pines
+  backdrop(group, [
+    { r: 236, h: 96, y: -14, color: 0xe6eefa, draw: (g, w, h, rnd) => { SKYLINE.range(g, w, h, rnd, 0.0, 0.55, 0.86, 0.75, 5); SKYLINE.range(g, w, h, rnd, 0.45, 1.0, 0.86, 0.6, 7); } },
+    { r: 205, h: 40, y: -10, color: 0x25503f, draw: (g, w, h, rnd) => { SKYLINE.pines(g, w, h, rnd, 0.8, 26); } },
+  ], 'pole');
+  const snow = makeSnow2(group, 640), aurora = makeAurora2(group);
+  const tick = (dt) => { snow(dt); aurora(dt); };
+  return { group, loop, walkers: 5, dogs: [0xf4f1ea, 0x8a8f96], tick, elves: true };
+}
+// The walkers here are elves: green and red, a pointed hat, the ears
+const XM_ELF_LOOK = (rnd, i) => ({ color: [0x1f9a4a, 0xc8202f, 0x1f9a4a, 0xf2c230, 0xc8202f][i % 5], head: 'elfhat', ears: 'elf', hatColor: [0xc8202f, 0x1f9a4a, 0xc8202f, 0x1f9a4a, 0x1f9a4a][i % 5],
+  height: -2.4 - rnd() * 0.6, build: 'slim', shorts: 0x1f6b3a, shoe: 0xc8202f });
+
 const PARKS = {
   // (v12: rim is the rim light's colour and strength, clouds their tint; noScenery: what's built round the court throws no shadow on it)
   hood: { name: 'THE BLOCK', surface: 'grass', sky: [0x4f4f9a, 0xef8a5c, 0xffd08e], sky2: { hor: 0xffd49a, low: 0xffae78, mid: 0xe8857c, top: 0x56579f, sun: [-0.81, 0.12, 0.58], glow: 0xfff0c4, k: 0.95 }, apron: false, fog: [0xf9c48e, 55, 160], hemi: [0xd6e8ff, 0x587a36, 0.5], sun: [0xfff0cf, 0.98], rim: [0xffedc7, 0.3], clouds: 0xffcfc0, build: buildHood2 },
@@ -8763,6 +9542,7 @@ const PARKS = {
     { surface: 'wet', sky: [0x070614, 0x1a1238, 0x3a2050], sky2: { hor: 0x3c2252, low: 0x2a1840, mid: 0x181236, top: 0x070614, sun: [-0.5, 0.02, 1], glow: 0x6a5aff, k: 0.35 }, fog: [0x1c1530, 30, 150], hemi: [0x7a88e0, 0x16141f, 0.6], sun: [0xbcc8ff, 0.73] },
     { surface: 'cracked', sky: [0x05050c, 0x141022, 0x2c1c2a], sky2: { hor: 0x2e1e2a, low: 0x201626, mid: 0x141022, top: 0x05050c, sun: [1, 0.02, 0.2], glow: 0xff8a40, k: 0.3 }, fog: [0x1a1420, 26, 130], hemi: [0x7070a0, 0x1c1614, 0.56], sun: [0xa8b0d8, 0.66] }] },
   gym: { name: 'VEGAS UNITED', surface: 'wood', apron: false, sky: [0x1c1f26, 0x2a2e38, 0x3a3f4a], fog: [0xd9d2c6, 70, 220], hemi: [0xfff6e6, 0x8a6a40, 0.58], sun: [0xfffaf0, 0.82], rim: [0xffffff, 0.12], noScenery: true, build: buildGym2 },
+  pole: { name: 'NORTH POLE', surface: 'snow', sky: [0x16235e, 0x8a7fc8, 0xffc9b0], sky2: { hor: 0xffd2bc, low: 0xc9a9e2, mid: 0x5d6fc4, top: 0x16235e, sun: [0.93, 0.05, -0.36], glow: 0xffe2c4, k: 0.85 }, apron: false, fog: [0xc4b8de, 70, 250], hemi: [0xd4deff, 0x8e94bc, 0.6], sun: [0xffdcc6, 0.84], rim: [0xffdccc, 0.32], clouds: 0xeadcf2, build: buildPole2 },   // v13.4
   isles: { name: 'THE ISLES', surface: 'rock', sky: [0x3a2a6a, 0xd8607a, 0xffb060], sky2: { hor: 0xffb460, low: 0xf08a68, mid: 0xb85c7c, top: 0x3a2a6a, sun: [0.95, 0.04, -0.3], glow: 0xffd890, k: 1.25 }, apron: false, fog: [0xe8a088, 70, 260], hemi: [0xffd0b0, 0x3a2a2a, 0.56], sun: [0xffb878, 1.04], rim: [0xffc890, 0.32], clouds: 0xffc8b0, build: buildIsles2 },
 };
 function setPark(id) {
@@ -8969,7 +9749,8 @@ function makeWalkers(P) {
     const shirt = [0xf4f1ea, 0x2f86e8, 0xec4899, 0x2fbf71, 0xffd23f, 0x8b5cf6, 0x3a3a44][Math.floor(rnd() * 7)];
     const look = randomLook({ color: shirt }, 'hitter', new Set(), rnd);
     Object.assign(look, { color: shirt, sleeves: 'none', knees: false, bands: false, head: rnd() < 0.3 ? 'capf' : 'none', shorts: [0x26262e, 0x3d4d7a, 0x8a7a5a][Math.floor(rnd() * 3)] });
-    if (g.stands) Object.assign(look, HOOD_LOOK(rnd, i));   // (v11: DOKJA's watchers, in their hoods)
+    if (g.stands) Object.assign(look, HOOD_LOOK(rnd, i));
+    if (g.elves) Object.assign(look, XM_ELF_LOOK(rnd, i));   // (v13.4: the North Pole's)   // (v11: DOKJA's watchers, in their hoods)
     const rig = makeRig(look);
     rig.numMesh.visible = false;
     g.group.add(rig.root);
@@ -9764,6 +10545,71 @@ function rkBallPaint(id) {
   };
 }
 for (const id of Object.keys(RK_BALL_COLS)) PAINT[id] = rkBallPaint(id);
+// v13.4: the Christmas balls
+function xmRound(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.lineTo(x + w - r, y); g.quadraticCurveTo(x + w, y, x + w, y + r); g.lineTo(x + w, y + h - r); g.quadraticCurveTo(x + w, y + h, x + w - r, y + h); g.lineTo(x + r, y + h); g.quadraticCurveTo(x, y + h, x, y + h - r); g.lineTo(x, y + r); g.quadraticCurveTo(x, y, x + r, y); g.closePath(); }
+function xmFlakeAt(g, r, col) {   // a snowflake: six arms, each with two little branches
+  g.strokeStyle = col; g.lineCap = 'round'; g.lineWidth = Math.max(1, r * 0.14);
+  for (let k = 0; k < 6; k++) {
+    const a = (k / 6) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
+    g.beginPath(); g.moveTo(0, 0); g.lineTo(c * r, s * r); g.stroke();
+    for (const f of [0.45, 0.72]) { const bx = c * r * f, by = s * r * f, L = r * (0.95 - f) * 0.9; for (const sg of [1, -1]) { const b = a + sg * 0.75; g.beginPath(); g.moveTo(bx, by); g.lineTo(bx + Math.cos(b) * L, by + Math.sin(b) * L); g.stroke(); } }
+  }
+}
+Object.assign(PAINT, {
+  xmCandy(a, g) {
+    g.fillStyle = '#f8f5ee'; g.fillRect(0, 0, BW, BH);
+    for (let k = -5; k < 9; k++) {
+      const x = k * 32;
+      g.fillStyle = '#d8202c'; g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 14, 0); g.lineTo(x + 14 + BH * 0.9, BH); g.lineTo(x + BH * 0.9, BH); g.closePath(); g.fill();
+      g.fillStyle = 'rgba(31,138,76,0.9)'; g.beginPath(); g.moveTo(x + 20, 0); g.lineTo(x + 23, 0); g.lineTo(x + 23 + BH * 0.9, BH); g.lineTo(x + 20 + BH * 0.9, BH); g.closePath(); g.fill();
+    }
+    const sh = g.createLinearGradient(0, 0, 0, BH); sh.addColorStop(0, 'rgba(255,255,255,0.25)'); sh.addColorStop(0.5, 'rgba(255,255,255,0)'); sh.addColorStop(1, 'rgba(0,0,0,0.12)'); g.fillStyle = sh; g.fillRect(0, 0, BW, BH);
+  },
+  xmCocoa(a, g) {
+    const gr = g.createLinearGradient(0, 0, 0, BH); gr.addColorStop(0, '#83492a'); gr.addColorStop(1, '#5a2e16'); g.fillStyle = gr; g.fillRect(0, 0, BW, BH);
+    g.strokeStyle = 'rgba(176,112,70,0.55)'; g.lineWidth = 3;
+    for (let y = 18; y < BH; y += 22) { g.beginPath(); for (let x = 0; x <= BW; x += 8) { const yy = y + Math.sin(x * 0.049 + y) * 4; x ? g.lineTo(x, yy) : g.moveTo(x, yy); } g.stroke(); }
+    const rnd = seededRandom(7741);
+    for (let i = 0; i < 16; i++) spot(g, rnd(), 0.18 + rnd() * 0.64, BH * 0.065, (gg, r) => { gg.fillStyle = rnd() < 0.3 ? '#ffd8e4' : '#fbf8f2'; gg.strokeStyle = 'rgba(110,70,50,0.45)'; gg.lineWidth = r * 0.14; xmRound(gg, -r, -r, r * 2, r * 2, r * 0.4); gg.fill(); gg.stroke(); });
+  },
+  xmFlake(a, g) {
+    const gr = g.createLinearGradient(0, 0, 0, BH); gr.addColorStop(0, '#bfe6ff'); gr.addColorStop(0.5, '#6fb8ef'); gr.addColorStop(1, '#3d7fc8'); g.fillStyle = gr; g.fillRect(0, 0, BW, BH);
+    const rnd = seededRandom(1225);
+    for (let i = 0; i < 90; i++) { g.fillStyle = 'rgba(255,255,255,' + (0.3 + rnd() * 0.6).toFixed(2) + ')'; g.fillRect(rnd() * BW, rnd() * BH, 1.5, 1.5); }
+    for (const [u, v, r] of [[0.06, 0.5, 0.17], [0.31, 0.3, 0.12], [0.31, 0.72, 0.1], [0.56, 0.5, 0.17], [0.81, 0.3, 0.12], [0.81, 0.72, 0.1], [0.18, 0.1, 0.07], [0.68, 0.9, 0.07]]) spot(g, u, v, BH * r, (gg, R) => xmFlakeAt(gg, R, '#ffffff'));
+  },
+  xmOrnament(a, g) {
+    const gr = g.createLinearGradient(0, 0, 0, BH); gr.addColorStop(0, '#ff5a52'); gr.addColorStop(0.45, '#d8202c'); gr.addColorStop(1, '#8a0f18'); g.fillStyle = gr; g.fillRect(0, 0, BW, BH);
+    g.fillStyle = '#f2c230'; g.fillRect(0, BH * 0.44, BW, BH * 0.12);
+    g.fillStyle = '#fff1a8'; g.fillRect(0, BH * 0.455, BW, 2); g.fillRect(0, BH * 0.54, BW, 2);
+    g.fillStyle = '#b8860b'; for (let x = 0; x < BW; x += 16) { g.beginPath(); g.moveTo(x, BH * 0.5); g.lineTo(x + 8, BH * 0.465); g.lineTo(x + 16, BH * 0.5); g.lineTo(x + 8, BH * 0.535); g.closePath(); g.fill(); }
+    g.fillStyle = '#f2c230'; g.fillRect(0, 0, BW, BH * 0.07);   // the cap at the top
+    for (const u of [0.12, 0.37, 0.62, 0.87]) spot(g, u, 0.25, BH * 0.06, (gg, r) => { gg.fillStyle = 'rgba(255,255,255,0.55)'; gg.beginPath(); gg.ellipse(0, 0, r, r * 0.6, -0.5, 0, 6.283); gg.fill(); });
+  },
+  xmLights(a, g) {
+    const gr = g.createLinearGradient(0, 0, 0, BH); gr.addColorStop(0, '#0b1030'); gr.addColorStop(1, '#14204a'); g.fillStyle = gr; g.fillRect(0, 0, BW, BH);
+    const rnd = seededRandom(2027);
+    for (let i = 0; i < 110; i++) { g.fillStyle = 'rgba(255,255,255,' + (0.4 + rnd() * 0.6).toFixed(2) + ')'; g.fillRect(rnd() * BW, rnd() * BH, rnd() < 0.15 ? 2 : 1, rnd() < 0.15 ? 2 : 1); }
+    g.globalCompositeOperation = 'lighter';
+    for (const [y0, amp, col, ph] of [[0.42, 0.12, '90,255,170', 0], [0.58, 0.1, '70,220,190', 1.7], [0.34, 0.08, '170,120,255', 3.1]]) {
+      for (let x = 0; x < BW; x++) {
+        const y = BH * (y0 + amp * Math.sin((x / BW) * Math.PI * 4 + ph)), h = BH * (0.16 + 0.06 * Math.sin((x / BW) * Math.PI * 10 + ph)), gg = g.createLinearGradient(0, y - h, 0, y + 6);
+        gg.addColorStop(0, `rgba(${col},0)`); gg.addColorStop(0.7, `rgba(${col},0.55)`); gg.addColorStop(1, `rgba(${col},0)`);
+        g.fillStyle = gg; g.fillRect(x, y - h, 1, h + 6);
+      }
+    }
+    g.globalCompositeOperation = 'source-over';
+  },
+  xmGinger(a, g) {
+    g.fillStyle = '#b8732e'; g.fillRect(0, 0, BW, BH);
+    const rnd = seededRandom(1875);
+    for (let i = 0; i < 700; i++) { g.fillStyle = rnd() < 0.5 ? 'rgba(90,45,15,0.25)' : 'rgba(230,170,100,0.22)'; g.fillRect(rnd() * BW, rnd() * BH, 2, 2); }
+    g.strokeStyle = '#fbf8f2'; g.lineWidth = 3; g.lineJoin = 'round';
+    for (const y of [0.24, 0.76]) { g.beginPath(); for (let x = 0; x <= BW; x += 8) g.lineTo(x, BH * y + (x % 16 ? 5 : -5)); g.stroke(); }
+    for (const [u, v, c] of [[0.1, 0.5, '#d8202c'], [0.35, 0.5, '#1f9a4a'], [0.6, 0.5, '#d8202c'], [0.85, 0.5, '#f2c230']]) spot(g, u, v, BH * 0.07, (gg, r) => { gg.fillStyle = c; gg.beginPath(); gg.arc(0, 0, r, 0, 6.283); gg.fill(); gg.fillStyle = 'rgba(255,255,255,0.5)'; gg.beginPath(); gg.arc(-r * 0.3, -r * 0.3, r * 0.3, 0, 6.283); gg.fill(); });
+    g.fillStyle = '#fbf8f2'; for (let x = 8; x < BW; x += 16) { g.beginPath(); g.arc(x, BH * 0.08, 2.2, 0, 6.283); g.arc(x + 8, BH * 0.92, 2.2, 0, 6.283); g.fill(); }
+  },
+});
 function setBallLook(id) {
   const B = BALL_BY[id] || BALL_BY.classic;
   if (B.id === ballLook) return;
@@ -10812,7 +11658,7 @@ function torsoGeo(w, shorts, jersey, o) {
 function shirtOf(look) {
   const shirt = look.head === 'hood' ? 'hoodie' : look.shirt || 'tank';
   return { shirt, hoodUp: look.head === 'hood' || (shirt === 'hoodie' && look.hoodUp === true),
-    puff: shirt === 'hoodie' ? 0.06 : shirt === 'sweat' ? 0.045 : shirt === 'flannel' ? 0.024 : 0, hem: shirt === 'hoodie' ? -0.035 : shirt === 'sweat' ? -0.02 : shirt === 'flannel' ? 0.01 : 0.06 };   // (v12.5: a flannel hangs loose, untucked)
+    puff: shirt === 'hoodie' ? 0.06 : shirt === 'sweat' ? 0.045 : shirt === 'flannel' ? 0.024 : 0, hem: look.coat != null ? look.coat : shirt === 'hoodie' ? -0.035 : shirt === 'sweat' ? -0.02 : shirt === 'flannel' ? 0.01 : 0.06 };   // (v13.4: a costume's coat comes down past the waist)   // (v12.5: a flannel hangs loose, untucked)
 }
 // A thin part from p to q: where its middle goes, how it's turned (its length runs along y), how long it is
 const _sgq = new THREE.Quaternion(), _sge = new THREE.Euler(), _sgd = new V3(), _sgy = new V3(0, 1, 0);
@@ -10822,7 +11668,7 @@ function segOf(p, q) {
   return { m: [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, (p[2] + q[2]) / 2], r: [_sge.x, _sge.y, _sge.z], len };
 }
 // Headphones go round your neck when something big is on your head (a hood up, a bucket hat, a bear hat)
-const phonesOnNeck = (look) => shirtOf(look).hoodUp || look.head === 'bucket' || look.head === 'bear';
+const phonesOnNeck = (look) => shirtOf(look).hoodUp || look.head === 'bucket' || look.head === 'bear' || !!XM_COVER[look.head];
 // Ribbing: a shade darker than the shirt (a shade lighter on a very dark one)
 function ribOf(c) {
   const k = c.r * 0.3 + c.g * 0.59 + c.b * 0.11;
@@ -11103,6 +11949,8 @@ function makeRigV1(look) {
       }
     }
   }
+  if (look.chain === 'scarf') xmScarf(add, hips, look, fz, w * 1.05, false);   // (v13.4)
+  if (look.icing) xmGumdrops(add, hips, fz);
   if (look.chain === 'gold' || look.chain === 'chrome') {   // v11: chains on the chest (v11.1: in any metal)
     const gold = look.chain === 'gold', mc = new THREE.Color(look.chainColor != null ? look.chainColor : gold ? 0xf2c230 : 0xdfe6ee);
     // (v11.1) a ring from the back of your neck down to a point on your chest: tilted so it lies on you
@@ -11186,7 +12034,7 @@ function makeRigV1(look) {
 function addHead(H, look, hair, gear, skin, jersey) {
   const SH = shirtOf(look), small = { outline: false }, st = look.hair || 'buzz', hw = SH.hoodUp ? 'hood' : look.head || 'none';   // (v11.1: a hood up covers any hat)
   const hat = look.hatColor != null ? new THREE.Color(look.hatColor) : gear;   // (v11.1: a hat in its own colour, or your gear colour)
-  const covered = hw === 'cap' || hw === 'capf' || hw === 'bandana' || hw === 'hood' || hw === 'bear' || hw === 'trucker';
+  const covered = hw === 'cap' || hw === 'capf' || hw === 'bandana' || hw === 'hood' || hw === 'bear' || hw === 'trucker' || XM_COVER[hw] === true;   // (v13.4: the tall Christmas hats)
   const style = hw === 'hood' ? 'bald' : covered && ['afro', 'hightop', 'mohawk', 'curly', 'bun', 'spacebuns', 'spiky', 'topknot', 'puffs', 'twists', 'bowl', 'shaggy', 'surfcurls'].includes(st) ? 'buzz' : st;   // tall hair tucks under a cap (and all of it under a hood)
   const bucket = hw === 'bucket';   // (v11: a bucket hat sits down over the hair; what's below the brim still shows)
   const tiltB = H.v2 ? [-0.38, 0, 0] : [0, 0, 0];   // (v12: the hairline sits up off the brow and comes down the back of the neck; cropped hair sits closer)
@@ -11315,6 +12163,7 @@ function addHead(H, look, hair, gear, skin, jersey) {
       H(G2.fluff, B, 0.044 * sx, -0.19, 0.068, { k: 0.9 });   // a pom-pom
     }
   }
+  if (XM_HEADS.includes(hw)) xmHat(H, hw, look, hat, hair, skin);   // (v13.4)
   // facial hair
   const fh = look.face || 'none';
   if (fh === 'stubble') { const sc = new THREE.Color().copy(skin).lerp(hair, 0.45); if (H.v2) H(G2X.jawThin, sc, 0, 0, 0, { outline: false }); else H(G2.shell, sc, 0, -0.05, 0.02, { s: [0.84, 0.78, 0.95], outline: false }); }
@@ -11324,6 +12173,7 @@ function addHead(H, look, hair, gear, skin, jersey) {
     H(G2.stache, hair, 0, -0.035, 0.127, small);
   } else if (fh === 'goatee') { H(G2.goatee, hair, 0, -0.092, 0.1, { s: [1, 1.2, 0.8], outline: false }); H(G2.stache, hair, 0, -0.035, 0.127, small); }
   else if (fh === 'mustache') H(G2.stache, hair, 0, -0.035, 0.127, small);
+  else if (fh === 'santabeard') xmBeard(H);   // (v13.4)
   else if (fh === 'thin') H(G2.stache, new THREE.Color().copy(hair).lerp(skin, 0.4), 0, -0.034, 0.128, { s: [0.86, 0.48, 0.7], outline: false });   // (v11.1)
   // eyewear
   const ew = look.eyes || 'none';
@@ -11342,6 +12192,8 @@ function addHead(H, look, hair, gear, skin, jersey) {
       H(G2.liner, ink, 0.079 * sx, 0.037, 0.112, { r: [0, -0.5 * sx, 0.45 * sx], s: [0.7, 1.1, 1], outline: false });
     }
   }
+  xmFace(H, look, skin);   // (v13.4: elf ears, a carrot nose)
+  xmFace2(H, look);
   // v11: white wired earbuds (the cords run down the chest: see makeRig); v11.1: in any colour, wireless ones, headphones
   const earC = new THREE.Color(look.earColor != null ? look.earColor : 0xf7f7f4);
   if (hw !== 'hood' && (look.ears === 'earbuds' || look.ears === 'pods')) for (const sx of [1, -1]) {
@@ -11669,6 +12521,7 @@ function numGeo2(surf, skin, baseY) {
 }
 // Shoes on the ankle bone: sneakers low or high, dress shoes, clogs, and bare feet on flip-flops or slides
 function addShoe2(add, ft, type, shoe, skin, white, small) {
+  if (XM_SHOES[type]) { xmShoe2(add, ft, type, shoe, white, small); return; }   // (v13.4: costume feet)
   if (type === 'flipflops' || type === 'slides') {
     add(ft, G2X.bare, skin, 0, 0, 0);
     add(ft, G2X.flatSole, shoe, 0, 0, 0, small);
@@ -11827,6 +12680,7 @@ function makeRig(look) {
   else tb.push([0.06, 0.022, new THREE.Color().copy(shorts).multiplyScalar(0.8), 0]);
   if (SH.shirt === 'rash') tb.push([0.42, 0.33, rashC, 0]);
   tb.push([hem, -9, shorts, 0]);
+  xmTorsoBands(look, tb, hem, C);   // (v13.4: costumes)
   add(hips, ringSkin(TORSO2, TORSO_YS, 18, { color: jersey, bands: tb, kx: w, kz: wz, grow: loose, tipLo: 0.02, tipHi: 0.004 }), null, 0, 0, 0, SH.shirt === 'flannel' ? { plaid: jersey } : undefined);
   add(hips, ringSkin(NECK2, NECK_YS, 10, { color: skin, kx: wn, kz: wn, tipLo: 0.002, tipHi: 0.002 }), null, 0, 0, 0);
   // where the body's surface is: how far forward (sd 1) or back (sd -1) of the middle, at (x, y)
@@ -11915,6 +12769,8 @@ function makeRig(look) {
       }
     }
   }
+  if (look.chain === 'scarf') xmScarf(add, hips, look, fz, wn, true);   // (v13.4)
+  if (look.icing) xmGumdrops(add, hips, fz);
   if (look.chain === 'gold' || look.chain === 'chrome') {   // chains on the chest, in any metal
     const gold = look.chain === 'gold', mc = new THREE.Color(look.chainColor != null ? look.chainColor : gold ? 0xf2c230 : 0xdfe6ee);
     // a ring from the back of your neck down to a point on your chest: tilted so it lies on you
@@ -11948,6 +12804,8 @@ function makeRig(look) {
     }
   }
   const tat = (which, sx) => which === 'both' || (which === 'left' && sx === 1) || (which === 'right' && sx === -1);
+  xmCostume(look, { add, hips, fz, surf, ringOn, seg, w, hem, C, L, Rt });   // (v13.4: the North Pole's costumes)
+  const glove = look.gloves != null ? C(look.gloves) : null;
   // Legs: shorts, swim trunks, sweatpants or slacks; socks unless the shoes are flip-flops or slides; then the shoes
   const pants = look.pants || 'shorts', long = pants === 'sweats' || pants === 'slacks', shoeT = look.shoeType || 'low';
   const bare = shoeT === 'flipflops' || shoeT === 'slides', sock = bare ? skin : shoeT === 'dress' || (long && pants === 'slacks') ? C(0x26262e) : white;
@@ -11979,11 +12837,11 @@ function makeRig(look) {
     add(A.arm, ringSkin(ARM2, ARM_YS, 10, { color: armC, bands: ab, grow: slv, kx: w * 1.06, kz: w * 1.06, mx: sx, tipLo: 0.002, tipHi: 0.003 }), null, 0, 0, 0, { skin: skinA, ink: (x, y) => 1 - 0.92 * _sm((0.012 - x * sx) / 0.03) * _sm((y + 0.075) / 0.05), plaid: shirt === 'flannel' ? jersey : null });
     // ---- the hand: a palm, four fingers that curl at two joints, a thumb (the palm faces back when the arm hangs)
     const m = -sx, hk = 0.97 + 0.07 * w, skH = handSkin2(bi(A.hand), bi(A.fingA), bi(A.fingB));
-    add(A.hand, G2X.palm, skin, 0, 0, 0, { s: [hk, hk, hk], ink: 0.8 });
+    add(A.hand, G2X.palm, glove || skin, 0, 0, 0, { s: [hk, hk, hk], ink: 0.8 });
     [[0.031, -0.092, 0.1], [0.0105, -0.096, 0.03], [-0.0105, -0.094, -0.04], [-0.03, -0.087, -0.12]].forEach(([x, y, a], i) =>
-      add(A.hand, G2X.fingers[i], skin, m * x * hk, y * hk, 0, { r: [0, 0, m * a], s: [hk, hk, hk], skin: skH, ink: 0.45 }));
+      add(A.hand, G2X.fingers[i], glove || skin, m * x * hk, y * hk, 0, { r: [0, 0, m * a], s: [hk, hk, hk], skin: skH, ink: 0.45 }));
     const t0 = [m * 0.03 * hk, -0.022 * hk, -0.008], td = new V3(m * 0.62, -0.74, -0.26).normalize(), TS = segOf(t0, [t0[0] + td.x, t0[1] + td.y, t0[2] + td.z]);
-    add(A.hand, G2X.thumb, skin, t0[0], t0[1], t0[2], { r: TS.r, s: [hk, hk, hk], ink: (x) => 0.55 * _sm((Math.abs(x) - 0.04) / 0.012) });
+    add(A.hand, G2X.thumb, glove || skin, t0[0], t0[1], t0[2], { r: TS.r, s: [hk, hk, hk], ink: (x) => 0.55 * _sm((Math.abs(x) - 0.04) / 0.012) });
     if (sx === 1 && look.idle === 'watch') {   // a watch on the left wrist (to check, while he waits)
       add(A.wrist, G2.watch, new THREE.Color(0x1b1b22), 0, 0.028, 0, { s: [0.74 * w, 1, 0.56 * w], outline: false });
       add(A.wrist, G2.watchFace, new THREE.Color(0xd9e2ee), 0, 0.028, 0.027 * w, { r: [Math.PI / 2, 0, 0], k: 0.9, outline: false });
@@ -11991,6 +12849,7 @@ function makeRig(look) {
     // ---- the leg: one skin from the hip to the ankle (the knee at -TH), then the shoe on the ankle
     const skinL = hingeSkin(bi(A.leg), bi(A.knHalf), iK, -R2.TH, R2.dK, (y, S) => { const t = 0.6 * _sm((-0.79 - y) / 0.06); S[0] = iK; S[1] = 1 - t; S[2] = iF; S[3] = t; return 2; });
     const T_ = (a) => -R2.TH * a, S_ = (a) => -R2.TH - R2.SH * a, lb = [];
+    xmLegBands(look, lb, T_, S_, C);   // (v13.4)
     if (!long && tat(look.tatLeg, sx)) lb.push([S_(0.22), S_(0.3), tatInk, 0], [S_(0.35), S_(0.38), tatInk, 0], [S_(0.43), S_(0.52), tatInk, 0]);
     let legEnd = T_(0.4), legOff = 0.12;   // where the shorts or the trousers stop, and how far they stand off the leg (nothing up inside the hips)
     if (pants === 'sweats') { legEnd = S_(0.84); legOff = 0.2; lb.push([S_(0.84), S_(0.93), cuff, 0.1], [S_(0.93), -9, sock, 0.02], [9, S_(0.84), shorts, 0]); }
@@ -17077,7 +17936,7 @@ function settleMatch(won, myT) {
   let recruits = [], crewWin = false;
   const crew = M.crew;
   // A crew win counts in your story when that crew is where you are on the ladder (or you're replaying one you beat)
-  if (crew && won && (legend.story.beaten.includes(crew.id) || nextCrew() === crew)) {
+  if (crew && won && (legend.story.beaten.includes(crew.id) || crewIsNext(crew))) {
     crewWin = true;
     if (!legend.story.beaten.includes(crew.id)) {
       legend.story.beaten.push(crew.id);
@@ -17085,6 +17944,7 @@ function settleMatch(won, myT) {
       const R = crew.reward || {};
       for (const tr of [R.trick, R.trick2]) if (tr && !legend.tricks.includes(tr)) { legend.tricks.push(tr); unlocks.push('NEW LEGEND TRAIT: ' + trickName(tr)); }   // (v12.4: traits; a boss gives two)
       for (const g of R.gear || []) if (!legend.gear.includes(g)) { legend.gear.push(g); unlocks.push('NEW GEAR: ' + gearName(g)); }
+      xmCrewWin(crew, unlocks);   // (v13.4: the North Pole's ball and trail)
     }
     recruits = crew.p.map((_, i) => crew.id + ':' + i).filter((id) => !legend.roster.includes(id));
   }
@@ -17098,9 +17958,162 @@ function settleMatch(won, myT) {
   unlocks.push(...lv.lines);
   const rk = rkSettle(won);   // (v13.2: a ranked match: RP, up or down, the rewards of a rank you reach for the first time)
   if (rk) unlocks.unshift(...rk.lines);
+  const pass = passSettle(won, xpGain, M, style);   // (v13.4: the Christmas pass: its XP, challenges, tiers)
+  if (pass) unlocks.push(...pass.lines);
   if (won) legend.record.w++; else legend.record.l++;
   saveLegend();
-  return { rows, total, unlocks, recruits, crewWin, xp: { gain: xpGain, lvl: LV.lvl, into: LV.into, need: LV.need, up: LV.lvl > lv0 }, lv, rk };
+  return { rows, total, unlocks, recruits, crewWin, xp: { gain: xpGain, lvl: LV.lvl, into: LV.into, need: LV.need, up: LV.lvl > lv0 }, lv, rk, pass };
+}
+// ---- v13.4: THE CHRISTMAS PASS (its numbers are with the Christmas looks, near the top). Pass XP comes from every
+// match (what the match paid in XP), a North Pole crew beaten the first time, and the weekly challenges; each tier
+// gives its rewards straight away (PASS+'s too once you have it, and all the PASS+ ones up to your tier the moment you
+// get it). The season runs on this device's clock; when it's over the pass goes away from PLAY. ----
+const passOn = (t) => { t = t == null ? xmNow() : t; return t >= PASS.start && t < PASS.end; };
+const passWeek = () => clamp(Math.floor((xmNow() - PASS.start) / (7 * 864e5)), 0, PASS_CH.length - 1);   // (the newest week that's open)
+const passTierOf = (xp) => Math.min(PASS.tiers, Math.floor(Math.max(0, xp) / PASS.per));
+const passBonusOf = (xp) => Math.max(0, Math.floor((xp - PASS.tiers * PASS.per) / PASS.per));
+const passDaysLeft = () => Math.max(0, Math.floor((PASS.end - xmNow()) / 864e5));   // (0 on January 4: the last day)
+const passWeekOpens = (w) => new Date(PASS.start + w * 7 * 864e5);
+const MONTHS3 = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+const passDate = (d) => MONTHS3[d.getMonth()] + ' ' + d.getDate();
+function passItemKind(id) { return isTrail(id) ? 'TRAIL' : isMove(id) ? 'CELEBRATION' : BAG_BY[id] ? 'BAG' : 'BALL'; }
+function passRewardName(r) { return r[0] === 'pts' ? fmtPts(r[1]) + ' PTS' : (SWEAT_BY[r[1]] ? SWEAT_BY[r[1]].name : r[1]); }
+// give one reward (and say so)
+function passGive(r, lines, track, tier) {
+  if (r[0] === 'pts') { legend.points += r[1]; legend.earned += r[1]; lines.push('+' + fmtPts(r[1]) + ' PTS · ' + track + (tier ? ' TIER ' + tier : '')); return; }
+  const id = r[1];
+  if (!SWEAT_BY[id]) return;
+  if (!sweatN(id)) sweatAdd(id, 1);
+  lines.push('NEW ' + passItemKind(id) + ': ' + SWEAT_BY[id].name + ' · ' + track + ' TIER ' + tier);
+}
+// everything you're owed: FREE up to your tier, PASS+ up to it if you have PASS+, and the bonus tiers past 30
+function passCatchUp(lines) {
+  const P = legend.pass, t = passTierOf(P.xp);
+  while (P.ft < t) { P.ft++; if (PASS_FREE[P.ft]) passGive(PASS_FREE[P.ft], lines, 'FREE', P.ft); }
+  if (P.plus) while (P.pt < t) { P.pt++; passGive(passPlusAt(P.pt), lines, 'PASS+', P.pt); }
+  const b = passBonusOf(P.xp);
+  while (P.bt < b) { P.bt++; passGive(['pts', PASS.bonusPts * (P.plus ? 2 : 1)], lines, 'BONUS', 0); }
+}
+function passAddXp(n, lines) {
+  if (!passOn() || !(n > 0)) return 0;
+  const P = legend.pass, t0 = passTierOf(P.xp);
+  P.xp += Math.round(n);
+  const t1 = passTierOf(P.xp);
+  if (t1 > t0) lines.push('CHRISTMAS PASS: TIER ' + t1 + '!');
+  passCatchUp(lines);
+  return Math.round(n);
+}
+// After a match (settleMatch): this match's pass XP, the challenges it counts toward, a North Pole crew beaten
+function passSettle(won, xpGain, M, style) {
+  if (!passOn() || G.demo) { XMS.first = ''; return null; }
+  const P = legend.pass, lines = [], xp0 = P.xp, tier0 = passTierOf(P.xp);
+  const crewXp = XMS.first ? PASS.crewXp : 0;
+  if (crewXp) lines.push('PASS: +' + PASS.crewXp + ' XP, NORTH POLE CREW');
+  XMS.first = '';
+  const D = (LVS.on && LVS.d) || {}, wk = passWeek();
+  const counts = { win: won ? 1 : 0, play: 1, polewin: won && (M.park === 'pole' || G.park === 'pole') ? 1 : 0, rankedwin: won && M.kind === 'ranked' ? 1 : 0,
+    kill: D.kill | 0, ace: D.ace | 0, assist: D.assist | 0, stuff: D.stuff | 0, divedig: D.divedig | 0, style: Math.max(0, Math.round(style || 0)) };
+  let chXp = 0;
+  PASS_CH.forEach((week, w) => {
+    if (w > wk) return;
+    for (const c of week) {
+      if (P.cd.includes(c.id) || !counts[c.k]) continue;
+      P.ch[c.id] = Math.min(c.n, (P.ch[c.id] || 0) + counts[c.k]);
+      if (P.ch[c.id] >= c.n) { P.cd.push(c.id); chXp += PASS.chXp; lines.push('CHALLENGE DONE: ' + c.t); }
+    }
+  });
+  const gain = passAddXp(Math.max(0, Math.round(xpGain || 0)) + crewXp + chXp, lines);
+  return { gain, xp0, xp: P.xp, tier0, tier: passTierOf(P.xp), lines, plus: P.plus };
+}
+// PASS+ (points for now): everything PASS+ up to your tier comes at once
+async function passBuy() {
+  const P = legend.pass;
+  if (P.plus || !passOn()) return;
+  if (legend.points < PASS.price) { await confirmBox('PASS+ IS ' + fmtPts(PASS.price) + ' PTS', 'You have ' + fmtPts(legend.points) + '. Win matches and finish challenges for more.', 'OKAY', 'CLOSE'); return; }
+  const t = passTierOf(P.xp);
+  if (!(await confirmBox('GET PASS+?', fmtPts(PASS.price) + ' points. ' + (t ? 'The PASS+ rewards for tiers 1 to ' + t + ' come now, ' : '') + 'the rest as you reach them, and double bonus points past tier 30.', 'GET PASS+', 'NOT NOW'))) return;
+  if (P.plus || legend.points < PASS.price) return;
+  legend.points -= PASS.price; P.plus = true;
+  const lines = []; passCatchUp(lines);
+  saveLegend(); syncMenus(); renderPass();
+  if (lines.length) { PASSUI.msg = lines.slice(0, 4).join(' · ') + (lines.length > 4 ? ' · +' + (lines.length - 4) + ' MORE' : ''); renderPass(); }
+  playTap();
+}
+// ---- On screen: PLAY's pass button, the pass itself, the results row
+const PASSUI = { msg: '', scrolled: false };
+function syncPassBtn() {
+  const b = $('btnPass'); if (!b) return;
+  const on = passOn() && legend.created;
+  b.hidden = !on;
+  if (!on) return;
+  const P = legend.pass, t = passTierOf(P.xp), into = t >= PASS.tiers ? (P.xp - PASS.tiers * PASS.per) % PASS.per : P.xp - t * PASS.per, d = passDaysLeft();
+  $('psBtnTier').textContent = (P.plus ? 'PASS+ · ' : '') + 'TIER ' + t + (t >= PASS.tiers ? ' · BONUS' : '') + ' · ' + (d === 0 ? 'LAST DAY' : d + (d === 1 ? ' DAY LEFT' : ' DAYS LEFT'));
+  b.style.setProperty('--x', (into / PASS.per).toFixed(3));
+}
+function openPass() { PASSUI.msg = ''; PASSUI.scrolled = false; if (G.panel !== 'passPanel') openPanel('passPanel'); else renderPass(); }
+function passCell(r, got, now, locked, plus) {
+  const d = document.createElement('div');
+  d.className = 'pscell' + (plus ? ' plus' : '') + (r ? '' : ' none') + (got && r ? ' got' : '') + (now ? ' now' : '') + (locked ? ' lock' : '');
+  if (!r) return d;
+  if (r[0] === 'pts') { const b = document.createElement('b'); b.textContent = fmtPts(r[1]); const s = document.createElement('small'); s.textContent = 'PTS'; d.append(b, s); }
+  else { const cv = document.createElement('canvas'); cv.width = cv.height = 72; d.append(cv); try { sweatPic(cv, r[1]); } catch (_) { /* (its art comes later) */ } d.title = passRewardName(r); }
+  return d;
+}
+function renderPass() {
+  if (G.panel !== 'passPanel') return;
+  const P = legend.pass, t = passTierOf(P.xp), on = passOn(), max = t >= PASS.tiers;
+  const into = max ? (P.xp - PASS.tiers * PASS.per) % PASS.per : P.xp - t * PASS.per;
+  $('psTier').textContent = 'TIER ' + t + (max ? ' · BONUS ' + P.bt : '');
+  $('psXp').textContent = fmtPts(into) + ' / ' + fmtPts(PASS.per) + ' XP' + (max ? ' TO THE NEXT BONUS' : ' TO TIER ' + (t + 1));
+  $('psBar').style.setProperty('--x', (into / PASS.per).toFixed(3));
+  const d = passDaysLeft();
+  $('psEnds').textContent = !on ? 'SEASON 1 IS OVER' : d === 0 ? 'LAST DAY · ENDS TONIGHT' : 'ENDS IN ' + d + (d === 1 ? ' DAY' : ' DAYS') + ' · JAN 4';
+  $('psPts').textContent = fmtPts(legend.points);
+  // the track: a column a tier, FREE on top, PASS+ under it
+  const tr = $('psTrack'); tr.textContent = '';
+  for (let k = 1; k <= PASS.tiers; k++) {
+    const col = document.createElement('div'); col.className = 'pscol' + (k <= t ? ' done' : '') + (k === t + 1 ? ' next' : '');
+    const h = document.createElement('span'); h.className = 'psn'; h.textContent = k; col.append(h);
+    col.append(passCell(PASS_FREE[k] || null, k <= P.ft, k === t + 1, false, false));
+    col.append(passCell(passPlusAt(k), P.plus && k <= P.pt, k === t + 1, !P.plus, true));
+    tr.append(col);
+  }
+  if (!PASSUI.scrolled) { PASSUI.scrolled = true; requestAnimationFrame(() => { const c = tr.children[Math.max(0, t - 1)]; if (c) tr.scrollLeft = Math.max(0, c.offsetLeft - tr.clientWidth * 0.3); }); }
+  // the challenges: every open week's (the newest first), then when the next week opens
+  const ch = $('psCh'); ch.textContent = '';
+  const wk = passWeek();
+  for (let w = wk; w >= 0; w--) {
+    const left = PASS_CH[w].filter((c) => !P.cd.includes(c.id));
+    if (w < wk && !left.length) continue;
+    const hd = document.createElement('li'); hd.className = 'pswk'; hd.textContent = 'WEEK ' + (w + 1) + ' · ' + PASS_WEEKS[w]; ch.append(hd);
+    for (const c of PASS_CH[w]) {
+      const li = document.createElement('li'), done = P.cd.includes(c.id), n = done ? c.n : P.ch[c.id] || 0;
+      li.className = 'psc' + (done ? ' done' : '');
+      const tx = document.createElement('span'); tx.textContent = c.t;
+      const pr = document.createElement('small'); pr.textContent = done ? 'DONE' : fmtPts(n) + ' / ' + fmtPts(c.n);
+      const bar = document.createElement('i'); bar.style.setProperty('--x', (n / c.n).toFixed(3));
+      const b = document.createElement('b'); b.textContent = '+' + PASS.chXp;
+      li.append(tx, pr, b, bar); ch.append(li);
+    }
+  }
+  if (on && wk < PASS_CH.length - 1) { const li = document.createElement('li'); li.className = 'pswk soon'; li.textContent = 'WEEK ' + (wk + 2) + ' · ' + PASS_WEEKS[wk + 1] + ' · OPENS ' + passDate(passWeekOpens(wk + 1)); ch.append(li); }
+  // PASS+ and the North Pole
+  $('psBuy').hidden = P.plus || !on;
+  $('psBuy').querySelector('small').textContent = fmtPts(PASS.price) + ' PTS';
+  $('psPlus').hidden = !P.plus;
+  $('psPole').disabled = !xmasOn() || !legend.created;
+  $('psMsg').textContent = PASSUI.msg || (P.plus ? 'PASS+: every tier has a reward for you, and bonus points are doubled past tier 30.' : 'FREE for everyone. PASS+ adds a reward on every tier, the best looks among them.');
+  fadeSoon();
+}
+function passResultRow(ul, ps) {
+  if (!ps) return;
+  const li = document.createElement('li'), max = ps.tier >= PASS.tiers;
+  li.className = 'psrow' + (ps.tier > ps.tier0 ? ' up' : '');
+  li.append('CHRISTMAS PASS · ' + (ps.tier !== ps.tier0 ? 'TIER ' + ps.tier0 + ' → ' : '') + 'TIER ' + ps.tier);
+  const into = max ? (ps.xp - PASS.tiers * PASS.per) % PASS.per : ps.xp - ps.tier * PASS.per;
+  const bar = document.createElement('i'); bar.style.setProperty('--x', (into / PASS.per).toFixed(3)); li.append(bar);
+  const b = document.createElement('b'); b.textContent = '+' + fmtPts(ps.gain) + ' XP'; li.append(b);
+  ul.append(li);
 }
 // ---- v13.2: RANKED. Twenty ranks, BASIC 1 up to MYTHIC 4 (four in each tier), 1,000 ranked points (RP) each. Win
 // for RP (more early on, more for a bigger win, more online), lose and lose some (a close loss half): you can drop
@@ -17461,6 +18474,7 @@ function gameOver() {
   }
   lvResultRow(ul, res.lv && res.lv.gains);   // (v13.1)
   rkResultRow(ul, res.rk);   // (v13.2)
+  passResultRow(ul, res.pass);   // (v13.4)
   const un = $('unlockList'); un.textContent = '';
   for (const u of res.unlocks) { const s = document.createElement('span'); s.textContent = u; un.append(s); }
   renderRecruits(res.recruits);
@@ -17499,7 +18513,7 @@ function rosterBlurb(d) {
   return d.role.toUpperCase() + ' · OVR ' + ovr.toFixed(1).replace(/\.0$/, '') + ' · ' + STAT_INFO[best].label.slice(0, 3) + ' ' + st[best] + (recruitLevel(d.id) && legend.roster.includes(d.id) ? ' · +' + recruitLevel(d.id) : '');
 }
 const PANELS = ['menu', 'courtsPanel', 'buttonsPanel', 'creator', 'legendPanel', 'storyPanel', 'rosterPanel', 'pickupPanel', 'scene', 'howPanel', 'settingsPanel', 'tricksPanel', 'onlinePanel', 'netHelpPanel', 'netTestPanel', 'pause', 'over',
-  'friendsPanel', 'dogPanel', 'watchPanel', 'ballsPanel', 'practicePanel', 'shopUI', 'homeUI', 'rankPanel'];
+  'friendsPanel', 'dogPanel', 'watchPanel', 'ballsPanel', 'practicePanel', 'shopUI', 'homeUI', 'rankPanel', 'passPanel'];
 function showPanel(id) {
   if (SHOP && SHOP.on && id !== 'shopUI' && id !== 'ballsPanel') shopOff();   // (v12.4: out of the Sweat Stop)
   if (HOME && HOME.on && id !== 'homeUI' && id !== 'creator') homeOff();   // (v12.5: away from home)
@@ -17978,7 +18992,8 @@ function sfx(kind, k, local, sub) {   // (v12.4.1: sub, what kind of touch it wa
 }
 // v11: the ball (ball) or your feet (!ball) on each kind of court
 function surfSound(snd, ball, v, t) {
-  if (snd === 'sand') { noise('lowpass', ball ? 320 : 260, 0.6, ball ? 0.16 : 0.12, (ball ? 0.55 : 0.4) * v, t); tone('sine', 70, 38, 0.09, 0.22 * v, t); noise('highpass', 2600, 0.5, 0.06, 0.05 * v, t + 0.01); }
+  if (snd === 'snow') { noise('bandpass', ball ? 900 : 1300, 0.7, ball ? 0.13 : 0.1, (ball ? 0.42 : 0.3) * v, t); noise('lowpass', 300, 0.6, 0.12, 0.35 * v, t); tone('sine', 78, 40, 0.08, 0.18 * v, t); }   // (v13.4: a soft crunch)
+  else if (snd === 'sand') { noise('lowpass', ball ? 320 : 260, 0.6, ball ? 0.16 : 0.12, (ball ? 0.55 : 0.4) * v, t); tone('sine', 70, 38, 0.09, 0.22 * v, t); noise('highpass', 2600, 0.5, 0.06, 0.05 * v, t + 0.01); }
   else if (snd === 'hard') { tone('sine', ball ? 190 : 125, ball ? 72 : 55, ball ? 0.1 : 0.08, (ball ? 0.75 : 0.42) * v, t); noise('bandpass', ball ? 1600 : 1200, 0.9, 0.05, (ball ? 0.5 : 0.3) * v, t); }
   else if (snd === 'rock') { tone('sine', ball ? 160 : 110, ball ? 62 : 50, ball ? 0.11 : 0.08, (ball ? 0.75 : 0.42) * v, t); noise('bandpass', ball ? 1100 : 900, 0.8, 0.06, (ball ? 0.5 : 0.3) * v, t); }
   else if (snd === 'wood') {
@@ -18567,7 +19582,7 @@ const fmtPts = (n) => Math.round(n).toLocaleString('en-US');
 const legendLevel = (L) => STAT_KEYS.reduce((s, k) => s + (L || legend).stats[k], 0);
 const hexCss = (c) => '#' + c.toString(16).padStart(6, '0');
 // The parks you can pick for a pickup game: the Block, then each court once you reach it in the story
-const parkOpen = (i) => i === 0 || CREWS.some((c) => c.court === i && crewOpen(c));
+const parkOpen = (i) => i === 0 || (COURTS[i] && COURTS[i].event ? xmasOn() : CREWS.some((c) => c.court === i && crewOpen(c)));   // (v13.4: the North Pole, in December)
 // v10.1: the menu's ONLINE button says PARTY while you're in one (with how many), and FRIENDS shows what's waiting
 function syncPartyBits() {   // (runs on every update from the room: it only touches the page when something changed)
   const n = Math.max(1, netPeople().length), on = inParty(), lbl = $('btnMenuOnline').querySelector('b'), txt = on ? 'PARTY · ' + n : 'ONLINE';
@@ -18578,6 +19593,7 @@ function syncPartyBits() {   // (runs on every update from the room: it only tou
   syncFriendDot();
 }
 function syncMenus() {
+  if (settings.pickupPark === 'pole' && !xmasOn()) { settings.pickupPark = 'hood'; saveSettings(); }   // (v13.4: the North Pole's closed till next December)
   syncPartyBits();
   document.querySelectorAll('#diffSeg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.diff === settings.difficulty)));
   document.querySelectorAll('[data-set]').forEach((seg) => {
@@ -18589,6 +19605,7 @@ function syncMenus() {
   syncPosSeg($('posSeg'), settings.pickupMode);
   const pk = $('pkPark'); pk.textContent = '';
   COURTS.forEach((c, i) => {
+    if (c.event && !xmasOn()) return;
     const b = document.createElement('button'); b.type = 'button'; b.textContent = c.name; b.disabled = !parkOpen(i);
     b.setAttribute('aria-pressed', String(parkFor(settings.pickupPark) === c.park));
     b.addEventListener('click', () => { settings.pickupPark = c.park; saveSettings(); setPark(c.park); syncMenus(); });
@@ -18617,6 +19634,7 @@ function onLegendChanged() {
   if (G.panel === 'tricksPanel') renderTricks();
   if (G.panel === 'ballsPanel') renderBalls();
   if (G.panel === 'rankPanel') renderRank();   // (v13.2)
+  if (G.panel === 'passPanel') renderPass();   // (v13.4)
 }
 // Scrolling lists fade at the bottom while there's more below
 var FADE_SEL = '.cpane, .dpane, .board, .card.legend .lvbody, .tricklist, .rosterlist, .card.results .rbody';
@@ -18640,6 +19658,7 @@ function onPanelShown(id) {
   if (id === 'buttonsPanel') renderButtons();   // (v12.2)
   if (id === 'howPanel') syncHowKeys();   // (v12.2: your keys)
   if (id === 'rankPanel') renderRank();   // (v13.2)
+  if (id === 'passPanel') renderPass();   // (v13.4)
   syncMenus(); syncCreator(); fadeSoon();
 }
 function openPanel(id) { panelStack.push(G.panel); showPanel(id); onPanelShown(id); }
@@ -18763,7 +19782,7 @@ function openStory() {
     const park = COURTS[owed.court].park;
     startDemo(park);
     buildTeams(3, true, storySetup(owed)); setupServe();
-    playScene(owed.outro, () => { startDemo(park); showStoryPanel(nextCrew() || owed); });
+    playScene(owed.outro, () => { startDemo(park); showStoryPanel(crewAfter(owed)); });
     return;
   }
   showStoryPanel();
@@ -18785,18 +19804,19 @@ function playDreOpening() {   // the very first time: Dre, at the Block
 function showStoryPanel(crew) {
   const nc = nextCrew();
   if (crew) storyCrew = crew;
-  if (!storyCrew || !crewOpen(storyCrew)) storyCrew = nc || CREWS[CREWS.length - 1];
+  if (!storyCrew || !crewOpen(storyCrew)) storyCrew = nc || CREWS.filter((c) => !c.event).pop();
   storyCourt = storyCrew.court;
   setPark(COURTS[storyCourt].park);
   showPanel('storyPanel'); onPanelShown('storyPanel');
 }
 const DIFF_NAME = { easy: 'LAID BACK', normal: 'SOLID', hard: 'TOUGH', veryhard: 'FIERCE', impossible: 'IMPOSSIBLE' };
-function crewStatus(c) { return legend.story.beaten.includes(c.id) ? 'won' : nextCrew() === c ? 'next' : 'locked'; }
+function crewStatus(c) { return legend.story.beaten.includes(c.id) ? 'won' : crewIsNext(c) ? 'next' : 'locked'; }
 function rewardText(c) {
   const R = c.reward || {}, parts = [];
   const trs = [R.trick, R.trick2].filter(Boolean);   // (v12.4: legend traits; a boss gives two)
   if (trs.length) parts.push(trs.map(trickName).join(' + ') + (trs.length > 1 ? ' (traits)' : ' (trait)'));
   for (const g of R.gear || []) parts.push(gearName(g));
+  for (const id of R.loot || []) if (SWEAT_BY[id]) parts.push(SWEAT_BY[id].name + (isTrail(id) ? ' (trail)' : ' (ball)'));   // (v13.4)
   return parts.join(', ');
 }
 function renderStory() {
@@ -18805,6 +19825,7 @@ function renderStory() {
   $('stPts').textContent = fmtPts(legend.points);
   const tabs = $('courtTabs'); tabs.textContent = ''; tabs.classList.add('courts');
   COURTS.forEach((c, i) => {
+    if (c.event && !xmasOn()) return;   // (v13.4: the North Pole, in December)
     const b = document.createElement('button'); b.type = 'button'; b.textContent = c.name; b.setAttribute('role', 'tab');
     b.disabled = !parkOpen(i); b.setAttribute('aria-pressed', String(i === storyCourt));
     b.addEventListener('click', () => {
@@ -18816,7 +19837,7 @@ function renderStory() {
     tabs.append(b);
   });
   const ol = $('ladder'); ol.textContent = '';
-  for (const c of CREWS.filter((x) => x.court === storyCourt)) {
+  for (const c of CREWS.filter((x) => x.court === storyCourt && xmShown(x))) {   // (v13.4: Krampus stays a secret till Santa's beaten)
     const li = document.createElement('li'), b = document.createElement('button'), st = crewStatus(c);
     b.type = 'button'; b.disabled = st === 'locked'; b.setAttribute('aria-pressed', String(c === storyCrew));
     const dot = document.createElement('i'); dot.className = 'dot2'; dot.style.background = hexCss(c.color);
@@ -19220,13 +20241,14 @@ function syncCards() {
   const today = legend.prac && legend.prac.day === new Date().toISOString().slice(0, 10) ? legend.prac.pts : 0;
   $('prSub').textContent = fmtPts(today) + ' / ' + PRAC_DAY + ' PTS TODAY';
   syncRankCard();   // (v13.2)
+  syncPassBtn();   // (v13.4)
   $('lcNum').textContent = '#' + profile.number;
   drawLogoPic($('lcLogo')); $('lcLogo').parentElement.hidden = $('lcLogo').hidden;   // (v12.5)
   fitPlay();   // (v13.2)
 }
 
 // ---- COURTS: the six courts on a map. Pick one: a quick game there, its Be a Legend crews, or host a game there.
-const MAP_AT = [[200, 213, '#3fae5a'], [330, 126, '#ff7d33'], [490, 240, '#2ad1c3'], [418, 58, '#d14bff'], [95, 118, '#2f86e8'], [712, 66, '#ff5a3c']];   // (a 844 x 344 picture; COURTS order)
+const MAP_AT = [[200, 213, '#3fae5a'], [330, 126, '#ff7d33'], [490, 240, '#2ad1c3'], [418, 58, '#d14bff'], [95, 118, '#2f86e8'], [712, 66, '#ff5a3c'], [568, 66, '#e8f4ff']];   // (v13.4: the North Pole, out on the ice)   // (a 844 x 344 picture; COURTS order)
 const MAP = { sel: -1 };
 const MAP_ART = `<svg viewBox="0 0 844 344" preserveAspectRatio="none" aria-hidden="true">
   <defs><pattern id="mdgd" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#9fb7e0" stroke-width="1" opacity=".07"/></pattern></defs>
@@ -19252,9 +20274,11 @@ function courtCrew(i) {   // the crew you'd play there now: the next one if it's
 }
 function renderCourts() {
   const here = courtIx(settings.pickupPark);
-  if (MAP.sel < 0 || MAP.sel >= COURTS.length) MAP.sel = here;
+  if (MAP.sel < 0 || MAP.sel >= COURTS.length || (COURTS[MAP.sel].event && !xmasOn())) MAP.sel = here;
   const art = $('mapArt'); art.innerHTML = MAP_ART;
+  if (xmasOn()) art.querySelector('svg').insertAdjacentHTML('beforeend', '<path d="M528 76c6-18 38-28 66-22s32 24 8 32-80 6-74-10z" fill="#dfeefc" stroke="#9fd0f0" stroke-width="1.5" opacity=".9"/><path d="M594 74v-28" stroke="#fff" stroke-width="4"/><path d="M594 52v-4M594 61v-4M594 70v-4" stroke="#e0242f" stroke-width="4"/><circle cx="594" cy="44" r="3.5" fill="#f2c230"/>');   // (v13.4)
   COURTS.forEach((c, i) => {
+    if (c.event && !xmasOn()) return;
     const [x, y, col] = MAP_AT[i], open = parkOpen(i), L = (x / 844 * 100) + '%', T = (y / 344 * 100) + '%';
     const mk = document.createElement('button'); mk.type = 'button'; mk.className = 'mapmk' + (open ? '' : ' lock') + (i === MAP.sel ? ' sel' : '');
     mk.style.cssText = `left:${L};top:${T};--c:${col}`; mk.setAttribute('aria-label', c.name);
@@ -19722,7 +20746,13 @@ onTap($('btnModes'), () => {
 // After a story win: the crew's last word (the first time you beat them), then back to the ladder
 function storyContinue() {
   const M = G.match || {}, crew = M.crew, key = crew ? 'out:' + crew.id : '';
-  const toLadder = () => { showMenu(); showStoryPanel(nextCrew() || crew); };
+  const toLadder = () => {
+    showMenu(); showStoryPanel(crewAfter(crew));
+    if (crew && crew.id === 'santa' && lastResult && lastResult.crewWin && !legend.story.beaten.includes('krampus') && !legend.story.seen.includes('krampus?')) {   // (v13.4: and then, Krampus)
+      legend.story.seen.push('krampus?'); saveLegend();
+      confirmBox('SECRET MATCH UNLOCKED', 'Krampus heard you beat Santa. THE NAUGHTY LIST is waiting for you at the North Pole.', 'FACE HIM', 'LATER').then((ok) => { const k = crewById('krampus'); if (ok && k && crewOpen(k) && G.panel === 'storyPanel') startStory(k); });
+    }
+  };
   if (crew && crew.outro && lastResult && lastResult.crewWin && !legend.story.seen.includes(key)) {
     legend.story.seen.push(key); saveLegend();
     playScene(crew.outro, toLadder);
@@ -19741,7 +20771,7 @@ let creatorTab = 'look';
 function creatorChanged(rebuild) { saveProfile(); syncCreator(); if (rebuild !== false) buildShowcase(); syncMenus(); }
 async function pickLook(key, v, apply) {
   const price = gearPrice(key, v), id = gearId(key, v);
-  if (price < 0 && !legend.gear.includes(id)) { creatorNote(HOME_GEAR[id] ? gearName(id) + ' comes from ' + HOME_GEAR[id] + ', on THE WALK TO THE BLOCK (it\'s in LEGEND).' : gearName(id) + ' comes in a DUFFLE BAG, at the SWEAT STOP.'); return; }   // (v12.4; v12.5)
+  if (price < 0 && !legend.gear.includes(id)) { creatorNote(HOME_GEAR[id] ? gearName(id) + ' comes from ' + HOME_GEAR[id] + ', on THE WALK TO THE BLOCK (it\'s in LEGEND).' : XM_FROM[id] ? gearName(id) + ' comes from ' + XM_FROM[id] + '.' : gearName(id) + ' comes in a DUFFLE BAG, at the SWEAT STOP.'); return; }   // (v12.4; v12.5)
   if (price && !legend.gear.includes(id)) {
     if (legend.points < price) { creatorNote(gearName(id) + ' unlocks for ' + fmtPts(price) + ' points. You have ' + fmtPts(legend.points) + '.'); return; }
     if (!(await confirmBox('UNLOCK ' + gearName(id) + '?', fmtPts(price) + ' points. It\'s yours for good.', 'UNLOCK', 'CANCEL'))) return;
@@ -19832,7 +20862,7 @@ function syncCreator() {
   const lockUp = (b, key, v) => {
     const locked = !hasGear(key, v);
     b.classList.toggle('lock', locked);
-    if (locked) b.dataset.price = gearPrice(key, v) < 0 ? (HOME_GEAR[gearId(key, v)] ? 'THE WALK' : 'DUFFLE') : fmtPts(gearPrice(key, v)); else delete b.dataset.price;
+    if (locked) b.dataset.price = gearPrice(key, v) < 0 ? (HOME_GEAR[gearId(key, v)] ? 'THE WALK' : XM_FROM[gearId(key, v)] ? XM_TAG[gearId(key, v)] || 'NORTH POLE' : 'DUFFLE') : fmtPts(gearPrice(key, v)); else delete b.dataset.price;
   };
   document.querySelectorAll('[data-sw]').forEach((el) => [...el.children].forEach((b) => { const i = Number(b.dataset.i); b.setAttribute('aria-pressed', String(i === profile[el.dataset.sw])); lockUp(b, el.dataset.sw, i); }));
   document.querySelectorAll('[data-chips]').forEach((el) => [...el.children].forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.v === (el.dataset.chips === 'celebrate' ? celebNow() : profile[el.dataset.chips]))); lockUp(b, el.dataset.chips, b.dataset.v); }));
@@ -20036,6 +21066,15 @@ function celebratePose(o, kind, t) {
     crouch(o, 0.1, 0.25); o.twist = 0.5; o.lean = -0.04; o.thL = -0.15; o.thR = 0.2; o.headX = -0.05;
     o.shLx = -1.55; o.shLz = 0.55; o.elL = -0.05;
     o.shRx = -1.5 + 0.3 * rel; o.shRz = -0.35 - 0.6 * rel; o.elR = -2.3 * draw * (1 - rel) - 0.2 * rel;
+  } else if (kind === 'snowangel') {   // v13.4: arms out, fall straight back into the snow, then sweep arms and legs out and in
+    const k = _sm(clamp(t / 0.5, 0, 1));
+    o.lean = -1.42 * k; o.hipY = -0.5 * k; o.thL = o.thR = -1.38 * k; o.knL = o.knR = 0.25 * Math.sin(k * Math.PI); o.headX = -0.15 * k;
+    if (t < 0.5) { o.shLz = 1.3; o.shRz = -1.3; o.shLx = o.shRx = -0.1; o.elL = o.elR = -0.1; }
+    else {
+      const w = 0.5 - 0.5 * Math.cos((t - 0.5) * 5.2);   // (0 to 1 and back)
+      o.shLx = o.shRx = -0.05; o.shLz = 0.35 + 2.3 * w; o.shRz = -o.shLz; o.elL = o.elR = -0.08;
+      o.abL = 0.08 + 0.42 * w; o.abR = -o.abL; o.headX = -0.15 + 0.05 * w;
+    }
   } else if (kind === 'worm') {     // down on the floor, a wave going along you
     if (t < 0.35) { const k = t / 0.35; crouch(o, 0.35 * k, 0.15); o.lean = 0.95 * k; o.shLx = o.shRx = -1.3 * k; o.elL = o.elR = -0.2; }
     else {
@@ -21613,8 +22652,7 @@ const pAt = (i) => (Number.isInteger(i) && i >= 0 ? allPlayers[i] || null : null
 const num = (v, lo, hi) => clamp(Number(v) || 0, lo, hi);
 
 // ---- Your look, as a short list of option numbers (what other phones need to draw you) ----
-function packLook(L) {
-  L = L || profile;
+function packLook133(L) {
   return [L.skin, HAIR_STYLES.indexOf(L.hair), L.hairColor, L.number, FACE_HAIR.indexOf(L.face), EYEWEAR.indexOf(L.eyes),
     HEADWEAR.indexOf(L.head), L.gear, SLEEVES.indexOf(L.sleeves), L.knees ? 1 : 0, L.bands ? 1 : 0, L.shoe, L.shorts,
     clamp(Math.round(L.height), -2, 3), OLD_BUILDS.indexOf(L.build) >= 0 ? OLD_BUILDS.indexOf(L.build) : 2, CELEBRATIONS.indexOf(L.celebrate),
@@ -21637,6 +22675,16 @@ function packLook(L) {
     HEADWEAR.indexOf(L.head), SHIRTS.indexOf(L.shirt), SHOE_TYPES.indexOf(L.shoeType), (L.logo == null ? -1 : L.logo) + 1, L.logoA | 0, L.logoB | 0, L.logoOn === false ? 0 : 1]
     .map((v, i) => (i === 6 ? lookOldHead(L) : i === 21 ? lookOldShirt(L) : i === 24 ? lookOldShoe(L) : i === 30 ? lookCompatHead(L) : i === 31 ? lookCompatShirt(L) : i === 15 || (i >= 38 && i <= 40) ? CELEBRATIONS.indexOf(celebOld(CELEBRATIONS[v])) : v));
 }
+// v13.4: the Christmas looks: in 13.3's slots the nearest thing a 13.3 phone has (a Santa hat is a bear hat in your
+// colour there, antlers cat ears), then the real hat, beard, ears, scarf and celebrations on the end
+function packLook(L) {
+  L = L || profile;
+  const C = Object.assign({}, L), old = (k, v) => (XM_OLD[k] && XM_OLD[k][v]) || v;
+  C.head = old('head', L.head); C.face = old('face', L.face); C.ears = old('ears', L.ears || 'none'); C.chain = old('chain', L.chain || 'none');
+  for (const k of ['celebrate', 'celAce', 'celBlock', 'celWin']) if (L[k]) C[k] = old('celebrate', L[k]);
+  return packLook133(C).concat([HEADWEAR.indexOf(L.head), FACE_HAIR.indexOf(L.face), EARS.indexOf(L.ears || 'none'), CHAINS.indexOf(L.chain || 'none'),
+    CELEBRATIONS.indexOf(L.celebrate), CELEBRATIONS.indexOf(celebSlot(L, 'ace')), CELEBRATIONS.indexOf(celebSlot(L, 'block')), CELEBRATIONS.indexOf(celebSlot(L, 'win'))]);
+}
 const OLD_HEADS = 8, OLD_SHIRTS = 6;   // (what a v11.0 phone has)
 // (v12.5: to a phone without them, the trucker hat is a cap, the flannel a collared shirt, Dad's old shoes high-tops)
 const lookCompatHead = (L) => (L.head === 'trucker' ? HEADWEAR.indexOf('cap') : HEADWEAR.indexOf(L.head));
@@ -21644,7 +22692,7 @@ const lookCompatShirt = (L) => (L.shirt === 'flannel' ? SHIRTS.indexOf('collar')
 const lookOldShoe = (L) => (L.shoeType === 'retro' ? SHOE_TYPES.indexOf('high') : SHOE_TYPES.indexOf(L.shoeType));
 const lookOldHead = (L) => (L.shirt === 'hoodie' && L.hoodUp ? HEADWEAR.indexOf('hood') : Math.max(0, lookCompatHead(L)) < OLD_HEADS ? Math.max(0, lookCompatHead(L)) : 0);
 const lookOldShirt = (L) => { const i = lookCompatShirt(L); return i >= 0 && i < OLD_SHIRTS ? i : SHIRTS.indexOf('longsleeve'); };
-const LOOK_LEN = 56;   // (v12.5: 49 in 12.4, 41 in 12.3, 38 until 12.2)
+const LOOK_LEN = 64;   // (v13.4: 56 in 12.5 to 13.3, 49 in 12.4, 41 in 12.3, 38 until 12.2)
 // A packed look back into the option form `profile` uses (cleaned), and into a look to build a rig from
 function unpackProfile(a) {
   a = Array.isArray(a) ? a : [];
@@ -21662,6 +22710,7 @@ function unpackProfile(a) {
     hand: a.length > 43 ? of(HANDS, 43) : 'right',   // (v12.4)
     ...(a.length > 48 ? { trail: n(44) > 0 ? TRAIL_IDS[n(44) - 1] || '' : '', celebrate: of(CELEBRATIONS, 45), celAce: of(CELEBRATIONS, 46), celBlock: of(CELEBRATIONS, 47), celWin: of(CELEBRATIONS, 48) } : {}),   // (v12.4)
     ...(a.length > 55 ? { head: of(HEADWEAR, 49), shirt: of(SHIRTS, 50), shoeType: of(SHOE_TYPES, 51), logo: n(52) - 1, logoA: n(53), logoB: n(54), logoOn: !!a[55] } : {}),   // (v12.5)
+    ...(a.length > 63 ? { head: of(HEADWEAR, 56), face: of(FACE_HAIR, 57), ears: of(EARS, 58), chain: of(CHAINS, 59), celebrate: of(CELEBRATIONS, 60), celAce: of(CELEBRATIONS, 61), celBlock: of(CELEBRATIONS, 62), celWin: of(CELEBRATIONS, 63) } : {}),   // (v13.4)
   });
 }
 function unpackLook(a, team) { return lookFromProfile(unpackProfile(a), team.color); }
@@ -22499,7 +23548,7 @@ function renderOnline() {
     // what this game means for your own story
     $('onStory').hidden = !crew;
     if (crew) {
-      const counts = legend.story.beaten.includes(crew.id) || nextCrew() === crew;
+      const counts = legend.story.beaten.includes(crew.id) || crewIsNext(crew);
       $('onStory').textContent = 'VS ' + crew.name + ' · ' + COURTS[crew.court].name + ' · ' + (host ? 'your story' : counts ? 'counts in your story too' : 'just for points (your story is elsewhere)');
     }
     if (!msg && party) {
@@ -24369,7 +25418,7 @@ function cardPoseFor(id) {
     return { lift: (P.lift || 0) + (A && A.hop ? A.hop(P.u) : 0), yaw: P.yaw || 0, tx: A && A.x ? A.x(P.u, 1) : 0, tz: A && A.z ? A.z(P.u, 1) : 0, ty: A && A.y ? A.y(P.u, 1) : 0 };
   };
 }
-const MOVE_SNAP = { robot: 0.5, sprinkler: 0.35, salute: 0.6, shush: 0.5, heart: 0.6, airplane: 0.45, archer: 0.75, worm: 0.62, kneeslide: 0.95, backflip: 0.5 };
+const MOVE_SNAP = { snowangel: 1.1, robot: 0.5, sprinkler: 0.35, salute: 0.6, shush: 0.5, heart: 0.6, airplane: 0.45, archer: 0.75, worm: 0.62, kneeslide: 0.95, backflip: 0.5 };
 function movePoseFor(id) {
   return (o) => {
     const r = celebratePose(o, id, MOVE_SNAP[id] != null ? MOVE_SNAP[id] : 0.8) || {};
@@ -25630,6 +26679,48 @@ for (const [id, [col, cord]] of Object.entries(RK_BAG_COLS)) {
     bagArcText(g, 'RANKED', W / 2, H * 0.84, W * 3, 22, '400 #px Bungee, "Arial Black", sans-serif', '#f4f1ea');
   } };
 }
+// v13.4: the Christmas bags
+Object.assign(BAG_LOOK, {
+  xmGift: { col: '#c8202f', cord: 0xf2c230, paint(g, W, H, rnd, back) {
+    bagFabric(g, W, H, '#c8202f', 0.08, rnd);
+    g.fillStyle = 'rgba(255,255,255,0.55)'; for (let y = 10; y < H; y += 26) for (let x = (y / 26) % 2 ? 13 : 0; x < W; x += 26) { g.save(); g.translate(x, y); xmFlakeAt(g, 5, 'rgba(255,255,255,0.6)'); g.restore(); }
+    g.fillStyle = '#f2c230'; g.fillRect(W * 0.44, 0, W * 0.12, H); g.fillRect(0, H * 0.5, W, H * 0.1);
+    g.fillStyle = 'rgba(255,241,168,0.8)'; g.fillRect(W * 0.455, 0, 3, H); g.fillRect(0, H * 0.515, W, 3);
+    bagFolds(g, W, H, 0.16); if (back) return;
+    g.save(); g.translate(W / 2, H * 0.55); g.fillStyle = '#f2c230'; g.strokeStyle = '#b8860b'; g.lineWidth = 3;
+    for (const sx of [1, -1]) { g.beginPath(); g.ellipse(sx * W * 0.1, -H * 0.03, W * 0.1, H * 0.06, sx * 0.4, 0, 6.283); g.fill(); g.stroke(); }
+    g.beginPath(); g.arc(0, 0, W * 0.04, 0, 6.283); g.fill(); g.stroke(); g.restore();
+  } },
+  xmKnit: { col: '#1f7a46', cord: 0xf4f1ea, paint(g, W, H, rnd, back) {
+    g.fillStyle = '#1f7a46'; g.fillRect(0, 0, W, H);
+    g.strokeStyle = 'rgba(0,0,0,0.16)'; g.lineWidth = 2; for (let y = 4; y < H; y += 8) for (let x = 0; x < W; x += 8) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + 4, y + 4); g.lineTo(x + 8, y); g.stroke(); }
+    for (const y of [H * 0.2, H * 0.74]) {
+      g.fillStyle = '#c8202f'; g.fillRect(0, y, W, H * 0.1);
+      g.fillStyle = '#f6f4ee'; for (let x = 0; x < W; x += 16) { g.beginPath(); g.moveTo(x, y + H * 0.1); g.lineTo(x + 8, y); g.lineTo(x + 16, y + H * 0.1); g.closePath(); g.fill(); }
+    }
+    bagFolds(g, W, H, 0.14); if (back) return;
+    g.save(); g.translate(W / 2, H * 0.5); xmFlakeAt(g, W * 0.12, '#f6f4ee'); g.restore();
+    for (const sx of [1, -1]) { g.save(); g.translate(W / 2 + sx * W * 0.3, H * 0.5); xmFlakeAt(g, W * 0.06, '#f6f4ee'); g.restore(); }
+  } },
+  xmSack: { col: '#b88d55', cord: 0x8a5a2b, paint(g, W, H, rnd, back) {
+    bagFabric(g, W, H, '#b88d55', 0.12, rnd);
+    g.fillStyle = 'rgba(90,60,25,0.12)'; for (let x = 0; x < W; x += 4) g.fillRect(x, 0, 1.5, H); for (let y = 0; y < H; y += 4) g.fillRect(0, y, W, 1.5);
+    g.fillStyle = '#9a7040'; g.fillRect(W * 0.66, H * 0.62, W * 0.18, H * 0.16); g.strokeStyle = 'rgba(60,40,15,0.6)'; g.setLineDash([4, 3]); g.lineWidth = 2; g.strokeRect(W * 0.66, H * 0.62, W * 0.18, H * 0.16); g.setLineDash([]);   // a patch
+    bagFolds(g, W, H, 0.2); if (back) return;
+    bagArcText(g, 'NORTH POLE', W / 2, H * 0.42, W * 2.2, 26, '400 #px Bungee, "Arial Black", sans-serif', 'rgba(140,22,30,0.85)');
+    g.save(); g.translate(W / 2, H * 0.58); g.fillStyle = 'rgba(140,22,30,0.85)'; g.beginPath();
+    for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2 - Math.PI / 2, r = i % 2 ? W * 0.025 : W * 0.06; i ? g.lineTo(Math.cos(a) * r, Math.sin(a) * r) : g.moveTo(Math.cos(a) * r, Math.sin(a) * r); }
+    g.closePath(); g.fill(); g.restore();
+  } },
+  xmMint: { col: '#f6f4ee', cord: 0x1f9a4a, paint(g, W, H, rnd, back) {
+    g.fillStyle = '#f6f4ee'; g.fillRect(0, 0, W, H);
+    g.save(); g.translate(W / 2, H * 0.55); g.fillStyle = '#d8202c';
+    const R = Math.hypot(W, H);
+    for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(Math.cos(a + 0.5) * R * 0.3, Math.sin(a + 0.5) * R * 0.3, Math.cos(a + 0.25) * R, Math.sin(a + 0.25) * R); g.lineTo(Math.cos(a + 0.38) * R, Math.sin(a + 0.38) * R); g.quadraticCurveTo(Math.cos(a + 0.62) * R * 0.3, Math.sin(a + 0.62) * R * 0.3, 0, 0); g.fill(); }
+    g.restore();
+    bagFolds(g, W, H, 0.12);
+  } },
+});
 const bagPack = () => [isBag(legend.bag) && ownsLoot(legend.bag) ? BAG_IDS.indexOf(legend.bag) : -1, myBagMode() === 'wear' ? 0 : 1];
 const unbag = (a) => (Array.isArray(a) && Number.isInteger(a[0]) && BAGS[a[0]] ? { id: BAGS[a[0]].id, mode: a[1] ? 'side' : 'wear' } : null);
 function bagChanged() {   // (your bag or SETTINGS changed: the lobby hears it, and the menu shows it)
@@ -26280,6 +27371,16 @@ $('btnRanked').addEventListener('click', () => { playTap(); panelStack.length = 
 addEventListener('resize', () => setTimeout(() => { if (G.panel === 'menu') fitPlay(); if (G.panel === 'rankPanel') renderRank(); }, 180));
 $('rkAi').addEventListener('click', partyGuard(() => { if (!legend.created) return; if (RKQ.on) rkCancel(); playTap(); RKUI.msg = ''; rkPlayAI(); }));
 $('rkFind').addEventListener('click', partyGuard(() => { audioInit(); rkFind(); }));
+// v13.4: the Christmas pass
+$('btnPass').addEventListener('click', () => { playTap(); panelStack.length = 0; openPass(); });
+$('psBuy').addEventListener('click', () => passBuy());
+$('psBack').addEventListener('click', closePanel);
+$('psPole').addEventListener('click', partyGuard(() => {
+  playTap();
+  if (!xmasOn()) return;
+  if (storyDue()) { openStory(); return; }
+  panelStack.length = 0; showMenu(); showStoryPanel(xmNext() || CREWS.filter((c) => c.event && crewOpen(c)).pop());
+}));
 $('rkBack').addEventListener('click', () => { if (RKQ.on) rkCancel(); RKUI.msg = ''; if (NET.room && NET.ranked && NET.state === 'lobby') netLeave(); closePanel(); });
 $('prOnline').addEventListener('click', () => { audioInit(); if (inParty()) { panelStack.length = 0; openOnline('party'); return; } NET.msg = ''; NET.story = null; panelStack.length = 0; openOnline('practice'); });
 // ---- Online practice: the host seats everyone in the line and sends the shaggers' looks (its own friends')
@@ -28085,6 +29186,7 @@ window.__grass = {
   rkPlayAI, rkMatchSet, rkSettle, rkLeaveLoss, drawRankBadge, openRank, renderRank, syncRankCard, fitPlay, rkResultRow, rkFind, rkCancel, rkAutoStart, rkBye, RKQ, RKUI, cardLine, exitMatch, legendLevel, startOnline, netStart, syncMenus,
   BALLS, BAGS, TRAILS, PAINT, BALL_FX, BOX_BALLS, DUFFLE_LOOT, lastResultOf() { return lastResult; },
   MOUSE, mouseGround, mouseAimFor, mouseFreeFor, mouseSetPick, mouseHitter, mouseLive, mouseUse, mouseMark, humanAim, sendSet, sendFree, cues, timeToHeight, ballAt, BALL_R, get localCtl() { return localCtl; },   // (v13.3)
+  scene, XM_HEADS, XM_OLD, XM_FROM, HEADWEAR, FACE_HAIR, EARS, CHAINS, CELEBRATIONS, XM_CREWS, xmasOn, xmNext, xmOpen, crewIsNext, crewAfter, showStoryPanel, crewById, renderCourts, renderStory, storyContinue, parkOpen, crewOpen, crewStatus, MAP, SURF: () => SURF, PASS, PASS_FREE, PASS_CH, passPlusAt, passOn, passWeek, passTierOf, passSettle, passAddXp, passCatchUp, passBuy, openPass, renderPass, syncPassBtn, XM_LOOKS, PASSUI, XMS, xmCrewWin, gameOver: () => gameOver(), GEAR_IDS, NEW_CELEB_BY, gearPrice, xmShown, XM_COURT, PASS_CH_BY, get lastResult() { return lastResult; },   // (v13.4)
   renderRaw() { sky.position.copy(camera.position); renderer.render(scene, camera); },
   info: () => Object.assign({}, renderer.info.render, { geometries: renderer.info.memory.geometries, programs: renderer.info.programs.length }),
 };
