@@ -2003,6 +2003,52 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
 .lgsw .sw { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.25); padding: 0; cursor: pointer; }
 .lgsw .sw[aria-pressed="true"] { border-color: #fff; box-shadow: 0 0 0 2px var(--md-gold); }
 @media (max-height: 420px) { .lgside canvas { width: min(110px, 22vh); } .lgcard { gap: 4px; padding: 8px 12px 10px; } .lgsw .sw { width: 20px; height: 20px; } }
+.dzcard { width: min(1000px, 100%); height: 100%; max-height: 580px; }
+.dzcols { display: grid; grid-template-columns: 56px var(--dzs, 220px) minmax(0, 1fr); gap: 10px; min-height: 0; }
+.dzlay { display: flex; flex-direction: column; gap: 5px; overflow-y: auto; min-height: 0; overscroll-behavior: contain; touch-action: pan-y; padding: 2px; }
+.dzlay button { flex: none; width: 50px; height: 50px; padding: 3px; border: 0; border-radius: 5px; background: rgba(255, 255, 255, 0.07); cursor: pointer; display: grid; place-items: center; }
+.dzlay button canvas { width: 42px; height: 42px; }
+.dzlay button[aria-pressed="true"] { background: rgba(255, 255, 255, 0.18); box-shadow: inset 0 0 0 2px var(--md-gold); }
+.dzlay .dzadd { font: italic 800 28px var(--font-ui); color: var(--md-navy2); background: var(--md-gold); line-height: 1; }
+.dzlay .dzadd:disabled { opacity: 0.35; }
+.dzstage { display: grid; place-items: start center; min-height: 0; }
+.dzstage canvas { width: var(--dzs, 220px); height: var(--dzs, 220px); touch-action: none; cursor: grab; border-radius: 8px;
+  background: repeating-conic-gradient(rgba(255, 255, 255, 0.07) 0 25%, rgba(255, 255, 255, 0.02) 0 50%) 0 0 / 22px 22px, #0c1830; }
+.dzstage canvas:active { cursor: grabbing; }
+#logoPick.tat .dzstage canvas { background: none; }
+.dzside { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 6px; min-width: 0; min-height: 0; }
+.dztabs { display: flex; gap: 4px; }
+.dztabs button { flex: 1 1 0; min-width: 0; padding: 6px 2px; border: 0; border-radius: 3px; background: rgba(255, 255, 255, 0.07); color: #dbe4f3; font: italic 800 14px var(--font-ui); letter-spacing: 0.08em; cursor: pointer; white-space: nowrap; }
+.dztabs button[aria-pressed="true"] { background: var(--md-gold); color: var(--md-navy2); }
+.dzpane { min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; display: grid; align-content: start; gap: 6px; padding: 2px 4px 6px 2px; }
+.dzpane .chip { padding: 5px 10px; font-size: 13px; }
+.dzrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.dzgrid { overflow: visible; padding: 0; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 5px; }
+.dzgrid .lgt span { font-size: 9.5px; letter-spacing: 0.04em; white-space: nowrap; overflow: hidden; max-width: 100%; }
+.dzgrid .lgt canvas { max-width: 46px; }
+.dzgrid.lite .lgt { background: rgba(255, 255, 255, 0.55); }
+.dzgrid.lite .lgt span { color: #09142a; }
+.dzgh { grid-column: 1 / -1; font: italic 800 12px var(--font-ui); letter-spacing: 0.14em; color: var(--md-gold); padding-top: 4px; }
+.dztext { display: flex; align-items: center; gap: 6px; }
+.dztext input { width: 7.2em; padding: 4px 6px; border: 0; border-radius: 3px; background: rgba(255, 255, 255, 0.92); color: #09142a; font: 800 16px var(--font-ui); letter-spacing: 0.1em; text-transform: uppercase; }
+#dzColor .lgsw { gap: 5px; }
+#dzColor .lgsw .sw:disabled { opacity: 0.35; }
+#lgB.dim, #dzBLbl.dim { opacity: 0.35; }
+.dzsl { display: grid; grid-template-columns: 4.4em minmax(0, 1fr) 3.4em; align-items: center; gap: 6px; }
+.dzsl input { width: 100%; min-width: 0; accent-color: var(--md-gold); }
+.dzsl i { font: 700 13px var(--font-ui); color: var(--md-slate); font-style: normal; text-align: right; }
+.dzbtns { display: flex; flex-wrap: wrap; gap: 7px; }
+.dzspots { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 5px; }
+.dzspot { display: flex; align-items: center; gap: 6px; padding: 3px 6px 3px 3px; border: 0; border-radius: 4px; background: rgba(255, 255, 255, 0.07); color: #dbe4f3; font: italic 800 12.5px var(--font-ui); letter-spacing: 0.06em; text-align: left; cursor: pointer; min-height: 34px; }
+.dzspot canvas { flex: none; width: 28px; height: 28px; border-radius: 3px; background: rgba(255, 255, 255, 0.06); }
+.dzspot[aria-pressed="true"] { background: rgba(255, 255, 255, 0.18); box-shadow: inset 0 0 0 2px var(--md-gold); color: #fff; }
+.dzspot.inked span::after { content: ' · INKED'; color: var(--md-gold); }
+.dznote { margin: 0; font: 600 13px var(--font-ui); color: #dbe4f3; letter-spacing: 0.02em; }
+#logoPick.dznarrow .dztabs button { font-size: 12px; letter-spacing: 0.02em; padding: 6px 1px; }
+#logoPick.dznarrow .dzpane .chip { padding: 5px 8px; font-size: 12px; letter-spacing: 0.04em; }
+#logoPick.dznarrow .dzspots { grid-template-columns: 1fr 1fr; }
+#logoPick.dznarrow .dzspot { font-size: 11px; letter-spacing: 0.02em; gap: 4px; padding-right: 3px; }
+@media (max-height: 400px) { #logoPick .dzcard > .sub { display: none; } .dzcard { padding: 8px 12px 10px; gap: 5px; } .dztabs button { padding: 4px 2px; font-size: 13px; } }
 .mdname .lclogo { display: flex; align-items: center; padding: 0 2px 0 8px; background: var(--md-navy); }
 .mdname .lclogo[hidden] { display: none; }
 .mdname .lclogo canvas { width: 34px; height: 34px; transform: skewX(12deg); }
@@ -2695,16 +2741,35 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
   </div>
   <!-- v12.5: your team logo: Unknown's sticker printer -->
   <div id="logoPick" hidden>
-    <div class="card lgcard">
-      <div class="ctop"><h2 class="h2" id="lgTitle">YOUR TEAM LOGO</h2><span class="lgbtns"><button type="button" class="chip" id="lgClose">CANCEL</button><button type="button" class="big" id="lgGo">PRINT IT</button></span></div>
-      <p class="sub left small" id="lgSub">Pick one, then its colours.</p>
-      <div class="lgcols">
-        <div class="lggrid" id="lgGrid"></div>
-        <div class="lgside">
-          <canvas id="lgPrev" width="220" height="220" aria-hidden="true"></canvas>
-          <b class="lgname" id="lgName"></b>
-          <span class="lbl">MAIN COLOUR</span><div class="swatches lgsw" id="lgA"></div>
-          <span class="lbl">SECOND COLOUR</span><div class="swatches lgsw" id="lgB"></div>
+    <div class="card lgcard dzcard">
+      <div class="ctop"><h2 class="h2" id="lgTitle">YOUR TEAM LOGO</h2><span class="lgbtns"><button type="button" class="chip" id="dzUndo">UNDO</button><button type="button" class="chip" id="lgClose">CANCEL</button><button type="button" class="big" id="lgGo">PRINT IT</button></span></div>
+      <p class="sub left small" id="lgSub">Build it from shapes, layer on layer.</p>
+      <div class="dzcols" id="dzCols">
+        <div class="dzlay" id="dzLayers" aria-label="Layers, the top one first"></div>
+        <div class="dzstage"><canvas id="lgPrev" width="440" height="440" aria-label="Your design: drag a shape to move it"></canvas></div>
+        <div class="dzside">
+          <div class="dztabs" id="dzTabs"><button type="button" data-t="where">WHERE</button><button type="button" data-t="shape">SHAPES</button><button type="button" data-t="color">COLOUR</button><button type="button" data-t="fit">SIZE</button></div>
+          <div class="dzpane" id="dzWhere">
+            <div class="dzspots" id="dzSpots"></div>
+            <p class="dznote" id="dzWhereNote"></p>
+            <div class="dzrow"><button type="button" class="chip" id="dzFrom">START FROM IT</button><button type="button" class="chip danger" id="dzOff">TAKE IT OFF · FREE</button></div>
+          </div>
+          <div class="dzpane" id="dzShape">
+            <div class="dzrow"><button type="button" class="chip" id="dzMix">MIX IT</button><button type="button" class="chip" id="dzClear">CLEAR</button><label class="dztext" id="dzTextRow" hidden><span class="lbl">LETTERS</span><input id="dzText" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false"></label></div>
+            <div class="lggrid dzgrid" id="lgGrid"></div>
+          </div>
+          <div class="dzpane" id="dzColor">
+            <span class="lbl">MAIN COLOUR</span><div class="swatches lgsw" id="lgA"></div>
+            <span class="lbl" id="dzBLbl">SECOND COLOUR</span><div class="swatches lgsw" id="lgB"></div>
+            <div class="dzrow"><button type="button" class="chip" id="dzInk">OUTLINE: ON</button></div>
+          </div>
+          <div class="dzpane" id="dzFit">
+            <label class="dzsl"><span class="lbl">SIZE</span><input type="range" id="dzSize" min="0" max="63" step="1"><i id="dzSizeV"></i></label>
+            <label class="dzsl"><span class="lbl">WIDTH</span><input type="range" id="dzWide" min="0" max="63" step="1"><i id="dzWideV"></i></label>
+            <label class="dzsl"><span class="lbl">TURN</span><input type="range" id="dzTurn" min="0" max="47" step="1"><i id="dzTurnV"></i></label>
+            <div class="dzbtns"><button type="button" class="chip" id="dzMirror">MIRROR</button><button type="button" class="chip" id="dzFlip">FLIP</button><button type="button" class="chip" id="dzCentre">CENTRE</button>
+              <button type="button" class="chip" id="dzUp">LAYER UP</button><button type="button" class="chip" id="dzDown">LAYER DOWN</button><button type="button" class="chip" id="dzCopy">COPY</button><button type="button" class="chip danger" id="dzDel">DELETE</button></div>
+          </div>
         </div>
       </div>
     </div>
@@ -2735,7 +2800,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
 (() => {
 'use strict';
 // The version: shown in SETTINGS and on the cover of the guide book. Raise it with every update, then rebuild the guide.
-const VERSION = '13.6';
+const VERSION = '13.8';
 const $ = (id) => document.getElementById(id);
 const errBox = $('err');
 function showError(msg) { errBox.textContent = msg; errBox.hidden = false; }
@@ -2960,7 +3025,7 @@ const XM_FROM = {
   'head:tophat': 'beating JACK FROST\'S FLURRIES at the NORTH POLE (in December)', 'chain:scarf': 'beating JACK FROST\'S FLURRIES at the NORTH POLE (in December)',
   'head:antlers': 'beating THE REINDEER at the NORTH POLE (in December)',
   'head:santa': 'beating SANTA\'S crew, THE NICE LIST, at the NORTH POLE (in December)', 'face:santabeard': 'beating SANTA\'S crew, THE NICE LIST, at the NORTH POLE (in December)',
-  'head:horns': 'beating KRAMPUS at the NORTH POLE (a secret match, after Santa)',
+  'head:horns': 'beating KRAMPUS at KRAMPUSNACHT (a secret match, after Santa)',
   'celebrate:snowangel': 'the CHRISTMAS PASS (tier 20, free for everyone)',
 };
 const XM_TAG = { 'celebrate:snowangel': 'XMAS PASS' };
@@ -3003,6 +3068,7 @@ function xmTorsoBands(look, tb, hem, C) {
 function xmCostume(look, K) {
   const { add, hips, fz, surf, ringOn, seg, w, hem, C, L, Rt } = K, small = { outline: false };
   deerBody(look, K);   // (v13.6)
+  trollBody(look, K);   // (v13.8)
   if (look.strip != null) {   // Santa's fur, down the front of the coat
     const c = C(look.strip), ys = [0.556, 0.42, 0.26, 0.12, hem + 0.05];
     for (let i = 0; i < ys.length - 1; i++) seg(hips, XG3.strip, c, [0, ys[i], fz(ys[i]) + 0.008], [0, ys[i + 1], fz(ys[i + 1]) + 0.012], 1, { outline: true });
@@ -3231,6 +3297,139 @@ function xmFace2(H, look) {
   if (look.nose === 'deer') H(XG.fluff, _xc(0x1b1416), 0, -0.006, 0.136, { k: 0.5, outline: false });
   if (look.tongue) H(XG3.tongue, _xc(0xd8384a), 0, -0.095, 0.125, { s: [0.75, 2.2, 0.4], r: [-0.25, 0, 0] });
 }
+/* =====================================================================
+   v13.8: KRAMPUS THE TROLL (Truss: "Make Krampus look more like a troll"), his new team and the ref. A troll's big
+   hooked nose with a wart on it, a heavy brow, tusks up out of his jaw, long pointed ears; shaggy fur over his shoulders
+   and back, at his elbows, wrists and shins; a wicker basket on his back with birch switches in it and big bells on his
+   belt (the Krampuslauf's, in the Alps); he stoops. SCROOGE (Dickens's, 1843): a thin pointed nose, a stoop.
+   FRAU PERCHTA (the Alps' Yule witch, who refs his match): a long iron nose and one goose foot. GLITCH (ours: a little
+   gremlin who lives in the Christmas lights): a tangle of lights round him, a wire for a tail with a plug on the end,
+   sparks at his fingertips, big ears. Crews (and the ref) only.
+   ===================================================================== */
+const XG8 = {
+  tusk: new THREE.ConeGeometry(0.016, 1, 7).translate(0, 0.5, 0),
+  ear: new THREE.ConeGeometry(0.05, 1, 8).translate(0, 0.5, 0),
+  basket: new THREE.CylinderGeometry(0.13, 0.1, 0.3, 12, 1, true),
+  basketBase: new THREE.CylinderGeometry(0.1, 0.1, 0.012, 12),
+  ring: new THREE.TorusGeometry(0.13, 0.013, 5, 16).rotateX(Math.PI / 2),
+  rod: new THREE.CylinderGeometry(0.006, 0.0035, 1, 4),   // (centred: seg() puts a part's middle halfway)
+  bell: new THREE.SphereGeometry(0.05, 10, 7, 0, Math.PI * 2, 0, Math.PI * 0.62),
+  clapper: new THREE.SphereGeometry(0.012, 6, 5),
+  bulb: new THREE.SphereGeometry(0.012, 7, 5),
+  plug: new THREE.BoxGeometry(0.03, 0.042, 0.022),
+  prong: new THREE.BoxGeometry(0.005, 0.018, 0.003),
+  spark: new THREE.OctahedronGeometry(0.011, 0),
+  toe: new THREE.ConeGeometry(0.014, 1, 6).translate(0, 0.5, 0),
+  shank: new THREE.CylinderGeometry(0.016, 0.02, 1, 7).translate(0, 0.5, 0),
+};
+// the face (on the head: its middle is (0, 0, 0), +y up, +z the way it faces)
+function trollFace(H, look, skin) {
+  const sk = new THREE.Color().copy(skin), dark = new THREE.Color().copy(skin).multiplyScalar(0.68), ivory = _xc(0xe9dcbf);
+  if (look.troll) {
+    H(XG6.orb, sk, 0, -0.012, 0.138, { s: [0.04, 0.05, 0.062] });                                   // the nose: big,
+    H(XG6.orb, sk, 0, -0.054, 0.176, { s: [0.033, 0.03, 0.036] });                                  // hooked, drooping
+    H(XG6.orbLo, dark, 0.027, -0.006, 0.17, { s: [0.009, 0.009, 0.009], outline: false });         // a wart
+    for (const sx of [1, -1]) {
+      H(XG6.orbLo, _xc(0x1a1210), 0.013 * sx, -0.078, 0.19, { s: [0.007, 0.005, 0.006], outline: false });   // nostrils
+      H(XG6.orb, dark, 0.05 * sx, 0.054, 0.116, { s: [0.05, 0.019, 0.03], r: [0, 0, -0.28 * sx] });          // a heavy brow
+      xmStick(H, XG8.tusk, ivory, [0.044 * sx, -0.098, 0.108], [0.062 * sx, -0.036, 0.14], 1.05);             // tusks
+    }
+  }
+  if (look.bigEars) for (const sx of [1, -1]) {   // long pointed ears, out and up a little
+    const k = look.bigEars;
+    H(XG8.ear, sk, 0.118 * sx, 0.012, -0.012, { r: [-0.3, 0, -1.22 * sx], s: [0.95 * k, 0.19 * k, 0.5 * k] });
+    H(XG8.ear, dark, 0.122 * sx, 0.014, -0.004, { r: [-0.3, 0, -1.22 * sx], s: [0.55 * k, 0.15 * k, 0.32 * k], outline: false });
+  }
+  if (look.nose === 'pointy') xmStick(H, XG8.tusk, sk, [0, -0.004, 0.124], [0, -0.032, 0.198], 1.3);   // Scrooge's: thin, long, pointed ("nipped his pointed nose")
+  if (look.wisps != null) for (const sx of [1, -1]) {   // and wisps of white hair under his hat
+    const c = _xc(look.wisps);
+    H(XG3.fluff, c, 0.112 * sx, -0.004, -0.028, { s: [0.75, 1.15, 1.3] });
+    H(XG3.fluff, c, 0.098 * sx, 0.03, -0.075, { s: [0.75, 1.0, 1.2] });
+  }
+  if (look.nose === 'iron') {   // Frau Perchta's: long, iron, hooked down
+    const iron = _xc(0x7f8792);
+    xmStick(H, XG8.tusk, iron, [0, -0.004, 0.128], [0, -0.032, 0.21], 1.7);
+    xmStick(H, XG8.tusk, iron, [0, -0.03, 0.2], [0, -0.07, 0.232], 1.1);
+    H(PG.box, _xc(0x5a6170), 0, -0.012, 0.15, { s: [0.04, 0.006, 0.02], outline: false });   // the band it's riveted with
+  }
+}
+// the body (xmCostume's kit)
+function trollBody(look, K) {
+  const { add, hips, surf, ringOn, seg, w, C, L, Rt } = K, small = { outline: false };
+  if (look.trollFur != null) {
+    const fur = C(look.trollFur), fur2 = new THREE.Color().copy(fur).multiplyScalar(0.8), fur3 = new THREE.Color().copy(fur).lerp(new THREE.Color(0x6b5a4a), 0.25);
+    const m = ringOn(1, 0.49, 0.02);
+    for (let i = 0; i < 18; i++) { const a = (i / 18) * Math.PI * 2, c = i % 3 === 0 ? fur3 : i % 2 ? fur2 : fur; add(hips, XG3.fluff, c, Math.sin(a) * m.sx, 0.5 + (i % 3) * 0.014, m.z + Math.cos(a) * m.sz, { s: [1.5, 1.8, 1.4] }); }   // a mantle over the shoulders
+    const shag = (b, p, q, c, k) => { const S = segOf(p, q); add(b, XG8.ear, c, p[0], p[1], p[2], { r: S.r, s: [k, S.len, k] }); };   // a lock of fur hanging off it
+    const m2 = ringOn(1, 0.45, 0.03);
+    for (let i = 0; i < 20; i++) { const a = ((i + 0.5) / 20) * Math.PI * 2, x = Math.sin(a) * m2.sx, z = m2.z + Math.cos(a) * m2.sz; shag(hips, [x, 0.47, z], [x * 1.12, 0.36 - (i % 3) * 0.03, m2.z + (z - m2.z) * 1.12], i % 2 ? fur2 : fur, 0.75); }
+    for (let i = 0; i < 7; i++) { const y = 0.42 - i * 0.07, x = (i % 2 ? 0.05 : -0.05) * w; add(hips, XG3.fluff, i % 2 ? fur2 : fur3, x, y, surf(x, y, -1) - 0.02, { s: [1.5, 1.6, 1.2] }); }   // down the back
+    for (const A of [L, Rt]) {
+      for (let i = 0; i < 7; i++) { const a = (i / 7) * Math.PI * 2; add(A.arm, XG3.fluff, i % 2 ? fur2 : fur, Math.sin(a) * 0.056, -0.02, Math.cos(a) * 0.056, { s: [1.2, 1.4, 1.2] }); }   // the shoulders
+      for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; add(A.elbow, XG3.fluff, i % 2 ? fur2 : fur, Math.sin(a) * 0.043, -R2.L2 * 0.8, Math.cos(a) * 0.043, { s: [1.0, 1.25, 1.0] }); }   // the wrists
+      for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2, x = Math.sin(a) * 0.05, z = Math.cos(a) * 0.05; shag(A.elbow, [x, -R2.L2 * 0.78, z], [x * 1.3, -R2.L2 * 0.98, z * 1.3], i % 2 ? fur2 : fur, 0.5); }
+      for (let i = 0; i < 9; i++) { const a = (i / 9) * Math.PI * 2, x = Math.sin(a) * 0.056, z = Math.cos(a) * 0.056; shag(A.knee, [x, -R2.SH * 0.76, z], [x * 1.3, -R2.SH * 0.93, z * 1.3], i % 2 ? fur2 : fur, 0.6); }
+      for (let i = 0; i < 7; i++) { const a = (i / 7) * Math.PI * 2; add(A.knee, XG3.fluff, i % 2 ? fur2 : fur, Math.sin(a) * 0.05, -R2.SH * 0.78, Math.cos(a) * 0.05, { s: [1.15, 1.5, 1.15] }); }   // over the hooves
+    }
+  }
+  if (look.basket) {   // a wicker basket on his back, birch switches in it, a strap over each shoulder
+    const wick = C(0x9a7440), wick2 = C(0x6e5230), y = 0.3, z = surf(0, y, -1) - 0.15;
+    add(hips, XG8.basket, wick, 0, y, z, { s: [1, 1, 0.82] });
+    add(hips, XG8.basketBase, wick2, 0, y - 0.15, z, { s: [1, 1, 0.82] });
+    for (const dy of [0.15, 0.04, -0.07]) add(hips, XG8.ring, wick2, 0, y + dy, z, { s: [dy > 0.1 ? 1 : 0.94 - (0.04 - dy) * 0.6, 1, 0.82 * (dy > 0.1 ? 1 : 0.94 - (0.04 - dy) * 0.6)] });
+    const birch = [C(0xd8d0c0), C(0x5e4230), C(0x8a6a48)];
+    for (let i = 0; i < 11; i++) { const a = (i / 11) * Math.PI * 2, r = 0.03 + (i % 3) * 0.012, x = Math.sin(a) * r, zz = z + Math.cos(a) * r * 0.8; seg(hips, XG8.rod, birch[i % 3], [x, y + 0.05, zz], [x * 2.6 + (i % 2 ? 0.02 : -0.02), y + 0.48 + (i % 4) * 0.03, zz - 0.06 - (i % 3) * 0.02], 1); }
+    add(hips, PG.box, C(0xc8202f), 0, y + 0.2, z - 0.02, { s: [0.09, 0.025, 0.06], outline: false });   // a red ribbon round the switches
+    for (const sx of [1, -1]) { const S = segOf([0.1 * sx * w, 0.12, surf(0.1 * sx * w, 0.12, -1) - 0.03], [0.11 * sx * w, 0.56, surf(0.11 * sx * w, 0.5, 1) * 0.2]); add(hips, PG.box, wick2, S.m[0], S.m[1], S.m[2], { r: S.r, s: [0.025, S.len, 0.012] }); }
+  }
+  if (look.bells) {   // big bells on his belt
+    const brass = C(0xc7a04a), dk = C(0x3a2a14), strap = C(0x2a1d16), k = ringOn(1, 0.0, 0.02);
+    for (const a of [1.15, -1.15, Math.PI]) {
+      const x = Math.sin(a) * k.sx, z = k.z + Math.cos(a) * k.sz;
+      add(hips, PG.box, strap, x, 0.04, z, { s: [0.025, 0.07, 0.01], outline: false });
+      add(hips, XG8.bell, brass, x, -0.02, z, { s: [1.25, 1.5, 1.25] });
+      add(hips, XG8.clapper, dk, x, -0.075, z, small);
+    }
+  }
+  if (look.lightWrap) {   // GLITCH: a string of Christmas lights wound round him, top to bottom
+    const cord = C(0x1f3f26), cols = [0xff3b30, 0x34c759, 0x2f86e8, 0xffd23f, 0xff8a1f, 0xe455ff].map((h) => C(h));
+    let prev = null;
+    for (let i = 0; i <= 30; i++) {
+      const t = i / 30, a = t * Math.PI * 2 * 2.4 + 0.5, y = 0.54 - t * 0.5, k = ringOn(1, y, 0.014);
+      const p = [Math.sin(a) * k.sx, y, k.z + Math.cos(a) * k.sz];
+      if (prev) seg(hips, G2.cord, cord, prev, p, 1.6);
+      if (i % 2 === 0) add(hips, XG8.bulb, cols[(i / 2) % cols.length], p[0], p[1], p[2], { s: [1.35, 1.9, 1.35], outline: false });
+      prev = p;
+    }
+    prev = null;   // and a loop of it slung from one shoulder to the other hip, the tangle
+    for (let i = 0; i <= 10; i++) {
+      const t = i / 10, x = (-0.13 + t * 0.28) * w, y = 0.52 - t * 0.42 - Math.sin(t * Math.PI) * 0.03, p = [x, y, surf(x, y, 1) + 0.016];
+      if (prev) seg(hips, G2.cord, cord, prev, p, 1.6);
+      if (i % 2 === 1) add(hips, XG8.bulb, cols[(i + 3) % cols.length], p[0], p[1], p[2], { s: [1.35, 1.9, 1.35], outline: false });
+      prev = p;
+    }
+  }
+  if (look.plugTail) {   // GLITCH: a wire for a tail, a plug on the end
+    const cord = C(0x26292f), z0 = surf(0, 0.0, -1);
+    const pts = [[0, 0.01, z0 - 0.004], [0.02, -0.09, z0 - 0.07], [0.06, -0.22, -0.19], [0.1, -0.36, -0.25], [0.13, -0.48, -0.24]];
+    for (let i = 0; i < pts.length - 1; i++) seg(hips, G2.cord, cord, pts[i], pts[i + 1], 2.4);
+    const e = pts[pts.length - 1];
+    add(hips, XG8.plug, C(0x17191d), e[0], e[1] - 0.02, e[2]);
+    for (const sx of [1, -1]) add(hips, XG8.prong, C(0xd5dae2), e[0] + 0.008 * sx, e[1] - 0.05, e[2], small);
+  }
+  if (look.sparks) for (const A of [L, Rt]) {   // GLITCH: sparks at his fingertips
+    const m = -A.sx, y = C(0xfff2a0), o = C(0xffc24a);
+    [[0.02, -0.168, 0.012, y], [-0.012, -0.176, -0.008, o], [0.004, -0.19, 0.016, y], [0.03, -0.15, -0.012, o]].forEach(([x, yy, z, c], i) => add(A.hand, XG8.spark, c, m * x, yy, z, { s: [1, 1.6 - (i % 2) * 0.5, 1], r: [0, i, 0.4 * i], outline: false }));
+  }
+}
+// FRAU PERCHTA's goose foot (in folk tales she has one): orange, three long webbed toes, a scaly shank
+function gooseFoot2(add, ft, small) {
+  const o = new THREE.Color(0xf0a030), o2 = new THREE.Color(0xd8862a);
+  add(ft, XG8.shank, o2, 0, -0.04, 0, { s: [1, 0.09, 1] });
+  for (const [x, z] of [[-0.05, 0.16], [0, 0.18], [0.05, 0.16]]) { const S = segOf([0, -0.055, 0.02], [x, -0.064, z]); add(ft, XG8.toe, o, 0, -0.055, 0.02, { r: S.r, s: [1, S.len, 0.8] }); }
+  add(ft, XG6.orbLo, o2, 0, -0.064, 0.105, { s: [0.06, 0.006, 0.068], outline: false });   // the web between them
+  add(ft, XG6.orbLo, o, 0, -0.05, 0.0, { s: [0.03, 0.016, 0.04] });
+}
 const pick = (list, v, d) => (list.includes(v) ? v : d);
 /* =====================================================================
    v12.4: THE SWEAT STOP's stock (Truss's quiz). DUFFLE BAGS (3,000) hold the balls and bags, WALKING TRAILS (off your
@@ -3310,6 +3509,7 @@ const DEFAULT_LOOK = {
   celAce: '', celBlock: '', celWin: '',   // v12.3: your ACE, BLOCK and MATCH WIN celebrations ('': one that fits, from yours)
   trail: '',   // v12.4: your walking trail ('': none)
   logo: -1, logoA: 0, logoB: 9, logoOn: true,   // v12.5: your team logo (a sticker; -1: none yet), its colours, and whether it's on your shirt
+  logoD: '', tats: '',   // v13.7: the logo you made (layers of shapes; '': the sticker above), and your tattoos (see TAT_SPOTS)
 };
 /* =====================================================================
    v12.5: TEAM LOGOS (Truss): "Unknown" prints you a sticker on the walk to the Block: pick one of the ready-made ones
@@ -3508,16 +3708,22 @@ function drawSticker(cv, s, a, b, o) {
   g.drawImage(art, 0, 0);
 }
 // your logo, from the look: null when there isn't one
-const logoOf = (L) => (L && L.logo != null && L.logo >= 0 && STICKERS[L.logo] ? { s: L.logo, a: L.logoA, b: L.logoB } : null);
+// (v13.7: with d, the design, when it's one you made; s, a, b are then the nearest old sticker, for older phones)
+const logoOf = (L) => (!L ? null : L.logoD ? Object.assign(L.logo != null && L.logo >= 0 && STICKERS[L.logo] ? { s: L.logo, a: L.logoA, b: L.logoB } : dzFallback(L.logoD), { d: L.logoD })
+  : L.logo != null && L.logo >= 0 && STICKERS[L.logo] ? { s: L.logo, a: L.logoA, b: L.logoB } : null);
+// a logo on a canvas: the design, or the sticker
+function drawLogo(cv, lg, o) { if (lg && lg.d) drawDesign(cv, lg.d, o); else if (lg) drawSticker(cv, lg.s, lg.a, lg.b, o); }
 // the shirt's print (cached by sticker and colours)
 const _logoTex = new Map();
 function logoTexture(s, a, b) {
-  const key = s + ':' + a + ':' + b;
+  const lg = s && typeof s === 'object' ? s : { s, a, b };   // (v13.7: or the logo itself, which may be a design)
+  const key = lg.d ? 'd:' + lg.d : lg.s + ':' + lg.a + ':' + lg.b;
   let t = _logoTex.get(key);
   if (!t) {
     const c = document.createElement('canvas'); c.width = c.height = 128;
-    drawSticker(c, s, a, b, { shadow: false });
+    drawLogo(c, lg, { shadow: false });
     t = new THREE.CanvasTexture(c); t.anisotropy = 2;
+    if (lg.d && dzHasText(lg.d)) dzLate(() => { drawLogo(c, lg, { shadow: false }); t.needsUpdate = true; }, key);
     _logoTex.set(key, t);
   }
   return t;
@@ -3527,79 +3733,706 @@ function drawLogoPic(cv, L) {
   const lg = logoOf(L || profile);
   cv.hidden = !lg;
   if (!lg) return;
-  const key = lg.s + ':' + lg.a + ':' + lg.b;
+  const key = lg.d ? 'd:' + lg.d : lg.s + ':' + lg.a + ':' + lg.b;
   if (cv.dataset.k === key) return;
   cv.dataset.k = key;
-  drawSticker(cv, lg.s, lg.a, lg.b);
+  drawLogo(cv, lg);
+  if (lg.d && dzHasText(lg.d)) dzLate(() => { cv.dataset.k = ''; drawLogo(cv, lg); cv.dataset.k = key; }, cv);
 }
-// ---- the picker: every sticker, two colours, a big look at it. Resolves with {s, a, b}, or null if you back out.
-const LP = { s: 0, a: 0, b: 9, resolve: null, cancel: true };
+/* =====================================================================
+   v13.7: THE STICKER MAKER (Truss: "add more shapes, make it so you can layer different shapes, also allow creation of
+   tattoos the same way"). A design is up to eight layers, the bottom one first. A layer is a shape, one of the old
+   stickers (PICTURES) or LETTERS, in two colours of its own, where you put it, as big and as wide as you make it,
+   turned, flipped, with or without its ink outline. Your team logo is one; behind the Sweat Stop Unknown inks the same
+   kind of design on you as a tattoo.
+   A design travels as a short string: '1', then 12 characters a layer (LETTERS: then how many, and the letters).
+   The shape list only ever grows at the end (designs are saved, and go to other phones by number).
+   ===================================================================== */
+const DZ_MAX = 8, DZ_TEXT_MAX = 6, DZ_TEXT_LAYERS = 3;
+const DZ_COLORS = LOGO_COLORS.concat([0x9b1c1c, 0xffb38a, 0xfff1a8, 0x9ae66e, 0x0f6b4a, 0x7fd3ff, 0x2b3a8c, 0xc4b5fd, 0xff9ec7, 0x9aa3ad, 0xc9a227, 0x5a3a1a]);
+const DZ_ORDER = [0, 12, 1, 13, 2, 22, 14, 15, 3, 16, 4, 17, 5, 18, 6, 7, 19, 8, 20, 9, 21, 10, 11, 23];   // (the swatches, rainbow order)
+const DZ_OLDCOL = [0, 1, 9, 3, 3, 4, 6, 7, 8, 9, 9, 2, 11];   // (12 on: the nearest of the first twelve, for an older phone)
+const dzHex = (i) => '#' + (DZ_COLORS[clamp(i | 0, 0, DZ_COLORS.length - 1)] >>> 0).toString(16).padStart(6, '0');
+const dzDark = (i) => { const c = DZ_COLORS[clamp(i | 0, 0, DZ_COLORS.length - 1)]; return 0.2126 * ((c >> 16) & 255) + 0.7152 * ((c >> 8) & 255) + 0.0722 * (c & 255) < 70; };   // (shown on something lighter)
+const DZ_A = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_';
+const DZ_TXT = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 !?&#.-\'+*';
+const DZ_PIC = 512, DZ_TEXT = 1024;   // (shape numbers: 0-511 shapes, 512 on the old stickers, 1024 LETTERS)
+const DZ_FONT = '"Bungee", "Arial Black", Impact, sans-serif';
+// little helpers, in the 100 x 100 box
+function dzNgon(n, r, cx, cy, rot) { const p = []; for (let i = 0; i < n; i++) { const a = (rot || 0) + (i * Math.PI * 2) / n; p.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); } return lgPoly(p); }
+function dzRot(pts, a) { const c = Math.cos(a), s = Math.sin(a); return pts.map(([x, y]) => [50 + (x - 50) * c - (y - 50) * s, 50 + (x - 50) * s + (y - 50) * c]); }
+function dzLine(pts) { const p = new Path2D(); pts.forEach(([x, y], i) => (i ? p.lineTo(x, y) : p.moveTo(x, y))); return p; }
+const dzP = (d) => new Path2D(d);
+// The shapes. draw(g, A, B, k): k.F(paths, colour[, ink]) fills (several paths: one shape) with its ink outline outside
+// it, k.S(path, colour, width) draws a line inked both sides, k.L(path, width) an ink line (a detail). `two`: the
+// second colour shows. grp: where it sits in SHAPES.
+const DZ_SHAPES = [
+  // ---- basic
+  { id: 'circle', name: 'CIRCLE', grp: 0, draw(g, A, B, k) { k.F(lgCircle(50, 50, 46), A); } },
+  { id: 'ring', name: 'RING', grp: 0, draw(g, A, B, k) { const p = new Path2D(); p.arc(50, 50, 46, 0, Math.PI * 2); p.moveTo(79, 50); p.arc(50, 50, 29, 0, Math.PI * 2, true); k.F(p, A); } },
+  { id: 'half', name: 'HALF', grp: 0, draw(g, A, B, k) { const p = new Path2D(); p.moveTo(4, 73); p.arc(50, 73, 46, Math.PI, 0); p.closePath(); k.F(p, A); } },
+  { id: 'square', name: 'SQUARE', grp: 0, draw(g, A, B, k) { k.F(lgPoly([[6, 6], [94, 6], [94, 94], [6, 94]]), A); } },
+  { id: 'rsquare', name: 'ROUNDED', grp: 0, draw(g, A, B, k) { k.F(lgRR(6, 6, 88, 88, 22), A); } },
+  { id: 'diamond', name: 'DIAMOND', grp: 0, draw(g, A, B, k) { k.F(lgPoly([[50, 3], [97, 50], [50, 97], [3, 50]]), A); } },
+  { id: 'tri', name: 'TRIANGLE', grp: 0, draw(g, A, B, k) { k.F(lgPoly([[50, 7], [96, 89], [4, 89]]), A); } },
+  { id: 'pent', name: 'PENTAGON', grp: 0, draw(g, A, B, k) { k.F(dzNgon(5, 48, 50, 54, -Math.PI / 2), A); } },
+  { id: 'hex', name: 'HEXAGON', grp: 0, draw(g, A, B, k) { k.F(dzNgon(6, 47, 50, 50, -Math.PI / 2), A); } },
+  { id: 'oct', name: 'OCTAGON', grp: 0, draw(g, A, B, k) { k.F(dzNgon(8, 48, 50, 50, Math.PI / 8), A); } },
+  { id: 'bar', name: 'BAR', grp: 0, draw(g, A, B, k) { k.F(lgRR(3, 37, 94, 26, 5), A); } },
+  { id: 'plus', name: 'PLUS', grp: 0, draw(g, A, B, k) { k.F(lgPoly([[36, 4], [64, 4], [64, 36], [96, 36], [96, 64], [64, 64], [64, 96], [36, 96], [36, 64], [4, 64], [4, 36], [36, 36]]), A); } },
+  { id: 'x', name: 'X', grp: 0, draw(g, A, B, k) { k.F(lgPoly(dzRot([[39, 2], [61, 2], [61, 39], [98, 39], [98, 61], [61, 61], [61, 98], [39, 98], [39, 61], [2, 61], [2, 39], [39, 39]], Math.PI / 4)), A); } },
+  { id: 'arrow', name: 'ARROW', grp: 0, draw(g, A, B, k) { k.F(lgPoly([[4, 38], [54, 38], [54, 16], [96, 50], [54, 84], [54, 62], [4, 62]]), A); } },
+  { id: 'chev', name: 'CHEVRON', grp: 0, draw(g, A, B, k) { k.F(lgPoly([[50, 14], [94, 58], [94, 86], [50, 42], [6, 86], [6, 58]]), A); } },
+  { id: 'target', name: 'TARGET', grp: 0, two: true, draw(g, A, B, k) { k.F(lgCircle(50, 50, 46), A); k.F(lgCircle(50, 50, 33), B, false); k.F(lgCircle(50, 50, 21), A, false); k.F(lgCircle(50, 50, 9), B, false); } },
+  { id: 'checker', name: 'CHECKER', grp: 0, two: true, draw(g, A, B, k) {
+    const sq = lgPoly([[6, 6], [94, 6], [94, 94], [6, 94]]); k.F(sq, A);
+    g.fillStyle = B; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) if ((i + j) % 2) g.fillRect(6 + i * 22, 6 + j * 22, 22, 22);
+  } },
+  { id: 'stripes', name: 'STRIPES', grp: 0, two: true, draw(g, A, B, k) {
+    const c = lgCircle(50, 50, 46); k.F(c, A);
+    g.save(); g.clip(c); g.fillStyle = B; for (let i = -100; i < 100; i += 24) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i + 12, 0); g.lineTo(i + 112, 100); g.lineTo(i + 100, 100); g.closePath(); g.fill(); } g.restore();
+  } },
+  { id: 'zigzag', name: 'ZIGZAG', grp: 0, draw(g, A, B, k) { k.S(dzLine([[6, 62], [21, 38], [36, 62], [51, 38], [66, 62], [81, 38], [94, 58]]), A, 11); } },
+  { id: 'wave', name: 'WAVE', grp: 0, draw(g, A, B, k) { k.F(dzP('M4 56 C16 34 30 34 40 52 C50 70 64 72 76 54 C84 42 90 40 96 42 L96 60 C90 58 86 62 80 72 C66 92 46 90 36 70 C28 54 18 56 4 76 Z'), A); } },
+  // ---- symbols
+  { id: 'star', name: 'STAR', grp: 1, draw(g, A, B, k) { k.F(lgStar(50, 53, 48, 20), A); } },
+  { id: 'star4', name: 'SPARKLE', grp: 1, draw(g, A, B, k) { k.F(lgStar(50, 50, 48, 12, 4), A); } },
+  { id: 'star6', name: 'STAR 6', grp: 1, draw(g, A, B, k) { k.F(lgStar(50, 50, 47, 25, 6), A); } },
+  { id: 'burst', name: 'BURST', grp: 1, draw(g, A, B, k) { k.F(lgStar(50, 50, 48, 35, 16), A); } },
+  { id: 'nstar', name: 'SAILOR STAR', grp: 2, two: true, draw(g, A, B, k) {
+    const ro = 48, ri = 19, c = [50, 52], P = (i, r) => { const a = -Math.PI / 2 + (i * Math.PI) / 5; return [c[0] + Math.cos(a) * r, c[1] + Math.sin(a) * r]; };
+    k.F(lgStar(50, 52, ro, ri), A);
+    for (let i = 0; i < 10; i += 2) k.F(lgPoly([c, P(i, ro), P(i + 1, ri)]), B, false);
+    const p = new Path2D(); for (let i = 0; i < 10; i++) { const q = P(i, i % 2 ? ri : ro); p.moveTo(c[0], c[1]); p.lineTo(q[0], q[1]); } k.L(p, 1.6);
+  } },
+  { id: 'sun', name: 'SUN', grp: 1, two: true, draw(g, A, B, k) {
+    const rays = []; for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6, q = Math.PI / 13; rays.push(lgPoly([[50 + Math.cos(a - q) * 26, 50 + Math.sin(a - q) * 26], [50 + Math.cos(a) * 48, 50 + Math.sin(a) * 48], [50 + Math.cos(a + q) * 26, 50 + Math.sin(a + q) * 26]])); }
+    k.F(rays, B); k.F(lgCircle(50, 50, 29), A);
+  } },
+  { id: 'moon', name: 'MOON', grp: 1, draw(g, A, B, k) { k.F(dzP('M60 5 C34 8 12 28 12 54 C12 78 32 96 58 96 C72 96 83 90 91 80 C64 82 42 64 42 40 C42 26 49 13 60 5 Z'), A); } },
+  { id: 'snow', name: 'SNOW', grp: 1, draw(g, A, B, k) {
+    const p = new Path2D();
+    for (let i = 0; i < 6; i++) {
+      const a = (i * Math.PI) / 3 - Math.PI / 2, c = Math.cos(a), s = Math.sin(a), at = (r) => [50 + c * r, 50 + s * r];
+      p.moveTo(50, 50); p.lineTo(...at(44));
+      for (const [r, l] of [[22, 13], [34, 9]]) for (const d of [-1, 1]) { const b = a + d * 0.75, q = at(r); p.moveTo(q[0], q[1]); p.lineTo(q[0] + Math.cos(b) * l, q[1] + Math.sin(b) * l); }
+    }
+    k.S(p, A, 6.5);
+  } },
+  { id: 'heart', name: 'HEART', grp: 1, draw(g, A, B, k) { k.F(dzP('M50 91 C26 73 5 57 7 34 C9 17 24 9 36 11 C44 12 48 17 50 23 C52 17 56 12 64 11 C76 9 91 17 93 34 C95 57 74 73 50 91 Z'), A); } },
+  { id: 'spade', name: 'SPADE', grp: 1, draw(g, A, B, k) { k.F(dzP('M50 5 C57 22 92 38 90 61 C89 75 74 81 62 73 C59 71 56 68 54 64 C55 75 59 85 67 95 L33 95 C41 85 45 75 46 64 C44 68 41 71 38 73 C26 81 11 75 10 61 C8 38 43 22 50 5 Z'), A); } },
+  { id: 'club', name: 'CLUB', grp: 1, draw(g, A, B, k) { k.F([lgCircle(50, 28, 20), lgCircle(28, 57, 20), lgCircle(72, 57, 20), lgPoly([[45, 50], [55, 50], [65, 95], [35, 95]])], A); } },
+  { id: 'bolt', name: 'BOLT', grp: 1, draw(g, A, B, k) { k.F(lgPoly([[62, 3], [19, 57], [46, 57], [35, 97], [83, 39], [55, 39], [69, 3]]), A); } },
+  { id: 'flame', name: 'FLAME', grp: 1, two: true, draw(g, A, B, k) {
+    k.F(dzP('M50 96 C22 96 12 72 22 52 C26 44 31 40 30 28 C40 36 43 45 42 52 C47 36 56 24 52 4 C71 18 81 36 78 56 C84 50 86 45 86 39 C95 56 93 80 76 90 C70 94 60 96 50 96 Z'), A);
+    k.F(dzP('M50 92 C36 92 30 80 36 68 C40 62 44 58 46 47 C54 55 60 63 60 70 C64 66 66 62 66 59 C73 70 70 84 62 89 C58 91 54 92 50 92 Z'), B, 0.7);
+  } },
+  { id: 'drop', name: 'DROP', grp: 1, draw(g, A, B, k) { k.F(dzP('M50 4 C62 27 82 46 82 65 C82 84 67 96 50 96 C33 96 18 84 18 65 C18 46 38 27 50 4 Z'), A); k.F(lgEllipse(37, 66, 5, 9, 0.3), 'rgba(255,255,255,0.55)', false); } },
+  { id: 'leaf', name: 'LEAF', grp: 1, draw(g, A, B, k) { k.F(dzP('M12 88 C12 42 40 10 92 8 C92 60 62 88 12 88 Z'), A); k.L(dzLine([[16, 84], [76, 24]]), 2.2); k.L(dzP('M36 64 L36 44 M50 50 L50 32 M56 44 L70 44 M42 58 L60 58'), 1.6); } },
+  { id: 'cloud', name: 'CLOUD', grp: 1, draw(g, A, B, k) { k.F([lgCircle(30, 60, 20), lgCircle(52, 46, 26), lgCircle(74, 60, 19), lgRR(12, 58, 80, 24, 12)], A); } },
+  { id: 'note', name: 'NOTE', grp: 1, draw(g, A, B, k) { k.F([lgEllipse(36, 77, 17, 12, -0.4), lgPoly([[46, 12], [53, 12], [53, 76], [46, 76]]), dzP('M53 12 C66 20 82 32 76 56 C73 44 64 36 53 34 Z')], A); } },
+  { id: 'ball', name: 'BALL', grp: 1, two: true, draw(g, A, B, k) {
+    const c = lgCircle(50, 50, 46); k.F(c, A);
+    g.save(); g.clip(c); g.fillStyle = B;
+    for (let i = 0; i < 3; i++) { g.save(); g.translate(50, 50); g.rotate((i * Math.PI * 2) / 3); g.translate(-50, -50); const b = dzP('M-4 30 C30 14 70 14 104 30 L104 44 C70 28 30 28 -4 44 Z'); g.fill(b); k.L(b, 1.6); g.restore(); }
+    g.restore();
+  } },
+  { id: 'crown', name: 'CROWN', grp: 1, two: true, draw(g, A, B, k) {
+    k.F(lgPoly([[10, 80], [10, 30], [30, 53], [50, 16], [70, 53], [90, 30], [90, 80]]), A);
+    for (const x of [28, 50, 72]) k.F(lgCircle(x, 70, 5.5), B, 0.6);
+    for (const [x, y] of [[10, 27], [50, 13], [90, 27]]) k.F(lgCircle(x, y, 6), B, 0.6);
+  } },
+  { id: 'shield', name: 'SHIELD', grp: 1, draw(g, A, B, k) { k.F(dzP('M50 4 L90 16 C90 56 76 80 50 96 C24 80 10 56 10 16 Z'), A); } },
+  { id: 'banner', name: 'BANNER', grp: 1, two: true, draw(g, A, B, k) {
+    k.F(lgPoly([[1, 44], [22, 44], [22, 72], [1, 72], [10, 58]]), B); k.F(lgPoly([[99, 44], [78, 44], [78, 72], [99, 72], [90, 58]]), B);
+    k.F(lgPoly([[16, 64], [22, 72], [22, 64]]), lgShade(B, -0.35), 0.6); k.F(lgPoly([[84, 64], [78, 72], [78, 64]]), lgShade(B, -0.35), 0.6);
+    k.F(lgRR(14, 32, 72, 32, 3), A);
+  } },
+  { id: 'infinity', name: 'INFINITY', grp: 1, draw(g, A, B, k) { k.S(dzP('M50 50 C40 32 12 30 12 50 C12 70 40 68 50 50 C60 32 88 30 88 50 C88 70 60 68 50 50 Z'), A, 10); } },
+  { id: 'spiral', name: 'SPIRAL', grp: 1, draw(g, A, B, k) { const p = new Path2D(); for (let i = 0; i <= 160; i++) { const t = i / 160, a = t * Math.PI * 6.2, r = 3 + t * 40; const x = 50 + Math.cos(a) * r, y = 50 + Math.sin(a) * r; if (i) p.lineTo(x, y); else p.moveTo(x, y); } k.S(p, A, 7); } },
+  { id: 'peaks', name: 'PEAKS', grp: 1, two: true, draw(g, A, B, k) {
+    k.F(lgPoly([[64, 16], [97, 84], [31, 84]]), lgShade(A, -0.25)); k.F(lgPoly([[36, 26], [70, 84], [3, 84]]), A);
+    k.F(lgPoly([[64, 16], [72, 33], [66, 30], [60, 35], [57, 30]]), B, 0.6); k.F(lgPoly([[36, 26], [45, 41], [39, 38], [33, 43], [28, 39]]), B, 0.6);
+  } },
+  { id: 'eye', name: 'EYE', grp: 1, two: true, draw(g, A, B, k) {
+    k.F(dzP('M4 50 C22 20 78 20 96 50 C78 80 22 80 4 50 Z'), A); k.F(lgCircle(50, 50, 20), B, 0.7);
+    k.F(lgCircle(50, 50, 9), LOGO_INK, false); k.F(lgCircle(56, 43, 4.5), '#ffffff', false);
+  } },
+  { id: 'paw', name: 'PAW', grp: 1, draw(g, A, B, k) {
+    k.F([dzP('M50 46 C66 46 78 60 76 72 C74 82 64 82 57 80 C53 79 47 79 43 80 C36 82 26 82 24 72 C22 60 34 46 50 46 Z'), lgEllipse(20, 40, 9, 12, -0.5), lgEllipse(37, 20, 9, 12, -0.18), lgEllipse(63, 20, 9, 12, 0.18), lgEllipse(80, 40, 9, 12, 0.5)], A);
+  } },
+  { id: 'wing', name: 'WING', grp: 1, draw(g, A, B, k) {
+    k.F(dzP('M94 34 C70 20 40 18 4 26 C14 32 22 36 28 40 C14 42 6 48 4 56 C16 56 26 58 34 62 C22 66 14 72 12 82 C40 84 70 74 94 56 Z'), A);
+    k.L(dzP('M28 40 C46 42 64 44 80 44 M34 62 C52 60 68 56 84 50'), 2);
+  } },
+  // ---- tattoo classics
+  { id: 'rose', name: 'ROSE', grp: 2, two: true, draw(g, A, B, k) {
+    k.F(dzP('M48 66 C34 64 20 72 12 90 C30 90 42 84 48 70 Z'), B); k.F(dzP('M52 66 C66 64 80 72 88 90 C70 90 58 84 52 70 Z'), B);
+    const petals = []; for (let i = 0; i < 6; i++) { const a = (i * Math.PI) / 3 + 0.3; petals.push(lgEllipse(50 + Math.cos(a) * 18, 42 + Math.sin(a) * 16, 20, 16, a)); }
+    k.F(petals, A);
+    k.F(lgCircle(50, 42, 18), lgShade(A, -0.18), 0.7);
+    k.L(dzP('M50 42 C44 38 46 30 54 31 C62 33 62 44 54 48 C44 52 36 44 38 35'), 2.2);
+  } },
+  { id: 'dagger', name: 'DAGGER', grp: 2, two: true, a: 9, b: 11, draw(g, A, B, k) {
+    k.F(lgPoly([[50, 3], [59, 18], [57, 64], [43, 64], [41, 18]]), A); k.L(dzLine([[50, 12], [50, 60]]), 1.6);
+    k.F(lgRR(45, 70, 10, 18, 3), lgShade(B, -0.2)); k.F(lgRR(26, 62, 48, 9, 4), B); k.F(lgCircle(50, 92, 6), B);
+  } },
+  { id: 'swallow', name: 'SWALLOW', grp: 2, two: true, a: 6, b: 0, draw(g, A, B, k) {
+    k.F(dzP('M50 28 C44 28 40 32 38 37 L3 26 C12 39 25 46 38 49 C38 57 41 63 45 67 L33 97 L50 79 L67 97 L55 67 C59 63 62 57 62 49 C75 46 88 39 97 26 L62 37 C60 32 56 28 50 28 Z'), A);
+    k.F(lgEllipse(50, 54, 7, 11), B, 0.6);
+  } },
+  { id: 'feather', name: 'FEATHER', grp: 2, draw(g, A, B, k) {
+    k.F(dzP('M72 5 C90 22 88 52 66 72 L30 92 L26 88 L45 54 C40 30 52 12 72 5 Z'), A);
+    k.L(dzP('M70 10 C64 40 50 66 22 96'), 2.4); k.L(dzP('M66 34 L80 30 M60 50 L76 50 M52 64 L66 68 M62 28 L52 24 M56 44 L46 42'), 1.6);
+  } },
+  { id: 'tribal', name: 'TRIBAL', grp: 2, draw(g, A, B, k) { k.F(dzP('M6 92 C18 62 38 46 68 42 C54 36 38 38 24 46 C38 26 62 18 94 22 C76 30 68 40 70 50 C76 40 86 34 96 34 C82 46 76 64 54 72 C42 76 24 82 6 92 Z'), A); } },
+  { id: 'slash', name: 'SLASH', grp: 2, draw(g, A, B, k) { k.F([0, 24, 48].map((d) => dzP('M' + (18 + d) + ' 6 C' + (32 + d) + ' 34 ' + (36 + d) + ' 64 ' + (28 + d) + ' 94 C' + (42 + d) + ' 66 ' + (42 + d) + ' 34 ' + (26 + d) + ' 6 Z')), A); } },
+  { id: 'flower', name: 'FLOWER', grp: 2, two: true, draw(g, A, B, k) { const p = []; for (let i = 0; i < 6; i++) { const a = (i * Math.PI) / 3; p.push(lgEllipse(50 + Math.cos(a) * 26, 50 + Math.sin(a) * 26, 20, 13, a)); } k.F(p, A); k.F(lgCircle(50, 50, 15), B); } },
+  { id: 'fly', name: 'BUTTERFLY', grp: 2, two: true, draw(g, A, B, k) {
+    k.F([lgEllipse(29, 36, 24, 18, -0.5), lgEllipse(71, 36, 24, 18, 0.5), lgEllipse(33, 68, 16, 14, 0.45), lgEllipse(67, 68, 16, 14, -0.45)], A);
+    for (const [x, y, r] of [[26, 34, 7], [74, 34, 7], [33, 69, 5], [67, 69, 5]]) k.F(lgCircle(x, y, r), B, 0.6);
+    k.F(lgEllipse(50, 52, 4.5, 24), LOGO_INK, false); k.L(dzP('M48 30 C44 20 40 16 34 14 M52 30 C56 20 60 16 66 14'), 1.8);
+  } },
+];
+DZ_SHAPES.forEach((s, i) => { s.code = i; });
+const DZ_BY = Object.fromEntries(DZ_SHAPES.map((s) => [s.id, s]));
+const DZ_GROUPS = ['SHAPES', 'SYMBOLS', 'TATTOO CLASSICS'];
+// A shape by number: one of the above, an old sticker (a PICTURE), LETTERS, or null (a newer phone's: skipped)
+function dzShape(t) {
+  if (t === DZ_TEXT) return { code: DZ_TEXT, id: 'text', name: 'LETTERS', two: false, text: true };
+  if (t >= DZ_PIC && t < DZ_PIC + STICKERS.length) { const S = STICKERS[t - DZ_PIC]; return { code: t, id: 'pic:' + S.id, name: S.name, two: true, pic: S }; }
+  return DZ_SHAPES[t] || null;
+}
+// the levels: size 2^((v - 40) / 12) (40: the box), width 2^((v - 32) / 16) (32: as drawn), turn v x 7.5 degrees
+const dzSize = (v) => Math.pow(2, ((v | 0) - 40) / 12), dzWide = (v) => Math.pow(2, ((v | 0) - 32) / 16);
+const dzLayer = (t, a, b, o) => Object.assign({ t, a: a | 0, b: b | 0, x: 50, y: 50, s: 40, w: 32, r: 0, f: 0, tx: '' }, o || {});
+const dzTxt = (s) => String(s || '').toUpperCase().split('').filter((c) => DZ_TXT.includes(c)).join('').slice(0, DZ_TEXT_MAX);
+// ---- the string
+const dzE1 = (v) => DZ_A[clamp(Math.round(v) || 0, 0, 63)];
+const dzE2 = (v) => { v = clamp(Math.round(v) || 0, 0, 4095); return DZ_A[v >> 6] + DZ_A[v & 63]; };
+function dzStr(L) {
+  if (!Array.isArray(L) || !L.length) return '';
+  let s = '1', nt = 0;
+  for (const l of L.slice(0, DZ_MAX)) {
+    if (l.t === DZ_TEXT && ++nt > DZ_TEXT_LAYERS) continue;
+    s += dzE2(l.t) + dzE1(l.a) + dzE1(l.b) + dzE2((l.x + 50) * 10) + dzE2((l.y + 50) * 10) + dzE1(l.s) + dzE1(l.w) + dzE1(l.r) + dzE1(l.f);
+    if (l.t === DZ_TEXT) { const tx = dzTxt(l.tx); s += dzE1(tx.length) + tx.split('').map((c) => DZ_A[DZ_TXT.indexOf(c)]).join(''); }
+  }
+  return s;
+}
+function dzParse(str) {
+  if (typeof str !== 'string' || str[0] !== '1' || str.length > 400) return null;
+  const out = [];
+  let i = 1, nt = 0;
+  const d = (n) => { let v = 0; for (let k = 0; k < n; k++) { const c = i < str.length ? DZ_A.indexOf(str.charAt(i++)) : -1; if (c < 0) throw new Error('cut'); v = v * 64 + c; } return v; };
+  try {
+    while (i < str.length && out.length < DZ_MAX) {
+      const l = { t: d(2), a: d(1), b: d(1), x: d(2) / 10 - 50, y: d(2) / 10 - 50, s: d(1), w: d(1), r: d(1), f: d(1), tx: '' };
+      if (l.t === DZ_TEXT) { const n = d(1); if (n > DZ_TEXT_MAX) throw new Error('long'); for (let k = 0; k < n; k++) l.tx += DZ_TXT.charAt(d(1)); l.tx = dzTxt(l.tx); }
+      if (!dzShape(l.t) || (l.t === DZ_TEXT && (!l.tx || ++nt > DZ_TEXT_LAYERS))) continue;   // (a newer phone's shape: left out)
+      l.a = clamp(l.a, 0, DZ_COLORS.length - 1); l.b = clamp(l.b, 0, DZ_COLORS.length - 1);
+      l.x = clamp(Math.round(l.x * 10) / 10, -50, 150); l.y = clamp(Math.round(l.y * 10) / 10, -50, 150); l.r %= 48; l.f &= 7;
+      out.push(l);
+    }
+  } catch (_) { /* cut short: the layers that were whole */ }
+  return out.length ? out : null;
+}
+const dzClean = (s) => { const L = dzParse(s); return L ? dzStr(L) : ''; };
+// ---- drawing. A layer in the 100 x 100 box: placed, turned, sized, stretched and flipped; its ink as thick wherever it's drawn.
+function dzKit(g, inkOn, inkW) {
+  return {
+    F(ps, col, w) {
+      if (!Array.isArray(ps)) ps = [ps];
+      if (inkOn && w !== false) { g.lineWidth = inkW * 2 * (w || 1); g.strokeStyle = LOGO_INK; g.lineJoin = 'round'; g.lineCap = 'round'; for (const p of ps) g.stroke(p); }
+      g.fillStyle = col; for (const p of ps) g.fill(p);
+    },
+    S(p, col, w) {
+      g.lineJoin = 'round'; g.lineCap = 'round';
+      if (inkOn) { g.lineWidth = w + inkW * 2; g.strokeStyle = LOGO_INK; g.stroke(p); }
+      g.lineWidth = w; g.strokeStyle = col; g.stroke(p);
+    },
+    L(p, w) { g.lineJoin = 'round'; g.lineCap = 'round'; g.lineWidth = w * inkW / 1.8; g.strokeStyle = LOGO_INK; g.stroke(p); },
+  };
+}
+function dzLayerDraw(g, l) {
+  const sh = dzShape(l.t);
+  if (!sh) return;
+  const sc = dzSize(l.s), wd = dzWide(l.w), k = sc * Math.sqrt(wd), A = dzHex(l.a), B = dzHex(l.b);
+  g.save();
+  g.translate(l.x, l.y); g.rotate((l.r * Math.PI) / 24);
+  g.scale(sc * wd * (l.f & 1 ? -1 : 1), sc * (l.f & 4 ? -1 : 1));
+  g.translate(-50, -50);
+  if (sh.pic) sh.pic.draw(g, A, B);
+  else if (sh.text) {
+    const tx = dzTxt(l.tx) || '?';
+    g.font = '60px ' + DZ_FONT; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const tw = Math.max(1, g.measureText(tx).width), fs = Math.min(66, (60 * 92) / tw);
+    g.font = Math.round(fs * 10) / 10 + 'px ' + DZ_FONT;
+    if (!(l.f & 2)) { g.lineJoin = 'round'; g.lineWidth = (4.4 / Math.sqrt(Math.max(0.05, k))); g.strokeStyle = LOGO_INK; g.strokeText(tx, 50, 53); }
+    g.fillStyle = A; g.fillText(tx, 50, 53);
+  } else sh.draw(g, A, B, dzKit(g, !(l.f & 2), 2.4 / Math.sqrt(Math.max(0.05, k))));
+  g.restore();
+}
+// scratch canvases (drawn again and again while you drag)
+const _dzScr = new Map();
+function dzScratch(S, n) { const key = S + ':' + (n || 0); let c = _dzScr.get(key); if (!c) { c = document.createElement('canvas'); c.width = c.height = S; _dzScr.set(key, c); } return c; }
+// A design on a canvas S x S. A sticker: a white die-cut edge round it and a soft shadow (as drawSticker); edge:false: a print.
+// o.skin (a tattoo): the ink sits in that skin. o.sel: a dashed box round that layer (the maker). o.bg: a colour behind.
+function drawDesign(cv, d, o) {
+  o = o || {};
+  const L = typeof d === 'string' ? dzParse(d) || [] : d || [];
+  const S = cv.width, g = cv.getContext('2d'), edge = o.edge !== false;
+  g.clearRect(0, 0, S, cv.height);
+  if (o.bg) { g.fillStyle = o.bg; g.fillRect(0, 0, S, cv.height); }
+  const pad = edge ? 0.12 : o.pad != null ? o.pad : 0.04, k = (S * (1 - pad * 2)) / 100;
+  const art = dzScratch(S, 1), ga = art.getContext('2d');
+  ga.clearRect(0, 0, S, S); ga.save(); ga.translate(S * pad, S * pad); ga.scale(k, k);
+  const m = edge ? 8 : (pad * 100) / (1 - pad * 2);   // (what shows past the box: room for the edge, or the canvas)
+  ga.beginPath(); ga.rect(-m, -m, 100 + 2 * m, 100 + 2 * m); ga.clip();
+  for (const l of L) dzLayerDraw(ga, l);
+  ga.restore();
+  if (o.skin != null) {   // a tattoo: the colours go a little into the skin
+    ga.save(); ga.globalCompositeOperation = 'source-atop'; ga.globalAlpha = 0.18; ga.fillStyle = '#' + new THREE.Color(o.skin).getHexString(); ga.fillRect(0, 0, S, S); ga.restore();
+  }
+  if (edge && L.length && !o.cheap) {   // (cheap: while you drag, no edge)
+    const ed = dzScratch(S, 2), ge = ed.getContext('2d'), r = Math.max(2, S * 0.045);
+    ge.globalCompositeOperation = 'source-over'; ge.clearRect(0, 0, S, S);
+    for (let i = 0; i < 16; i++) { const t = (i / 16) * Math.PI * 2; ge.drawImage(art, Math.cos(t) * r, Math.sin(t) * r); }
+    ge.globalCompositeOperation = 'source-in'; ge.fillStyle = '#ffffff'; ge.fillRect(0, 0, S, S); ge.globalCompositeOperation = 'source-over';
+    if (o.shadow !== false) { g.save(); g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = S * 0.04; g.shadowOffsetY = S * 0.02; g.drawImage(ed, 0, 0); g.restore(); }
+    else g.drawImage(ed, 0, 0);
+  }
+  g.drawImage(art, 0, 0);
+  if (o.sel != null && L[o.sel]) {   // the maker: a dashed box round the picked layer
+    const l = L[o.sel], sc = dzSize(l.s), wd = dzWide(l.w), a = (l.r * Math.PI) / 24, c = Math.cos(a), sn = Math.sin(a);
+    const P = [[-48, -48], [48, -48], [48, 48], [-48, 48]].map(([u, v]) => { const X = u * sc * wd, Y = v * sc; return [S * pad + k * (l.x + X * c - Y * sn), S * pad + k * (l.y + X * sn + Y * c)]; });
+    const box = lgPoly(P), px = S / 220;
+    g.save(); g.lineJoin = 'round';
+    g.lineWidth = 3.2 * px; g.strokeStyle = 'rgba(0,0,0,0.6)'; g.stroke(box);
+    g.lineWidth = 1.6 * px; g.setLineDash([6 * px, 4 * px]); g.strokeStyle = '#ffd23f'; g.stroke(box);
+    g.restore();
+  }
+}
+// ---- for older phones: the nearest old sticker, in the nearest of the first twelve colours
+const DZ_TO_OLD = { star: 'star', star4: 'star', star6: 'star', burst: 'sun', nstar: 'star', sun: 'sun', moon: 'moon', heart: 'heart', bolt: 'bolt', flame: 'flame', crown: 'crown', shield: 'shield',
+  eye: 'eye', paw: 'paw', wing: 'wings', fly: 'wings', swallow: 'wings', wave: 'wave', diamond: 'gem', slash: 'tiger' };
+const dzOldCol = (c) => (c < 12 ? c : DZ_OLDCOL[clamp(c - 12, 0, DZ_OLDCOL.length - 1)]);
+function dzFallback(L) {
+  L = Array.isArray(L) ? L : dzParse(L) || [];
+  const area = (l) => dzSize(l.s) * dzSize(l.s) * dzWide(l.w);
+  const order = L.map((l, i) => ({ l, i, a: area(l) + i * 1e-6 })).sort((p, q) => q.a - p.a);
+  for (const { l } of order) {
+    const sh = dzShape(l.t), id = sh && (sh.pic ? sh.pic.id : DZ_TO_OLD[sh.id]);
+    if (id && STICKER_BY[id]) { const a = dzOldCol(l.a); let b = dzOldCol(l.b); if (b === a) b = a === 9 ? 10 : 9; return { s: STICKER_BY[id].i, a, b }; }
+  }
+  const top = order[0] ? order[0].l : null, a = top ? dzOldCol(top.a) : 2;
+  return { s: STICKER_BY.star.i, a, b: a === 9 ? 10 : 9 };
+}
+// a name for it: one layer, that shape; more, how many
+function dzName(L) {
+  L = Array.isArray(L) ? L : dzParse(L) || [];
+  if (L.length === 1) { const sh = dzShape(L[0].t); return sh.text ? '"' + dzTxt(L[0].tx) + '"' : sh.name; }
+  return 'YOUR OWN · ' + L.length + ' LAYERS';
+}
+// a classic logo as a design (one PICTURE layer, the same size it always was)
+const dzOfSticker = (s, a, b) => [dzLayer(DZ_PIC + clamp(s | 0, 0, STICKERS.length - 1), a, b)];
+// LETTERS want their font: anything drawn before it came in is drawn again when it does
+const DZ_LATE = new Map();
+let dzFontIn = false;
+try { dzFontIn = !document.fonts || document.fonts.check('40px "Bungee"'); } catch (_) { dzFontIn = true; }
+function dzLate(fn, key) { if (!dzFontIn && DZ_LATE.size < 64) DZ_LATE.set(key || fn, fn); }
+if (!dzFontIn && document.fonts && document.fonts.load) document.fonts.load('80px "Bungee"').then(() => { dzFontIn = true; for (const fn of DZ_LATE.values()) { try { fn(); } catch (_) { /* gone */ } } DZ_LATE.clear(); }).catch(() => { dzFontIn = true; DZ_LATE.clear(); });
+const dzHasText = (d) => typeof d === 'string' && (dzParse(d) || []).some((l) => l.t === DZ_TEXT);
+// ---- tattoos: where they go, and the list as it's saved ('.'-joined: the spot, then the design)
+const TAT_SPOTS = [
+  { id: 'shL', name: 'LEFT SHOULDER', limb: 'arm', sx: 1 }, { id: 'shR', name: 'RIGHT SHOULDER', limb: 'arm', sx: -1 },
+  { id: 'faL', name: 'LEFT FOREARM', limb: 'fore', sx: 1 }, { id: 'faR', name: 'RIGHT FOREARM', limb: 'fore', sx: -1 },
+  { id: 'thL', name: 'LEFT THIGH', limb: 'thigh', sx: 1 }, { id: 'thR', name: 'RIGHT THIGH', limb: 'thigh', sx: -1 },
+  { id: 'caL', name: 'LEFT CALF', limb: 'calf', sx: 1 }, { id: 'caR', name: 'RIGHT CALF', limb: 'calf', sx: -1 },
+];
+const TAT_PRICE = 10000;
+function tatParse(str) {
+  const out = [];
+  if (typeof str !== 'string' || !str || str.length > 1200) return out;
+  for (const e of str.split('.').slice(0, TAT_SPOTS.length)) {
+    const spot = DZ_A.indexOf(e.charAt(0)), L = spot >= 0 && spot < TAT_SPOTS.length ? dzParse(e.slice(1)) : null;
+    if (L && !out.some((x) => x.spot === spot)) out.push({ spot, L, d: dzStr(L) });
+  }
+  return out.sort((p, q) => p.spot - q.spot);
+}
+const tatStr = (list) => list.slice().sort((p, q) => p.spot - q.spot).map((x) => DZ_A[x.spot] + (x.d || dzStr(x.L))).filter((s) => s.length > 1).join('.');
+const tatClean = (s) => tatStr(tatParse(s));
+// ---- the maker (v13.7; it was a picker of 25 stickers). Layers down the side, the top one first; your design in the
+// middle (drag a shape to move it: tap one to pick it; two fingers, or the mouse wheel, size it and turn it); SHAPES,
+// COLOUR and SIZE beside it. Resolves with { d, s, a, b } (d: the design; s, a, b: the nearest old sticker, for an
+// older phone), or null if you back out. A tattoo (o.mode 'tattoo'): WHERE comes first, and it resolves with
+// { d, spot }, { remove: spot } (TAKE IT OFF) or null.
+const DZ = { L: [], sel: -1, mode: 'logo', spot: -1, resolve: null, cancel: true, undo: [], tab: 'shape', drag: null, pinch: null, ptrs: new Map(), raf: 0, built: false,
+  tats: [], skin: 0xc68642, poor: false, once: '', off: -1, side: 220 };
+const LP = DZ;   // (what it was called)
+const DZ_NEXT = [2, 0, 5, 3, 9, 7, 1, 10, 4, 8];   // (a new layer's colour: the next of these not already on top)
+function dzStarter(mode) {
+  if (mode === 'tattoo') return [dzLayer(DZ_BY.swallow.code, 6, 0, { s: 38 })];
+  return [dzLayer(DZ_BY.circle.code, 5, 9), dzLayer(DZ_BY.star.code, 2, 0, { s: 33, y: 51 })];
+}
+function dzFreeSpot() { for (let i = 0; i < TAT_SPOTS.length; i++) if (!DZ.tats.some((t) => t.spot === i)) return i; return 0; }
+// what covers a spot right now (your LOOK): '' when it shows
+const TAT_LONG = ['longsleeve', 'rash', 'hoodie', 'sweat'];
+function tatCover(spot, L) {
+  L = L || profile;
+  const S = TAT_SPOTS[spot];
+  if (!S) return '';
+  if (S.limb === 'arm' || S.limb === 'fore') {
+    if (L.sleeves === 'both' || (L.sleeves === 'one' && S.sx === (L.hand === 'left' ? 1 : -1))) return 'Your arm sleeve covers it right now.';
+    if (TAT_LONG.includes(L.shirt)) return 'Your long sleeves cover it right now.';
+    if (S.limb === 'arm' && (L.shirt === 'collar' || L.shirt === 'flannel')) return 'Your sleeves cover it right now.';
+    if (S.limb === 'arm' && (L.shirt === 'tee' || L.shirt === 'polo')) return 'Your sleeve covers the top of it.';
+    if (S.limb === 'fore' && L.shirt === 'flannel') return 'Your rolled-up sleeves cover the top of it.';
+    return '';
+  }
+  return L.pants === 'sweats' || L.pants === 'slacks' ? 'Your long trousers cover it right now.' : '';
+}
 function logoPick(o) {
   o = o || {};
   return new Promise((resolve) => {
-    const st = o.start || logoOf(profile) || { s: 0, a: STICKERS[0].a, b: STICKERS[0].b };
-    Object.assign(LP, { s: st.s, a: st.a, b: st.b, resolve, cancel: o.cancel !== false });
-    $('lgTitle').textContent = o.title || 'YOUR TEAM LOGO';
-    $('lgSub').textContent = o.sub || 'Pick one, then its colours.';
-    $('lgGo').textContent = o.go || 'PRINT IT';
-    $('lgClose').hidden = !LP.cancel;
-    lpBuild(); lpSync();
+    dzBuild();
+    if (DZ.resolve) { const r = DZ.resolve; DZ.resolve = null; r(null); }
+    DZ.mode = o.mode === 'tattoo' ? 'tattoo' : 'logo';
+    DZ.tats = DZ.mode === 'tattoo' ? tatParse(o.tats != null ? o.tats : profile.tats) : [];
+    DZ.skin = o.skin != null ? o.skin : SKINS[profile.skin] != null ? SKINS[profile.skin] : 0xc68642;
+    DZ.poor = !!o.poor;
+    const st = o.start !== undefined ? o.start : DZ.mode === 'logo' ? logoOf(profile) : null;
+    DZ.L = (st && (st.d ? dzParse(st.d) : st.s >= 0 ? dzOfSticker(st.s, st.a, st.b) : null)) || dzStarter(DZ.mode);
+    DZ.sel = DZ.L.length - 1; DZ.undo = []; DZ.resolve = resolve; DZ.cancel = o.cancel !== false; DZ.once = ''; DZ.off = -1;
+    DZ.spot = DZ.mode === 'tattoo' ? (o.spot != null ? o.spot : dzFreeSpot()) : -1;
+    DZ.tab = DZ.mode === 'tattoo' ? 'where' : 'shape';
+    $('lgTitle').textContent = o.title || (DZ.mode === 'tattoo' ? 'A TATTOO' : 'YOUR TEAM LOGO');
+    $('lgSub').textContent = o.sub || (DZ.mode === 'tattoo' ? 'Pick WHERE, then build it from shapes, layer on layer.' : 'Build it from shapes, layer on layer: + adds one. Drag one to move it.');
+    DZ.go = o.go || (DZ.mode === 'tattoo' ? 'INK IT' : 'PRINT IT');
+    $('lgClose').hidden = !DZ.cancel;
+    $('logoPick').classList.toggle('tat', DZ.mode === 'tattoo');
     $('logoPick').hidden = false;
     releaseAll();
+    dzLayout(); dzSync();
   });
 }
-function lpBuild() {
+function lpDone(ok, extra) {
+  if ($('logoPick').hidden) return;
+  if (!ok && !DZ.cancel) return;
+  if (ok && !extra && !dzCanGo()) return;
+  $('logoPick').hidden = true;
+  DZ.ptrs.clear(); DZ.drag = null; DZ.pinch = null;
+  const r = DZ.resolve; DZ.resolve = null;
+  if (!r) return;
+  if (!ok) { r(null); return; }
+  if (extra) { r(extra); return; }
+  const d = dzStr(DZ.L);
+  r(DZ.mode === 'tattoo' ? { d, spot: DZ.spot } : Object.assign({ d }, dzFallback(DZ.L)));
+}
+const dzCanGo = () => DZ.L.length > 0 && (DZ.mode !== 'tattoo' || (!DZ.poor && DZ.spot >= 0));
+const dzCur = () => DZ.L[DZ.sel] || null;
+// undo: what it was before each change (a drag, a slide or the wheel counts once)
+function dzPush(tag) {
+  if (tag && DZ.once === tag) return;
+  DZ.once = tag || '';
+  DZ.undo.push(JSON.stringify([DZ.L, DZ.sel]));
+  if (DZ.undo.length > 40) DZ.undo.shift();
+}
+function dzUndo() { const u = DZ.undo.pop(); if (!u) return; const [L, sel] = JSON.parse(u); DZ.L = L; DZ.sel = clamp(sel, -1, L.length - 1); DZ.once = ''; dzSync(); }
+function dzSet(k, v, tag) { const l = dzCur(); if (!l || l[k] === v) return; dzPush(tag); l[k] = v; dzSync(); }
+function dzAdd(code) {
+  if (DZ.L.length >= DZ_MAX) return;
+  if (code === DZ_TEXT && DZ.L.filter((l) => l.t === DZ_TEXT).length >= DZ_TEXT_LAYERS) code = null;
+  dzPush();
+  const used = DZ.L.map((l) => l.a), a = DZ_NEXT.find((c) => !used.includes(c)) != null ? DZ_NEXT.find((c) => !used.includes(c)) : 2;
+  const sh = dzShape(code != null ? code : DZ_BY.star.code) || DZ_BY.star;
+  const l = dzLayer(sh.code, sh.pic ? sh.pic.a : sh.a != null ? sh.a : a, sh.pic ? sh.pic.b : sh.b != null ? sh.b : a === 9 ? 10 : 9, { s: DZ.L.length ? 30 : 40 });
+  if (sh.text) l.tx = dzTxt(profile.name).slice(0, 3) || 'GO';
+  DZ.L.splice(DZ.sel + 1, 0, l); DZ.sel += 1;
+  DZ.tab = 'shape'; dzSync();
+}
+function dzShapeTo(code) {
+  const sh = dzShape(code);
+  if (!sh) return;
+  if (sh.text && DZ.L.filter((l) => l.t === DZ_TEXT).length >= DZ_TEXT_LAYERS && !(dzCur() && dzCur().t === DZ_TEXT)) { flash('THREE LOTS OF LETTERS IS THE MOST', true); return; }
+  if (!dzCur()) { dzAdd(code); return; }
+  const l = dzCur();
+  if (l.t === code) return;
+  dzPush();
+  const was = dzShape(l.t);
+  l.t = code;
+  if (sh.pic) { l.a = sh.pic.a; l.b = sh.pic.b; }   // (a picture comes in its own colours)
+  else if (was && was.pic && sh.a != null) { l.a = sh.a; l.b = sh.b; }
+  if (sh.text && !l.tx) l.tx = dzTxt(profile.name).slice(0, 3) || 'GO';
+  dzSync();
+}
+function dzMove(d) {   // a layer up (+1) or down (-1) the stack
+  const i = DZ.sel, j = i + d;
+  if (i < 0 || j < 0 || j >= DZ.L.length) return;
+  dzPush(); const t = DZ.L[i]; DZ.L[i] = DZ.L[j]; DZ.L[j] = t; DZ.sel = j; dzSync();
+}
+function dzDel() { if (DZ.sel < 0) return; dzPush(); DZ.L.splice(DZ.sel, 1); DZ.sel = Math.min(DZ.sel, DZ.L.length - 1); dzSync(); }
+function dzCopy() {
+  const l = dzCur();
+  if (!l || DZ.L.length >= DZ_MAX || (l.t === DZ_TEXT && DZ.L.filter((x) => x.t === DZ_TEXT).length >= DZ_TEXT_LAYERS)) return;
+  dzPush(); const c = Object.assign({}, l, { x: clamp(l.x + 8, -50, 150), y: clamp(l.y + 8, -50, 150) }); DZ.L.splice(DZ.sel + 1, 0, c); DZ.sel += 1; dzSync();
+}
+// MIX IT: something to start from (a base, a shape on it, sometimes another, sometimes your letters)
+function dzMix() {
+  const R = Math.random, pick = (a) => a[Math.floor(R() * a.length)];
+  const c1 = pick(DZ_ORDER), c2 = pick(DZ_ORDER.filter((c) => c !== c1)), c3 = pick(DZ_ORDER.filter((c) => c !== c2 && c !== c1));
+  const mids = DZ_SHAPES.filter((s) => s.grp > 0).map((s) => s.code), L = [];
+  if (DZ.mode !== 'tattoo') L.push(dzLayer(DZ_BY[pick(['circle', 'rsquare', 'hex', 'shield', 'diamond', 'burst', 'oct', 'ring', 'pent'])].code, c1, c2, { s: 38 + Math.floor(R() * 3) }));
+  L.push(dzLayer(pick(mids), c2, c3, { s: 29 + Math.floor(R() * 7), r: R() < 0.3 ? pick([42, 45, 3, 6]) : 0, f: R() < 0.3 ? 1 : 0 }));
+  if (R() < 0.6) L.push(dzLayer(pick(mids), c3, c1, { s: 16 + Math.floor(R() * 7), x: Math.round(50 + (R() - 0.5) * 36), y: Math.round(50 + (R() - 0.5) * 36) }));
+  if (R() < 0.35 && dzTxt(profile.name)) L.push(dzLayer(DZ_TEXT, 9, 10, { tx: dzTxt(profile.name).slice(0, 3), s: 27, y: 80 }));
+  dzPush(); DZ.L = L; DZ.sel = L.length - 1; dzSync();
+}
+// ---- building it (once)
+function dzBuild() {
+  if (DZ.built) return;
+  DZ.built = true;
+  for (const b of $('dzTabs').children) onTap(b, () => { DZ.tab = b.dataset.t; dzSync(); });
+  // SHAPES: the shapes in their groups, then the old stickers, then LETTERS
   const grid = $('lgGrid');
-  if (!grid.childElementCount) {
-    STICKERS.forEach((S, i) => {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'lgt'; b.setAttribute('aria-label', S.name);
-      const cv = document.createElement('canvas'); cv.width = cv.height = 96; b.append(cv);
-      const nm = document.createElement('span'); nm.textContent = S.name; b.append(nm);
-      onTap(b, () => { audioInit(); if (LP.s !== i) { LP.s = i; LP.a = S.a; LP.b = S.b; } lpSync(); });
-      grid.append(b);
-    });
-    for (const k of ['A', 'B']) {
-      const row = $('lg' + k);
-      LOGO_COLORS.forEach((c, i) => {
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'sw'; b.style.background = lgHex(i); b.dataset.i = i;
-        b.setAttribute('aria-label', (k === 'A' ? 'Main colour ' : 'Second colour ') + (i + 1));
-        onTap(b, () => { if (k === 'A') LP.a = i; else LP.b = i; lpSync(); });
-        row.append(b);
-      });
+  const head = (t) => { const h = document.createElement('b'); h.className = 'dzgh'; h.textContent = t; grid.append(h); };
+  const tile = (code, name) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'lgt'; b.dataset.code = code; b.setAttribute('aria-label', name);
+    const cv = document.createElement('canvas'); cv.width = cv.height = 64; b.append(cv);
+    const nm = document.createElement('span'); nm.textContent = name; b.append(nm);
+    onTap(b, () => { audioInit(); dzShapeTo(code); });
+    grid.append(b);
+  };
+  DZ_GROUPS.forEach((g, gi) => { head(g); for (const s of DZ_SHAPES) if (s.grp === gi) tile(s.code, s.name); });
+  head('PICTURES'); STICKERS.forEach((s, i) => tile(DZ_PIC + i, s.name));
+  head('LETTERS'); tile(DZ_TEXT, 'LETTERS');
+  // COLOUR
+  for (const k of ['A', 'B']) {
+    const row = $('lg' + k);
+    for (const i of DZ_ORDER) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'sw'; b.style.background = dzHex(i); b.dataset.i = i;
+      b.setAttribute('aria-label', (k === 'A' ? 'Main colour ' : 'Second colour ') + (i + 1));
+      onTap(b, () => dzSet(k === 'A' ? 'a' : 'b', i));
+      row.append(b);
     }
   }
+  onTap($('dzInk'), () => { const l = dzCur(); if (l) dzSet('f', l.f ^ 2); });
+  // SIZE
+  const slide = (id, k) => {
+    const el = $(id);
+    el.addEventListener('input', () => { const l = dzCur(); if (!l) return; const v = Number(el.value) | 0; if (l[k] !== v) { dzPush('sl:' + k); l[k] = v; dzSync(); } });
+    el.addEventListener('change', () => { DZ.once = ''; });
+  };
+  slide('dzSize', 's'); slide('dzWide', 'w'); slide('dzTurn', 'r');
+  const act = (id, fn) => onTap($(id), () => { audioInit(); fn(); });
+  act('dzMirror', () => { const l = dzCur(); if (l) dzSet('f', l.f ^ 1); });
+  act('dzFlip', () => { const l = dzCur(); if (l) dzSet('f', l.f ^ 4); });
+  act('dzCentre', () => { const l = dzCur(); if (!l || (l.x === 50 && l.y === 50)) return; dzPush(); l.x = 50; l.y = 50; dzSync(); });
+  act('dzUp', () => dzMove(1)); act('dzDown', () => dzMove(-1));
+  act('dzCopy', dzCopy); act('dzDel', dzDel);
+  act('dzMix', dzMix); act('dzClear', () => { if (!DZ.L.length) return; dzPush(); DZ.L = []; DZ.sel = -1; dzSync(); });
+  act('dzUndo', dzUndo);
+  const tx = $('dzText');
+  tx.addEventListener('input', () => { const l = dzCur(); if (!l || l.t !== DZ_TEXT) return; const v = dzTxt(tx.value); if (tx.value !== v) tx.value = v; if (v && v !== l.tx) { dzPush('tx'); l.tx = v; dzSync(); } });
+  tx.addEventListener('blur', () => { DZ.once = ''; const l = dzCur(); if (l && l.t === DZ_TEXT && !dzTxt(tx.value)) tx.value = l.tx; });
+  // WHERE (a tattoo)
+  const wg = $('dzSpots');
+  TAT_SPOTS.forEach((S, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'dzspot'; b.dataset.i = i;
+    const cv = document.createElement('canvas'); cv.width = cv.height = 48; b.append(cv);
+    const nm = document.createElement('span'); nm.textContent = S.name; b.append(nm);
+    onTap(b, () => { audioInit(); DZ.spot = i; DZ.off = -1; dzSync(); });
+    wg.append(b);
+  });
+  act('dzFrom', () => { const t = DZ.tats.find((x) => x.spot === DZ.spot); if (!t) return; dzPush(); DZ.L = t.L.map((l) => Object.assign({}, l)); DZ.sel = DZ.L.length - 1; DZ.tab = 'shape'; dzSync(); });
+  act('dzOff', () => {
+    if (!DZ.tats.some((x) => x.spot === DZ.spot)) return;
+    if (DZ.off !== DZ.spot) { DZ.off = DZ.spot; dzSync(); return; }   // (a second tap to be sure)
+    lpDone(true, { remove: DZ.spot });
+  });
+  $('lgGo').addEventListener('click', () => { audioInit(); lpDone(true); });
+  $('lgClose').addEventListener('click', () => lpDone(false));
+  dzStageWire();
+  window.addEventListener('resize', () => { if (!$('logoPick').hidden) { dzLayout(); dzSync(); } });
 }
-function lpSync() {
-  const tiles = $('lgGrid').children;
-  for (let i = 0; i < tiles.length; i++) {
-    const t = tiles[i], cv = t.firstChild, a = i === LP.s ? LP.a : STICKERS[i].a, b = i === LP.s ? LP.b : STICKERS[i].b, key = a + ':' + b;
-    if (cv.dataset.k !== key) { cv.dataset.k = key; drawSticker(cv, i, a, b); }
-    t.setAttribute('aria-pressed', i === LP.s ? 'true' : 'false');
+// the stage's size: as big as the room left beside the layers and the controls (square)
+function dzLayout() {
+  const cols = $('dzCols'), h = cols.clientHeight, w = cols.clientWidth;
+  const side = Math.max(120, Math.floor(Math.min(h, (w - 76) * (w < 640 ? 0.45 : 0.5), 440)));
+  DZ.side = side; cols.style.setProperty('--dzs', side + 'px');
+  $('logoPick').classList.toggle('dznarrow', w - 76 - side < 300);   // (the tabs and buttons a little smaller)
+  const px = Math.min(640, Math.round(side * Math.min(2, window.devicePixelRatio || 1))), cv = $('lgPrev');
+  if (cv.width !== px) { cv.width = cv.height = px; }
+}
+// ---- drawing it all again (the stage at once; the rest when it changes)
+function dzSync() {
+  if (!DZ.built) return;
+  const l = dzCur(), sh = l ? dzShape(l.t) : null, tat = DZ.mode === 'tattoo';
+  dzDraw();
+  // the layers (top first): + , then each
+  const box = $('dzLayers'), want = DZ.L.length + 1;
+  if (box.childElementCount !== want) {
+    box.textContent = '';
+    const add = document.createElement('button'); add.type = 'button'; add.className = 'dzadd'; add.textContent = '+'; add.setAttribute('aria-label', 'Add a shape');
+    onTap(add, () => { audioInit(); dzAdd(l ? l.t : null); });
+    box.append(add);
+    for (let i = DZ.L.length - 1; i >= 0; i--) {
+      const b = document.createElement('button'); b.type = 'button'; b.dataset.i = i;
+      const cv = document.createElement('canvas'); cv.width = cv.height = 80; b.append(cv);
+      onTap(b, () => { DZ.sel = Number(b.dataset.i); DZ.once = ''; dzSync(); });
+      box.append(b);
+    }
   }
-  for (const k of ['A', 'B']) for (const b of $('lg' + k).children) b.setAttribute('aria-pressed', String(Number(b.dataset.i) === (k === 'A' ? LP.a : LP.b)));
-  drawSticker($('lgPrev'), LP.s, LP.a, LP.b);
-  $('lgName').textContent = STICKERS[LP.s].name;
+  box.firstChild.disabled = DZ.L.length >= DZ_MAX;
+  for (let k = 1; k < box.children.length; k++) {
+    const b = box.children[k], i = DZ.L.length - k, cv = b.firstChild, key = JSON.stringify(DZ.L[i]) + tat;
+    b.dataset.i = i;
+    b.setAttribute('aria-pressed', String(i === DZ.sel));
+    b.setAttribute('aria-label', 'Layer ' + (i + 1) + ': ' + dzShape(DZ.L[i].t).name);
+    if (cv.dataset.k !== key) { cv.dataset.k = key; drawDesign(cv, [Object.assign({}, DZ.L[i], { x: 50, y: 50, s: 36 })], { edge: false, skin: tat ? DZ.skin : null, bg: tat ? '#' + new THREE.Color(DZ.skin).getHexString() : dzDark(DZ.L[i].a) ? '#b9c5d8' : null }); if (DZ.L[i].t === DZ_TEXT) dzLate(() => { cv.dataset.k = ''; if (!$('logoPick').hidden) dzSync(); }, 'dzthumbs'); }
+  }
+  // the tabs
+  for (const b of $('dzTabs').children) { b.hidden = b.dataset.t === 'where' && !tat; b.setAttribute('aria-pressed', String(b.dataset.t === DZ.tab)); }
+  for (const [t, id] of [['where', 'dzWhere'], ['shape', 'dzShape'], ['color', 'dzColor'], ['fit', 'dzFit']]) $(id).hidden = DZ.tab !== t;
+  // SHAPES: the one it is; each in this layer's colours (a picture in its own)
+  const tiles = $('lgGrid').querySelectorAll('.lgt'), ca = l ? l.a : 2, cb = l ? l.b : 9;
+  $('lgGrid').classList.toggle('lite', dzDark(ca));
+  if (DZ.tab === 'shape') for (const t of tiles) {
+    const code = Number(t.dataset.code), s = dzShape(code), cv = t.firstChild, key = s.pic ? 'p' : ca + ':' + cb + (s.text && l && l.t === DZ_TEXT ? ':' + l.tx : '');
+    t.setAttribute('aria-pressed', String(!!l && l.t === code));
+    if (cv.dataset.k !== key) { cv.dataset.k = key; drawDesign(cv, [dzLayer(code, s.pic ? s.pic.a : ca, s.pic ? s.pic.b : cb, { s: 36, tx: s.text ? (l && l.t === DZ_TEXT ? l.tx : 'ABC') : '' })], { edge: false }); if (s.text) dzLate(() => { cv.dataset.k = ''; }, 'dztile'); }
+  }
+  $('dzTextRow').hidden = !(l && l.t === DZ_TEXT);
+  if (l && l.t === DZ_TEXT && document.activeElement !== $('dzText')) $('dzText').value = l.tx;
+  // COLOUR
+  for (const k of ['A', 'B']) for (const b of $('lg' + k).children) { b.setAttribute('aria-pressed', String(!!l && Number(b.dataset.i) === (k === 'A' ? l.a : l.b))); b.disabled = !l; }
+  const two = !!(sh && sh.two);
+  $('lgB').classList.toggle('dim', !two); $('dzBLbl').classList.toggle('dim', !two);
+  $('dzInk').textContent = 'OUTLINE: ' + (l && !(l.f & 2) ? 'ON' : 'OFF'); $('dzInk').disabled = !l || !!(sh && sh.pic);
+  // SIZE
+  for (const [id, k] of [['dzSize', 's'], ['dzWide', 'w'], ['dzTurn', 'r']]) { const el = $(id); el.disabled = !l; if (l && document.activeElement !== el) el.value = l[k]; }
+  $('dzSizeV').textContent = l ? Math.round(dzSize(l.s) * 100) + '%' : '';
+  $('dzWideV').textContent = l ? Math.round(dzWide(l.w) * 100) + '%' : '';
+  $('dzTurnV').textContent = l ? Math.round(l.r * 7.5) + '°' : '';
+  for (const id of ['dzMirror', 'dzFlip', 'dzCentre', 'dzDel']) $(id).disabled = !l;
+  $('dzUp').disabled = !l || DZ.sel >= DZ.L.length - 1; $('dzDown').disabled = !l || DZ.sel <= 0;
+  $('dzCopy').disabled = !l || DZ.L.length >= DZ_MAX;
+  $('dzUndo').disabled = !DZ.undo.length; $('dzClear').disabled = !DZ.L.length;
+  // WHERE
+  if (tat) {
+    for (const b of $('dzSpots').children) {
+      const i = Number(b.dataset.i), t = DZ.tats.find((x) => x.spot === i), cv = b.firstChild, key = t ? t.d : '-';
+      b.setAttribute('aria-pressed', String(i === DZ.spot)); b.classList.toggle('inked', !!t);
+      if (cv.dataset.k !== key) { cv.dataset.k = key; if (t) drawDesign(cv, t.L, { edge: false, skin: DZ.skin, bg: '#' + new THREE.Color(DZ.skin).getHexString() }); else { const g = cv.getContext('2d'); g.clearRect(0, 0, cv.width, cv.height); } }
+    }
+    const has = DZ.tats.some((x) => x.spot === DZ.spot), cover = DZ.spot >= 0 ? tatCover(DZ.spot) : '';
+    $('dzWhereNote').textContent = DZ.spot < 0 ? 'Pick where it goes.' : TAT_SPOTS[DZ.spot].name + (has ? ': a tattoo\'s there. A new one goes over it (' + fmtPts(TAT_PRICE) + ').' : ': nothing there yet.') + (cover ? ' ' + cover + ' (It shows when you change in LOOK.)' : '');
+    $('dzFrom').hidden = !has; $('dzOff').hidden = !has;
+    $('dzOff').textContent = DZ.off === DZ.spot ? 'SURE? TAP AGAIN' : 'TAKE IT OFF · FREE';
+  }
+  // the button that finishes it
+  $('lgGo').textContent = DZ.go;
+  $('lgGo').disabled = !dzCanGo();
 }
-function lpDone(ok) {
-  if ($('logoPick').hidden) return;
-  if (!ok && !LP.cancel) return;
-  $('logoPick').hidden = true;
-  const r = LP.resolve; LP.resolve = null;
-  if (r) r(ok ? { s: LP.s, a: LP.a, b: LP.b } : null);
+// the stage: your design as it'll be (a sticker on a dark board; a tattoo on your skin), the picked layer boxed
+function dzDraw() {
+  if (DZ.raf) return;
+  DZ.raf = requestAnimationFrame(() => {
+    DZ.raf = 0;
+    if ($('logoPick').hidden) return;
+    const cv = $('lgPrev'), tat = DZ.mode === 'tattoo', busy = !!(DZ.drag && DZ.drag.moved) || !!DZ.pinch;
+    drawDesign(cv, DZ.L, tat ? { edge: false, skin: DZ.skin, bg: '#' + new THREE.Color(DZ.skin).getHexString(), sel: DZ.sel } : { sel: DZ.sel, shadow: true, cheap: busy });
+    if (DZ.L.some((l) => l.t === DZ_TEXT)) dzLate(() => dzDraw(), 'dzstage');
+  });
 }
-$('lgGo').addEventListener('click', () => { audioInit(); lpDone(true); });
-$('lgClose').addEventListener('click', () => lpDone(false));
+// where a point on the stage is, in the design's 100 x 100 box
+function dzBoxAt(cx, cy) {
+  const r = $('lgPrev').getBoundingClientRect(), pad = DZ.mode === 'tattoo' ? 0.04 : 0.12;
+  return { x: (((cx - r.left) / r.width - pad) / (1 - pad * 2)) * 100, y: (((cy - r.top) / r.height - pad) / (1 - pad * 2)) * 100 };
+}
+// the top layer with something drawn there (each alone on a little canvas)
+function dzHit(p) {
+  const S = 96, cv = dzScratch(S, 4), g = cv.getContext('2d'), pad = DZ.mode === 'tattoo' ? 0.04 : 0.12, k = (S * (1 - pad * 2)) / 100;
+  const px = Math.round(S * pad + p.x * k), py = Math.round(S * pad + p.y * k);
+  if (px < -3 || py < -3 || px > S + 3 || py > S + 3) return -1;
+  for (let i = DZ.L.length - 1; i >= 0; i--) {
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, S, S);
+    g.save(); g.translate(S * pad, S * pad); g.scale(k, k); dzLayerDraw(g, DZ.L[i]); g.restore();
+    const x0 = clamp(px - 3, 0, S - 7), y0 = clamp(py - 3, 0, S - 7), a = g.getImageData(x0, y0, 7, 7).data;
+    for (let j = 3; j < a.length; j += 4) if (a[j] > 24) return i;
+  }
+  return -1;
+}
+function dzStageWire() {
+  const cv = $('lgPrev');
+  const two = () => { const [a, b] = [...DZ.ptrs.values()]; return { d: Math.hypot(b.x - a.x, b.y - a.y), a: Math.atan2(b.y - a.y, b.x - a.x) }; };
+  cv.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault(); audioInit();
+    try { cv.setPointerCapture(e.pointerId); } catch (_) { /* fine */ }
+    DZ.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (DZ.ptrs.size === 1) {
+      const p = dzBoxAt(e.clientX, e.clientY), hit = dzHit(p);
+      if (hit >= 0) DZ.sel = hit;
+      const l = dzCur();
+      DZ.drag = l ? { x0: p.x, y0: p.y, lx: l.x, ly: l.y, moved: false } : null;
+      DZ.once = '';
+      dzSync();
+    } else if (DZ.ptrs.size === 2 && dzCur()) {
+      const t = two(), l = dzCur();
+      DZ.drag = null; DZ.pinch = { d0: Math.max(8, t.d), a0: t.a, s0: l.s, r0: l.r };
+    }
+  });
+  cv.addEventListener('pointermove', (e) => {
+    if (!DZ.ptrs.has(e.pointerId)) return;
+    DZ.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const l = dzCur();
+    if (!l) return;
+    if (DZ.pinch && DZ.ptrs.size >= 2) {
+      const t = two(), P = DZ.pinch;
+      const s = clamp(Math.round(P.s0 + 12 * Math.log2(Math.max(8, t.d) / P.d0)), 0, 63), r = (((Math.round(P.r0 + (t.a - P.a0) / (Math.PI / 24)) % 48) + 48) % 48);
+      if (s !== l.s || r !== l.r) { dzPush('pinch'); l.s = s; l.r = r; dzSync(); }
+    } else if (DZ.drag) {
+      const p = dzBoxAt(e.clientX, e.clientY), D = DZ.drag;
+      const x = clamp(Math.round((D.lx + p.x - D.x0) * 10) / 10, -50, 150), y = clamp(Math.round((D.ly + p.y - D.y0) * 10) / 10, -50, 150);
+      if (!D.moved && Math.hypot(p.x - D.x0, p.y - D.y0) < 1.2) return;
+      if (x !== l.x || y !== l.y) { if (!D.moved) dzPush(); D.moved = true; l.x = x; l.y = y; dzDraw(); }
+    }
+  });
+  const up = (e) => {
+    if (!DZ.ptrs.delete(e.pointerId)) return;
+    if (DZ.ptrs.size < 2) DZ.pinch = null;
+    if (!DZ.ptrs.size) { const moved = DZ.drag && DZ.drag.moved; DZ.drag = null; DZ.once = ''; if (moved) dzSync(); }
+  };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('lostpointercapture', up);
+  cv.addEventListener('wheel', (e) => {
+    const l = dzCur();
+    e.preventDefault();
+    if (!l) return;
+    const d = e.deltaY < 0 ? 1 : -1;
+    if (e.shiftKey || e.altKey) { dzPush('wheelr'); l.r = (l.r + d + 48) % 48; } else { dzPush('wheel'); l.s = clamp(l.s + d, 0, 63); }
+    dzSync();
+  }, { passive: false });
+}
 window.addEventListener('keydown', (e) => {
-  if ($('logoPick').hidden || (e.target && e.target.tagName === 'INPUT')) return;
+  if ($('logoPick').hidden) return;
+  if (e.target && e.target.tagName === 'INPUT' && e.target.type !== 'range') { if (e.code === 'Enter' || e.code === 'Escape') e.target.blur(); return; }
   e.stopImmediatePropagation();
+  if (e.target && e.target.type === 'range' && /^(Arrow|Page|Home|End)/.test(e.code)) return;   // (a slider takes its own keys)
+  const l = dzCur(), st = e.shiftKey ? 5 : 1;
   if (e.code === 'Escape') { e.preventDefault(); lpDone(false); }
   else if (e.code === 'Enter') { e.preventDefault(); lpDone(true); }
-  else if (e.code === 'ArrowRight' || e.code === 'ArrowLeft' || e.code === 'ArrowUp' || e.code === 'ArrowDown') {
-    e.preventDefault();
-    const cols = Math.max(1, Math.round($('lgGrid').clientWidth / (($('lgGrid').firstChild && $('lgGrid').firstChild.offsetWidth) || 70))), d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }[e.code];
-    const n = clamp(LP.s + d, 0, STICKERS.length - 1);
-    if (n !== LP.s) { LP.s = n; LP.a = STICKERS[n].a; LP.b = STICKERS[n].b; lpSync(); }
-  }
+  else if ((e.ctrlKey || e.metaKey) && e.code === 'KeyZ') { e.preventDefault(); dzUndo(); }
+  else if (!l) return;
+  else if (e.code === 'ArrowLeft' || e.code === 'ArrowRight' || e.code === 'ArrowUp' || e.code === 'ArrowDown') {
+    e.preventDefault(); dzPush('key');
+    if (e.code === 'ArrowLeft') l.x = clamp(l.x - st, -50, 150); else if (e.code === 'ArrowRight') l.x = clamp(l.x + st, -50, 150);
+    else if (e.code === 'ArrowUp') l.y = clamp(l.y - st, -50, 150); else l.y = clamp(l.y + st, -50, 150);
+    dzSync();
+  } else if (e.key === '+' || e.key === '=') { e.preventDefault(); dzPush('key+'); l.s = clamp(l.s + 1, 0, 63); dzSync(); }
+  else if (e.key === '-' || e.key === '_') { e.preventDefault(); dzPush('key-'); l.s = clamp(l.s - 1, 0, 63); dzSync(); }
+  else if (e.key === '[' || e.key === ']') { e.preventDefault(); dzPush('keyr'); l.r = (l.r + (e.key === ']' ? 1 : -1) + 48) % 48; dzSync(); }
+  else if (e.code === 'Delete' || e.code === 'Backspace') { e.preventDefault(); dzDel(); }
 }, true);
 function cleanLook(src) {
   const L = Object.assign({}, DEFAULT_LOOK, src && typeof src === 'object' ? src : {});
@@ -3625,6 +4458,8 @@ function cleanLook(src) {
   for (const k of ['celAce', 'celBlock', 'celWin']) L[k] = CELEBRATIONS.includes(L[k]) ? L[k] : '';   // (v12.3)
   L.trail = TRAIL_IDS.includes(L.trail) ? L.trail : '';   // (v12.4)
   L.logo = cx(L.logo, -1, STICKERS.length); L.logoA = cx(L.logoA, 0, LOGO_COLORS.length); L.logoB = cx(L.logoB, 0, LOGO_COLORS.length); L.logoOn = L.logoOn !== false;   // (v12.5)
+  L.logoD = dzClean(L.logoD); L.tats = tatClean(L.tats);   // (v13.7)
+  if (L.logoD && L.logo < 0) Object.assign(L, (({ s, a, b }) => ({ logo: s, logoA: a, logoB: b }))(dzFallback(L.logoD)));
   L.height = inToH(htIn(L.height));   // (v12.4: whole inches, 4'8" to 7'3"; until 12.3 three-inch steps, -2 to 2, and Sky-Kai's 3)
   L.knees = L.knees === true; L.bands = L.bands !== false;
   L.name = String(L.name || 'YOU').toUpperCase().replace(/[^A-Z0-9 .'-]/g, '').slice(0, 10).trim() || 'YOU';
@@ -4404,12 +5239,15 @@ const XM_CREWS = [
     intro: [['SANTA', 'Ho ho ho! Every December somebody thinks they can take my court.'], ['MRS. CLAUS', "Forty years of shoveling the workshop roof. Don't let the belly fool you."], ['SANTA', "Let's find out which list you're on, legend."], ['YOU', "Let's see what's in the sack, big man."]],
     outro: [['SANTA', 'Ho... ho... whew! Nobody\'s beaten me since the Ice Age.'], ['SANTA', 'The nice list it is. Merry Christmas, legend!'], ['MRS. CLAUS', '...Dear? Do you hear chains?'], ['SANTA', 'Oh no. Not him. Not THIS year.']] },
   { id: 'krampus', boss: true, secret: true, star: 'KRAMPUS', title: 'KRAMPUS', name: 'THE NAUGHTY LIST', color: 0x1b1416, alt: 0x5a1414, ai: 'veryhard', aiAt: 3.2, lvl: 5,
-    p: [['KRAMPUS', { hit: 2, power: 2, block: 1 }, { dress: 'krampus', skinHex: 0x3d302b, hair: 'shaggy', hairColor: 0, face: 'beard', head: 'horns', eyeColor: 0xff3a1a, chain: 'chrome', chainColor: 0x8a8f96, build: 'big', height: 3, tongue: true }],
-      ['SOOT', { set: 2, control: 1 }, { dress: 'krampus', skinHex: 0x4a3c36, hair: 'spiky', hairColor: 0, head: 'horns', eyeColor: 0xff3a1a, height: -1.5, build: 'slim', face: 'none', shirtColor: 0x3a2c27, shorts: 0x3a2c27, furHips: 0x30241f }],
-      ['CINDER', { pass: 2, speed: 1 }, { dress: 'krampus', skinHex: 0x52423a, hair: 'mohawk', hairColor: 4, head: 'none', eyeColor: 0xff8a1f, height: -1, face: 'none', shirtColor: 0x42332d, shorts: 0x42332d, furHips: 0x382a24 }]],
+    park: 'krampus', place: 'KRAMPUSNACHT', where: 'THE ALPS',   // (v13.8: his own court: see buildKrampus2)
+    p: [['KRAMPUS', { hit: 2, power: 2, block: 1 }, { dress: 'krampus', skinHex: 0x5b4636, hair: 'shaggy', hairHex: 0x231914, face: 'beard', head: 'horns', eyeColor: 0xff3a1a, chain: 'chrome', chainColor: 0x8a8f96, build: 'big', height: 3, tongue: true }],
+      ['SCROOGE', { set: 2, control: 1 }, { dress: 'scrooge', skinHex: 0xe6c9b0, hair: 'bald', hairHex: 0xe9e6de, wisps: 0xe9e6de, face: 'none', head: 'tophat', hatColor: 0x2a2a30, nose: 'pointy', chain: 'scarf', chainColor: 0x6b1f2a, eyeColor: 0x5a6878, build: 'slim', height: -0.6 }],   // (v13.8: Dickens's, 1843)
+      ['GLITCH', { pass: 2, speed: 1 }, { dress: 'glitch', skinHex: 0x4a5260, hair: 'spiky', hairHex: 0xd2772e, head: 'none', face: 'none', eyeColor: 0xffe14a, build: 'slim', height: -2.6 }]],   // (v13.8: ours, a gremlin in the lights)
     reward: { gear: ['head:horns'], loot: ['xmCoal'] },
-    intro: [['KRAMPUS', '*chains rattle* Ho. Ho. No.'], ['KRAMPUS', 'The jolly one hands out presents. I hand out coal.'], ['KRAMPUS', 'You beat Santa? Cute. Now try the naughty list.']],
-    outro: [['KRAMPUS', '...Fine. NICE. This year.'], ['KRAMPUS', "Back to the mountains with me. But I'm keeping a list too."], ['SANTA', 'Ho ho ho! Even Krampus! Now THAT is a Christmas miracle.']] },
+    intro: [['FRAU PERCHTA', 'Krampusnacht. I keep the score tonight. And I see who is lazy.'], ['KRAMPUS', '*chains rattle* Ho. Ho. No.'], ['SCROOGE', 'Bah! Humbug!'],
+      ['GLITCH', '*bzzt* Nice lights you got. Shame if they went out.'], ['KRAMPUS', 'You beat Santa? Cute. Now try the naughty list.']],
+    outro: [['KRAMPUS', '...Fine. NICE. This year.'], ['SCROOGE', 'I suppose... a merry Christmas to you. Just the one, mind.'], ['GLITCH', '*fzzt* Okay, okay. Plugging it all back in.'],
+      ['FRAU PERCHTA', 'Not a lazy bone in you. Off home, before the torches burn out.'], ['SANTA', 'Ho ho ho! Even Krampus! Now THAT is a Christmas miracle.']] },
 ];
 // v13.4: their costumes (Truss: "Santa should be dressed in his out fit, not one in volleyball out fits all their
 // costumes"): what each one wears, in its own colours, no numbers (pieces: see xmCostume)
@@ -4423,7 +5261,10 @@ const XM_DRESS = {
   ginger: { shirt: 'tank', trimColor: 0xfbf8f2, pants: 'shorts', icingBelt: 0xfbf8f2, bands: true, accent: 0xfbf8f2, buttons: [0xd8202c, 0x1f9a4a, 0xf2c230], icing: true },   // (in the cookie's own colour)
   nutcracker: { shirt: 'longsleeve', shirtColor: 0x1f3a7a, coat: -0.08, trimColor: 0xf2c230, buttons: [0xf2c230, 0xf2c230, 0xf2c230, 0xf2c230], buttons2: true, belt: 0xfbfaf6, buckle: 0xf2c230, epaulets: 0xf2c230, pants: 'slacks', shorts: 0xfbfaf6, shoeType: 'boot', shoe: 0x1b1b22, cheeks: true },
   frost: { shirt: 'longsleeve', shirtColor: 0xbfe6ff, trimColor: 0xf4fbff, collar: 0xeaf8ff, icicles: true, pants: 'slacks', shorts: 0x9fd0f0, shoeType: 'low', shoe: 0xf4fbff },
-  krampus: { shirt: 'tank', shirtColor: 0x2a201c, trimColor: 0x2a201c, furHips: 0x241a17, pants: 'sweats', shorts: 0x2a201c, shoeType: 'hoof', shoe: 0x111111 },
+  krampus: { shirt: 'longsleeve', shirtColor: 0x2b1f19, trimColor: 0x2b1f19, coat: -0.1, furHips: 0x241a17, trollFur: 0x2b1f19, pants: 'sweats', shorts: 0x2b1f19, shoeType: 'hoof', shoe: 0x111111, gloves: 0x3a2b22,
+    troll: true, bigEars: 1, basket: true, bells: true, stoop: 0.3 },   // (v13.8: a troll: fur all over, a basket of switches, bells)
+  scrooge: { shirt: 'longsleeve', shirtColor: 0x1c1c22, trimColor: 0x1c1c22, coat: -0.155, buttons: [0x8f7d4a, 0x8f7d4a, 0x8f7d4a, 0x8f7d4a], pants: 'slacks', shorts: 0x3d3d45, shoeType: 'dress', shoe: 0x101012, stoop: 0.32 },   // (v13.8: a black frock coat)
+  glitch: { shirt: 'tank', shirtColor: 0x2a2e36, trimColor: 0x2a2e36, pants: 'shorts', shorts: 0x1f2228, shoeType: 'low', shoe: 0x1b1d22, lightWrap: true, plugTail: true, sparks: true, bigEars: 0.85 },   // (v13.8)
 };
 for (const c of XM_CREWS) for (const p of c.p) {
   const o = p[2];
@@ -4467,7 +5308,7 @@ function xmCrewWin(crew, unlocks) {
 }
 const STORY_OPEN = [['DRE', 'Well, well. Look who finally came back to the Block.'], ['DRE', 'Three summers off, and you think you can just walk onto my court? You want next, you earn next.'], ['DRE', 'Beat the regulars first. Then come see me.']];
 const SPEAKER_CREW = { DRE: 'dre', VEGA: 'crosstown', 'COACH HALE': 'oldguard', 'LADY K': 'oldguard', 'LIL NICK': 'kdj', HAN: 'kdj', CHROME: 'house', 'SKY-KAI': 'cliffhangers' };
-Object.assign(SPEAKER_CREW, { SANTA: 'santa', 'MRS. CLAUS': 'santa', KRAMPUS: 'krampus' });   // (v13.4)
+Object.assign(SPEAKER_CREW, { SANTA: 'santa', 'MRS. CLAUS': 'santa', KRAMPUS: 'krampus', SCROOGE: 'krampus', GLITCH: 'krampus' });   // (v13.4; v13.8)
 // v11: after the Old Guard, the story goes on: Nick finds you (a scene of its own, so a legend who'd already beaten the
 // Old Guard sees it too)
 const CH2_OPEN = [['LIL NICK', 'Yare yare daze...'], ['LIL NICK', 'So the parks have a new legend. Cute.'], ['LIL NICK', "In Neon City, nobody's heard of you. My court's called DOKJA. Come find out why."]];
@@ -5634,6 +6475,25 @@ function seatOf(p, side, spot) {
   const pr = p.presence || {};
   return [p.peer, side, spot, cleanName(pr.n), Array.isArray(pr.look) ? pr.look.slice(0, LOOK_LEN) : [], Array.isArray(pr.st) ? pr.st.slice(0, 9) : [], pr.tr | 0, Array.isArray(pr.bg) ? [pr.bg[0] | 0, pr.bg[1] ? 1 : 0] : null, Array.isArray(pr.cd) ? pr.cd.slice(0, 40) : null, pr.lv && typeof pr.lv === 'object' && !Array.isArray(pr.lv) ? pr.lv : null];
 }
+// v13.7: someone's logo design and tattoos, from their own hello in the room (yours from you)
+function dzPeerLook(look, peer) {
+  const p = NET.peers.find((q) => q.peer === peer), pr = peer === NET.me ? { lg: profile.logoD, tt: profile.tats } : p && p.presence;
+  if (look && pr) {
+    const d = typeof pr.lg === 'string' ? dzClean(pr.lg) : '', t = typeof pr.tt === 'string' ? tatClean(pr.tt) : '';
+    if (d) look.logoD = d;
+    if (t) look.tats = t;
+  }
+  return look;
+}
+// v13.7: Claude's room keeps 4 KiB of each person. A host's snapshots of a big match plus a lot of ink could get near
+// that: then the host's tattoos come out of its hello (everyone built the match with them already), back in the lobby.
+function netTrim() {
+  NET.trimN = (NET.trimN | 0) + 1;
+  if (NET.trimmed || NET.trimN % 30) return;
+  const me = NET.room && NET.room.peers().find((p) => p.isMe);
+  if (me && me.presence && me.presence.tt && JSON.stringify(me.presence).length > 3500) { NET.trimmed = true; netPresence({ tt: null }); }
+}
+function netUntrim() { if (NET.trimmed) { NET.trimmed = false; netPresence({ tt: profile.tats || null }); } }
 function seatFull(x) {
   if (!Array.isArray(x) || x.length !== 5 || x[4] !== 0) return x;
   const p = NET.peers.find((q) => q.peer === x[0] && q.presence && q.presence.v === NET_V);
@@ -7480,6 +8340,16 @@ function tile2(kind) {
       g.fillStyle = '#e1e9f4'; g.fillRect(0, 0, w, h);
       speck(g, w, h, 1600, ['rgba(130,150,195,0.32)', 'rgba(255,255,255,0.7)', 'rgba(170,185,220,0.4)'], 1, 3);
       for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(120,140,190,0.18)'; g.beginPath(); g.ellipse(R(0, w), R(0, h), R(3, 9), R(2, 5), R(0, 3), 0, 6.283); g.fill(); }
+    });
+    case 'cobbleSnow': return mk(256, 256, (g, w, h) => {   // v13.8: a village square's cobbles under a little snow
+      g.fillStyle = '#c9d2e0'; g.fillRect(0, 0, w, h);
+      const cw = 16, chh = 12;
+      for (let r = 0; r < h / chh; r++) for (let c = -1; c < w / cw + 1; c++) {
+        const x = c * cw + (r % 2 ? cw / 2 : 0) + R(-1, 1), y = r * chh + R(-1, 1), v = Math.floor(R(150, 176));
+        g.fillStyle = `rgb(${v},${v + 4},${v + 12})`; g.beginPath(); g.ellipse(x + cw / 2, y + chh / 2, cw / 2 - R(1.2, 2.2), chh / 2 - R(1, 2), R(-0.2, 0.2), 0, 6.283); g.fill();
+      }
+      for (let i = 0; i < 60; i++) { const x = R(0, w), y = R(0, h), r = R(8, 30), gr = g.createRadialGradient(x, y, 1, x, y, r); gr.addColorStop(0, 'rgba(240,245,252,0.9)'); gr.addColorStop(0.6, 'rgba(236,242,250,0.55)'); gr.addColorStop(1, 'rgba(236,242,250,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); }   // snow lying on them
+      speck(g, w, h, 600, ['rgba(255,255,255,0.8)', 'rgba(140,155,190,0.25)'], 1, 2);
     });
     case 'snowCourt': return mk(256, 256, (g, w, h) => {   // the court: groomed smooth, faint lines from the groomer
       g.fillStyle = '#f1f5fb'; g.fillRect(0, 0, w, h);
@@ -9894,6 +10764,263 @@ function buildPole2() {
 const XM_ELF_LOOK = (rnd, i) => ({ color: [0x1f9a4a, 0xc8202f, 0x1f9a4a, 0xf2c230, 0xc8202f][i % 5], head: 'elfhat', ears: 'elf', hatColor: [0xc8202f, 0x1f9a4a, 0xc8202f, 0x1f9a4a, 0x1f9a4a][i % 5],
   height: -2.4 - rnd() * 0.6, build: 'slim', shorts: 0x1f6b3a, shoe: 0xc8202f });
 
+/* =====================================================================
+   v13.8: KRAMPUSNACHT, Krampus's own court (Truss: "give him his own separate map accordingly to lore about him").
+   In the old Alpine tales Krampus comes on the night of the 5th of December, the eve of St. Nicholas. In the villages of
+   the Alps (Austria, Bavaria) the Krampuslauf runs through the square by torchlight: bells clanging, chains rattling,
+   masks carved out of wood, birch switches in hand, a basket on the back. So his court is a village square up in the
+   mountains, at night: timber chalets with deep snowy roofs and lit windows, an onion-domed church at the far end, a
+   maypole, a stall selling carved masks, torches and fire baskets round the court, a bonfire, an arch of bells and
+   chains with KRAMPUSNACHT on it, bundles of birch switches by the doors, pines, the Alps under a full moon, snow
+   falling. Frau Perchta refs here (see coachDress).
+   ===================================================================== */
+// the fires (torches, fire baskets, the bonfire): one mesh, each flame flickering on its own in the vertex shader
+const KN_FIRE = { t: { value: 0 } };
+function knFlames(group, F) {
+  const P = [], C = [], B = [], PH = [], I = [];
+  const cone = new THREE.ConeGeometry(0.5, 1, 7, 2).translate(0, 0.5, 0), cp = cone.attributes.position, ci = cone.index;
+  for (const f of F) for (const [k, col] of [[1, 0xff7a1f], [0.62, 0xffd25a]]) {
+    const o = P.length / 3, c = new THREE.Color(col), ph = f.ph != null ? f.ph : Math.random() * 6.28;
+    for (let i = 0; i < cp.count; i++) {
+      P.push(f.x + cp.getX(i) * f.s * k, f.y + cp.getY(i) * f.s * 1.7 * k, f.z + cp.getZ(i) * f.s * k);
+      C.push(c.r, c.g, c.b); B.push(f.x, f.y, f.z); PH.push(ph);
+    }
+    for (let i = 0; i < ci.count; i++) I.push(o + ci.getX(i));
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3));
+  g.setAttribute('fBase', new THREE.Float32BufferAttribute(B, 3)); g.setAttribute('fPh', new THREE.Float32BufferAttribute(PH, 1));
+  g.setIndex(I); g.computeBoundingSphere();
+  const m = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.94, depthWrite: false, fog: true });
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.uFireT = KN_FIRE.t;
+    sh.vertexShader = 'uniform float uFireT;\nattribute vec3 fBase;\nattribute float fPh;\n' + sh.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\nfloat fk = 1.0 + 0.24 * sin( uFireT * 11.0 + fPh ) + 0.12 * sin( uFireT * 23.0 + fPh * 1.7 );\n'
+      + 'vec3 fd = transformed - fBase; fd.y *= fk; fd.xz *= 1.0 + 0.08 * sin( uFireT * 17.0 + fPh * 2.3 );\n'
+      + 'fd.x += 0.05 * fd.y * sin( uFireT * 6.0 + fPh ); transformed = fBase + fd;');
+  };
+  m.customProgramCacheKey = () => 'grass-fire';
+  const mesh = new THREE.Mesh(g, m); mesh.renderOrder = 2; mesh.userData.noShadow = true; mesh.frustumCulled = false;
+  group.add(mesh);
+  // a soft glow round each one (one set of points, flickering together)
+  const gp = new Float32Array(F.length * 3);
+  F.forEach((f, i) => { gp[i * 3] = f.x; gp[i * 3 + 1] = f.y + f.s * 0.8; gp[i * 3 + 2] = f.z; });
+  const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.BufferAttribute(gp, 3));
+  const tex = canvasTex2(64, 64, (c, w, h) => { const gr = c.createRadialGradient(32, 32, 0, 32, 32, 31); gr.addColorStop(0, 'rgba(255,190,90,0.85)'); gr.addColorStop(0.35, 'rgba(255,140,40,0.35)'); gr.addColorStop(1, 'rgba(255,120,30,0)'); c.fillStyle = gr; c.fillRect(0, 0, w, h); });
+  const glow = new THREE.Points(gg, new THREE.PointsMaterial({ size: 3.2, map: tex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.7 }));
+  glow.frustumCulled = false; glow.userData.noShadow = true; group.add(glow);
+  return (dt) => { KN_FIRE.t.value = G.time; glow.material.opacity = 0.62 + 0.08 * Math.sin(G.time * 9) + 0.05 * Math.sin(G.time * 21); };
+}
+// sparks going up off the bonfire
+function knEmbers(group, x, z) {
+  const n = 46, pos = new Float32Array(n * 3), sp = [];
+  for (let i = 0; i < n; i++) { pos[i * 3] = x + rand(-0.6, 0.6); pos[i * 3 + 1] = rand(0.6, 7); pos[i * 3 + 2] = z + rand(-0.6, 0.6); sp.push({ v: rand(1.2, 2.6), ph: rand(0, 6.28) }); }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const tex = canvasTex2(16, 16, (c, w, h) => { const gr = c.createRadialGradient(8, 8, 0, 8, 8, 7.5); gr.addColorStop(0, 'rgba(255,230,150,1)'); gr.addColorStop(1, 'rgba(255,120,30,0)'); c.fillStyle = gr; c.fillRect(0, 0, w, h); });
+  const pts = new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.16, map: tex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  pts.frustumCulled = false; pts.userData.noShadow = true; group.add(pts);
+  return (dt) => {
+    const A = geo.attributes.position, t = G.time;
+    for (let i = 0; i < n; i++) {
+      let y = A.getY(i) + sp[i].v * dt;
+      if (y > 7.5) { y = 0.8; A.setX(i, x + rand(-0.5, 0.5)); A.setZ(i, z + rand(-0.5, 0.5)); }
+      A.setXYZ(i, A.getX(i) + Math.sin(t * 2 + sp[i].ph) * 0.25 * dt, y, A.getZ(i) + Math.cos(t * 1.7 + sp[i].ph) * 0.25 * dt);
+    }
+    A.needsUpdate = true;
+  };
+}
+// a bundle of birch switches leaning on a wall, a red ribbon round it
+function knSwitches(L, base, x, z, lean) {
+  const birch = [C3(0xd8d0c0), C3(0x5e4230), C3(0x8a6a48)];
+  for (let i = 0; i < 9; i++) { const a = (i / 9) * Math.PI * 2, r = 0.05; L.small.push({ geo: PG2.cyl8, matrix: partMatrix(base, x + Math.cos(a) * r, 0.75, z + Math.sin(a) * r, { s: [0.025, 1.5, 0.025], r: [lean + (i % 3 - 1) * 0.06, 0, (i % 2 - 0.5) * 0.12] }), color: birch[i % 3] }); }
+  L.small.push({ geo: PG2.cyl8, matrix: partMatrix(base, x, 0.55, z, { s: [0.17, 0.08, 0.17], r: [lean, 0, 0] }), color: C3(0xc8202f) });
+}
+// a carved Krampus mask: a dark wooden face, horns, red eyes, a long red tongue
+function knMask(L, base, x, y, z, rotY, k) {
+  const b = partMatrix(base, x, y, z, { r: [0, rotY, 0], k: k || 1 }), wood = C3(0x4a3022), horn = C3(0x2a1d16);
+  L.small.push({ geo: PG2.ball12, matrix: partMatrix(b, 0, 0, 0, { s: [0.36, 0.44, 0.18] }), color: wood });
+  for (const sx of [1, -1]) {
+    L.small.push({ geo: PG2.cone8, matrix: partMatrix(b, 0.12 * sx, 0.28, 0, { s: [0.06, 0.32, 0.06], r: [0, 0, -0.45 * sx] }), color: horn });
+    L.glow.push({ geo: PG2.ball12, matrix: partMatrix(b, 0.07 * sx, 0.05, 0.085, { s: [0.06, 0.04, 0.03] }), color: C3(0xff3a1a) });
+  }
+  L.small.push({ geo: PG2.box, matrix: partMatrix(b, 0, -0.2, 0.09, { s: [0.07, 0.22, 0.02], r: [0.2, 0, 0] }), color: C3(0xc8303f) });
+}
+// a timber chalet: white plaster below, dark wood above, a deep roof heavy with snow, a balcony, shutters, lit windows
+function knChalet(L, x, z, rotY, o, rnd) {
+  const base = partMatrix(null, x, 0, z, { r: [0, rotY, 0] }), w = o.w || 8, d = o.d || 7, h1 = 2.9, h2 = o.two === false ? 0 : 2.6, H = h1 + h2;
+  const plaster = C3(o.wall || 0xeae2d2), wood = C3(o.wood || 0x5a3a22), roof = C3(0x3a2a20), snow = C3(0xf2f6fc), shut = C3(o.shut || [0x2f6b3a, 0x7a2a26, 0x2a4a6a][Math.floor(rnd() * 3)]);
+  L.solid.push({ geo: PG2.box, matrix: partMatrix(base, 0, h1 / 2, 0, { s: [w, h1, d] }), color: plaster });
+  if (h2) L.solid.push({ geo: PG2.box, matrix: partMatrix(base, 0, h1 + h2 / 2, 0, { s: [w + 0.14, h2, d + 0.14] }), color: wood });
+  L.solid.push({ geo: PG2.box, matrix: partMatrix(base, 0, 0.18, 0, { s: [w + 0.14, 0.36, d + 0.14] }), color: C3(0x8a8478) });
+  const rh = d * 0.32;
+  L.solid.push({ geo: PG2.gable, matrix: partMatrix(base, 0, H - 0.02, 0, { s: [w + 1.8, rh, d + 2.4] }), color: roof });
+  L.solid.push({ geo: PG2.gable, matrix: partMatrix(base, 0, H + 0.1, 0, { s: [w + 1.9, rh * 0.94, d + 2.5] }), color: snow });   // the snow on it
+  L.solid.push({ geo: PG2.box, matrix: partMatrix(base, w * 0.25, H + rh * 0.6, d * 0.1, { s: [0.6, rh * 0.9, 0.6] }), color: C3(0x6a4a3a) });   // a chimney
+  // the front (-z): windows with shutters on both floors, the door, a balcony across the upper floor
+  const win = (wx, wy) => {
+    L.small.push({ geo: PG2.box, matrix: partMatrix(base, wx, wy, -d / 2 - 0.04, { s: [0.95, 1.05, 0.07] }), color: C3(0xf6f3ec) });
+    L[rnd() < (o.lit != null ? o.lit : 0.8) ? 'glow' : 'small'].push({ geo: PG2.box, matrix: partMatrix(base, wx, wy, -d / 2 - 0.07, { s: [0.75, 0.85, 0.04] }), color: C3(rnd() < 0.8 ? 0xffc86a : 0xffe2a8) });
+    for (const sx of [-1, 1]) L.small.push({ geo: PG2.box, matrix: partMatrix(base, wx + sx * 0.72, wy, -d / 2 - 0.06, { s: [0.42, 1.05, 0.05] }), color: shut });
+  };
+  const door = (rnd() < 0.5 ? -1 : 1) * w * 0.2;
+  for (const wx of [-w * 0.36, -w * 0.1, w * 0.16, w * 0.38]) { if (Math.abs(wx - door) > 1.1) win(wx, 1.6); if (h2) win(wx, h1 + 1.25); }
+  L.small.push({ geo: PG2.box, matrix: partMatrix(base, door, 1.12, -d / 2 - 0.05, { s: [1.05, 2.2, 0.08] }), color: C3(0x4a2e1c) });
+  L.small.push({ geo: PG2.ball12, matrix: partMatrix(base, door + 0.34, 1.1, -d / 2 - 0.11, { k: 0.08 }), color: C3(0xc9a227) });
+  if (h2) {
+    L.small.push({ geo: PG2.box, matrix: partMatrix(base, 0, h1 + 0.12, -d / 2 - 0.45, { s: [w - 0.4, 0.14, 0.9] }), color: wood });
+    for (let k = 0; k <= 14; k++) L.small.push({ geo: PG2.box, matrix: partMatrix(base, -w / 2 + 0.3 + (k * (w - 0.6)) / 14, h1 + 0.6, -d / 2 - 0.86, { s: [0.1, 0.85, 0.05] }), color: wood });
+    L.small.push({ geo: PG2.box, matrix: partMatrix(base, 0, h1 + 1.04, -d / 2 - 0.86, { s: [w - 0.4, 0.1, 0.1] }), color: wood });
+    L.small.push({ geo: PG2.box, matrix: partMatrix(base, 0, h1 + 1.1, -d / 2 - 0.9, { s: [w - 0.3, 0.08, 0.14] }), color: snow });   // snow along the rail
+  }
+  if (o.switches !== false) knSwitches(L, base, door + 0.85, -d / 2 - 0.3, 0.16);
+  if (o.mask) knMask(L, base, door, 2.62, -d / 2 - 0.1, 0, 0.9);
+  L.blobs.push({ geo: blobGeo, matrix: partMatrix(base, 0, 0.006, 0, { s: [w * 1.3, 1, d * 1.3] }), color: WHITE });
+}
+// the church: white walls, a steep roof, a tower with a clock, an onion dome of green copper, a spire with a gold ball
+function knChurch(L, x, z, rotY) {
+  const base = partMatrix(null, x, 0, z, { r: [0, rotY, 0] }), white = C3(0xf0ebe0), roof = C3(0x4a3a30), snow = C3(0xf2f6fc), copper = C3(0x4f9a84), gold = C3(0xd9b24a);
+  L.solid.push({ geo: PG2.box, matrix: partMatrix(base, 0, 4, 0, { s: [16, 8, 10] }), color: white });
+  L.solid.push({ geo: PG2.gable, matrix: partMatrix(base, 0, 7.98, 0, { s: [17, 4.6, 11] }), color: roof });
+  L.solid.push({ geo: PG2.gable, matrix: partMatrix(base, 0, 8.1, 0, { s: [17.1, 4.3, 11.1] }), color: snow });
+  for (const wx of [-5, -1.7, 1.7, 5]) L.glow.push({ geo: PG2.box, matrix: partMatrix(base, wx, 4.4, -5.05, { s: [1.1, 3.2, 0.06] }), color: C3(0xffcf7a) });
+  // the tower at the front
+  const tb = partMatrix(base, 0, 0, -6.6);
+  L.solid.push({ geo: PG2.box, matrix: partMatrix(tb, 0, 7.5, 0, { s: [4.4, 15, 4.4] }), color: white });
+  L.solid.push({ geo: PG2.box, matrix: partMatrix(tb, 0, 15.2, 0, { s: [4.8, 0.4, 4.8] }), color: C3(0xd8d0c0) });
+  L.small.push({ geo: PG2.cyl16, matrix: partMatrix(tb, 0, 12.6, -2.22, { s: [2.2, 0.06, 2.2], r: [Math.PI / 2, 0, 0] }), color: C3(0xf6f1e4) });   // the clock
+  for (const [a, l] of [[0.0, 0.85], [2.2, 0.62]]) L.small.push({ geo: PG2.box, matrix: partMatrix(tb, Math.sin(a) * l * 0.5, 12.6 + Math.cos(a) * l * 0.5, -2.27, { s: [0.08, l, 0.03], r: [0, 0, -a] }), color: C3(0x1b1b22) });
+  L.glow.push({ geo: PG2.box, matrix: partMatrix(tb, 0, 9.4, -2.24, { s: [0.9, 1.8, 0.05] }), color: C3(0xffd27a) });
+  L.solid.push({ geo: PG2.ball12, matrix: partMatrix(tb, 0, 17.1, 0, { s: [4.6, 3.6, 4.6] }), color: copper });     // the onion
+  L.solid.push({ geo: PG2.cone8, matrix: partMatrix(tb, 0, 19.6, 0, { s: [1.5, 2.4, 1.5] }), color: copper });
+  L.small.push({ geo: PG2.cyl8, matrix: partMatrix(tb, 0, 21.4, 0, { s: [0.12, 1.6, 0.12] }), color: gold });
+  L.small.push({ geo: PG2.ball12, matrix: partMatrix(tb, 0, 22.3, 0, { k: 0.45 }), color: gold });
+  L.solid.push({ geo: PG2.ball12, matrix: partMatrix(tb, 0, 18.3, 0, { s: [3.6, 1.2, 3.6] }), color: snow });     // snow on the onion
+  L.small.push({ geo: PG2.box, matrix: partMatrix(tb, 0, 1.6, -2.24, { s: [1.8, 3.2, 0.1] }), color: C3(0x4a2e1c) });   // the door
+  L.blobs.push({ geo: blobGeo, matrix: partMatrix(base, 0, 0.006, -1, { s: [22, 1, 18] }), color: WHITE });
+}
+// a torch: a wooden post, an iron fire basket on top (the flame goes in F)
+function knTorch(L, F, x, z, h) {
+  h = h || 2.6;
+  L.small.push({ geo: PG2.cyl8, matrix: partMatrix(null, x, h / 2, z, { s: [0.18, h, 0.18] }), color: C3(0x4a3020) });
+  L.small.push({ geo: PG2.cone8, matrix: partMatrix(null, x, h + 0.12, z, { s: [0.5, 0.3, 0.5], r: [Math.PI, 0, 0] }), color: C3(0x26262c) });
+  L.small.push({ geo: PG2.tire, matrix: partMatrix(null, x, h + 0.26, z, { s: [0.85, 0.85, 0.85], r: [Math.PI / 2, 0, 0] }), color: C3(0x26262c) });
+  L.glow.push({ geo: PG2.ball12, matrix: partMatrix(null, x, h + 0.22, z, { s: [0.42, 0.14, 0.42] }), color: C3(0xff9a3a) });   // the coals
+  F.push({ x, y: h + 0.22, z, s: 0.36 });
+  L.blobs.push({ geo: blobGeo, matrix: partMatrix(null, x, 0.006, z, { k: 0.7 }), color: WHITE });
+}
+// the bonfire: a stack of logs in a ring of stones
+function knBonfire(L, F, x, z) {
+  for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; L.small.push({ geo: PG2.cyl8, matrix: partMatrix(null, x + Math.cos(a) * 0.55, 0.7, z + Math.sin(a) * 0.55, { s: [0.22, 1.7, 0.22], r: [Math.sin(a) * 0.5, 0, -Math.cos(a) * 0.5] }), color: C3(i % 2 ? 0x5a3a22 : 0x6b4a2e) }); }
+  for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; L.small.push({ geo: PG2.pebble, matrix: partMatrix(null, x + Math.cos(a) * 1.35, 0.14, z + Math.sin(a) * 1.35, { k: 0.3 }), color: C3(0x77777f) }); }
+  L.glow.push({ geo: PG2.ball12, matrix: partMatrix(null, x, 0.25, z, { s: [1.3, 0.3, 1.3] }), color: C3(0xff7a20) });
+  F.push({ x, y: 0.3, z, s: 1.25, ph: 0 }, { x: x + 0.4, y: 0.3, z: z - 0.2, s: 0.8, ph: 2 }, { x: x - 0.35, y: 0.3, z: z + 0.3, s: 0.85, ph: 4 });
+}
+// the arch over the way in: two posts, a beam, KRAMPUSNACHT, bells hanging off it, chains swagged between
+function knArch(group, L, x, z, rotY) {
+  const base = partMatrix(null, x, 0, z, { r: [0, rotY, 0] }), wood = C3(0x4a3020), brass = C3(0xc7a04a), iron = C3(0x5a5e66);
+  for (const sx of [-1, 1]) {
+    L.solid.push({ geo: PG2.box, matrix: partMatrix(base, sx * 4.2, 2.6, 0, { s: [0.45, 5.2, 0.45] }), color: wood });
+    knMask(L, base, sx * 4.2, 3.6, -0.32, Math.PI, 1.1);
+  }
+  L.solid.push({ geo: PG2.box, matrix: partMatrix(base, 0, 5.3, 0, { s: [9.4, 0.5, 0.55] }), color: wood });
+  L.solid.push({ geo: PG2.box, matrix: partMatrix(base, 0, 5.62, 0, { s: [9.6, 0.14, 0.7] }), color: C3(0xf2f6fc) });
+  const s = banner3d('KRAMPUSNACHT', '#2a0e0e', '#ffcf7a', 6.6, 1.1); s.applyMatrix4(partMatrix(base, 0, 4.45, -0.3)); s.rotateY(Math.PI); group.add(s);
+  for (const bx of [-3.2, -1.6, 1.6, 3.2]) {
+    L.small.push({ geo: PG2.cyl8, matrix: partMatrix(base, bx, 4.85, 0, { s: [0.03, 0.4, 0.03] }), color: iron });
+    L.small.push({ geo: PG2.ball12, matrix: partMatrix(base, bx, 4.55, 0, { s: [0.42, 0.5, 0.42] }), color: brass });
+    L.small.push({ geo: PG2.ball12, matrix: partMatrix(base, bx, 4.33, 0, { k: 0.1 }), color: C3(0x3a2a14) });
+  }
+  for (let i = 0; i < 26; i++) { const t = i / 25, px = -4 + t * 8, py = 5.0 - Math.sin(t * Math.PI) * 0.9; L.small.push({ geo: PG2.tire, matrix: partMatrix(base, px, py, -0.32, { s: [0.22, 0.22, 0.22], r: [0, i % 2 ? Math.PI / 2 : 0, 0] }), color: iron }); }   // a chain
+}
+// a market stall with carved masks for sale (a little roof, a lantern)
+function knStall(L, x, z, rotY, rnd) {
+  const base = partMatrix(null, x, 0, z, { r: [0, rotY, 0] }), wood = C3(0x6b4a2e), dark = C3(0x3a2a1c), snow = C3(0xf2f6fc);
+  L.solid.push({ geo: PG2.box, matrix: partMatrix(base, 0, 1.4, 0.6, { s: [3.4, 2.8, 0.2] }), color: dark });   // the back wall
+  for (const sx of [-1, 1]) L.solid.push({ geo: PG2.box, matrix: partMatrix(base, sx * 1.65, 1.4, 0, { s: [0.16, 2.8, 1.4] }), color: wood });
+  L.solid.push({ geo: PG2.box, matrix: partMatrix(base, 0, 1.0, -0.55, { s: [3.4, 0.12, 0.6] }), color: wood });   // the counter
+  L.solid.push({ geo: PG2.box, matrix: partMatrix(base, 0, 0.5, -0.8, { s: [3.4, 1.0, 0.1] }), color: wood });
+  L.solid.push({ geo: PG2.gable, matrix: partMatrix(base, 0, 2.8, 0, { s: [3.9, 0.9, 2.2] }), color: dark });
+  L.solid.push({ geo: PG2.gable, matrix: partMatrix(base, 0, 2.9, 0, { s: [4.0, 0.8, 2.3] }), color: snow });
+  for (const [mx, my] of [[-1.05, 1.9], [0, 2.0], [1.05, 1.9], [-0.55, 1.35], [0.55, 1.35]]) knMask(L, base, mx, my, 0.45, Math.PI, 0.62);
+  L.glow.push({ geo: PG2.ball12, matrix: partMatrix(base, 1.35, 2.45, -0.75, { s: [0.22, 0.3, 0.22] }), color: C3(0xffc86a) });
+  for (let i = 0; i < 3; i++) L.small.push({ geo: PG2.box, matrix: partMatrix(base, -0.9 + i * 0.9, 1.12, -0.55, { s: [0.5, 0.12, 0.4], r: [0, rnd() * 0.6, 0] }), color: C3([0x8a6a48, 0x5a3a22, 0x4a3022][i]) });   // carved bits on the counter
+  L.blobs.push({ geo: blobGeo, matrix: partMatrix(base, 0, 0.006, 0, { s: [4.5, 1, 2.6] }), color: WHITE });
+}
+// a maypole: red and white, a green wreath, little crests up its sides
+function knMaypole(L, x, z) {
+  for (let i = 0; i < 12; i++) L.solid.push({ geo: PG2.cyl12, matrix: partMatrix(null, x, 0.75 + i * 1.5, z, { s: [0.32 - i * 0.012, 1.5, 0.32 - i * 0.012] }), color: C3(i % 2 ? 0xf2efe8 : 0xc8202f) });
+  L.small.push({ geo: PG2.tire, matrix: partMatrix(null, x, 14.5, z, { s: [3.2, 3.2, 2.2], r: [Math.PI / 2, 0, 0] }), color: C3(0x2a6a3a) });
+  for (let i = 0; i < 6; i++) { const y = 5 + i * 1.6, sx = i % 2 ? 1 : -1; L.small.push({ geo: PG2.box, matrix: partMatrix(null, x + sx * 0.75, y, z, { s: [1.0, 0.7, 0.06] }), color: C3([0xf2c230, 0x2f86e8, 0xc8202f, 0xf4f1ea][i % 4]) }); L.small.push({ geo: PG2.box, matrix: partMatrix(null, x + sx * 0.3, y, z, { s: [0.5, 0.06, 0.06] }), color: C3(0x3a2a1c) }); }
+  L.small.push({ geo: PG2.cone8, matrix: partMatrix(null, x, 18.6, z, { s: [0.9, 1.6, 0.9] }), color: C3(0x2a6a3a) });
+}
+// the Alps for a backdrop: sharp peaks one behind another, rock below, snow above a ragged line, each one's right side in shadow
+function knAlps(g, w, h, rnd, o) {
+  g.clearRect(0, 0, w, h);
+  const peaks = [];
+  for (let i = 0; i < o.n; i++) peaks.push({ x: (i / o.n) * w + (rnd() - 0.5) * (w / o.n) * 0.8, ph: h * (o.lo + rnd() * (o.hi - o.lo)), hw: (w / o.n) * (0.9 + rnd() * 0.9) });
+  peaks.sort((a, b) => a.ph - b.ph);   // (the tall ones behind... drawn first, the low ones over them)
+  peaks.reverse();
+  for (const P of peaks) for (const dx of [0, w, -w]) {   // (round the seam)
+    const x = P.x + dx, top = h - P.ph, L = x - P.hw, R = x + P.hw * (0.8 + rnd() * 0.3);
+    if (R < 0 || L > w) continue;
+    const kx = x + (rnd() - 0.5) * P.hw * 0.3;
+    g.fillStyle = o.rock; g.beginPath(); g.moveTo(L, h); g.lineTo(L + (kx - L) * 0.5, top + P.ph * (0.3 + rnd() * 0.15)); g.lineTo(kx, top); g.lineTo(kx + (R - kx) * 0.45, top + P.ph * (0.25 + rnd() * 0.2)); g.lineTo(R, h); g.closePath(); g.fill();
+    g.fillStyle = o.shade; g.beginPath(); g.moveTo(kx, top); g.lineTo(kx + (R - kx) * 0.45, top + P.ph * 0.35); g.lineTo(R, h); g.lineTo(kx + (R - kx) * 0.15, h); g.closePath(); g.fill();
+    const sl = top + P.ph * (0.3 + rnd() * 0.12), zig = 7;   // the snow cap: down to a ragged line
+    g.fillStyle = o.snow; g.beginPath(); g.moveTo(kx, top);
+    const sL = kx - (kx - L) * ((sl - top) / (h - top)) * 1.05, sR = kx + (R - kx) * ((sl - top) / (h - top)) * 1.05;
+    g.lineTo(sR, sl); for (let k = zig; k >= 0; k--) g.lineTo(sL + ((sR - sL) * k) / zig, sl + (k % 2 ? P.ph * 0.06 : -P.ph * 0.02) * (0.6 + rnd()));
+    g.closePath(); g.fill();
+    g.fillStyle = o.snow2; g.beginPath(); g.moveTo(kx, top); g.lineTo(sR, sl); g.lineTo(kx + (sR - kx) * 0.3, sl + P.ph * 0.03); g.closePath(); g.fill();   // its shadowed side
+  }
+}
+function buildKrampus2() {
+  const group = new THREE.Group(), L = newLists2(), F = [], rnd = K2.rnd('krampus'), R = (a, b) => a + (b - a) * rnd();
+  flat(700, 700, toon(0xd6deea), -0.03, group);
+  const loop = [[-21, 13], [19, 13], [19, -13], [-21, -13]];
+  // the ground: the square's cobbles (swept, snow in the cracks) round the court and up the lanes; fresh snow beyond; trodden
+  const SX = 172, SZ = 132, M = groundMask(SX, SZ, 7);
+  M.rect(0, -27, -19, 25, 19);
+  for (const [a, b] of [[[25, 0], [48, 0]], [[-27, 0], [-50, 0]], [[-1, 19], [-1, 44]], [[-1, -19], [-1, -44]]]) M.line(0, [a, b], 6);
+  M.loop(1, loop, 2.2, 0.6);
+  for (let k = 0; k < 10; k++) { const a = (k / 10) * Math.PI * 2; M.blob(2, Math.cos(a) * R(9.5, 11), Math.sin(a) * R(5.5, 6.5), R(0.8, 1.3), rnd, 0.5); }
+  M.shade(25.5, 11.5, 3, 0.3);
+  const mask = M.done();
+  groundPlane(group, groundMat({ mask, tiles: [tile2('snow'), tile2('cobbleSnow'), tile2('snowPath'), tile2('snowTrod')], size: [SX, SZ], tile: [6, 2.2, 3, 4] }), SX, SZ, 0, 0, 0.001);
+  // ---- the far end: the arch, then the church; the maypole beside it
+  knArch(group, L, 27.5, 0, Math.PI / 2);
+  knChurch(L, 45, 0, Math.PI / 2);
+  knMaypole(L, 30, -10.5);
+  // ---- round the court: torches and fire baskets, benches; the bonfire off the near corner
+  for (const [x, z] of [[-14, 15], [0, 15], [14, 15], [-14, -15], [0, -15], [14, -15], [-23, -6], [-23, 6], [21, -6], [21, 6]]) knTorch(L, F, x, z, 2.6);
+  for (const [x, z, r] of [[-7.5, 15.2, Math.PI], [7, 15.2, Math.PI], [-7.5, -15.2, 0], [7, -15.2, 0]]) bench2(L, x, z, r, 0x6b4a2e);
+  knBonfire(L, F, 25.5, 11.5);
+  // ---- the village: chalets round the square facing in, the mask stall
+  const ch = (x, z, rot, o) => knChalet(L, x, z, rot, Object.assign({ w: R(7.5, 9), d: R(6.5, 7.5) }, o), rnd);
+  for (const [x, z, o] of [[-26, 25, { mask: true }], [-12, 26, {}], [3, 25.5, { mask: true }], [17, 26, {}], [-26, -25, {}], [-11, -26, { mask: true }], [4, -25.5, {}], [18, -26, { two: false }]]) ch(x, z, z > 0 ? 0 : Math.PI, o);
+  for (const [x, z, o] of [[-40, 14, {}], [-40, -2, { two: false }], [-41, -17, { mask: true }]]) ch(x, z, -Math.PI / 2, o);
+  for (const [x, z, o] of [[33, 22, {}], [34, -24, { two: false }]]) ch(x, z, -Math.PI / 2 + (z > 0 ? 0.25 : -0.25), o);
+  knStall(L, -25, -14.5, Math.PI + 0.9, rnd);
+  knStall(L, 11, 19.5, 0, rnd);
+  // ---- pines all round, thicker past the edges
+  const busy = (x, z) => (Math.abs(x) < 31 && Math.abs(z) < 31) || (x > 30 && x < 58 && Math.abs(z) < 30) || (x < -34 && x > -48 && Math.abs(z) < 24);
+  for (let k = 0; k < 140; k++) { const x = R(-66, 70), z = R(-50, 50); if (busy(x, z)) continue; snowPine2(L, x, z, R(1.0, 1.8), rnd, Math.abs(x) > 52 || Math.abs(z) > 40); }
+  finishPark2(group, L, [-44, -40, 58, 40]);
+  // ---- far off: the Alps, white under the moon, then dark pines
+  backdrop(group, [
+    { r: 238, h: 110, y: -16, css: '#ffffff', draw: (g, w, h, rnd) => knAlps(g, w, h, rnd, { rock: '#34405f', shade: '#252e48', snow: '#c3cee6', snow2: '#93a1c4', lo: 0.3, hi: 0.95, n: 26 }) },
+    { r: 224, h: 64, y: -12, css: '#ffffff', draw: (g, w, h, rnd) => knAlps(g, w, h, rnd, { rock: '#27304a', shade: '#1c2338', snow: '#9eaccc', snow2: '#7a88aa', lo: 0.35, hi: 0.85, n: 34 }) },
+    { r: 205, h: 40, y: -10, color: 0x16302a, draw: (g, w, h, rnd) => { SKYLINE.pines(g, w, h, rnd, 0.8, 26); } },
+  ], 'krampus');
+  const snow = makeSnow2(group, 520), fire = knFlames(group, F), embers = knEmbers(group, 25.5, 11.5);
+  const tick = (dt) => { snow(dt); fire(dt); embers(dt); };
+  return { group, loop, walkers: 6, dogs: [0x3a2a20], tick, walkLook: KN_WALK };
+}
+// who walks round the square: villagers wrapped up for the cold, and two of the Krampuslauf's runners (horns, fur)
+const KN_WALK = (rnd, i) => (i % 3 === 2
+  ? { color: 0x2b1f19, shirt: 'longsleeve', shirtColor: 0x2b1f19, shorts: 0x2b1f19, pants: 'sweats', head: 'horns', hatColor: 0x2a201c, skin: 0x4a3a30, hair: 'shaggy', hairColor: 0x1b1410, trollFur: 0x2b1f19, shoeType: 'hoof', shoe: 0x111111, eyeColor: 0xff3a1a, build: 'big', bells: true }
+  : { color: [0x7a2a26, 0x2f4f6a, 0x3a5a3a, 0x6a4a7a][i % 4], shirt: 'longsleeve', pants: 'slacks', shorts: [0x3a3a44, 0x4a3a2a][i % 2], shoeType: 'high', shoe: 0x3a2a1c, head: rnd() < 0.5 ? 'bucket' : rnd() < 0.5 ? 'bear' : 'none', hatColor: [0x7a2a26, 0x2f4f6a, 0xe8e2d4][i % 3], chain: 'scarf', chainColor: [0xc8202f, 0xf2c230, 0x2a6a3a][i % 3] });
+
 const PARKS = {
   // (v12: rim is the rim light's colour and strength, clouds their tint; noScenery: what's built round the court throws no shadow on it)
   hood: { name: 'THE BLOCK', surface: 'grass', sky: [0x4f4f9a, 0xef8a5c, 0xffd08e], sky2: { hor: 0xffd49a, low: 0xffae78, mid: 0xe8857c, top: 0x56579f, sun: [-0.81, 0.12, 0.58], glow: 0xfff0c4, k: 0.95 }, apron: false, fog: [0xf9c48e, 55, 160], hemi: [0xd6e8ff, 0x587a36, 0.5], sun: [0xfff0cf, 0.98], rim: [0xffedc7, 0.3], clouds: 0xffcfc0, build: buildHood2 },
@@ -9906,6 +11033,8 @@ const PARKS = {
     { surface: 'cracked', sky: [0x05050c, 0x141022, 0x2c1c2a], sky2: { hor: 0x2e1e2a, low: 0x201626, mid: 0x141022, top: 0x05050c, sun: [1, 0.02, 0.2], glow: 0xff8a40, k: 0.3 }, fog: [0x1a1420, 26, 130], hemi: [0x7070a0, 0x1c1614, 0.56], sun: [0xa8b0d8, 0.66] }] },
   gym: { name: 'VEGAS UNITED', surface: 'wood', apron: false, sky: [0x1c1f26, 0x2a2e38, 0x3a3f4a], fog: [0xd9d2c6, 70, 220], hemi: [0xfff6e6, 0x8a6a40, 0.58], sun: [0xfffaf0, 0.82], rim: [0xffffff, 0.12], noScenery: true, build: buildGym2 },
   pole: { name: 'NORTH POLE', surface: 'snow', sky: [0x16235e, 0x8a7fc8, 0xffc9b0], sky2: { hor: 0xffd2bc, low: 0xc9a9e2, mid: 0x5d6fc4, top: 0x16235e, sun: [0.93, 0.05, -0.36], glow: 0xffe2c4, k: 0.85 }, apron: false, fog: [0xc4b8de, 70, 250], hemi: [0xd4deff, 0x8e94bc, 0.6], sun: [0xffdcc6, 0.84], rim: [0xffdccc, 0.32], clouds: 0xeadcf2, build: buildPole2 },   // v13.4
+  krampus: { name: 'KRAMPUSNACHT', surface: 'snow', sky: [0x070a1c, 0x22305a, 0x5a4e78], sky2: { hor: 0x5a4870, low: 0x2e3462, mid: 0x161f46, top: 0x050716, sun: [0.86, 0.3, -0.42], glow: 0xe8eeff, k: 0.5 }, apron: false, fog: [0x1e2442, 55, 215],
+    hemi: [0x7f8fcf, 0x2a2430, 0.47], sun: [0xb8c8ff, 0.5], rim: [0xffa860, 0.38], clouds: 0x3a4466, build: buildKrampus2 },   // v13.8: Krampus's, at night under the Alps
   isles: { name: 'THE ISLES', surface: 'rock', sky: [0x3a2a6a, 0xd8607a, 0xffb060], sky2: { hor: 0xffb460, low: 0xf08a68, mid: 0xb85c7c, top: 0x3a2a6a, sun: [0.95, 0.04, -0.3], glow: 0xffd890, k: 1.25 }, apron: false, fog: [0xe8a088, 70, 260], hemi: [0xffd0b0, 0x3a2a2a, 0.56], sun: [0xffb878, 1.04], rim: [0xffc890, 0.32], clouds: 0xffc8b0, build: buildIsles2 },
 };
 function setPark(id) {
@@ -10114,6 +11243,7 @@ function makeWalkers(P) {
     const look = randomLook({ color: shirt }, 'hitter', new Set(), rnd);
     Object.assign(look, { color: shirt, sleeves: 'none', knees: false, bands: false, head: rnd() < 0.3 ? 'capf' : 'none', shorts: [0x26262e, 0x3d4d7a, 0x8a7a5a][Math.floor(rnd() * 3)] });
     if (g.stands) Object.assign(look, HOOD_LOOK(rnd, i));
+    if (g.walkLook) Object.assign(look, g.walkLook(rnd, i));   // (v13.8: KRAMPUSNACHT's villagers and runners)
     if (g.elves) Object.assign(look, XM_ELF_LOOK(rnd, i));   // (v13.4: the North Pole's)   // (v11: DOKJA's watchers, in their hoods)
     const rig = makeRig(look);
     rig.numMesh.visible = false;
@@ -12559,6 +13689,7 @@ function addHead(H, look, hair, gear, skin, jersey) {
   xmFace(H, look, skin);   // (v13.4: elf ears, a carrot nose)
   xmFace2(H, look);
   if (look.muzzle != null) deerFace(H, look);   // (v13.6: a reindeer's face)
+  trollFace(H, look, skin);   // (v13.8: a troll's, Scrooge's nose, Frau Perchta's)
   // v11: white wired earbuds (the cords run down the chest: see makeRig); v11.1: in any colour, wireless ones, headphones
   const earC = new THREE.Color(look.earColor != null ? look.earColor : 0xf7f7f4);
   if (hw !== 'hood' && (look.ears === 'earbuds' || look.ears === 'pods')) for (const sx of [1, -1]) {
@@ -12960,6 +14091,86 @@ const SKIN_PLAID = (() => {
   m.customProgramCacheKey = () => 'grass-plaid';
   return m;
 })();
+/* =====================================================================
+   v13.7: TATTOOS ON YOU. Each one a patch lying on the limb's own surface (its ring table, the way ringSkin builds the
+   limb), a touch clear of it, skinned with the limb's own skin so it bends with you; cut off where a sleeve or your
+   shorts cover it (none under an arm sleeve or long trousers). All of a player's tattoos are one picture (4 x 2 of
+   them) and one mesh: one more draw call, and only for someone with ink.
+   ===================================================================== */
+// where each spot is on its limb: the table, its top and bottom (the limb's own heights: the shoulder or hip at 0),
+// the middle of it round the limb (0 the front, pi/2 your left side), how far clear of a sleeve's or the shorts' hem
+const TAT_GEO = {
+  arm: { limb: 'arm', T: ARM2, y0: -R2.L1 * 0.13, y1: -R2.L1 * 0.65, ang: (sx) => (sx * Math.PI) / 2, gap: 0.006 },
+  fore: { limb: 'arm', T: ARM2, y0: -R2.L1 - R2.L2 * 0.18, y1: -R2.L1 - R2.L2 * 0.72, ang: (sx) => (sx * Math.PI) / 2, gap: 0.006 },
+  thigh: { limb: 'leg', T: LEG2, y0: -R2.TH * 0.45, y1: -R2.TH * 0.87, ang: (sx) => sx * 1.15, gap: 0.012 },
+  calf: { limb: 'leg', T: LEG2, y0: -R2.TH - R2.SH * 0.1, y1: -R2.TH - R2.SH * 0.56, ang: (sx) => Math.PI - sx * 0.45, gap: 0.012 },
+};
+// makeRig asks for this once: null when there's nothing to put on
+function tatQueue(look) {
+  if (!look || !look.tats || look.dress || look.muzzle != null) return null;
+  const list = tatParse(look.tats);
+  return list.length ? { list, P: [], U: [], SI: [], SW: [], I: [], n: 0 } : null;
+}
+// ...then for each limb as it's made: what of each tattoo on it shows (end: where the sleeve or the shorts stop)
+function tatLimb(Q, limb, bone, sx, skinFn, covered, end, k) {
+  if (!Q || covered) return;
+  for (const t of Q.list) {
+    const S = TAT_SPOTS[t.spot], G = S && TAT_GEO[S.limb];
+    if (!G || G.limb !== limb || S.sx !== sx) continue;
+    const top = Math.min(G.y0, end - G.gap);
+    if (top - G.y1 < 0.03) continue;   // (hardly any of it shows)
+    tatPatch(Q, G, k, sx, top, G.ang(sx), t.spot, skinFn, bone.matrixWorld);
+    Q.n++;
+  }
+}
+const _tatP = [], _tv = new V3();
+function tatPatch(Q, G, k, mx, top, ac, spot, skinFn, base) {
+  const T = G.T, H = G.y0 - G.y1, nr = 8, nc = 12, off = 0.0016, bot = G.y1;
+  profAt(T, (G.y0 + G.y1) / 2, _tatP);
+  const rMid = (_tatP[0] + (_tatP[1] + _tatP[2]) / 2) * k * 0.5, span = Math.min(Math.PI * 1.4, H / rMid);   // (as wide round the limb as it's tall)
+  const col = spot % 4, row = spot >> 2, o = Q.P.length / 3, inset = 1 / 128;
+  for (let iy = 0; iy <= nr; iy++) {
+    const y = bot + ((top - bot) * iy) / nr, vv = (y - bot) / H;
+    profAt(T, y, _tatP);
+    const rx = _tatP[0] * k + off, rf = _tatP[1] * k + off, rb = _tatP[2] * k + off, cx = _tatP[3] * k * mx, cz = _tatP[4] * k, e = 2 / (_tatP[5] || 2);
+    for (let ic = 0; ic <= nc; ic++) {
+      const uu = ic / nc, a = ac + (uu - 0.5) * span, s = Math.sin(a), c = Math.cos(a);
+      const x = cx + rx * Math.sign(s) * Math.pow(Math.abs(s), e), z = cz + (c >= 0 ? rf : rb) * Math.sign(c) * Math.pow(Math.abs(c), e);
+      _tv.set(x, y, z).applyMatrix4(base); Q.P.push(_tv.x, _tv.y, _tv.z);
+      Q.U.push((col + inset + uu * (1 - 2 * inset)) / 4, 1 - (row + 1 - (inset + vv * (1 - 2 * inset))) / 2);
+      const m = skinFn(x, y, z, _sk);
+      let tot = 0;
+      for (let j = 0; j < 4; j++) tot += j < m ? _sk[j * 2 + 1] : 0;
+      for (let j = 0; j < 4; j++) { Q.SI.push(j < m ? _sk[j * 2] : 0); Q.SW.push(j < m && tot > 0 ? _sk[j * 2 + 1] / tot : 0); }
+    }
+  }
+  for (let iy = 0; iy < nr; iy++) for (let ic = 0; ic < nc; ic++) { const a = o + iy * (nc + 1) + ic, b = a + 1, c = b + nc + 1, d = a + nc + 1; Q.I.push(a, b, c, a, c, d); }
+}
+// the picture: each tattoo in its cell, its colours a little into your skin
+function tatAtlas(list, skin) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 256;
+  const draw = () => {
+    const g = c.getContext('2d'), one = dzScratch(128, 3);
+    g.clearRect(0, 0, 512, 256);
+    for (const t of list) { drawDesign(one, t.L, { edge: false, skin }); g.drawImage(one, (t.spot % 4) * 128, (t.spot >> 2) * 128); }
+  };
+  draw();
+  const tex = new THREE.CanvasTexture(c); tex.anisotropy = 2;
+  if (list.some((t) => t.L.some((l) => l.t === DZ_TEXT))) dzLate(() => { draw(); tex.needsUpdate = true; }, tex);
+  return tex;
+}
+// ...and the mesh, lit like the skin under it, drawn just in front of it
+function tatBuild(Q, look, skeleton, bindMatrix) {
+  if (!Q || !Q.I.length) return null;
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(Q.P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(Q.U, 2));
+  g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(Q.SI, 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(Q.SW, 4));
+  g.setIndex(Q.I); g.computeVertexNormals(); g.computeBoundingSphere();
+  const m = toonMat({ map: tatAtlas(Q.list, look.skin), transparent: true, depthWrite: false, skinning: true, gradientMap: toonGrad, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+  const mesh = new THREE.SkinnedMesh(g, m);
+  mesh.bind(skeleton, bindMatrix); mesh.frustumCulled = false; mesh.renderOrder = 1;
+  return mesh;
+}
 // ---- the logo on your chest: a patch on the shirt over your heart (your left), skinned like the number
 function logoGeo2(surf, skin, baseY, cx, cy, size) {
   const P = [], U = [], I = [], SI = [], SW = [], n = 4;
@@ -13169,6 +14380,7 @@ function makeRig(look) {
     }
   }
   const tat = (which, sx) => which === 'both' || (which === 'left' && sx === 1) || (which === 'right' && sx === -1);
+  const TQ = tatQueue(look);   // (v13.7: the tattoos Unknown did)
   xmCostume(look, { add, hips, fz, surf, ringOn, seg, w, hem, C, L, Rt });   // (v13.4: the North Pole's costumes)
   const glove = look.gloves != null ? C(look.gloves) : null;
   // Legs: shorts, swim trunks, sweatpants or slacks; socks unless the shoes are flip-flops or slides; then the shoes
@@ -13200,6 +14412,7 @@ function makeRig(look) {
     }
     if (look.sweater) knitArmBands(look, ab, F);   // (v13.6)
     const slv = (y) => (y > slvEnd ? slvOff * (0.3 + 0.7 * _sm((0.02 - y) / 0.07)) : 0);
+    tatLimb(TQ, 'arm', A.arm, sx, skinA, armC !== skin, slvEnd, w * 1.06);   // (v13.7: what of your arm tattoos shows)
     add(A.arm, ringSkin(ARM2, ARM_YS, 10, { color: armC, bands: ab, grow: slv, kx: w * 1.06, kz: w * 1.06, mx: sx, tipLo: 0.002, tipHi: 0.003 }), null, 0, 0, 0, { skin: skinA, ink: (x, y) => 1 - 0.92 * _sm((0.012 - x * sx) / 0.03) * _sm((y + 0.075) / 0.05), plaid: shirt === 'flannel' ? jersey : null });
     // ---- the hand: a palm, four fingers that curl at two joints, a thumb (the palm faces back when the arm hangs)
     const m = -sx, hk = 0.97 + 0.07 * w, skH = handSkin2(bi(A.hand), bi(A.fingA), bi(A.fingB));
@@ -13226,9 +14439,10 @@ function makeRig(look) {
     }
     if (look.muzzle != null) legOff = 0.008;   // (v13.6: a reindeer's legs are fur, not shorts)
     const lgw = (y) => (y > legEnd ? legOff * _sm(-y / 0.07) : 0);
+    tatLimb(TQ, 'leg', A.leg, sx, skinL, long, legEnd, w * 1.05);   // (v13.7)
     add(A.leg, ringSkin(LEG2, LEG_YS, 10, { color: skin, bands: lb, grow: lgw, kx: w * 1.05, kz: w * 1.05, mx: sx, tipLo: 0.004, tipHi: 0.003 }), null, 0, 0, 0, { skin: skinL });
     if (look.knees && !long) add(A.knHalf, G2.kneepad, gear, 0, -0.012, 0.006, { s: [0.83 * w, 0.95, 0.86 * w] });
-    addShoe2(add, A.foot, shoeT, shoe, skin, white, small);
+    if (look.gooseFoot && sx === 1) gooseFoot2(add, A.foot, small); else addShoe2(add, A.foot, shoeT, shoe, skin, white, small);   // (v13.8: Frau Perchta's goose foot)
   }
   const merged = mergeSkin(parts), geo = merged.geo, inkGeo = merged.inkGeo;
   const skeleton = new THREE.Skeleton(bones);
@@ -13243,8 +14457,9 @@ function makeRig(look) {
   root.add(numMesh); numMesh.bind(skeleton, body.bindMatrix); numMesh.frustumCulled = false;
   numMesh.visible = look.shirtNum !== false;
   let logoMesh = null;   // (v12.5: your team logo, over your heart; off like the number)
-  if (look.logo != null && look.logo >= 0 && STICKERS[look.logo] && look.logoOn !== false) {
-    logoMesh = new THREE.SkinnedMesh(logoGeo2(surf, tSkin, HIP, 0.079 * w, 0.476, 0.074), new THREE.MeshBasicMaterial({ map: logoTexture(look.logo, look.logoA | 0, look.logoB | 0), transparent: true, depthWrite: false, skinning: true }));
+  const lgo = look.logoOn !== false ? logoOf(look) : null;   // (v13.7: one you made, or a sticker)
+  if (lgo) {
+    logoMesh = new THREE.SkinnedMesh(logoGeo2(surf, tSkin, HIP, 0.079 * w, 0.476, 0.074), new THREE.MeshBasicMaterial({ map: logoTexture(lgo), transparent: true, depthWrite: false, skinning: true }));
     root.add(logoMesh); logoMesh.bind(skeleton, body.bindMatrix); logoMesh.frustumCulled = false;
   }
   let knitMesh = null;   // (v13.6: a Christmas sweater's knitting)
@@ -13253,13 +14468,16 @@ function makeRig(look) {
     knitMesh = knitWrap2(look, surf, tSkin, HIP, halfW, hem, skeleton, body.bindMatrix);
     knitMesh.receiveShadow = true; root.add(knitMesh);
   }
+  const tatMesh = tatBuild(TQ, look, skeleton, body.bindMatrix);   // (v13.7)
+  if (tatMesh) root.add(tatMesh);
   const back = new THREE.Object3D(); back.position.set(0, -0.26, 0); chest.add(back);   // (what's worn on your back rides your ribs: this is the hips' own space, at rest)
   const blob = new THREE.Mesh(blobGeo, blobMat); blob.renderOrder = -1; root.add(blob);
   root.scale.setScalar(RIG_SCALE * (1 + BODY.heightStep * (look.height || 0)));
   // Local +z is forward; local -x is the player's right side.
-  const rig = { v2: true, root, hips, spine, chest, neck, head, gaze, armL: L.arm, elbowL: L.elbow, armR: Rt.arm, elbowR: Rt.elbow, legL: L.leg, kneeL: L.knee, legR: Rt.leg, kneeR: Rt.knee,
+  const rig = { v2: true, stoop: look.stoop || 0, root, hips, spine, chest, neck, head, gaze, armL: L.arm, elbowL: L.elbow, armR: Rt.arm, elbowR: Rt.elbow, legL: L.leg, kneeL: L.knee, legR: Rt.leg, kneeR: Rt.knee,
     handL: L.hand, handR: Rt.hand, footL: L.foot, footR: Rt.foot, L, R: Rt, back, num, numMat, numMesh, blob, skeleton, logoMesh, geos: [geo, inkGeo, numG].concat(logoMesh ? [logoMesh.geometry] : []) };
   if (knitMesh) { rig.knitMesh = knitMesh; rig.geos.push(knitMesh.geometry); }
+  if (tatMesh) { rig.tatMesh = tatMesh; rig.geos.push(tatMesh.geometry); }
   placeBlob(rig);
   return rig;
 }
@@ -13295,10 +14513,11 @@ function applyRig(r, P) {
   r.hips.position.y = HIP + P.hipY; r.legL.position.y = r.legR.position.y = HIP + P.hipY;
   // a lean is mostly at the hips with a little through the back; a twist is mostly the shoulders; a roll is shared
   r.hips.rotation.set(lean * 0.8 + (P.pvX || 0), twist * 0.25 + (P.pvY || 0), roll * 0.35 + (P.pvZ || 0));
-  r.spine.rotation.set(lean * 0.12 + (P.spX || 0), twist * 0.3 + (P.spY || 0), roll * 0.33 + (P.spZ || 0));
-  r.chest.rotation.set(lean * 0.08 + (P.chX || 0), twist * 0.45 + (P.chY || 0), roll * 0.32 + (P.chZ || 0));
+  const st = r.stoop || 0;   // (v13.8: a troll's stoop, an old miser's)
+  r.spine.rotation.set(lean * 0.12 + (P.spX || 0) + st * 0.55, twist * 0.3 + (P.spY || 0), roll * 0.33 + (P.spZ || 0));
+  r.chest.rotation.set(lean * 0.08 + (P.chX || 0) + st * 0.5, twist * 0.45 + (P.chY || 0), roll * 0.32 + (P.chZ || 0));
   const hx = P.headX + (P.hdX || 0), hy = P.hdY || 0, hz = P.hdZ || 0;
-  r.neck.rotation.set(hx * 0.4, hy * 0.4, hz * 0.4); r.head.rotation.set(hx * 0.6, hy * 0.6, hz * 0.6);
+  r.neck.rotation.set(hx * 0.4 - st * 0.5, hy * 0.4, hz * 0.4); r.head.rotation.set(hx * 0.6 - st * 0.45, hy * 0.6, hz * 0.6);
   r.gaze.position.set(clamp(P.gzX || 0, -1, 1) * 0.0085, clamp(P.gzY || 0, -1, 1) * 0.0055, 0);
   rigArm(r.L, P.shLx, P.shLz, P.elL, P.uaL || 0, P.clL || 0, P.twL || 0, P.wrL || 0, P.fgL || 0, clamp(P.ikL || 0, 0, 1));
   rigArm(r.R, P.shRx, P.shRz, P.elR, P.uaR || 0, P.clR || 0, P.twR || 0, P.wrR || 0, P.fgR || 0, clamp(P.ikR || 0, 0, 1));
@@ -13594,6 +14813,7 @@ function disposeRig(r) {
   scene.remove(r.root); numberCanvases.delete(r.num); r.num.t.dispose(); r.numMat.dispose();
   if (r.logoMesh) r.logoMesh.material.dispose();
   if (r.knitMesh) { r.knitMesh.material.map.dispose(); r.knitMesh.material.dispose(); }   // (v13.6)   // (v12.5: the logo's picture stays: it's shared)
+  if (r.tatMesh) { r.tatMesh.material.map.dispose(); r.tatMesh.material.dispose(); }   // (v13.7)
   r.geos.forEach((g) => g.dispose());
   if (r.skeleton && typeof r.skeleton.dispose === 'function') r.skeleton.dispose();
 }
@@ -13652,14 +14872,54 @@ const COACH_FITS = {
   isles: { color: 0x17b3a3, shirt: 'collar', pants: 'trunks', shorts: 0xf4f1ea, shoeType: 'slides', shoe: 0x6b4a2a, accent: 0xf4f1ea },
 };
 function coachDress(park, fresh) {
-  const fit = COACH_FITS[park] ? park : park === 'pole' ? 'pole' : 'hood';
+  const fit = park === 'krampus' ? 'perchta' : COACH_FITS[park] ? park : park === 'pole' ? 'pole' : 'hood';   // (v13.8: Frau Perchta at KRAMPUSNACHT)
   if (coach.fit === fit && !(fresh && fit === 'pole')) return;
   coach.fit = fit; coach.xmUsed = false;
   const old = coach.rig;
-  coach.rig = makeRig(fit === 'pole' ? chaiXmasLook(Object.assign({}, COACH_LOOK, COACH_POLE)) : Object.assign({}, COACH_LOOK, COACH_FITS[fit] || {}));   // (v13.6: the North Pole: a Santa hat and a sweater)
+  coach.rig = makeRig(fit === 'perchta' ? PERCHTA_LOOK : fit === 'pole' ? chaiXmasLook(Object.assign({}, COACH_LOOK, COACH_POLE)) : Object.assign({}, COACH_LOOK, COACH_FITS[fit] || {}));   // (v13.6: the North Pole: a Santa hat and a sweater)
   scene.add(coach.rig.root);
+  coachChairFor(fit);   // (v13.8)
   coach.rig.root.position.copy(old.root.position); coach.rig.root.rotation.copy(old.root.rotation);
   disposeRig(old);
+}
+/* =====================================================================
+   v13.8: FRAU PERCHTA REFS KRAMPUS'S MATCH (Truss: "Make Frau Perchta the ref instead of chai T for this fight only
+   give its own lines"). In the old tales of the Alps she's the Yule witch who goes round in the nights after Christmas
+   with the masked Perchten, rewarding the hard-working and punishing the lazy. At KRAMPUSNACHT (his match, and only
+   there) she sits where Chai T sits, in a carved wooden chair with a heart cut in its back instead of his lawn chair:
+   a white hooded cloak, a long iron nose, one goose foot. She calls the points, grades your touches with tips of her
+   own, and stops a lazy point in her own words. Everywhere else it's Chai T.
+   ===================================================================== */
+const PERCHTA_LOOK = Object.assign({}, COACH_LOOK, { color: 0xeee9df, skin: 0xe3c8b4, hair: 'bun', hairColor: 0xe8e4dc, shirt: 'hoodie', hoodUp: true, shirtColor: 0xeee9df, trimColor: 0xd6cfbf,
+  coat: -0.16, pants: 'slacks', shorts: 0xe2dccf, shoeType: 'dress', shoe: 0x3a2e24, nose: 'iron', gooseFoot: true, eyeShape: 'almond', eyeColor: 0x6a8fb0, build: 'slim', shirtNum: false, logoOn: false, chain: 'none' });
+const PERCHTA_TIPS = {
+  dig: ['Lazy feet! Get to the white ring early, then DIG.', 'Square up to the ball before you DIG.', 'Hold DIG while you run in. No dawdling.', 'Too far? Double-tap DIG to dive. Work for it.'],
+  set: ['Get under it first, then SET. Patience.', 'Hold SET as it drops. Steady hands.', 'Square up to your hitter before you set.'],
+  hit: ['Jump a beat earlier. The lazy are always late.', 'Get to the gold ring before you jump.', 'Press HIT early and keep holding.', 'Run in before you jump. Earn it.'],
+  serve: ['Run into your toss. No standing about.', 'Hit it at the top of your jump.', 'Toss higher for a jump serve.'],
+};
+const PERCHTA_LINES = [['LAZY!', 'Downs and backs. Every last one of you.'], ['NO IDLERS!', 'I can see lazy feet from the mountains.'], ['AGAIN!', 'In my day the lazy got straw for supper.']];
+const PERCHTA_SAY = { hold: ['HALT!', 'What was THAT?'], again: ['AGAIN!', 'And this time, no lazy feet.'], ready: 'NO DAWDLING' };
+const refPerchta = () => coach.fit === 'perchta';
+// her chair: carved wood, a tall back with a heart cut in it, the seat the height of his
+function perchtaChair() {
+  const P = [], wood = C3(0x6b4a2e), dark = C3(0x3e2a1a), red = C3(0xb8323a);
+  const box = (x, y, z, sx, sy, sz, c, r) => P.push({ geo: PG.box, matrix: partMatrix(null, x, y, z, { s: [sx, sy, sz], r }), color: c });
+  for (const sx of [1, -1]) for (const sz of [1, -1]) box(0.24 * sx, 0.2, 0.2 * sz, 0.06, 0.4, 0.06, dark, [0.12 * sz, 0, -0.1 * sx]);   // splayed legs
+  box(0, 0.42, 0, 0.6, 0.06, 0.52, wood);   // the seat
+  box(0, 0.86, -0.27, 0.56, 0.84, 0.05, wood, [-0.14, 0, 0]);   // the back board
+  for (const sx of [1, -1]) box(0.29 * sx, 1.24, -0.32, 0.1, 0.1, 0.07, dark, [-0.14, 0, 0]);   // knobs at its top corners
+  box(0, 1.08, -0.24, 0.13, 0.11, 0.02, red, [-0.14, 0, Math.PI / 4]);   // the heart (two squares and a point)
+  for (const sx of [1, -1]) box(0.045 * sx, 1.13, -0.243, 0.09, 0.09, 0.02, red, [-0.14, 0, Math.PI / 4]);
+  const m = addOutline(new THREE.Mesh(mergeParts(P), VCOL));
+  m.position.copy(COACH_AT);
+  return m;
+}
+// which chair: his lawn chair, or hers
+function coachChairFor(fit) {
+  if (fit === 'perchta' && !coach.chair2) { coach.chair2 = perchtaChair(); coach.chair2.rotation.copy(coach.chair.rotation); scene.add(coach.chair2); }
+  coach.chair.visible = fit !== 'perchta';
+  if (coach.chair2) coach.chair2.visible = fit === 'perchta';
 }
 // Seated in the chair: thighs level, shins down, leaning back a little, both hands on the flip board
 function coachSitPose(o, t) {
@@ -13834,7 +15094,7 @@ function updateCoachUi(replaying) {
   say.style.transform = `translate(${sx.toFixed(1)}px, ${sy.toFixed(1)}px)`;
 }
 function coachShowGrade(g, k) {
-  const gr = GRADES[g] || GRADES[1], kind = GRADE_KINDS[k] || 'dig', tips = COACH_TIPS[kind];
+  const gr = GRADES[g] || GRADES[1], kind = GRADE_KINDS[k] || 'dig', tips = (refPerchta() ? PERCHTA_TIPS : COACH_TIPS)[kind];   // (v13.8: Frau Perchta's own)
   lvGrade(g | 0, kind);   // (v13.1: your stats fill from it)
   const tip = g <= 1 ? tips[(coachUi.tipN = ((coachUi.tipN || 0) + 1)) % tips.length] : '';
   coachSay(gr.label + ' ' + kind.toUpperCase() + (g === 4 ? '!' : ''), tip, gr.cls, tip ? 2.4 : 1.3);
@@ -13884,7 +15144,7 @@ function coachSnatch(who, tl) {
   for (const t of teams) { t.assignee = null; t.need = 0; t.contact = null; t.blocker = null; t.setPlan = null; t.call = null; }
   REC.rally = null; REC.offerNet = 0;
   countLuck('coach'); sfx('whistle', 1);
-  coachLine('HOLD IT!', 'What was that?');
+  if (refPerchta()) coachLine(PERCHTA_SAY.hold[0], PERCHTA_SAY.hold[1]); else coachLine('HOLD IT!', 'What was that?');
 }
 // Where he is during it, from the event and its clock alone (the same on every phone)
 const _cpath = { mode: 'sit', e: 0, x: 0, y: 0, z: 0, face: 0 };
@@ -13958,14 +15218,15 @@ function coachStep() {
       ev.thrown = true;
       const T = 1.0, tx = G.serving.side * 9.6;
       ball.v.set((tx - ball.p.x) / T, (1.2 - ball.p.y + 0.5 * G_BALL * T * T) / T, -ball.p.z / T);
-      coachLine('PLAY IT AGAIN!', 'And this time, move your feet.');
+      if (refPerchta()) coachLine(PERCHTA_SAY.again[0], PERCHTA_SAY.again[1]); else coachLine('PLAY IT AGAIN!', 'And this time, move your feet.');
       coachHomeSpots();
     }
   } else {   // in the air (nobody plays it)
     ball.p.x += ball.v.x * DT; ball.p.z += ball.v.z * DT; ball.p.y += ball.v.y * DT - 0.5 * G_BALL * DT * DT; ball.v.y -= G_BALL * DT;
     if (ball.p.y <= BALL_R) { ball.p.y = BALL_R; if (ball.v.y < 0) { ball.v.y *= -0.4; ball.v.x *= 0.6; ball.v.z *= 0.6; } }
   }
-  for (let i = 0; i < COACH_LINES.length; i++) { const at = d0 + 1.6 * i; if (t0 < at && t >= at) coachLine(COACH_LINES[i][0], COACH_LINES[i][1]); }
+  const CL = refPerchta() ? PERCHTA_LINES : COACH_LINES;   // (v13.8)
+  for (let i = 0; i < CL.length; i++) { const at = d0 + 1.6 * i; if (t0 < at && t >= at) coachLine(CL[i][0], CL[i][1]); }
   const ph0 = (t0 - d0 - 0.2) / 1.25, ph1 = (t - d0 - 0.2) / 1.25;
   if (t < d1 && ph1 >= 0 && Math.floor(ph1) !== Math.floor(ph0)) sfx('whistle', 0.7);
   if (t >= d2 + 0.25) { G.coachEv = null; coach.state = 'sit'; setupServe(); }
@@ -14084,6 +15345,7 @@ function lookFromProfile(L, color) {
     celAce: celebSlot(L, 'ace'), celBlock: celebSlot(L, 'block'), celWin: celebSlot(L, 'win'),   // v12.3
     hand: L.hand || 'right', trail: L.trail || '',   // v12.4
     logo: L.logo, logoA: L.logoA, logoB: L.logoB, logoOn: L.logoOn,   // v12.5
+    logoD: L.logoD || '', tats: L.tats || '',   // v13.7
   };
 }
 // v12.3: the celebration for a moment: the one picked, or one of yours that fits it (not your kill one if there's
@@ -19019,6 +20281,7 @@ function startDemo(park) {
   syncTabs();   // (v12.2: the menus' tabs, now that it's the menus again)
 }
 const parkFor = (id) => (PARKS[id] ? id : 'hood');
+const crewParkOf = (c) => (c.park && PARKS[c.park] ? c.park : COURTS[c.court].park);   // (v13.8: Krampus plays at KRAMPUSNACHT)
 // A match on this device. opts: { kind: 'pickup' | 'story', diff, park, crew, setup } (setup: see buildTeams)
 function startMatch(n, opts) {
   opts = opts || {};
@@ -19058,7 +20321,7 @@ function storySetup(crew, home) {
   };
 }
 function startStory(crew) {
-  startMatch(3, { kind: 'story', crew, diff: crew.ai, park: COURTS[crew.court].park, setup: storySetup(crew) });
+  startMatch(3, { kind: 'story', crew, diff: crew.ai, park: crewParkOf(crew), setup: storySetup(crew) });
   const key = 'in:' + crew.id;   // the first time you face a crew, they have something to say
   if (crew.intro && !legend.story.seen.includes(key)) { legend.story.seen.push(key); saveLegend(); playScene(crew.intro); }
 }
@@ -19153,7 +20416,7 @@ function passSettle(won, xpGain, M, style) {
   if (crewXp) lines.push('PASS: +' + PASS.crewXp + ' XP, NORTH POLE CREW');
   XMS.first = '';
   const D = (LVS.on && LVS.d) || {}, wk = passWeek();
-  const counts = { win: won ? 1 : 0, play: 1, polewin: won && (M.park === 'pole' || G.park === 'pole') ? 1 : 0, rankedwin: won && M.kind === 'ranked' ? 1 : 0,
+  const counts = { win: won ? 1 : 0, play: 1, polewin: won && (M.park === 'pole' || G.park === 'pole' || G.park === 'krampus') ? 1 : 0, rankedwin: won && M.kind === 'ranked' ? 1 : 0,
     kill: D.kill | 0, ace: D.ace | 0, assist: D.assist | 0, stuff: D.stuff | 0, divedig: D.divedig | 0, style: Math.max(0, Math.round(style || 0)) };
   let chXp = 0;
   PASS_CH.forEach((week, w) => {
@@ -19735,7 +20998,7 @@ function updateCountdown() {
 }
 // Chai T's count: a number a second (an arm up), then GO! and his whistle
 function countCall(left, n) {
-  if (left > 0) { coachSay(String(left), left === n ? 'GET READY' : '', 'count', 60); coach.sig = 'count'; coach.sigT = 0; sfx('tick'); }
+  if (left > 0) { coachSay(String(left), left === n ? (refPerchta() ? PERCHTA_SAY.ready : 'GET READY') : '', 'count', 60); coach.sig = 'count'; coach.sigT = 0; sfx('tick'); }
   else { coachSay('GO!', '', 'count go', 1.1); coach.sig = 'go'; coach.sigT = 0; sfx('whistle'); }
 }
 
@@ -20925,7 +22188,7 @@ function openStory() {
   const owed = CREWS.find((c) => legend.story.beaten.includes(c.id) && c.outro && !legend.story.seen.includes('out:' + c.id));
   if (owed) {
     legend.story.seen.push('out:' + owed.id); saveLegend();
-    const park = COURTS[owed.court].park;
+    const park = crewParkOf(owed);
     startDemo(park);
     buildTeams(3, true, storySetup(owed)); setupServe();
     playScene(owed.outro, () => { startDemo(park); showStoryPanel(crewAfter(owed)); });
@@ -20952,7 +22215,7 @@ function showStoryPanel(crew) {
   if (crew) storyCrew = crew;
   if (!storyCrew || !crewOpen(storyCrew)) storyCrew = nc || CREWS.filter((c) => !c.event).pop();
   storyCourt = storyCrew.court;
-  setPark(COURTS[storyCourt].park);
+  setPark(crewParkOf(storyCrew));   // (v13.8: KRAMPUSNACHT behind Krampus)
   showPanel('storyPanel'); onPanelShown('storyPanel');
 }
 const DIFF_NAME = { easy: 'LAID BACK', normal: 'SOLID', hard: 'TOUGH', veryhard: 'FIERCE', impossible: 'IMPOSSIBLE' };
@@ -20978,7 +22241,7 @@ function renderStory() {
       storyCourt = i;
       const list = CREWS.filter((x) => x.court === i);
       storyCrew = list.find((x) => crewStatus(x) === 'next') || list.filter((x) => crewOpen(x)).pop() || list[0];
-      setPark(c.park); renderStory();
+      setPark(crewParkOf(storyCrew)); renderStory();
     });
     tabs.append(b);
   });
@@ -20991,13 +22254,13 @@ function renderStory() {
     if (c.boss) { const sm = document.createElement('small'); sm.textContent = 'BOSS'; nm.append(sm); }
     const tag = document.createElement('span'); tag.className = 'st ' + st; tag.textContent = st === 'won' ? 'BEATEN' : st === 'next' ? 'NEXT' : 'LOCKED';
     b.append(dot, nm, tag);
-    b.addEventListener('click', () => { storyCrew = c; renderStory(); });
+    b.addEventListener('click', () => { storyCrew = c; setPark(crewParkOf(c)); renderStory(); });
     li.append(b); ol.append(li);
   }
   const c = storyCrew, beaten = legend.story.beaten.includes(c.id);
   $('cbName').textContent = c.name;
   $('cbName').style.textDecoration = 'underline ' + hexCss(c.color) + ' 4px'; $('cbName').style.textUnderlineOffset = '5px';
-  $('cbInfo').textContent = COURTS[c.court].where + ' · ' + (DIFF_NAME[c.ai] || '') + ' · LEVEL ' + (c.event ? xmLvl() + ' (YOU +1)' : c.lvl) + (c.boss ? ' · BOSS' + (c.title ? ': ' + c.title : '') : '');
+  $('cbInfo').textContent = (c.where || COURTS[c.court].where) + ' · ' + (DIFF_NAME[c.ai] || '') + ' · LEVEL ' + (c.event ? xmLvl() + ' (YOU +1)' : c.lvl) + (c.boss ? ' · BOSS' + (c.title ? ': ' + c.title : '') : '');
   const recruitsLeft = c.p.filter((_, i) => !legend.roster.includes(c.id + ':' + i)).length;
   $('cbReward').textContent = beaten
     ? 'Beaten. Play them again for points' + (recruitsLeft ? ' and another recruit.' : '.')
@@ -21214,7 +22477,8 @@ function sceneLine() {
   S.speaker = who === 'YOU' ? me || null : allPlayers.find((p) => p.name === who) || null;
   $('scSpeaker').textContent = who === 'YOU' ? profile.name : who;
   const crew = S.speaker ? null : crewById(SPEAKER_CREW[who]);
-  const col = S.speaker ? S.speaker.team.color : crew ? crew.color : 0xffd23f;
+  S.ref = !S.speaker && who === 'FRAU PERCHTA' && refPerchta() && !!(coach.rig && coach.rig.head);   // (v13.8: close on her in her chair)
+  const col = S.speaker ? S.speaker.team.color : crew ? crew.color : S.ref ? 0xdfe7ef : 0xffd23f;
   $('scSpeaker').style.background = hexCss(col);
   $('scSpeaker').style.color = (((col >> 16) & 255) * 0.3 + ((col >> 8) & 255) * 0.59 + (col & 255) * 0.11) > 140 ? '#17110d' : '#fff7ea';
   $('scLine').textContent = text;
@@ -21375,7 +22639,7 @@ function syncCards() {
     const list = CREWS.filter((c) => c.court === nc.court), k = list.indexOf(nc) + 1;
     $('upKick').textContent = 'BE A LEGEND · UP NEXT';
     $('upHead').textContent = 'VS ' + nc.name;
-    $('upSub').textContent = COURTS[nc.court].name + ' · ' + (nc.boss ? 'THE BOSS' : 'CREW ' + k + ' OF ' + list.filter((c) => !c.boss).length) + ' · ' + (DIFF_NAME[nc.ai] || '');
+    $('upSub').textContent = (nc.place || COURTS[nc.court].name) + ' · ' + (nc.boss ? 'THE BOSS' : 'CREW ' + k + ' OF ' + list.filter((c) => !c.boss).length) + ' · ' + (DIFF_NAME[nc.ai] || '');
   } else { $('upKick').textContent = 'BE A LEGEND'; $('upHead').textContent = 'STORY DONE'; $('upSub').textContent = 'PLAY ANY CREW AGAIN ON LEGEND'; }
   $('qkHead').textContent = settings.pickupMode + 'V' + settings.pickupMode + ' · ' + (DIFF_SHORT[settings.difficulty] || 'NORMAL');
   $('qkSub').textContent = C.name + ' · YOU: ' + ROLE_NAME[settings.pickupMode][POS_ROLE[settings.pickupMode][posOf(settings.position)]];
@@ -21896,7 +23160,7 @@ function storyContinue() {
     showMenu(); showStoryPanel(crewAfter(crew));
     if (crew && crew.id === 'santa' && lastResult && lastResult.crewWin && !legend.story.beaten.includes('krampus') && !legend.story.seen.includes('krampus?')) {   // (v13.4: and then, Krampus)
       legend.story.seen.push('krampus?'); saveLegend();
-      confirmBox('SECRET MATCH UNLOCKED', 'Krampus heard you beat Santa. THE NAUGHTY LIST is waiting for you at the North Pole.', 'FACE HIM', 'LATER').then((ok) => { const k = crewById('krampus'); if (ok && k && crewOpen(k) && G.panel === 'storyPanel') startStory(k); });
+      confirmBox('SECRET MATCH UNLOCKED', 'Krampus heard you beat Santa. THE NAUGHTY LIST is waiting for you at KRAMPUSNACHT, up in the Alps.', 'FACE HIM', 'LATER').then((ok) => { const k = crewById('krampus'); if (ok && k && crewOpen(k) && G.panel === 'storyPanel') startStory(k); });
     }
   };
   if (crew && crew.outro && lastResult && lastResult.crewWin && !legend.story.seen.includes(key)) {
@@ -22738,7 +24002,8 @@ function updateCamera(dt) {
       const s = sp.team.side, side = sp.pos.z > 0.5 ? -1 : 1;
       _tp.set(sp.pos.x - s * 2.7, 1.62, sp.pos.z + side * 1.4);
       _tl.set(sp.pos.x, 1.42 * (sp.reachK || 1), sp.pos.z);
-    } else { _tp.set(0, 3.4, 10.5); _tl.set(0, 1.3, 0); }
+    } else if (G.scene.ref) { coach.rig.head.getWorldPosition(_tl); _tp.set(_tl.x + 1.55, _tl.y + 0.2, _tl.z + 1.2); _tl.y -= 0.12; }   // (v13.8: Frau Perchta, from beside the net post)
+    else { _tp.set(0, 3.4, 10.5); _tl.set(0, 1.3, 0); }
     if (G.scene.snap) { G.scene.snap = false; camPos.copy(_tp); camLook.copy(_tl); }   // cut straight to the first speaker
     const k = 1 - Math.exp(-dt * (G.scene.zoom != null ? 2.6 : 3.2));
     camPos.lerp(_tp, k); camLook.lerp(_tl, k);
@@ -23906,7 +25171,7 @@ async function netOpen(code, role) {
   renderOnline();
 }
 function netHello() {
-  const patch = { v: NET_V, gv: TEAM_V, r: NET.role === 'host' ? 'h' : 'g', n: cleanName(profile.name), side: NET.side, look: packLook(), st: packStats(), tr: packTricks(), cd: packCards(), lv: packLv(), rk: legend.rk.r, at: NET.joinedAt, pos: posOf(settings.position), fc: legend.fc, bg: bagPack() };
+  const patch = { v: NET_V, gv: TEAM_V, r: NET.role === 'host' ? 'h' : 'g', n: cleanName(profile.name), side: NET.side, look: packLook(), st: packStats(), tr: packTricks(), cd: packCards(), lv: packLv(), rk: legend.rk.r, at: NET.joinedAt, pos: posOf(settings.position), fc: legend.fc, bg: bagPack(), lg: profile.logoD || null, tt: profile.tats || null };   // (v13.7: lg, tt)
   if (NET.role === 'host') patch.L = netLobbyInfo();
   netPresence(patch);
 }
@@ -23967,7 +25232,7 @@ function netFromHost(hp) {
     if (NET.story && NET.side !== 0) { NET.side = 0; netPresence({ side: 0 }); }   // a story game: everyone plays HOME
     if (L.st === 'play' && L.ep !== NET.ep && Array.isArray(L.seat)) {
       NET.ep = L.ep;
-      if (L.seat.some((x) => Array.isArray(x) && x[0] === NET.me)) startOnline({ mode: NET.mode, diff: NET.diff, seed: L.seed | 0, ep: L.ep, seat: L.seat, story: NET.story, ai: Array.isArray(L.ai) ? L.ai.filter(isRecruitId).slice(0, 2) : [], park: NET.park, prac: NET.prac, recv: NET.recv, shag: Array.isArray(L.shag) ? L.shag.slice(0, 3) : null, rk: NET.ranked ? NET.rkAvg : null, xl: L.xl | 0 });
+      if (L.seat.some((x) => Array.isArray(x) && x[0] === NET.me)) startOnline({ mode: NET.mode, diff: NET.diff, seed: L.seed | 0, ep: L.ep, seat: L.seat, story: NET.story, ai: Array.isArray(L.ai) ? L.ai.filter(isRecruitId).slice(0, 2) : [], park: NET.park, prac: NET.prac, recv: NET.recv, shag: Array.isArray(L.shag) ? L.shag.slice(0, 3) : null, rk: NET.ranked ? NET.rkAvg : null, xl: L.xl | 0, pk: typeof L.pk === 'string' ? L.pk : undefined });
       else NET.msg = 'That game already started. Stay here for the next one.';
     } else if (L.st === 'lobby' && (NET.state === 'play' || NET.state === 'over')) netBackToLobby();
   }
@@ -23987,7 +25252,7 @@ function netLobbyInfo() {
   const live = NET.state === 'play' || NET.state === 'over';
   return { st: live ? NET.state : 'lobby', party: NET.party ? 1 : 0, kind: NET.kind || 'pickup', mode: NET.story ? 3 : NET.mode, diff: NET.diff, ep: NET.ep, seed: NET.cfg ? NET.cfg.seed : 0, seat: live && NET.cfg ? NET.cfg.seat : null,
     prac: NET.story ? null : NET.prac || null, recv: NET.prac === 'pass' ? NET.recv || 'mix' : null, shag: live && NET.cfg ? NET.cfg.shag || null : null,
-    story: NET.story, park: NET.park, ai: live && NET.cfg ? NET.cfg.ai : null, aiPlan: NET.story && !live ? netAiPlan(netPeople().length) : null, rk: NET.ranked ? NET.rkAvg : null, xl: live && NET.cfg && NET.cfg.xl ? NET.cfg.xl : undefined };
+    story: NET.story, park: NET.park, ai: live && NET.cfg ? NET.cfg.ai : null, aiPlan: NET.story && !live ? netAiPlan(netPeople().length) : null, rk: NET.ranked ? NET.rkAvg : null, xl: live && NET.cfg && NET.cfg.xl ? NET.cfg.xl : undefined, pk: live && NET.cfg && NET.cfg.pk ? NET.cfg.pk : undefined };   // (v13.8: pk)
 }
 // Host: seat everyone (sides as picked while there's room), then start on every phone at once.
 // Story co-op: everyone plays HOME against the host's crew, and the host's roster fills the open spots.
@@ -24013,7 +25278,7 @@ function netStart() {
   if (NET.ranked && !crew) for (const x of seat) { const pp = netPeople().find((q) => q.peer === x[0]); x[10] = pp && Number.isInteger(pp.presence.rk) ? rkClamp(pp.presence.rk) : -1; }   // (v13.2)
   const ai = crew ? netAiPlan(count[0]) : [];   // the open spots: your picks (with two people, the AI teammate you chose)
   NET.ep = (NET.ep | 0) + 1;
-  startOnline({ mode: n, diff: NET.diff, seed: (Math.random() * 2147483647) | 0, ep: NET.ep, seat, story: NET.story, ai, park: crew ? COURTS[crew.court].park : NET.park, rk: NET.ranked && !crew ? NET.rkAvg : null, xl: crew && crew.event ? xmLvl() : 0 });
+  startOnline({ mode: n, diff: NET.diff, seed: (Math.random() * 2147483647) | 0, ep: NET.ep, seat, story: NET.story, ai, park: crew ? COURTS[crew.court].park : NET.park, pk: crew && crewParkOf(crew) !== COURTS[crew.court].park ? crewParkOf(crew) : undefined, rk: NET.ranked && !crew ? NET.rkAvg : null, xl: crew && crew.event ? xmLvl() : 0 });
   netPresence({ L: netLobbyInfo() });
 }
 // Both ends: build the same teams (people take the first spots on their side; story crews and the host's recruits
@@ -24033,12 +25298,12 @@ function startOnline(cfg) {
   let k = 0;
   for (let side = 0; side < 2; side++) for (let i = 0; i < n; i++) {
     const x = seat.find((y) => y[1] === side && y[2] === i), list = side ? setup.away : setup.home;
-    if (x) { const st = unpackStats(x[5]); list.push({ look: unpackLook(x[4], teams[side]), stats: st.stats, mastery: st.mastery, name: cleanName(x[3]) }); }
+    if (x) { const st = unpackStats(x[5]); list.push({ look: dzPeerLook(unpackLook(x[4], teams[side]), x[0]), stats: st.stats, mastery: st.mastery, name: cleanName(x[3]) }); }
     else if (crew && side === 1) list.push(recruitEntry(crew.id + ':' + i, false, xl));
     else if (crew) list.push(recruitEntry((cfg.ai || [])[k++], !G.client));
     else list.push(null);
   }
-  setPark(PARKS[cfg.park] ? cfg.park : 'hood');
+  setPark(PARKS[cfg.pk] ? cfg.pk : PARKS[cfg.park] ? cfg.park : 'hood');   // (v13.8: pk, KRAMPUSNACHT)
   courtStart(G.host ? undefined : false);   // (v11: the host rolls the weather; the guests get it from the host)
   buildTeams(n, false, setup);
   courtDogSet(legend.courtDog && legend.dog.made ? legend.dog : null);
@@ -24081,7 +25346,7 @@ function netBackToLobby() {
   $('hud').hidden = true; $('controls').hidden = true; $('prompt').hidden = true; $('tossMeter').hidden = true;
   startDemo();
   showPanel('onlinePanel'); renderOnline();
-  if (NET.role === 'host') { bigGate(); netPresence({ L: netLobbyInfo(), S: null }); }
+  if (NET.role === 'host') { bigGate(); netPresence({ L: netLobbyInfo(), S: null }); netUntrim(); }
   else netPresence({ I: null });
 }
 // Host: a guest who's gone for a few seconds hands their player back to the AI
@@ -24153,7 +25418,7 @@ function netPump(dt) {
   NET.sendT += dt;
   if (NET.sendT < 1 / 30) return;
   NET.sendT = Math.min(NET.sendT - 1 / 30, 1 / 30);   // (a steady 30 a second at any frame rate; it used to slip to 20-25 on a slow one)
-  if (G.host && (NET.state === 'play' || NET.state === 'over')) { NET.lastS = netSnapshot(); netPresence({ S: NET.lastS }); NET.sentAt[NET.f % 64] = performance.now(); NET.sentF[NET.f % 64] = NET.f; }
+  if (G.host && (NET.state === 'play' || NET.state === 'over')) { netTrim(); NET.lastS = netSnapshot(); netPresence({ S: NET.lastS }); NET.sentAt[NET.f % 64] = performance.now(); NET.sentF[NET.f % 64] = NET.f; }
   else if (G.client && NET.state === 'play') netPresence({ I: netReport() });
 }
 
@@ -24712,7 +25977,7 @@ function renderOnline() {
     $('onStory').hidden = !crew;
     if (crew) {
       const counts = legend.story.beaten.includes(crew.id) || crewIsNext(crew);
-      $('onStory').textContent = 'VS ' + crew.name + ' · ' + COURTS[crew.court].name + ' · ' + (host ? 'your story' : counts ? 'counts in your story too' : 'just for points (your story is elsewhere)');
+      $('onStory').textContent = 'VS ' + crew.name + ' · ' + (crew.place || COURTS[crew.court].name) + ' · ' + (host ? 'your story' : counts ? 'counts in your story too' : 'just for points (your story is elsewhere)');
     }
     if (!msg && party) {
       const who = partyLeaderName() || 'The leader', hs = NET.hostSt;
@@ -25147,9 +26412,34 @@ function unpackRig(a) {
 }
 function palConfig() {
   const me = localCtl && localCtl.p ? localCtl.p : allPlayers.find((p) => p.me) || null;
-  return { ep: G.matchId, n: G.mode, park: G.park, kind: G.match.kind, crew: G.match.crew ? G.match.crew.id : null, cols: [teams[0].color, teams[1].color],
+  const M = { ep: G.matchId, n: G.mode, park: G.park === 'krampus' ? 'pole' : G.park, pk: G.park === 'krampus' ? G.park : undefined, kind: G.match.kind, crew: G.match.crew ? G.match.crew.id : null, cols: [teams[0].color, teams[1].color],
     me: pidx(me), P: G.mode > 3 ? [] : allPlayers.map((p) => [packRig(p.look), p.name || '']), Z: G.mode > 3 ? rigZip(allPlayers.map((p) => [packRig(p.look), p.name || ''])) : undefined, dog: legend.courtDog && legend.dog.made ? packDog(legend.dog) : 0,
     bg: BAGS3D.list.map((b) => [pidx(b.p), BAG_IDS.indexOf(b.id), b.mode === 'wear' ? 0 : 1]) };   // v10.1: the bags
+  const X = palDesigns(pidx(me), 3550 - JSON.stringify(M).length);   // (v13.7: the rest of what's said beside it is about 300)
+  if (X) M.X = X;
+  return M;
+}
+// v13.7: the logos people made and their tattoos, by player, for a 13.7 friend watching (an older one never looks):
+// as many as fit the room, yours first, logos before tattoos (tattoos one at a time)
+function palDesigns(me, room) {
+  const X = allPlayers.map(() => ['', '']), order = allPlayers.map((p, i) => i).sort((a, b) => (b === me) - (a === me));
+  let any = false;
+  room -= 2 + allPlayers.length * 8;
+  for (const i of order) { const v = (allPlayers[i].look || {}).logoD || ''; if (v && v.length <= room) { X[i][0] = v; room -= v.length; any = true; } }
+  for (const i of order) for (const t of String((allPlayers[i].look || {}).tats || '').split('.')) {
+    if (t && t.length + 1 <= room) { X[i][1] += (X[i][1] ? '.' : '') + t; room -= t.length + 1; any = true; }
+  }
+  return any ? X : null;
+}
+function dzWatchX(setup, X) {
+  if (!Array.isArray(X)) return;
+  setup.home.concat(setup.away).forEach((e, i) => {
+    const x = X[i];
+    if (!e || !e.look || !Array.isArray(x)) return;
+    const d = dzClean(String(x[0] || '')), t = tatClean(String(x[1] || ''));
+    if (d) e.look.logoD = d;
+    if (t) e.look.tats = t;
+  });
 }
 // A ball that flies into a watcher's dog: it tumbles (on their phone; the ball carries on)
 function palDogHit() {
@@ -25215,7 +26505,8 @@ function watchBuild(M) {
   const cols = Array.isArray(M.cols) ? M.cols : [], col = (v, d) => (Number.isFinite(Number(v)) ? (Number(v) >>> 0) & 0xffffff : d);
   const ent = (a) => { a = Array.isArray(a) ? a : []; return { look: unpackRig(a[0]), stats: null, mastery: null, name: tagName(a[1], '') }; };
   const setup = { home: P.slice(0, n).map(ent), away: P.slice(n).map(ent), homeColor: col(cols[0], 0xf2433a), awayColor: col(cols[1], 0x2f86e8) };
-  setPark(PARKS[M.park] ? M.park : 'hood');
+  dzWatchX(setup, M.X);   // (v13.7)
+  setPark(PARKS[M.pk] ? M.pk : PARKS[M.park] ? M.park : 'hood');
   courtStart(false);   // (v11: watching: the stage and the weather come with the game)
   buildTeams(n, false, setup);
   clearTags();
@@ -26031,7 +27322,10 @@ const CHAI_TALK = {
   chai: ['What can I do for you?', 'Need anything? Just ask.', 'Business is good. Business is sweaty.'],
   rates: ['Every chance in every box, right there. No secrets in my shop.', 'Thirty pulls without a legendary? The next one is. My promise.'],
   door: ['Leaving already? Come back soon!', 'Go win some points and come back, yeah?'],
-  unknown: ['Him? He came with the building. Don\'t ask.', 'Never seen his face. Pays his rent in stickers.', 'He doesn\'t talk. At all. Prints a mean sticker, though.'],   // (v12.5)
+  unknown: ['Him? He came with the building. Don\'t ask.', 'Never seen his face. Pays his rent in stickers.', 'He doesn\'t talk. At all. Prints a mean sticker, though.',
+    'He does tattoos now. Steady hands.', 'Want ink? He\'s your guy.'],   // (v12.5; v13.7)
+  tat: ['Fresh ink! He didn\'t say one word the whole time.', 'Keep it out of the sun a few days. ...He\'d tell you himself, if he talked.', 'Now THAT\'s a tattoo. Show it off out there.'],   // (v13.7)
+  tatOff: ['Gone. Like it was never there. Like him.', 'He took it off. Don\'t ask how.'],
   logo: ['Ooh, a fresh logo. Very team.', 'Stick that on everything!', 'Now THAT\'s a logo.'],
   broke: ['You\'re a little short. Go win some games and come back.', 'Not enough points, my friend. The courts are calling.'],
   tier: {
@@ -27084,10 +28378,11 @@ function shopCardSync() {
     btn('INVENTORY', () => openPanel('ballsPanel'), { cls: 'big alt' });
   } else if (id === 'rates') btn('SEE THE RATES', () => ratesOpen('duffle'));
   else if (id === 'door') btn('LEAVE', closeShop);
-  else if (id === 'unknown') {   // (v12.5: a team logo, printed)
-    const has = profile.logo >= 0;
-    sub = has ? 'He prints team logos. A new one costs ' + fmtPts(LOGO_PRICE) + '.' : 'He prints team logos: ' + fmtPts(LOGO_PRICE) + '. (On THE WALK TO THE BLOCK, in LEGEND, he gives you your first one.)';
+  else if (id === 'unknown') {   // (v12.5: a team logo, printed; v13.7: you build it from shapes, and he does tattoos)
+    const has = profile.logo >= 0, nt = tatParse(profile.tats).length;
+    sub = 'Team logos ' + fmtPts(LOGO_PRICE) + '. Tattoos ' + fmtPts(TAT_PRICE) + ' each.' + (has ? '' : ' (Your first logo\'s free on THE WALK TO THE BLOCK.)');
     btn((has ? 'NEW LOGO · ' : 'A LOGO · ') + fmtPts(LOGO_PRICE), shopLogo, { disabled: legend.points < LOGO_PRICE || SHOP.busy, poor: legend.points < LOGO_PRICE });
+    btn((nt ? 'TATTOOS (' + nt + ') · ' : 'A TATTOO · ') + fmtPts(TAT_PRICE), shopTattoo, { cls: 'big alt', disabled: SHOP.busy || (legend.points < TAT_PRICE && !nt), poor: legend.points < TAT_PRICE });
   }
   $('scSub').textContent = sub; $('scPity').textContent = pity; $('scPity').hidden = !pity;
   // the buttons (made again only when they change)
@@ -27108,15 +28403,49 @@ const LOGO_PRICE = 4000;
 async function shopLogo() {
   if (SHOP.busy || legend.points < LOGO_PRICE) { if (legend.points < LOGO_PRICE) shopSay(shopPick(CHAI_TALK.broke)); return; }
   SHOP.busy = true; shopCardSync();
-  const pick = await logoPick({ title: profile.logo >= 0 ? 'A NEW TEAM LOGO' : 'YOUR TEAM LOGO', sub: 'Unknown prints it for ' + fmtPts(LOGO_PRICE) + ' points. Pick one, then its colours.', go: 'PRINT IT · ' + fmtPts(LOGO_PRICE), cancel: true, start: logoOf(profile) || undefined });
+  const pick = await logoPick({ title: profile.logo >= 0 ? 'A NEW TEAM LOGO' : 'YOUR TEAM LOGO', sub: 'Unknown prints it for ' + fmtPts(LOGO_PRICE) + ' points. Build it from shapes, layer on layer.', go: 'PRINT IT · ' + fmtPts(LOGO_PRICE), cancel: true, start: logoOf(profile) || undefined });
   if (pick && SHOP.on && legend.points >= LOGO_PRICE) {
     legend.points -= LOGO_PRICE;
-    profile.logo = pick.s; profile.logoA = pick.a; profile.logoB = pick.b; profile.logoOn = true;
+    profile.logo = pick.s; profile.logoA = pick.a; profile.logoB = pick.b; profile.logoOn = true; profile.logoD = pick.d || '';
     saveProfile(); saveLegend(); syncMenus(); ballSfx('coin');
-    if (SHOP.me) { SHOP.scene.remove(SHOP.me.root); disposeRig(SHOP.me); SHOP.me = makeRig(customLook()); SHOP.me.pose = Object.assign({}, BASE_POSE); SHOP.scene.add(SHOP.me.root); SHOP.meKey = lookHash(customLook()); }
+    shopMeAgain();
     shopSay(shopPick(CHAI_TALK.logo));
   }
   SHOP.busy = false; shopSync(); shopCardSync();
+}
+// you, made again in the shop (a new logo, a tattoo)
+function shopMeAgain() { if (SHOP.me) { SHOP.scene.remove(SHOP.me.root); disposeRig(SHOP.me); SHOP.me = makeRig(customLook()); SHOP.me.pose = Object.assign({}, BASE_POSE); SHOP.scene.add(SHOP.me.root); SHOP.meKey = lookHash(customLook()); } }
+// ---- v13.7: a tattoo. Only here, behind the Sweat Stop (Truss: "only when he is in Chai T's shop"): pick where, build
+// it in the maker, and he inks it (you pay when he does). A spot with one already: a new one goes over it, or he takes
+// it off, free.
+async function shopTattoo() {
+  const mine = tatParse(profile.tats);
+  if (SHOP.busy) return;
+  if (legend.points < TAT_PRICE && !mine.length) { shopSay(shopPick(CHAI_TALK.broke)); return; }
+  SHOP.busy = true; shopCardSync();
+  const poor = legend.points < TAT_PRICE;
+  const r = await logoPick({ mode: 'tattoo', title: 'A TATTOO', sub: poor ? 'You need ' + fmtPts(TAT_PRICE) + ' points for a new one. He can still take one off, free.' : 'Unknown inks it: ' + fmtPts(TAT_PRICE) + ' a tattoo. Pick WHERE, then build it from shapes.',
+    go: 'INK IT · ' + fmtPts(TAT_PRICE), cancel: true, poor, tats: profile.tats });
+  if (r && SHOP.on) {
+    if (r.remove != null) {
+      profile.tats = tatStr(mine.filter((t) => t.spot !== r.remove));
+      saveProfile(); syncMenus(); shopMeAgain();
+      shopSay(shopPick(CHAI_TALK.tatOff));
+    } else if (r.d && legend.points >= TAT_PRICE && TAT_SPOTS[r.spot]) {
+      legend.points -= TAT_PRICE;
+      profile.tats = tatStr(mine.filter((t) => t.spot !== r.spot).concat([{ spot: r.spot, d: r.d }]));
+      saveProfile(); saveLegend(); syncMenus(); ballSfx('coin'); tatBuzz();
+      shopMeAgain();
+      shopSay(shopPick(CHAI_TALK.tat));
+    }
+  }
+  SHOP.busy = false; shopSync(); shopCardSync();
+}
+// the needle: a buzz, on and off
+function tatBuzz() {
+  if (!actx || !settings.sound || actx.state !== 'running') return;
+  const t = actx.currentTime;
+  try { for (let i = 0; i < 12; i++) { tone('sawtooth', 122, 114, 0.075, 0.045, t + 0.15 + i * 0.085); noise('bandpass', 2600, 4, 0.05, 0.03, t + 0.15 + i * 0.085); } } catch (_) { /* (no sound, no matter) */ }
 }
 // ---- buying: pay, roll each one (saved before the show), then the show; purchases open right away
 async function shopBuy(kind, n) {
@@ -28761,7 +30090,7 @@ function startOnlinePractice(cfg) {
   for (const c of ctls) assign(c, null);
   ctls = []; localCtl = null; G.human = null;
   setPark(PARKS[cfg.park] ? cfg.park : 'hood');
-  const home = seat.map((x) => { const st = unpackStats(x[5]); return { look: unpackLook(x[4], teams[0]), stats: st.stats, mastery: st.mastery, name: cleanName(x[3]) }; });
+  const home = seat.map((x) => { const st = unpackStats(x[5]); return { look: dzPeerLook(unpackLook(x[4], teams[0]), x[0]), stats: st.stats, mastery: st.mastery, name: cleanName(x[3]) }; });
   const shag = Array.isArray(cfg.shag) ? cfg.shag : [];
   const away = [0, 1, 2].map((i) => (Array.isArray(shag[i]) && Array.isArray(shag[i][0]) ? { look: unpackLook(shag[i][0].slice(0, LOOK_LEN), teams[1]), stats: null, mastery: null, name: tagName(shag[i][1], '') } : null));
   buildPracticeTeams(home, away, rnd);
@@ -29208,7 +30537,7 @@ function homeWallDraw() {
   }
   W.ys = ys; W.mine = null;
   const H = legend.home;
-  if (H.got.logo && H.logoY > 0 && profile.logo >= 0) { homeStick(H.logoX || 53.3, H.logoY, { s: profile.logo, a: profile.logoA, b: profile.logoB }, 0.08); W.mine = null; }
+  if (H.got.logo && H.logoY > 0 && profile.logo >= 0) { homeStick(H.logoX || 53.3, H.logoY, logoOf(profile), 0.08); W.mine = null; }
   W.tex.needsUpdate = true;
 }
 
@@ -29684,7 +31013,7 @@ function homeCard(from, items, btns) {
       const row = document.createElement('div'); row.className = 'hmit';
       const pic = document.createElement('span'); pic.className = 'hmpic';
       if (it.ball) { const cv = document.createElement('canvas'); cv.width = cv.height = 64; drawBallPic(cv, it.ball, 0); pic.append(cv); }
-      else if (it.logo) { const cv = document.createElement('canvas'); cv.width = cv.height = 72; drawSticker(cv, it.logo.s, it.logo.a, it.logo.b); pic.append(cv); }
+      else if (it.logo) { const cv = document.createElement('canvas'); cv.width = cv.height = 72; drawLogo(cv, it.logo); pic.append(cv); }
       else pic.innerHTML = HM_ICON[it.icon || (it.pts ? 'pts' : 'shoe')] || '';
       const tx = document.createElement('span'); tx.className = 'hmtx';
       const b = document.createElement('b'); b.textContent = it.pts ? '+' + fmtPts(it.pts) + ' PTS' : it.name; tx.append(b);
@@ -30139,11 +31468,11 @@ async function homeUnknown() {
   await homeSay('UNKNOWN', '(He taps the printer. Then the wall. Then points at you.)');
   await homeSay('YOU', 'You make stickers? For teams?', { auto: 1.8 });
   await homeSay('UNKNOWN', '(A nod. Maybe.)', { auto: 1.4 });
-  const pick = await logoPick({ title: 'YOUR TEAM LOGO', sub: 'Unknown prints it. It goes on your shirt and your player card. Pick one, then its colours.', go: 'PRINT IT', cancel: false });
+  const pick = await logoPick({ title: 'YOUR TEAM LOGO', sub: 'Unknown prints it: on your shirt and your player card. Build it from shapes, layer on layer.', go: 'PRINT IT', cancel: false });
   if (!HOME.on) return;
-  profile.logo = pick.s; profile.logoA = pick.a; profile.logoB = pick.b; profile.logoOn = true; saveProfile();
+  profile.logo = pick.s; profile.logoA = pick.a; profile.logoB = pick.b; profile.logoOn = true; profile.logoD = pick.d || ''; saveProfile();
   S.printing = true; homeSnd('printer');
-  const tex = logoTexture(pick.s, pick.a, pick.b);
+  const tex = logoTexture(pick);
   const st = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.34), new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide }));
   st.position.copy(S.props.printer.g.position).add(new V3(0, 0.27, 0.05)); st.rotation.x = -0.4; S.scene.add(st);
   for (let k = 0; k < 20; k++) { await homeWait(0.05); st.position.y += 0.012; }
@@ -30186,14 +31515,14 @@ async function homeUnknown() {
   await homeWait(0.5);
   await homeSay('YOU', '...Where\'d he go?', { auto: 1.6 });
   homeAward('logo', []);
-  await homeCard('YOUR TEAM LOGO', [{ logo: pick, name: STICKERS[pick.s].name, sub: 'On your shirt (LOOK can switch it off) and your player card. Unknown changes it behind the Sweat Stop, for 4,000.' }]);
+  await homeCard('YOUR TEAM LOGO', [{ logo: pick, name: pick.d ? dzName(pick.d) : STICKERS[pick.s].name, sub: 'On your shirt (LOOK can switch it off) and your player card. Behind the Sweat Stop Unknown makes you a new one (4,000), and does tattoos.' }]);
   S.camMode = 'street'; S.camFix = null; S.fence = null; S.lock = false; S.encounterOn = false;
 }
 // your sticker on the wall, where your hand was
 function homeStick(x, y, pick, rot) {
   const W = HOME.props.wall, c = W.c, u = (x - W.x0) / (W.x1 - W.x0), v = (y - W.y0) / (W.y1 - W.y0), sz = 0.62 / (W.x1 - W.x0) * c.width;
   const one = document.createElement('canvas'); one.width = one.height = 128;
-  drawSticker(one, pick.s, pick.a, pick.b);
+  drawLogo(one, pick);
   W.g.save(); W.g.translate(u * c.width, (1 - v) * c.height); W.g.rotate(rot != null ? rot : (Math.random() - 0.5) * 0.3); W.g.drawImage(one, -sz / 2, -sz / 2, sz, sz); W.g.restore();
   W.tex.needsUpdate = true;
   W.mine = { x, y };
@@ -30549,6 +31878,9 @@ window.__grass = {
   xmLvl, xmStatLvl, xmAiAt, xmPct, xmFoeStats, xmFoeBonus, XM_AI0, storySetup, crewAiAt, diffName, DIFF_NAME, get storyCrew() { return storyCrew; }, set storyCrew(v) { storyCrew = v; },
   knitDesign, knitCanvas, sweaterLook, chaiXmasLook, coachDress, COACH_LOOK, SHOP_CHAI_LOOK, COACH_POLE, shopChaiDress,
   XM_CARDS, XM_CARD_BY, XM_GBS, XM_MOVES, XM_HERD, XM_POSES, XM_GB_ICON, NET_STYLES, GB_BOX, isGb, xmCrewGo, xmCrewP, shopEventsSync, SHOP_STAND, SHOP_EVENTS, SHOP_KINDS, XB, xmBallOff, SWEAT_ALL, STAT_KEYS, renderRates, CUTP, cutPropsClear, pathAt, xmRiderAt, xmDeerQuad, xmSleighRig, xmSackMesh,   // (v13.6)
+  DZ, DZ_SHAPES, DZ_BY, DZ_COLORS, DZ_ORDER, DZ_PIC, DZ_TEXT, DZ_MAX, DZ_A, dzShape, dzLayer, dzStr, dzParse, dzClean, dzFallback, dzName, drawDesign, drawLogo, logoOf, logoTexture,
+  TAT_SPOTS, TAT_PRICE, TAT_GEO, tatParse, tatStr, tatClean, tatCover, tatQueue, shopTattoo, shopLogo, LOGO_PRICE, dzPeerLook, palDesigns, palConfig, netTrim, dzAdd, dzShapeTo, dzSync, dzUndo, dzMix, dzHit, dzBoxAt, homeUnknown, homeStick, shopCardSync, cleanLook,   // (v13.7)
+  PERCHTA_LOOK, PERCHTA_TIPS, PERCHTA_LINES, PERCHTA_SAY, refPerchta, coachChairFor, coach, coachDress, crewParkOf, buildKrampus2, KN_FIRE, recruitDef, crewById, PARKS, setPark,   // (v13.8)
   renderRaw() { sky.position.copy(camera.position); renderer.render(scene, camera); },
   info: () => Object.assign({}, renderer.info.render, { geometries: renderer.info.memory.geometries, programs: renderer.info.programs.length }),
 };
