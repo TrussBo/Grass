@@ -2162,6 +2162,154 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
 .walkgo .go { flex: none; padding: 4px 9px; background: var(--md-go); font: italic 800 12px/1 var(--font-ui); letter-spacing: 0.08em; transform: skewX(-12deg); }
 .walkgo:hover .go, .walkgo:focus-visible .go { filter: brightness(1.12); }
 .walkmsg { min-width: 0; margin: 0 0 0 auto; font: italic 800 12px/1.2 var(--font-ui); letter-spacing: 0.08em; color: var(--md-gold); text-align: right; }
+/* ---------- 13.9: the creator. The card on the right (on a tall screen, along the bottom) and you big beside it:
+   ten parts along the top, a picture of you in every hair, hat, shirt, pair of pants and pair of shoes, UNDO,
+   RANDOM, OUTFITS, and the first time, a step at a time. ---------- */
+#creator { touch-action: none; grid-template-columns: minmax(0, 1fr); background: linear-gradient(90deg, transparent 34%, rgba(5, 11, 24, 0.5) 62%); }
+#creator .card.creator.cr2 {
+  display: flex; flex-direction: column; width: clamp(330px, 56%, 520px); height: 100%; max-height: 100%; min-height: 0;
+  padding: clamp(10px, 2vmin, 18px) clamp(10px, 2vmin, 18px) clamp(10px, 2vmin, 16px); gap: clamp(6px, 1.2vmin, 10px); touch-action: pan-y;
+}
+.cr2 > * { flex: none; min-width: 0; }
+.cr2 > .cpane { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 4px 4px 10px; margin: 0 -4px; }
+.cr2 .ctop { flex-wrap: nowrap; gap: 8px; }
+.cr2 .ctop .h2 { min-width: 0; white-space: nowrap; overflow: hidden; font-size: clamp(20px, 4.6vmin, 30px); }
+.cr2 .cgrid { gap: 10px 16px; }
+.cr2 .field.inl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.cr2 .field.inl .lbl { flex: none; }
+.cr2 .field.inl .swatches { flex: none; max-width: 100%; }
+.cr2 .swatches.priced { padding-bottom: 13px; }   /* (beside its name if there's room, else under it in one go) */
+#app.cr #controls { visibility: hidden; }
+/* UNDO / RANDOM / OUTFITS */
+.crtools { display: flex; gap: 6px; margin-left: auto; flex: none; }
+.crtools button {
+  display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border: 0; border-radius: 2px; transform: skewX(-12deg); cursor: pointer;
+  background: rgba(255, 255, 255, 0.08); box-shadow: inset 0 0 0 1.5px var(--md-edge); color: #fff; font: italic 800 13px var(--font-ui); letter-spacing: 0.08em;
+}
+.crtools svg, .crcats svg, .crwhole svg { flex: none; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.crtools svg { width: 17px; height: 17px; stroke-width: 2.2; }
+.crtools svg .dot { fill: currentColor; stroke: none; }
+.crtools button:disabled { opacity: 0.35; cursor: default; }
+.crtools button[aria-pressed="true"] { background: #fff; color: var(--md-navy2); box-shadow: none; }
+.cr2.tight .crtools span { display: none; }
+.cr2.tight .crtools button { padding: 6px 9px; }
+/* the step you're on (the first time) */
+.crstep { display: flex; align-items: center; gap: 10px; font: italic 800 13px var(--font-ui); letter-spacing: 0.1em; color: var(--md-slate); }
+.crstep b { color: #fff; font-size: 17px; letter-spacing: 0.06em; }
+.crpips { display: flex; gap: 4px; }
+.crpips i { display: block; width: 14px; height: 5px; background: rgba(255, 255, 255, 0.18); transform: skewX(-14deg); }
+.crpips i.done { background: var(--md-gold); }
+.crpips i.on { background: #fff; }
+.crstepn { margin-left: auto; font-size: 12px; white-space: nowrap; }
+/* the ten parts */
+.crcats { display: flex; gap: 4px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; touch-action: pan-x; margin: 0 -2px; padding: 0 2px 2px; }
+.crcats::-webkit-scrollbar { display: none; }
+.crcats button {
+  flex: 1 0 auto; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 48px; padding: 5px 6px 4px; border: 0; border-radius: 2px; cursor: pointer;
+  background: var(--md-soft); box-shadow: inset 0 0 0 1px var(--md-line); color: var(--md-slate); font: italic 800 11px var(--font-ui); letter-spacing: 0.08em;
+}
+.crcats button[hidden] { display: none; }
+.crcats.more { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 34px), transparent); }
+.crcats.less { -webkit-mask-image: linear-gradient(90deg, transparent, #000 34px); mask-image: linear-gradient(90deg, transparent, #000 34px); }
+.crcats.more.less { -webkit-mask-image: linear-gradient(90deg, transparent, #000 34px, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(90deg, transparent, #000 34px, #000 calc(100% - 34px), transparent); }
+.crcats svg { width: 19px; height: 19px; stroke-width: 2; }
+.crcats button[aria-pressed="true"] { background: #fff; color: var(--md-navy2); box-shadow: none; }
+/* pictures of you in each thing */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 7px; }
+.tiles.wide { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+.tile {
+  position: relative; display: flex; flex-direction: column; min-width: 0; padding: 0; border: 0; border-radius: 3px; overflow: hidden; cursor: pointer; color: #fff;
+  background: radial-gradient(120% 90% at 50% 30%, rgba(120, 160, 230, 0.2), rgba(255, 255, 255, 0.03) 70%), rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1.5px var(--md-line);
+}
+.tile canvas { display: block; width: 100%; height: auto; }
+.tile > span {
+  display: block; padding: 3px 4px 4px; background: rgba(0, 0, 0, 0.22); font: italic 800 11.5px/1.15 var(--font-ui); letter-spacing: 0.05em;
+  text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.tiles.wide .tile > span { font-size: 13px; padding: 4px 5px 5px; }
+.tile[aria-pressed="true"] { box-shadow: inset 0 0 0 2.5px #fff; background: radial-gradient(120% 90% at 50% 30%, rgba(150, 190, 255, 0.34), rgba(255, 255, 255, 0.08) 70%), rgba(255, 255, 255, 0.08); }
+.tile[aria-pressed="true"] > span { background: #fff; color: var(--md-navy2); }
+.tile.lock canvas { opacity: 0.62; }
+.tiles.wide .tile.lock canvas { opacity: 0.85; }   /* (an outfit: its price says it's locked; you still want to see it) */
+.tile.lock::after {
+  content: attr(data-price); position: absolute; top: 4px; right: 4px; padding: 1px 6px 2px; border-radius: 2px; transform: skewX(-12deg);
+  background: rgba(9, 20, 40, 0.88); color: var(--md-gold); font: italic 800 11px/1.2 var(--font-ui); letter-spacing: 0.04em; pointer-events: none;
+}
+.tile.trying, .chipset button.trying, .sw.trying { box-shadow: inset 0 0 0 2.5px var(--md-gold); }
+.sw.trying { outline: 2px dashed var(--md-gold); outline-offset: 2px; }
+.tile.trying canvas { opacity: 1; }
+.tile.trying > span { background: var(--md-gold); color: var(--md-navy2); }
+.tile:active { transform: translateY(1px); }
+.tiles.text .tile canvas { display: none; }
+.tiles.text .tile { min-height: 40px; justify-content: center; }
+.tiles.text .tile > span { background: none; padding: 8px 6px; white-space: normal; }
+/* trying something on */
+.crtry { display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 12px; border-radius: 2px; background: rgba(255, 200, 61, 0.12); box-shadow: inset 3px 0 0 var(--md-gold); }
+.crtry[hidden] { display: none; }
+.crtryt { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.12; }
+.crtryt small { color: var(--md-gold); font: italic 800 11px var(--font-ui); letter-spacing: 0.12em; }
+.crtryt b { color: #fff; font: italic 800 16px var(--font-ui); letter-spacing: 0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crtryt i { color: var(--md-slate); font: 600 12px var(--font-ui); font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crtryt i:empty { display: none; }
+.crtry button {
+  flex: none; border: 0; border-radius: 2px; transform: skewX(-12deg); padding: 8px 12px; cursor: pointer; white-space: nowrap;
+  font: italic 800 14px var(--font-ui); letter-spacing: 0.06em; color: #fff;
+}
+.crtrygo { background: var(--md-go); }
+.crtrygo:disabled { opacity: 0.45; cursor: default; }
+.crtryback { background: rgba(255, 255, 255, 0.1); box-shadow: inset 0 0 0 1.5px var(--md-edge); }
+.crfoot { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+.crfoot[hidden] { display: none; }
+#crBack { margin-right: auto; }
+.cr2 .cnote { margin: 0; font-size: 14px; line-height: 1.25; }
+/* you, beside the card: drag to turn; the button sees all of you */
+.crstage { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+.crwhole {
+  position: absolute; left: 12px; bottom: 10px; width: 42px; height: 42px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%;
+  pointer-events: auto; cursor: pointer; background: rgba(9, 20, 40, 0.62); box-shadow: inset 0 0 0 1.5px var(--md-edge); color: #fff;
+}
+.crwhole svg { width: 20px; height: 20px; stroke-width: 2.2; }
+.crwhole[aria-pressed="true"] { background: #fff; color: var(--md-navy2); box-shadow: none; }
+.crspin {
+  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%) skewX(-12deg); padding: 4px 12px; border-radius: 2px; white-space: nowrap;
+  background: rgba(9, 20, 40, 0.55); color: #fff; font: italic 800 12px var(--font-ui); letter-spacing: 0.16em; transition: opacity 0.6s; pointer-events: none;
+}
+.crspin.gone { opacity: 0; }
+/* a short screen (a phone on its side, or held upright: the game's drawn sideways then, so the game says which:
+   #creator.short): one row of parts, words beside the pictures */
+#creator.short .cr2 .ctop .h2 { font-size: 20px; }
+#creator.short .crcats button { flex-direction: row; gap: 5px; padding: 5px 9px; min-width: 0; font-size: 12px; }
+#creator.short .crcats svg { width: 16px; height: 16px; }
+#creator.short .tiles { grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); gap: 6px; }
+#creator.short .tiles.wide { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
+#creator.short .tile > span { font-size: 10.5px; padding: 2px 3px 3px; }
+#creator.short .crtry { padding: 4px 6px 4px 10px; }
+#creator.short .crtry button { padding: 6px 10px; font-size: 13px; }
+#creator.short .crtryt b { font-size: 14px; }
+#creator.short .cr2 .cnote { font-size: 13px; }
+#creator.short .crfoot .big { padding: 6px 18px; font-size: 16px; }
+#creator.short .cr2 .cgrid { gap: 8px 12px; }
+#creator.short .cr2 > .cpane { padding-top: 2px; }
+#creator.short .cr2 .field.solo > .lbl { display: none; }
+#creator.short .cr2 .swatches { gap: 5px; }
+#creator.short .cr2 .sw { width: 25px; height: 25px; }
+#creator.short .cr2 .swatches.snug { gap: 4px; }
+#creator.short .cr2 .sw.lock::after { display: none; }   /* (dimmed is locked: a tap tries it on and says the price) */
+#creator.short .cr2 .swatches.priced { padding-bottom: 0; }
+#creator.short .cr2 .swatches.snug .sw { width: 22px; height: 22px; border-width: 1.5px; }
+#creator.short .cr2 .lbl small { display: none; }
+#creator.short .card.cr2 { position: relative; }
+#creator.short .cr2.stepping .ctop .h2 { visibility: hidden; }
+#creator.short .cr2.stepping .crstep { position: absolute; left: clamp(10px, 2vmin, 18px); right: 140px; top: clamp(10px, 2vmin, 18px); height: 30px; }
+#creator.short .cr2.wearing .cnote { display: none; }
+#creator.short .crtry:not(.info) .crtryt i { display: none; }
+#creator.short .crwhole { width: 36px; height: 36px; left: 8px; bottom: 8px; }
+/* a tall screen: the parts in two rows; a tall window (never a phone: that's drawn sideways): the card along the
+   bottom with you above it (#creator.portrait) */
+#creator:not(.short) .crcats { flex-wrap: wrap; overflow: visible; }
+#creator:not(.short) .crcats button { flex: 1 0 17%; }
+#creator.portrait { align-items: end; justify-items: stretch; background: linear-gradient(180deg, transparent 38%, rgba(5, 11, 24, 0.55) 66%); }
+#creator.portrait .card.creator.cr2 { width: 100%; height: min(60%, 640px); }
 </style>
 </head>
 <body>
@@ -2422,69 +2570,122 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
   </div>
 
   <div class="overlay side" id="creator" hidden>
-    <div class="card creator">
+    <div class="crstage" id="crStage" aria-hidden="true">
+      <button type="button" class="crwhole" id="crWhole" tabindex="-1" aria-label="See all of you"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+      <span class="crspin" id="crSpinHint">DRAG TO TURN</span>
+    </div>
+    <div class="card creator cr2">
       <div class="ctop">
         <h2 class="h2" id="creatorTitle">YOUR LOOK</h2>
-        <div class="seg tabs" id="cTabs" role="tablist" aria-label="Player sections">
-          <button type="button" role="tab" data-tab="look">LOOK</button><button type="button" role="tab" data-tab="gear">GEAR</button><button type="button" role="tab" data-tab="body">BODY</button>
+        <div class="crtools" id="crTools">
+          <button type="button" id="crUndo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8.5H4.5V4M4.9 8.3A8 8 0 1 1 6.2 17.6"/></svg><span>UNDO</span></button>
+          <button type="button" id="crRandom"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle class="dot" cx="8.6" cy="8.6" r="1.3"/><circle class="dot" cx="15.4" cy="15.4" r="1.3"/><circle class="dot" cx="12" cy="12" r="1.3"/><circle class="dot" cx="15.4" cy="8.6" r="1.3"/><circle class="dot" cx="8.6" cy="15.4" r="1.3"/></svg><span>RANDOM</span></button>
+          <button type="button" id="crOutfits" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.2 5.6a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1v.7L3.4 15.6c-.7.5-.3 1.6.5 1.6h16.2c.8 0 1.2-1.1.5-1.6L12 9.2"/></svg><span>OUTFITS</span></button>
         </div>
       </div>
-      <div class="cpane" data-pane="look" role="tabpanel">
+      <div class="crstep" id="crStep" hidden><span class="crpips" id="crPips"></span><b id="crStepName">NAME</b><span class="crstepn" id="crStepN">STEP 1 OF 6</span></div>
+      <div class="crcats" id="cTabs" role="tablist" aria-label="Player sections">
+        <button type="button" role="tab" data-tab="name"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><circle cx="8.6" cy="10.6" r="1.9"/><path d="M5.8 15.8c.6-1.6 1.6-2.4 2.8-2.4s2.2.8 2.8 2.4M14 10.2h4.2M14 13.8h3"/></svg><span>NAME</span></button>
+        <button type="button" role="tab" data-tab="face"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 10v1.4M15 10v1.4M8.6 15c1.9 1.7 4.9 1.7 6.8 0"/></svg><span>FACE</span></button>
+        <button type="button" role="tab" data-tab="hair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 13.2a5.8 5.8 0 0 0 11.6 0M5.6 13.4C4.6 7.4 8.2 3.8 12 3.8s7.4 3.6 6.4 9.6c-1.6-2.6-3.6-4.4-6.4-4.4-1.8 0-3.6.8-4.6 2.2"/></svg><span>HAIR</span></button>
+        <button type="button" role="tab" data-tab="hat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 15.5c0-5.4 3.3-9 7.5-9s7.5 3.6 7.5 9zM3 15.5h18.5M12 6.5V4.8"/></svg><span>HAT</span></button>
+        <button type="button" role="tab" data-tab="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 4 6.5l2 3.5 2-1V21h8V9l2 1 2-3.5L15 3c-.6 1.6-1.6 2.5-3 2.5S9.6 4.6 9 3z"/></svg><span>TOP</span></button>
+        <button type="button" role="tab" data-tab="bottom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12l1.6 14h-5.4L12 11.5 9.8 18H4.4zM6 7.2h12"/></svg><span>BOTTOM</span></button>
+        <button type="button" role="tab" data-tab="shoes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16.8V9.6l4.4.6 1.6 2.6h3.2L21 15.2v1.6zM3 19.6h18M10.3 12.6l1-2M13.6 13.3l1-2"/></svg><span>SHOES</span></button>
+        <button type="button" role="tab" data-tab="extras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3.8c0 6.4 2.8 9.6 6.5 9.6s6.5-3.2 6.5-9.6M12 13.4v2.2"/><circle cx="12" cy="18.2" r="2.4"/></svg><span>EXTRAS</span></button>
+        <button type="button" role="tab" data-tab="body"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.8" r="2.1"/><path d="M6.5 9.2h11M12 9.2v6M12 15.2l-3 5.8M12 15.2l3 5.8"/></svg><span>BODY</span></button>
+        <button type="button" role="tab" data-tab="moves"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.3 5 5.4.6-4 3.7 1.1 5.3L12 15.1l-4.8 2.7 1.1-5.3-4-3.7 5.4-.6z"/></svg><span>MOVES</span></button>
+      </div>
+      <div class="cpane" data-pane="name" role="tabpanel">
         <div class="cgrid">
-          <div class="field"><label for="pName">NAME</label><input id="pName" maxlength="10" autocomplete="off" spellcheck="false"></div>
-          <div class="field"><span class="lbl">NUMBER</span><div class="stepper"><button type="button" id="numDown" aria-label="Lower number">−</button><input id="pNum" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" spellcheck="false" aria-label="Your number (0 to 99)" value="7"><button type="button" id="numUp" aria-label="Higher number">+</button></div></div>
-          <div class="field wide"><span class="lbl">SKIN</span><div class="swatches" data-sw="skin"></div></div>
-          <div class="field wide"><span class="lbl">HAIR</span><div class="chipset" data-chips="hair"></div></div>
-          <div class="field wide"><span class="lbl">HAIR COLOR</span><div class="swatches" data-sw="hairColor"></div></div>
-          <div class="field wide"><span class="lbl">FACIAL HAIR</span><div class="chipset" data-chips="face"></div></div>
-          <div class="field wide"><span class="lbl">SIDEBURNS</span><div class="chipset" data-chips="burns"></div></div>
-          <div class="field wide"><span class="lbl">EYES</span><div class="chipset" data-chips="eyeShape"></div></div>
-          <div class="field wide"><span class="lbl">EYE COLOR</span><div class="swatches" data-sw="eyeColor"></div></div>
-          <div class="field"><span class="lbl">TWO EYE COLORS</span><div class="seg" data-toggle="hetero"><button type="button" data-v="true">ON</button><button type="button" data-v="false">OFF</button></div></div>
-          <div class="field wide" id="eye2Field"><span class="lbl">RIGHT EYE</span><div class="swatches" data-sw="eyeColor2"></div></div>
-          <div class="field wide"><span class="lbl">EYEWEAR</span><div class="chipset" data-chips="eyes"></div></div>
+          <div class="field" data-focus="full"><label for="pName">NAME</label><input id="pName" maxlength="10" autocomplete="off" spellcheck="false"></div>
+          <div class="field" data-focus="full"><span class="lbl">NUMBER</span><div class="stepper"><button type="button" id="numDown" aria-label="Lower number">−</button><input id="pNum" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" spellcheck="false" aria-label="Your number (0 to 99)" value="7"><button type="button" id="numUp" aria-label="Higher number">+</button></div></div>
+          <div class="field wide" data-focus="full"><span class="lbl">TEAM COLOR <small>your shirt's, unless you pick another</small></span><div class="swatches" data-sw="color"></div></div>
         </div>
       </div>
-      <div class="cpane" data-pane="gear" role="tabpanel" hidden>
+      <div class="cpane" data-pane="face" role="tabpanel" hidden>
         <div class="cgrid">
-          <div class="field wide"><span class="lbl">TEAM COLOR</span><div class="swatches" data-sw="color"></div></div>
-          <div class="field wide"><span class="lbl">HEADWEAR</span><div class="chipset" data-chips="head"></div></div>
-          <div class="field wide" id="hatColField"><span class="lbl">HAT COLOR <small>A: the usual</small></span><div class="swatches" data-sw="hatCol"></div></div>
-          <div class="field wide"><span class="lbl">GEAR COLOR <small>sleeves · bands · headwear · pads</small></span><div class="swatches" data-sw="gear"></div></div>
-          <div class="field wide"><span class="lbl">ARM SLEEVES</span><div class="chipset" data-chips="sleeves"></div></div>
-          <div class="field"><span class="lbl">KNEE PADS</span><div class="seg" data-toggle="knees"><button type="button" data-v="true">ON</button><button type="button" data-v="false">OFF</button></div></div>
-          <div class="field"><span class="lbl">WRISTBANDS</span><div class="seg" data-toggle="bands"><button type="button" data-v="true">ON</button><button type="button" data-v="false">OFF</button></div></div>
-          <div class="field wide"><span class="lbl">SHIRT</span><div class="chipset" data-chips="shirt"></div></div>
-          <div class="field wide"><span class="lbl">SHIRT COLOR <small>T: your team's</small></span><div class="swatches" data-sw="shirtCol"></div></div>
-          <div class="field"><span class="lbl">NUMBER ON IT</span><div class="seg" data-toggle="shirtNum"><button type="button" data-v="true">ON</button><button type="button" data-v="false">OFF</button></div></div>
-          <div class="field" id="logoField"><span class="lbl">LOGO ON IT</span><div class="seg" data-toggle="logoOn"><button type="button" data-v="true">ON</button><button type="button" data-v="false">OFF</button></div></div>
-          <div class="field" id="hoodField"><span class="lbl">HOOD</span><div class="seg" data-toggle="hoodUp"><button type="button" data-v="true">UP</button><button type="button" data-v="false">DOWN</button></div></div>
-          <div class="field wide"><span class="lbl">SHIRT TRIM <small>collar · cuffs · hems · strings · A: goes with the shirt</small></span><div class="swatches" data-sw="trimCol"></div></div>
-          <div class="field wide"><span class="lbl">PANTS</span><div class="chipset" data-chips="pants"></div></div>
-          <div class="field wide"><span class="lbl">PANTS COLOR</span><div class="swatches" data-sw="shorts"></div></div>
-          <div class="field wide"><span class="lbl">SHOES</span><div class="chipset" data-chips="shoeType"></div></div>
-          <div class="field wide"><span class="lbl">SHOE COLOR</span><div class="swatches" data-sw="shoe"></div></div>
-          <div class="field wide"><span class="lbl">ARM TATTOO</span><div class="chipset" data-chips="tatArm"></div></div>
-          <div class="field wide"><span class="lbl">LEG TATTOO</span><div class="chipset" data-chips="tatLeg"></div></div>
-          <div class="field wide"><span class="lbl">CHAIN</span><div class="chipset" data-chips="chain"></div></div>
-          <div class="field wide" id="chainColField"><span class="lbl">CHAIN METAL</span><div class="swatches" data-sw="chainCol"></div></div>
-          <div class="field wide"><span class="lbl">EARBUDS &amp; HEADPHONES</span><div class="chipset" data-chips="ears"></div></div>
-          <div class="field wide" id="earColField"><span class="lbl">THEIR COLOR</span><div class="swatches" data-sw="earCol"></div></div>
+          <div class="field wide" data-focus="face"><span class="lbl">SKIN</span><div class="swatches" data-sw="skin"></div></div>
+          <div class="field wide" data-focus="face"><span class="lbl">EYES</span><div class="chipset" data-chips="eyeShape"></div></div>
+          <div class="field wide" data-focus="face"><span class="lbl">EYE COLOR</span><div class="swatches" data-sw="eyeColor"></div></div>
+          <div class="field" data-focus="face"><span class="lbl">TWO EYE COLORS</span><div class="seg" data-toggle="hetero"><button type="button" data-v="true">ON</button><button type="button" data-v="false">OFF</button></div></div>
+          <div class="field wide" id="eye2Field" data-focus="face"><span class="lbl">RIGHT EYE</span><div class="swatches" data-sw="eyeColor2"></div></div>
+          <div class="field wide" data-focus="face"><span class="lbl">FACIAL HAIR</span><div class="tiles" data-chips="face" data-frame="face"></div></div>
+          <div class="field wide" data-focus="face"><span class="lbl">SIDEBURNS</span><div class="chipset" data-chips="burns"></div></div>
+          <div class="field wide" data-focus="face"><span class="lbl">EYEWEAR</span><div class="tiles" data-chips="eyes" data-frame="face"></div></div>
+        </div>
+      </div>
+      <div class="cpane" data-pane="hair" role="tabpanel" hidden>
+        <div class="cgrid">
+          <div class="field wide inl" data-focus="head"><span class="lbl">HAIR COLOR</span><div class="swatches" data-sw="hairColor"></div></div>
+          <div class="field wide solo" data-focus="head"><span class="lbl">HAIR <small>all free</small></span><div class="tiles" data-chips="hair" data-frame="head"></div></div>
+        </div>
+      </div>
+      <div class="cpane" data-pane="hat" role="tabpanel" hidden>
+        <div class="cgrid">
+          <div class="field wide inl" id="hatColField" data-focus="head"><span class="lbl">HAT COLOR <small>A: the usual</small></span><div class="swatches" data-sw="hatCol"></div></div>
+          <div class="field wide solo" data-focus="head"><span class="lbl">HEADWEAR</span><div class="tiles" data-chips="head" data-frame="head"></div></div>
+        </div>
+      </div>
+      <div class="cpane" data-pane="top" role="tabpanel" hidden>
+        <div class="cgrid">
+          <div class="field wide inl" data-focus="top"><span class="lbl">SHIRT COLOR <small>T: your team's</small></span><div class="swatches" data-sw="shirtCol"></div></div>
+          <div class="field wide solo" data-focus="top"><span class="lbl">SHIRT</span><div class="tiles" data-chips="shirt" data-frame="top"></div></div>
+          <div class="field" data-focus="top"><span class="lbl">NUMBER ON IT</span><div class="seg" data-toggle="shirtNum"><button type="button" data-v="true">ON</button><button type="button" data-v="false">OFF</button></div></div>
+          <div class="field" id="logoField" data-focus="top"><span class="lbl">LOGO ON IT</span><div class="seg" data-toggle="logoOn"><button type="button" data-v="true">ON</button><button type="button" data-v="false">OFF</button></div></div>
+          <div class="field" id="hoodField" data-focus="head"><span class="lbl">HOOD</span><div class="seg" data-toggle="hoodUp"><button type="button" data-v="true">UP</button><button type="button" data-v="false">DOWN</button></div></div>
+          <div class="field wide" data-focus="top"><span class="lbl">SHIRT TRIM <small>collar · cuffs · hems · strings · A: goes with the shirt</small></span><div class="swatches" data-sw="trimCol"></div></div>
+        </div>
+      </div>
+      <div class="cpane" data-pane="bottom" role="tabpanel" hidden>
+        <div class="cgrid">
+          <div class="field wide inl" data-focus="legs"><span class="lbl">PANTS COLOR</span><div class="swatches" data-sw="shorts"></div></div>
+          <div class="field wide solo" data-focus="legs"><span class="lbl">PANTS &amp; SHORTS</span><div class="tiles" data-chips="pants" data-frame="legs"></div></div>
+        </div>
+      </div>
+      <div class="cpane" data-pane="shoes" role="tabpanel" hidden>
+        <div class="cgrid">
+          <div class="field wide inl" data-focus="feet"><span class="lbl">SHOE COLOR</span><div class="swatches" data-sw="shoe"></div></div>
+          <div class="field wide solo" data-focus="feet"><span class="lbl">SHOES</span><div class="tiles" data-chips="shoeType" data-frame="feet"></div></div>
+        </div>
+      </div>
+      <div class="cpane" data-pane="extras" role="tabpanel" hidden>
+        <div class="cgrid">
+          <div class="field wide" data-focus="top"><span class="lbl">GEAR COLOR <small>sleeves · bands · headwear · pads</small></span><div class="swatches" data-sw="gear"></div></div>
+          <div class="field wide" data-focus="top"><span class="lbl">ARM SLEEVES</span><div class="tiles" data-chips="sleeves" data-frame="arms"></div></div>
+          <div class="field" data-focus="top"><span class="lbl">WRISTBANDS</span><div class="seg" data-toggle="bands"><button type="button" data-v="true">ON</button><button type="button" data-v="false">OFF</button></div></div>
+          <div class="field" data-focus="legs"><span class="lbl">KNEE PADS</span><div class="seg" data-toggle="knees"><button type="button" data-v="true">ON</button><button type="button" data-v="false">OFF</button></div></div>
+          <div class="field wide" data-focus="chest"><span class="lbl">CHAIN</span><div class="tiles" data-chips="chain" data-frame="chest"></div></div>
+          <div class="field wide" id="chainColField" data-focus="chest"><span class="lbl">CHAIN METAL</span><div class="swatches" data-sw="chainCol"></div></div>
+          <div class="field wide" data-focus="head"><span class="lbl">EARBUDS &amp; HEADPHONES</span><div class="tiles" data-chips="ears" data-frame="ears"></div></div>
+          <div class="field wide" id="earColField" data-focus="head"><span class="lbl">THEIR COLOR</span><div class="swatches" data-sw="earCol"></div></div>
+          <div class="field wide" data-focus="top"><span class="lbl">ARM TATTOO</span><div class="chipset" data-chips="tatArm"></div></div>
+          <div class="field wide" data-focus="legs"><span class="lbl">LEG TATTOO</span><div class="chipset" data-chips="tatLeg"></div></div>
         </div>
       </div>
       <div class="cpane" data-pane="body" role="tabpanel" hidden>
         <div class="cgrid">
-          <div class="field wide"><span class="lbl">HEIGHT <small>4'8" to 7'3"</small></span>
+          <div class="field wide" data-focus="full"><span class="lbl">HEIGHT <small>4'8" to 7'3"</small></span>
             <div class="hrow htrow"><div class="stepper"><button type="button" id="htDown" aria-label="An inch shorter">−</button><output id="pHeight">6'2"</output><button type="button" id="htUp" aria-label="An inch taller">+</button></div><input type="range" id="htSlider" min="56" max="87" step="1" value="74" aria-label="Height"><span class="hint" id="htHint"></span></div>
           </div>
-          <div class="field wide"><span class="lbl">BUILD</span><div class="chipset" data-chips="build"></div><span class="hint" id="buildHint"></span></div>
-          <div class="field wide"><span class="lbl">SWINGS WITH <small>the hand you hit and serve with</small></span><div class="chipset" data-chips="hand"></div><span class="hint" id="handHint"></span></div>
-          <div class="field wide"><span class="lbl">CELEBRATIONS <small>one for each moment: pick the moment, then the move</small></span><div class="seg celfor" id="celebFor" role="tablist" aria-label="Celebration moments"><button type="button" data-m="kill">KILL</button><button type="button" data-m="ace">ACE</button><button type="button" data-m="block">BLOCK</button><button type="button" data-m="win">MATCH WIN</button></div><div class="chipset" data-chips="celebrate"></div></div>
-          <div class="field wide"><span class="lbl">WAITING <small>while you wait for the serve</small></span><div class="chipset" data-chips="idle"></div></div>
+          <div class="field wide" data-focus="full"><span class="lbl">BUILD</span><div class="chipset" data-chips="build"></div><span class="hint" id="buildHint"></span></div>
+          <div class="field wide" data-focus="full"><span class="lbl">SWINGS WITH <small>the hand you hit and serve with</small></span><div class="chipset" data-chips="hand"></div><span class="hint" id="handHint"></span></div>
         </div>
       </div>
+      <div class="cpane" data-pane="moves" role="tabpanel" hidden>
+        <div class="cgrid">
+          <div class="field wide" data-focus="full"><span class="lbl">CELEBRATIONS <small>one for each moment: pick the moment, then the move</small></span><div class="seg celfor" id="celebFor" role="tablist" aria-label="Celebration moments"><button type="button" data-m="kill">KILL</button><button type="button" data-m="ace">ACE</button><button type="button" data-m="block">BLOCK</button><button type="button" data-m="win">MATCH WIN</button></div><div class="chipset" data-chips="celebrate"></div></div>
+          <div class="field wide" data-focus="full"><span class="lbl">WAITING <small>while you wait for the serve</small></span><div class="chipset" data-chips="idle"></div></div>
+        </div>
+      </div>
+      <div class="cpane" data-pane="outfits" role="tabpanel" hidden>
+        <div class="cgrid">
+          <div class="field wide" data-focus="full"><span class="lbl">READY-MADE OUTFITS <small>tap one to try it on</small></span><div class="tiles wide" id="crOutfitTiles" data-frame="full"></div></div>
+        </div>
+      </div>
+      <div class="crtry" id="crTry" hidden><span class="crtryt"><small id="crTryK">TRYING ON</small><b id="crTryName"></b><i id="crTryWhy"></i></span><button type="button" class="crtrygo" id="crTryBuy">UNLOCK</button><button type="button" class="crtryback" id="crTryBack">PUT BACK</button></div>
       <p class="sub left cnote" id="creatorNote" hidden></p>
-      <div class="row"><button class="tabdone big" id="creatorDone" type="button">DONE</button></div>
+      <div class="row crfoot" id="crFoot"><button class="big alt" id="crBack" type="button" hidden>BACK</button><button class="big" id="crNext" type="button" hidden>NEXT</button><button class="tabdone big" id="creatorDone" type="button">DONE</button></div>
     </div>
   </div>
 
@@ -2837,7 +3038,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
 (() => {
 'use strict';
 // The version: shown in SETTINGS and on the cover of the guide book. Raise it with every update, then rebuild the guide.
-const VERSION = '13.8';
+const VERSION = '13.9';
 const $ = (id) => document.getElementById(id);
 const errBox = $('err');
 function showError(msg) { errBox.textContent = msg; errBox.hidden = false; }
@@ -2943,6 +3144,37 @@ Object.assign(LABELS, { santa: 'SANTA HAT', elfhat: 'ELF HAT', antlers: 'ANTLERS
 const XM_COVER = { santa: true, elfhat: true, tophat: true, shako: true };   // (tall hair tucks under these; headphones go round your neck)
 const XM_OLD = { head: { santa: 'bear', elfhat: 'bucket', antlers: 'catears', tophat: 'bucket', shako: 'bucket', horns: 'catears' },
   face: { santabeard: 'beard' }, ears: { elf: 'none' }, chain: { scarf: 'none' }, celebrate: { snowangel: 'worm' } };   // (what a 13.3 phone draws instead)
+// ---- v13.9: NEW LOOKS (Truss: "Add more pants, shorts, shirts, hat, and hairs to the game" / "Put a variety, and a
+// good amount of them" / "Make all hairs free"). Fourteen hairstyles, ten hats, ten shirts and jackets, ten pants and
+// shorts, eight colours for them. At the end of their lists (online sends looks by their place): a phone without them
+// gets the nearest thing it has (LOOK_OLD9, in packLook), and the real thing goes on the end for a 13.9 phone.
+const NEW_HAIRS = ['waves', 'fade', 'undercut', 'sidepart', 'slick', 'pompadour', 'curtains', 'bob', 'pixie', 'pigtails', 'frohawk', 'wolf', 'fringe', 'halfup'];
+const NEW_HATS = ['beanie', 'pombeanie', 'snapback', 'durag', 'beret', 'fedora', 'cowboy', 'sunhat', 'headwrap', 'earmuffs'];
+const NEW_SHIRTS = ['jersey', 'raglan', 'crop', 'turtle', 'track', 'bomber', 'varsity', 'puffer', 'aloha', 'stripes'];
+const NEW_PANTS = ['jeans', 'cargo', 'joggers', 'trackpants', 'leggings', 'jorts', 'cargoshorts', 'bball', 'bike', 'runners'];
+const OLD_SHORTS_N = SHORTS_COLORS.length;   // (6: the colours a 13.8 phone has for pants)
+const NEW_PANTS_COLORS = [0x3d5f93, 0x8aa6cc, 0x15151a, 0x56603a, 0x6b4a2a, 0xe9e2d0, 0x6b1f2a, 0x8a8f96];   // denim, light denim, black, olive, brown, cream, burgundy, grey
+HAIR_STYLES.push(...NEW_HAIRS); HEADWEAR.push(...NEW_HATS); HAT_PICKS.push(...NEW_HATS); SHIRTS.push(...NEW_SHIRTS); PANTS.push(...NEW_PANTS); SHORTS_COLORS.push(...NEW_PANTS_COLORS);
+Object.assign(LABELS, {
+  waves: 'WAVES', fade: 'FADE', undercut: 'UNDERCUT', sidepart: 'SIDE PART', slick: 'SLICKED BACK', pompadour: 'POMPADOUR', curtains: 'CURTAINS', bob: 'BOB', pixie: 'PIXIE CUT',
+  pigtails: 'PIGTAILS', frohawk: 'FROHAWK', wolf: 'WOLF CUT', fringe: 'SIDE FRINGE', halfup: 'HALF-UP',
+  beanie: 'BEANIE', pombeanie: 'POM-POM BEANIE', snapback: 'SNAPBACK', durag: 'DURAG', beret: 'BERET', fedora: 'FEDORA', cowboy: 'COWBOY HAT', sunhat: 'SUN HAT', headwrap: 'HEAD WRAP', earmuffs: 'EARMUFFS',
+  jersey: 'HOOP JERSEY', raglan: 'BASEBALL TEE', crop: 'CROP TOP', turtle: 'TURTLENECK', track: 'TRACK JACKET', bomber: 'BOMBER JACKET', varsity: 'VARSITY JACKET', puffer: 'PUFFER JACKET', aloha: 'ALOHA SHIRT', stripes: 'STRIPED TEE',
+  jeans: 'JEANS', cargo: 'CARGO PANTS', joggers: 'JOGGERS', trackpants: 'TRACK PANTS', leggings: 'LEGGINGS', jorts: 'JORTS', cargoshorts: 'CARGO SHORTS', bball: 'HOOP SHORTS', bike: 'BIKE SHORTS', runners: 'RUNNING SHORTS',
+});
+// what's long (covers the arms to the wrist, the legs to the ankle), and which hats tall hair tucks under
+const LONG_SLEEVES = ['longsleeve', 'rash', 'hoodie', 'sweat', 'turtle', 'track', 'bomber', 'varsity', 'puffer'];
+const LONG_PANTS = ['sweats', 'slacks', 'jeans', 'cargo', 'joggers', 'trackpants', 'leggings'];
+const COVER9 = { beanie: true, pombeanie: true, snapback: true, durag: true, fedora: true, cowboy: true, sunhat: true, headwrap: true, beret: true };
+const TALL9 = ['pompadour', 'frohawk', 'wolf', 'undercut', 'sidepart', 'slick', 'pixie', 'curtains', 'fringe', 'waves', 'fade'];   // (short under a hat; long ones keep what hangs below)
+// what a 13.8 phone (and older) draws instead
+const LOOK_OLD9 = {
+  hair: { waves: 'buzz', fade: 'buzz', undercut: 'spiky', sidepart: 'buzz', slick: 'buzz', pompadour: 'hightop', curtains: 'long', bob: 'long', pixie: 'buzz', pigtails: 'ponytail', frohawk: 'mohawk', wolf: 'shaggy', fringe: 'shaggy', halfup: 'long' },
+  head: { beanie: 'bandana', pombeanie: 'bandana', snapback: 'trucker', durag: 'bandana', beret: 'bandana', fedora: 'bucket', cowboy: 'bucket', sunhat: 'bucket', headwrap: 'bandana', earmuffs: 'none' },
+  shirt: { jersey: 'tank', raglan: 'tee', crop: 'tee', turtle: 'longsleeve', track: 'longsleeve', bomber: 'sweat', varsity: 'sweat', puffer: 'sweat', aloha: 'collar', stripes: 'tee' },
+  pants: { jeans: 'slacks', cargo: 'slacks', joggers: 'sweats', trackpants: 'sweats', leggings: 'slacks', jorts: 'shorts', cargoshorts: 'shorts', bball: 'shorts', bike: 'shorts', runners: 'shorts' },
+  shorts: [2, 3, 0, 3, 5, 1, 0, 3],   // (the new pants colours: the nearest of the old six)
+};
 // the shapes (sized to the head: its middle is (0, 0, 0), +y up, +z the way you face)
 const XG = {
   band: new THREE.TorusGeometry(0.146, 0.032, 8, 24).rotateX(Math.PI / 2),
@@ -4114,7 +4346,7 @@ function dzStarter(mode) {
 }
 function dzFreeSpot() { for (let i = 0; i < TAT_SPOTS.length; i++) if (!DZ.tats.some((t) => t.spot === i)) return i; return 0; }
 // what covers a spot right now (your LOOK): '' when it shows
-const TAT_LONG = ['longsleeve', 'rash', 'hoodie', 'sweat'];
+const TAT_LONG = LONG_SLEEVES;   // (v13.9: and the new jackets)
 function tatCover(spot, L) {
   L = L || profile;
   const S = TAT_SPOTS[spot];
@@ -4123,11 +4355,16 @@ function tatCover(spot, L) {
     if (L.sleeves === 'both' || (L.sleeves === 'one' && S.sx === (L.hand === 'left' ? 1 : -1))) return 'Your arm sleeve covers it right now.';
     if (TAT_LONG.includes(L.shirt)) return 'Your long sleeves cover it right now.';
     if (S.limb === 'arm' && (L.shirt === 'collar' || L.shirt === 'flannel')) return 'Your sleeves cover it right now.';
-    if (S.limb === 'arm' && (L.shirt === 'tee' || L.shirt === 'polo')) return 'Your sleeve covers the top of it.';
+    if (S.limb === 'arm' && (L.shirt === 'raglan' || L.shirt === 'aloha')) return 'Your sleeves cover it right now.';   // (v13.9)
+    if (S.limb === 'fore' && L.shirt === 'raglan') return 'Your sleeves cover the top of it.';
+    if (S.limb === 'arm' && (L.shirt === 'tee' || L.shirt === 'polo' || L.shirt === 'crop' || L.shirt === 'stripes')) return 'Your sleeve covers the top of it.';
     if (S.limb === 'fore' && L.shirt === 'flannel') return 'Your rolled-up sleeves cover the top of it.';
     return '';
   }
-  return L.pants === 'sweats' || L.pants === 'slacks' ? 'Your long trousers cover it right now.' : '';
+  if (LONG_PANTS.includes(L.pants)) return 'Your long trousers cover it right now.';   // (v13.9: and the new ones)
+  if (S.limb === 'thigh' && ['jorts', 'cargoshorts', 'bball'].includes(L.pants)) return 'Your shorts cover it right now.';
+  if (S.limb === 'calf' && L.pants === 'bball') return 'Your shorts cover the top of it.';
+  return '';
 }
 function logoPick(o) {
   o = o || {};
@@ -4782,6 +5019,11 @@ Object.assign(SHOP_GEAR.shirt, { flannel: -1 }); Object.assign(SHOP_GEAR.head, {
 for (const c of NEW_CELEBS) SHOP_GEAR.celebrate[c.id] = -1;   // (v12.4: duffle bags only: -1 means it can't be bought)
 Object.assign(SHOP_GEAR.head, { santa: -1, elfhat: -1, antlers: -1, tophat: -1, shako: -1, horns: -1 }); SHOP_GEAR.face = { santabeard: -1 };   // (v13.4: from the North Pole)
 Object.assign(SHOP_GEAR.ears, { elf: -1 }); Object.assign(SHOP_GEAR.chain, { scarf: -1 }); SHOP_GEAR.celebrate.snowangel = -1;
+SHOP_GEAR.hair = {};   // (v13.9: Truss: "Make all hairs free")
+Object.assign(SHOP_GEAR.head, { beanie: 150, pombeanie: 200, snapback: 250, durag: 200, beret: 250, fedora: 350, cowboy: 400, sunhat: 300, headwrap: 250, earmuffs: 200 });   // (v13.9)
+Object.assign(SHOP_GEAR.shirt, { jersey: 200, raglan: 150, crop: 150, turtle: 200, track: 300, bomber: 350, varsity: 400, puffer: 400, aloha: 250, stripes: 150 });
+Object.assign(SHOP_GEAR.pants, { jeans: 200, cargo: 250, joggers: 150, trackpants: 200, leggings: 150, jorts: 150, cargoshorts: 200, bball: 150, bike: 100, runners: 100 });
+for (let i = OLD_SHORTS_N + 1; i < SHORTS_COLORS.length; i++) SHOP_GEAR.shorts[i] = 100;   // (denim's free)
 const gearId = (key, v) => key + ':' + v;
 const gearPrice = (key, v) => { const t = SHOP_GEAR[key]; return t && t[String(v)] != null ? t[String(v)] : 0; };
 const GEAR_IDS = Object.entries(SHOP_GEAR).flatMap(([k, t]) => Object.keys(t).map((v) => gearId(k, v)));
@@ -5220,7 +5462,7 @@ const CREWS = [
     p: [['SKY-KAI', { master: 'block', pass: -2, set: -2, control: -1 }, { hair: 'surfcurls', hairColor: 1, head: 'bucket', shirt: 'rash', shirtNum: false, pants: 'trunks', height: 3, skin: 3, idle: 'watch', celebrate: 'moonwalk' }],
       ['NOA', { master: 'set', hit: -1 }, { hair: 'long', hairColor: 1, head: 'none', shirt: 'rash', skin: 4 }],
       ['TOMO', { master: 'pass', block: -1 }, { hair: 'buzz', face: 'beard', skin: 2 }]],
-    reward: { trick: 'monster', trick2: 'tweener', gear: ['head:bucket', 'idle:watch', 'celebrate:moonwalk', 'hair:surfcurls', 'shirt:rash'] },
+    reward: { trick: 'monster', trick2: 'tweener', gear: ['head:bucket', 'idle:watch', 'celebrate:moonwalk', 'shirt:rash'] },   // (v13.9: SURFER CURLS left out: every hair's free)
     intro: [['SKY-KAI', '...'], ['SKY-KAI', "You have your mother's eyes. And your father's bad footwork."], ['YOU', 'You knew my parents?'], ['SKY-KAI', 'Every summer they came out to the cliffs. Every summer they went home.'], ['SKY-KAI', '*checks his watch* Let\'s see if you last longer.']],
     outro: [['SKY-KAI', '...Shweeet.'], ['SKY-KAI', 'Twenty years I waited for somebody from the Block to beat me out here.'], ['SKY-KAI', "Tell your folks. ...No. I'll tell them myself."], ['DAD', 'Was that SKY-KAI?! You beat SKY-KAI?'], ['MOM', "Told you. That's our kid."]] },
 ];
@@ -5453,7 +5695,7 @@ function cleanLegend(src) {
     for (const f of Array.isArray(a) ? a : []) {
       if (!f || !isFriendCode(f.c) || f.c === L.fc || out.some((o) => o.c === f.c)) continue;
       out.push({ c: f.c, n: tagName(f.n, 'FRIEND'), w: Math.max(0, Math.round(Number(f.w) || 0)), at: Math.max(0, Number(f.at) || 0) });
-      if (Array.isArray(f.lk) && f.lk.length <= 64 && f.lk.every((v) => v === null || Number.isFinite(Number(v)))) out[out.length - 1].lk = f.lk.slice(0, 64);   // (a number: LOOK_LEN isn't set up yet when the legend's first read)   // v10: how they look (practice shaggers)
+      if (Array.isArray(f.lk) && f.lk.length <= 80 && f.lk.every((v) => v === null || Number.isFinite(Number(v)))) out[out.length - 1].lk = f.lk.slice(0, 80);   // (a number: LOOK_LEN isn't set up yet when the legend's first read)   // v10: how they look (practice shaggers)
       if (out.length >= max) break;
     }
     return out;
@@ -13192,7 +13434,8 @@ function torsoGeo(w, shorts, jersey, o) {
 function shirtOf(look) {
   const shirt = look.head === 'hood' ? 'hoodie' : look.shirt || 'tank';
   return { shirt, hoodUp: look.head === 'hood' || (shirt === 'hoodie' && look.hoodUp === true),
-    puff: shirt === 'hoodie' ? 0.06 : shirt === 'sweat' ? 0.045 : shirt === 'flannel' ? 0.024 : 0, hem: look.coat != null ? look.coat : shirt === 'hoodie' ? -0.035 : shirt === 'sweat' ? -0.02 : shirt === 'flannel' ? 0.01 : 0.06 };   // (v13.4: a costume's coat comes down past the waist)   // (v12.5: a flannel hangs loose, untucked)
+    crop: SHIRT9[shirt] && SHIRT9[shirt].crop || 0,   // (v13.9: a crop top's midriff, down to here)
+    puff: SHIRT9[shirt] ? SHIRT9[shirt].puff : shirt === 'hoodie' ? 0.022 : shirt === 'sweat' ? 0.045 : shirt === 'flannel' ? 0.024 : 0, hem: look.coat != null ? look.coat : SHIRT9[shirt] ? SHIRT9[shirt].hem : shirt === 'hoodie' ? -0.012 : shirt === 'sweat' ? -0.02 : shirt === 'flannel' ? 0.01 : 0.06 };   // (v13.4: a costume's coat comes down past the waist)   // (v12.5: a flannel hangs loose, untucked)
 }
 // A thin part from p to q: where its middle goes, how it's turned (its length runs along y), how long it is
 const _sgq = new THREE.Quaternion(), _sge = new THREE.Euler(), _sgd = new V3(), _sgy = new V3(0, 1, 0);
@@ -13202,7 +13445,7 @@ function segOf(p, q) {
   return { m: [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, (p[2] + q[2]) / 2], r: [_sge.x, _sge.y, _sge.z], len };
 }
 // Headphones go round your neck when something big is on your head (a hood up, a bucket hat, a bear hat)
-const phonesOnNeck = (look) => shirtOf(look).hoodUp || look.head === 'bucket' || look.head === 'bear' || !!XM_COVER[look.head];
+const phonesOnNeck = (look) => shirtOf(look).hoodUp || look.head === 'bucket' || look.head === 'bear' || look.head === 'earmuffs' || look.head === 'headwrap' || !!XM_COVER[look.head];   // (v13.9: earmuffs, a head wrap)
 // Ribbing: a shade darker than the shirt (a shade lighter on a very dark one)
 function ribOf(c) {
   const k = c.r * 0.3 + c.g * 0.59 + c.b * 0.11;
@@ -13565,15 +13808,345 @@ function makeRigV1(look) {
   return rig;
 }
 // Hair, headwear, facial hair and eyewear, placed relative to the centre of the head
+// ---- v13.9: the new looks' shapes and how they go on (hair and hats on the head, sized to it: its middle is (0, 0, 0),
+// +y up, +z the way you face; shirts and pants on the body, in the rig's own spaces)
+const G9 = {
+  ring: new THREE.TorusGeometry(1, 0.05, 3, 30).rotateX(Math.PI / 2),
+  cap2: new THREE.SphereGeometry(0.143, 16, 8, 0, Math.PI * 2, 0, Math.PI * 0.38),
+  lump: new THREE.SphereGeometry(0.1, 14, 10),
+  bang: new THREE.SphereGeometry(0.08, 12, 8),
+  bob: new THREE.CylinderGeometry(0.146, 0.17, 0.2, 20, 1, true, Math.PI * 0.3, Math.PI * 1.4),
+  bobTop: new THREE.SphereGeometry(0.158, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.5),
+  back: new THREE.CylinderGeometry(0.14, 0.152, 0.16, 16, 1, true, Math.PI * 0.6, Math.PI * 0.8),
+  tie: new THREE.TorusGeometry(0.03, 0.011, 5, 12).rotateX(Math.PI / 2),
+  part: new THREE.BoxGeometry(0.005, 0.004, 0.11),
+  beanie: new THREE.SphereGeometry(0.152, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.56),
+  cuff: new THREE.CylinderGeometry(0.153, 0.157, 0.05, 20, 1, true),
+  pom: new THREE.SphereGeometry(0.048, 10, 8),
+  patch: new THREE.BoxGeometry(0.05, 0.03, 0.006),
+  flap: new THREE.BoxGeometry(0.1, 0.2, 0.012),
+  tieS: new THREE.BoxGeometry(0.022, 0.13, 0.008),
+  beret: new THREE.SphereGeometry(0.165, 18, 8),
+  stalk: new THREE.CylinderGeometry(0.007, 0.01, 0.022, 6),
+  crown: new THREE.CylinderGeometry(0.108, 0.13, 0.12, 20),
+  crownTop: new THREE.SphereGeometry(0.108, 20, 6, 0, Math.PI * 2, 0, Math.PI * 0.32),
+  hband: new THREE.CylinderGeometry(0.129, 0.132, 0.03, 20, 1, true),
+  disc: new THREE.CylinderGeometry(0.215, 0.215, 0.012, 26),
+  flareUp: new THREE.CylinderGeometry(0.235, 0.135, 0.085, 26, 1, true),
+  flareDown: new THREE.CylinderGeometry(0.15, 0.29, 0.06, 26, 1, true),
+  sunTop: new THREE.SphereGeometry(0.15, 18, 8, 0, Math.PI * 2, 0, Math.PI * 0.42),
+  wrap: new THREE.SphereGeometry(0.16, 16, 12),
+  twist: new THREE.TorusGeometry(0.152, 0.024, 6, 20, Math.PI * 1.1),
+  muffBand: new THREE.TorusGeometry(0.156, 0.011, 5, 22, Math.PI),
+  muff: new THREE.SphereGeometry(0.056, 12, 8),
+  zip: new THREE.BoxGeometry(0.011, 1, 0.006),
+  pull: new THREE.BoxGeometry(0.014, 0.03, 0.008),
+  stripe: new THREE.BoxGeometry(0.014, 1, 0.006),
+  sideStripe: new THREE.BoxGeometry(0.006, 1, 0.015),
+  standCollar: new THREE.CylinderGeometry(0.082, 0.088, 0.07, 18, 1, true),
+  armhole: new THREE.TorusGeometry(1, 0.13, 5, 18).rotateX(Math.PI / 2),
+  cargoPocket: new THREE.BoxGeometry(0.02, 0.09, 0.08),
+  flapP: new THREE.BoxGeometry(0.024, 0.02, 0.084),
+  backPocket: new THREE.BoxGeometry(0.075, 0.072, 0.008),
+  buckle: new THREE.BoxGeometry(0.038, 0.026, 0.008),
+  slvPocket: new THREE.BoxGeometry(0.012, 0.06, 0.05),
+  snap: new THREE.CylinderGeometry(0.009, 0.009, 0.006, 8).rotateX(Math.PI / 2),
+  drawstring: new THREE.CylinderGeometry(0.005, 0.005, 1, 4),
+};
+// a point on the scalp (a ring of it, k from the crown down), the way the hair's scalp sits on the head (tilted back)
+const HAIR9_TILT = -0.38;
+// ---- hair (the new styles); returns false for a style it doesn't know
+function hair139(H, style, hair, skin, gear, scalp, tiltB) {
+  const mix = (k) => new THREE.Color().copy(skin).lerp(hair, k), dk = new THREE.Color().copy(hair).multiplyScalar(0.62), lt = new THREE.Color().copy(hair).lerp(new THREE.Color(0xffffff), 0.18);
+  const sides = (k) => H(G2.cap, mix(k), 0, 0.002, -0.006, { s: [0.925, 1.065, 0.998], r: tiltB, outline: false });
+  const tc = Math.cos(HAIR9_TILT), ts = Math.sin(HAIR9_TILT);
+  const ring = (th, col, k) => { const R = 0.143, Y = R * 1.07 * Math.cos(th), r = R * Math.sin(th) * (k || 1.012); H(G9.ring, col, 0, 0.004 + Y * tc, -0.006 + Y * ts, { s: [r * 0.93, 0.08, r * 1.0], r: tiltB, outline: false }); };
+  switch (style) {
+    case 'waves':   // close-cropped, ringed with waves round the crown
+      scalp();
+      for (const th of [0.32, 0.6, 0.88, 1.16, 1.42]) ring(th, dk, 1.014);
+      return true;
+    case 'fade':   // skin coming through at the sides, a little longer on top
+      sides(0.6);
+      H(G9.cap2, hair, 0, 0.01, -0.004, { s: [0.955, 1.1, 1.0], r: tiltB });
+      return true;
+    case 'undercut':   // shaved sides, the top long and swept back
+      sides(0.3);
+      H(G9.lump, hair, 0, 0.11, -0.022, { s: [0.92, 0.46, 1.34], r: [-0.22, 0, 0] });
+      H(G9.lump, hair, 0, 0.13, 0.058, { s: [0.7, 0.32, 0.5], r: [-0.5, 0, 0] });
+      return true;
+    case 'sidepart':   // short, parted on one side, swept over
+      scalp();
+      H(G9.lump, hair, -0.018, 0.114, 0.022, { s: [1.0, 0.42, 1.12], r: [-0.24, 0, 0.2] });
+      H(G9.part, mix(0.35), 0.045, 0.152, 0.03, { r: [-0.18, 0, 0.32], outline: false });
+      return true;
+    case 'slick':   // combed straight back, smooth and shiny
+      H(G2.cap, hair, 0, 0.004, -0.014, { s: [0.95, 1.1, 1.07], r: [-0.58, 0, 0] });
+      H(G9.lump, lt, 0.03, 0.142, -0.01, { s: [0.22, 0.08, 0.9], r: [-0.4, 0, 0.18], outline: false });
+      return true;
+    case 'pompadour':   // short sides, a big roll of hair up off the forehead
+      sides(0.55);
+      H(G9.lump, hair, 0, 0.12, -0.03, { s: [0.92, 0.46, 1.14], r: [-0.18, 0, 0] });
+      H(G9.lump, hair, 0, 0.152, 0.068, { s: [0.86, 0.56, 0.74], r: [-0.42, 0, 0] });
+      H(G9.lump, lt, 0, 0.194, 0.082, { s: [0.48, 0.1, 0.4], r: [-0.42, 0, 0], outline: false });
+      return true;
+    case 'curtains':   // parted in the middle, a curtain each side of the forehead, down to the jaw at the back
+      scalp();
+      H(G9.back, hair, 0, -0.04, -0.008, { s: [0.95, 1, 0.92] });
+      for (const sx of [1, -1]) H(G9.bang, hair, 0.05 * sx, 0.074, 0.104, { s: [0.7, 0.95, 0.3], r: [0.22, 0.16 * sx, 0.4 * sx] });
+      return true;
+    case 'bob':   // chin length all round, a straight fringe
+      H(G9.bobTop, hair, 0, 0.004, -0.006, { s: [0.94, 1.0, 1.0], r: [-0.2, 0, 0] });
+      H(G9.bob, hair, 0, -0.045, -0.006, { s: [1, 1, 1] });
+      H(G9.bang, hair, 0, 0.08, 0.104, { s: [1.5, 0.55, 0.36], r: [0.25, 0, 0] });
+      return true;
+    case 'pixie':   // short and choppy, a fringe swept to the side
+      scalp();
+      for (const [x, y, z, k] of [[0.04, 0.14, 0.02, 0.9], [-0.04, 0.14, 0.0, 0.85], [0, 0.15, -0.05, 0.95], [0.06, 0.11, -0.07, 0.8], [-0.06, 0.11, -0.06, 0.8]]) H(G2.puff, hair, x, y, z, { s: [k * 1.2, k * 0.55, k * 1.1] });
+      H(G9.bang, hair, -0.026, 0.088, 0.108, { s: [0.95, 0.46, 0.3], r: [0.25, 0, -0.32] });
+      return true;
+    case 'pigtails':   // two tails, low at the sides, tied
+      scalp();
+      for (const sx of [1, -1]) {
+        H(G2.tail, hair, 0.1 * sx, -0.012, -0.07, { r: [0.18, 0, 0.14 * sx], s: [0.92, 0.88, 1.3] });
+        H(G9.tie, gear, 0.1 * sx, -0.018, -0.07, { r: [0.18, 0, 0.14 * sx], s: [0.72, 1, 0.72], outline: false });
+      }
+      return true;
+    case 'frohawk':   // short sides, a strip of curls from the forehead to the nape
+      sides(0.58);
+      [-1.12, -0.74, -0.36, 0.02, 0.4, 0.74].forEach((a, i) => { const R = 0.152; H(G2.puff, hair, 0, Math.cos(a) * R + 0.004, Math.sin(a) * R - 0.006, { k: 1.1 + (i % 2) * 0.1 }); });
+      return true;
+    case 'wolf':   // shaggy layers: big on top, longer at the back, tufts by the ears
+      scalp();
+      H(G9.back, hair, 0, -0.04, -0.014, { s: [0.98, 0.85, 0.95] });
+      for (const [x, y, z, k] of [[0.05, 0.13, 0.03, 1.15], [-0.05, 0.13, 0.02, 1.1], [0, 0.15, -0.04, 1.25], [0.08, 0.09, -0.07, 1.0], [-0.08, 0.09, -0.07, 1.0], [0.108, 0.01, -0.04, 0.6], [-0.108, 0.01, -0.04, 0.6], [0, 0.07, -0.12, 1.05]]) H(G2.puff, hair, x, y, z, { k });
+      H(G9.bang, hair, 0.01, 0.09, 0.104, { s: [1.3, 0.62, 0.36], r: [0.28, 0, 0.1] });
+      return true;
+    case 'fringe':   // a long side fringe over one eye
+      scalp();
+      H(G9.back, hair, 0, -0.03, -0.01, { s: [0.97, 0.8, 0.93] });
+      H(G9.bang, hair, 0.022, 0.05, 0.11, { s: [1.3, 1.3, 0.36], r: [0.12, 0, -0.42] });
+      H(G9.lump, hair, -0.02, 0.12, 0.03, { s: [0.9, 0.36, 0.95], r: [-0.2, 0, 0.22] });
+      return true;
+    case 'halfup':   // long hair down, the top half up in a knot
+      scalp();
+      H(G2.curtain, hair, 0, -0.06, -0.01, { s: [0.95, 1, 0.9] });
+      H(G2.bun, hair, 0, 0.128, -0.09, { k: 0.78 });
+      return true;
+  }
+  return false;
+}
+// ---- hats (the new ones); returns false for a hat it doesn't know
+function hat139(H, hw, hat, look) {
+  const dk = new THREE.Color().copy(hat).multiplyScalar(0.74), lt = new THREE.Color().copy(hat).lerp(new THREE.Color(0xffffff), 0.4);
+  const white = new THREE.Color(0xf4f1ea), ink = new THREE.Color(0x1b1b22);
+  const contrast = hat.r + hat.g + hat.b > 2.1 ? ink : white;
+  switch (hw) {
+    case 'beanie': case 'pombeanie':   // a knit beanie, its cuff turned up; or with a pom-pom on top
+      H(G9.beanie, hat, 0, 0.012, -0.008, { s: [0.97, 1.14, 1.02], r: [-0.2, 0, 0] });
+      H(G9.cuff, dk, 0, 0.032, 0.002, { r: [-0.2, 0, 0], s: [0.985, 1, 1.03] });
+      if (hw === 'pombeanie') H(G9.pom, lt, 0, 0.205, -0.045, { k: 1.05 });
+      return true;
+    case 'snapback':   // a cap the right way round, a flat brim, a patch on the front
+      H(G2.dome, hat, 0, 0.012, -0.004, { s: [0.96, 1.12, 1.03] });
+      H(G2.brim, dk, 0, 0.05, 0.032, { r: [0.03, 0, 0], s: [1.08, 1, 1.2] });
+      H(G2T.button, hat, 0, 0.176, -0.004, { outline: false });
+      H(G9.patch, contrast, 0, 0.105, 0.128, { r: [-0.42, 0, 0], outline: false });
+      return true;
+    case 'durag':   // tight over the head, tied at the back, its tail down the neck
+      H(G2.cap, hat, 0, 0.006, -0.008, { s: [0.95, 1.12, 1.04], r: [-0.3, 0, 0] });
+      H(G2.thinband, dk, 0, 0.048, 0.0, { r: [-0.3, 0, 0], s: [0.93, 1, 1.0], outline: false });
+      H(G9.flap, hat, 0, -0.07, -0.14, { r: [0.22, 0, 0] });
+      H(G9.tieS, dk, 0.03, -0.03, -0.152, { r: [0.25, 0, 0.35] });
+      H(G9.tieS, dk, -0.028, -0.04, -0.15, { r: [0.25, 0, -0.28] });
+      return true;
+    case 'beret':   // flat and soft, pulled over to one side
+      H(G2.cap, hat, 0, 0.008, -0.008, { s: [0.95, 1.06, 1.0], r: [-0.25, 0, 0] });
+      H(G9.beret, hat, 0.03, 0.128, -0.01, { s: [0.92, 0.24, 0.92], r: [-0.14, 0, -0.26] });
+      H(G9.stalk, dk, 0.048, 0.168, -0.012, { r: [-0.14, 0, -0.26] });
+      return true;
+    case 'fedora':   // a pinched crown, a band, a brim all round
+      H(G9.crown, hat, 0, 0.13, -0.004, { s: [1, 1, 1.1], r: [-0.06, 0, 0] });
+      H(G9.crownTop, dk, 0, 0.186, -0.006, { s: [0.92, 0.7, 1.0], r: [-0.06, 0, 0], outline: false });
+      H(G9.hband, ink, 0, 0.088, -0.002, { s: [1, 1, 1.1], r: [-0.06, 0, 0] });
+      H(G9.disc, hat, 0, 0.074, -0.002, { s: [1, 1, 1.08], r: [-0.06, 0, 0] });
+      return true;
+    case 'cowboy':   // a tall dented crown, a wide brim curling up
+      H(G9.crown, hat, 0, 0.142, -0.004, { s: [1.02, 1.22, 1.14], r: [-0.05, 0, 0] });
+      H(G9.crownTop, dk, 0, 0.212, -0.006, { s: [0.95, 0.55, 1.06], r: [-0.05, 0, 0], outline: false });
+      H(G9.hband, dk, 0, 0.09, -0.002, { s: [1.02, 1, 1.14], r: [-0.05, 0, 0] });
+      H(G9.flareUp, hat, 0, 0.09, -0.002, { s: [1, 1, 1.12], r: [-0.05, 0, 0] });
+      return true;
+    case 'sunhat':   // a low crown with a ribbon, a wide soft brim
+      H(G9.sunTop, hat, 0, 0.03, -0.006, { s: [0.97, 1.18, 1.03], r: [-0.1, 0, 0] });
+      H(G9.hband, contrast === ink ? new THREE.Color(0xe85d75) : white, 0, 0.07, -0.004, { s: [1.12, 1.1, 1.16], r: [-0.1, 0, 0] });
+      H(G9.flareDown, hat, 0, 0.05, -0.004, { s: [1, 1, 1.06], r: [-0.1, 0, 0] });
+      return true;
+    case 'headwrap':   // a wrap of cloth up and back off the head, twisted at the front, a knot on top
+      H(G2.cap, hat, 0, 0.008, -0.01, { s: [1.0, 1.12, 1.05], r: [-0.3, 0, 0] });
+      H(G9.wrap, hat, 0, 0.13, -0.05, { s: [0.82, 0.6, 0.92], r: [-0.45, 0, 0] });
+      H(G2.thinband, dk, 0, 0.06, 0.0, { r: [-0.32, 0, 0.22], s: [0.97, 1, 1.03], outline: false });
+      H(G2.thinband, dk, 0, 0.09, -0.01, { r: [-0.4, 0, -0.26], s: [0.95, 1, 1.02], outline: false });
+      H(G2.knot, hat, 0, 0.138, 0.098, { s: [1.3, 0.9, 0.9] });
+      return true;
+    case 'earmuffs':   // a band over the top, a fluffy muff on each ear
+      H(G9.muffBand, dk, 0, -0.004, -0.012, { r: [-0.22, 0, 0], s: [0.86, 1.0, 1.0] });
+      for (const sx of [1, -1]) H(G9.muff, lt, 0.128 * sx, -0.006, -0.012, { s: [0.62, 1.0, 1.0] });
+      return true;
+  }
+  return false;
+}
+// ---- shirts: the bulk and the hem (shirtOf), the bands on the body, the bits on it, the sleeves
+const SHIRT9 = {
+  jersey: { puff: 0.03, hem: -0.015 }, raglan: { puff: 0, hem: 0.06 }, crop: { puff: 0, hem: 0.3, crop: 0.075 }, turtle: { puff: 0.008, hem: 0.06 },
+  track: { puff: 0.022, hem: 0.0 }, bomber: { puff: 0.045, hem: 0.03 }, varsity: { puff: 0.04, hem: 0.0 }, puffer: { puff: 0.085, hem: -0.02 },
+  aloha: { puff: 0.03, hem: -0.02 }, stripes: { puff: 0, hem: 0.06 },
+};
+function shirtBands139(shirt, tb, hem, jersey, skin, trimOr, rib, white, C) {
+  const ribC = trimOr(rib);
+  if (shirt === 'jersey') tb.push([hem + 0.034, hem, trimOr(white), 0]);
+  else if (shirt === 'crop') tb.push([0.3, 0.28, trimOr(rib), 0.004], [0.28, 0.075, skin, -0.035]);
+  else if (shirt === 'stripes') { const sc = trimOr(jersey.r + jersey.g + jersey.b > 2.2 ? C(0x1f2a4a) : white); for (let y = hem + 0.035; y < 0.56; y += 0.07) tb.push([y + 0.032, y, sc, 0]); }
+  else if (shirt === 'track') tb.push([hem + 0.04, hem, ribC, -0.005]);
+  else if (shirt === 'bomber') tb.push([hem + 0.06, hem, trimOr(new THREE.Color().copy(jersey).multiplyScalar(0.5)), -0.03]);
+  else if (shirt === 'varsity') { const st = trimOr(white); tb.push([hem + 0.064, hem + 0.05, jersey, -0.03], [hem + 0.05, hem + 0.036, st, -0.03], [hem + 0.036, hem + 0.022, jersey, -0.03], [hem + 0.022, hem + 0.008, st, -0.03], [hem + 0.008, hem, jersey, -0.03]); }
+  else if (shirt === 'puffer') { const sc = new THREE.Color().copy(jersey).multiplyScalar(0.78); tb.push([hem + 0.03, hem, sc, -0.03]); for (let y = hem + 0.1; y < 0.56; y += 0.085) tb.push([y + 0.01, y - 0.004, sc, -0.035]); }
+}
+// the bits on the body (in the rig: K = its helpers)
+function shirtParts139(K) {
+  const { add, hips, neck, seg, fz, surf, ringOn, w, wn, jersey, white, skin, trimOr, rib, hem, small, look, C } = K, shirt = K.shirt;
+  const metal = C(0xc9ced6), ribC = trimOr(rib);
+  const zipDown = (top, col) => { const ys = [top, 0.45, 0.32, 0.2, 0.09, hem + 0.01].filter((y, i) => i === 0 || y < top); for (let i = 1; i < ys.length; i++) seg(hips, G9.zip, col, [0, ys[i - 1], fz(ys[i - 1]) + 0.004], [0, ys[i], fz(ys[i]) + 0.004]); add(hips, G9.pull, col, 0.008, top - 0.03, fz(top - 0.03) + 0.008, small); };
+  if (shirt === 'jersey' || shirt === 'crop' || shirt === 'stripes') { const k = ringOn(0.08, 0.588, 0.006); add(hips, G2.neckRib, shirt === 'jersey' ? trimOr(white) : trimOr(rib), 0, 0.588, k.z, { s: [k.sx, shirt === 'jersey' ? 1.15 : 0.8, k.sz], outline: false }); }
+  if (shirt === 'raglan') { const k = ringOn(0.08, 0.588, 0.006); add(hips, G2.neckRib, K.raglanC, 0, 0.588, k.z, { s: [k.sx, 0.95, k.sz], outline: false }); }
+  if (shirt === 'turtle') add(neck, G2.neckRib, new THREE.Color().copy(jersey).multiplyScalar(0.92), 0, 0.012, 0.003, { s: [0.96 * wn, 1.6, 0.96 * wn], outline: false });
+  if (shirt === 'track') {
+    const k = ringOn(0.083, 0.6, 0.006);
+    add(hips, G9.standCollar, jersey, 0, 0.622, k.z, { s: [k.sx * 0.95, 1, k.sz * 0.95] });
+    zipDown(0.6, metal);
+  }
+  if (shirt === 'bomber') {
+    const k = ringOn(0.083, 0.594, 0.012);
+    add(hips, G2.collar, trimOr(new THREE.Color().copy(jersey).multiplyScalar(0.5)), 0, 0.594, k.z, { s: [k.sx, 1.2, k.sz] });
+    zipDown(0.57, metal);
+  }
+  if (shirt === 'varsity') {
+    const k = ringOn(0.083, 0.594, 0.012), st = trimOr(white);
+    add(hips, G2.collar, jersey, 0, 0.592, k.z, { s: [k.sx, 1.15, k.sz] });
+    add(hips, G2.neckRib, st, 0, 0.604, k.z, { s: [k.sx * 1.02, 0.6, k.sz * 1.02], outline: false });
+    for (const y of [0.5, 0.4, 0.3, 0.2, 0.1]) add(hips, G9.snap, st, 0, y, fz(y) + 0.006, small);
+  }
+  if (shirt === 'puffer') {
+    const k = ringOn(0.083, 0.6, 0.02);
+    add(hips, G9.standCollar, jersey, 0, 0.625, k.z, { s: [k.sx * 1.06, 1.1, k.sz * 1.06] });
+    zipDown(0.62, new THREE.Color().copy(jersey).multiplyScalar(0.55));
+  }
+}
+// the sleeves: where they stop, how loose, their bands (in the arm's own heights: U for the upper arm, F the forearm)
+function sleeve139(shirt, K, U, F, ab, armC) {
+  const { jersey, white, trimOr, rib } = K;
+  if (shirt === 'jersey') { return { end: 9, off: 0, bands: armC !== K.skin ? [[9, -0.07, K.skin, 0]] : [] }; }
+  if (shirt === 'raglan') return { end: F(0.42), off: 0.08, bands: [[F(0.36), F(0.42), K.raglanC, 0.02], [9, F(0.36), K.raglanC, 0]] };
+  if (shirt === 'crop') return { end: U(0.4), off: 0.09, bands: [[U(0.34), U(0.4), trimOr(rib), 0.02], [9, U(0.34), jersey, 0]] };
+  if (shirt === 'stripes') { const sc = trimOr(jersey.r + jersey.g + jersey.b > 2.2 ? new THREE.Color(0x1f2a4a) : white), b = [[U(0.37), U(0.43), trimOr(rib), 0.02]]; for (const a of [0.08, 0.22]) b.push([U(a + 0.07), U(a), sc, 0]); b.push([9, U(0.37), jersey, 0]); return { end: U(0.43), off: 0.1, bands: b }; }
+  if (shirt === 'aloha') return { end: U(0.58), off: 0.16, bands: [[U(0.5), U(0.58), new THREE.Color().copy(jersey).multiplyScalar(0.9), 0.02], [9, U(0.5), jersey, 0]] };
+  if (shirt === 'turtle') return { end: F(0.86), off: 0.06, bands: [[F(0.8), F(0.86), trimOr(rib), 0.03], [9, F(0.8), jersey, 0]] };
+  if (shirt === 'track') return { end: F(0.86), off: 0.08, bands: [[F(0.8), F(0.88), trimOr(rib), 0.02], [9, F(0.8), jersey, 0]] };
+  if (shirt === 'bomber') return { end: F(0.82), off: 0.16, bands: [[F(0.78), F(0.9), trimOr(new THREE.Color().copy(jersey).multiplyScalar(0.5)), 0.03], [9, F(0.78), jersey, 0]] };
+  if (shirt === 'varsity') { const sv = K.varsityC, st = trimOr(white); return { end: F(0.8), off: 0.14, bands: [[F(0.78), F(0.82), jersey, 0.04], [F(0.82), F(0.85), st, 0.04], [F(0.85), F(0.9), jersey, 0.04], [9, F(0.78), sv, 0]] }; }
+  if (shirt === 'puffer') { const sc = new THREE.Color().copy(jersey).multiplyScalar(0.78), b = [[F(0.8), F(0.9), sc, 0.06]]; for (let a = 0.12; a < 0.75; a += 0.16) b.push([F(a + 0.02), F(a), sc, 0.12]); for (let a = 0.2; a < 0.95; a += 0.24) b.push([U(a + 0.03), U(a), sc, 0.12]); b.push([9, F(0.8), jersey, 0]); return { end: F(0.8), off: 0.22, bands: b }; }
+  return null;
+}
+// the bits on each arm: a track jacket's stripes, a bomber's pocket, a hoop jersey's armhole
+function armParts139(K, A, sx, shirt, off) {
+  const { add, seg, w, jersey, white, trimOr } = K;
+  if (shirt === 'track') {
+    const st = trimOr(white), r1 = 0.063 * w * 1.06 * (1 + off) + 0.003, r2 = 0.05 * w * 1.06 * (1 + off) + 0.003;
+    for (const dz of [-0.012, 0.012]) { seg(A.arm, G9.sideStripe, st, [sx * r1, -0.03, dz], [sx * r1 * 0.94, -R2.L1 + 0.02, dz]); seg(A.elbow, G9.sideStripe, st, [sx * r2, -0.02, dz], [sx * r2 * 0.86, -R2.L2 * 0.76, dz]); }
+  }
+  if (shirt === 'bomber' && sx === 1) { const r = 0.064 * w * 1.06 * (1 + off); add(A.arm, G9.slvPocket, new THREE.Color().copy(jersey).multiplyScalar(0.86), sx * r, -0.1, 0.0, {}); add(A.arm, G9.zip, new THREE.Color(0xc9ced6), sx * (r + 0.007), -0.1, 0.0, { s: [0.6, 0.05, 1], r: [0, 0, Math.PI / 2], outline: false }); }
+  if (shirt === 'jersey') { const r = 0.066 * w * 1.06 + 0.006; add(A.arm, G9.armhole, trimOr(white), 0, -0.035, 0, { s: [r, r * 0.8, r], outline: false }); }
+}
+// ---- pants: where they stop and how loose (legEnd, legOff), their bands (T_: the thigh, S_: the shin)
+function pants139(pants, lb, T_, S_, shorts, sock, cuff, white, bare, C) {
+  const lt = new THREE.Color().copy(shorts).lerp(white, 0.3), dk = new THREE.Color().copy(shorts).multiplyScalar(0.82);
+  switch (pants) {
+    case 'jeans': lb.push([S_(0.9), S_(0.97), lt, 0.012], [S_(0.97), -9, sock, 0.02], [9, S_(0.9), shorts, 0]); return [S_(0.97), 0.1];
+    case 'cargo': lb.push([S_(0.86), S_(0.93), dk, 0.02], [S_(0.93), -9, sock, 0.02], [9, S_(0.86), shorts, 0]); return [S_(0.93), 0.17];
+    case 'joggers': lb.push([S_(0.84), S_(0.92), dk, -0.04], [S_(0.92), -9, sock, 0.02], [9, S_(0.84), shorts, 0]); return [S_(0.86), 0.14];
+    case 'trackpants': lb.push([S_(0.95), -9, sock, 0.02], [9, S_(0.95), shorts, 0]); return [S_(0.95), 0.12];
+    case 'leggings': lb.push([S_(0.97), -9, sock, bare ? 0 : 0.02], [9, S_(0.97), shorts, 0]); return [S_(0.97), 0.012];
+    case 'jorts': lb.push([S_(0.8), -9, sock, bare ? 0 : 0.035], [T_(0.54), T_(0.62), lt, 0.01], [9, T_(0.54), shorts, 0]); return [T_(0.62), 0.13];
+    case 'cargoshorts': lb.push([S_(0.8), -9, sock, bare ? 0 : 0.035], [T_(0.84), T_(0.92), dk, 0.012], [9, T_(0.84), shorts, 0]); return [T_(0.92), 0.16];
+    case 'bball': lb.push([S_(0.8), -9, sock, bare ? 0 : 0.035], [S_(0.06), S_(0.13), white, 0.01], [9, S_(0.06), shorts, 0]); return [S_(0.13), 0.25];
+    case 'bike': lb.push([S_(0.8), -9, sock, bare ? 0 : 0.035], [T_(0.56), T_(0.62), dk, 0], [9, T_(0.56), shorts, 0]); return [T_(0.62), 0.014];
+    case 'runners': lb.push([S_(0.8), -9, sock, bare ? 0 : 0.035], [T_(0.16), T_(0.22), white, 0.01], [9, T_(0.16), shorts, 0]); return [T_(0.22), 0.09];
+  }
+  return null;
+}
+// the bits on each leg: cargo pockets, stripes down the side
+function legParts139(K, A, sx, pants, off) {
+  const { add, seg, w, shorts, white } = K, dk = new THREE.Color().copy(shorts).multiplyScalar(0.86);
+  const rT = (a) => (0.078 - 0.022 * a) * w * 1.05 * (1 + off);   // (about how far out the thigh's side is, a down it)
+  if (pants === 'cargo' || pants === 'cargoshorts') {
+    const y = -R2.TH * (pants === 'cargo' ? 0.58 : 0.55), r = rT(0.57) + 0.01;
+    add(A.leg, G9.cargoPocket, dk, sx * r, y, 0.004, {});
+    add(A.leg, G9.flapP, dk, sx * (r + 0.004), y + 0.05, 0.004, {});
+  }
+  if (pants === 'trackpants' || pants === 'bball') {
+    const r1 = rT(0) + 0.002;
+    for (const dz of pants === 'bball' ? [0] : [-0.012, 0.012]) seg(A.leg, G9.sideStripe, white, [sx * r1 * 0.98, -0.04, dz], [sx * rT(1) * (pants === 'bball' ? 1.06 : 1), -R2.TH * (pants === 'bball' ? 1.1 : 0.98), dz]);
+    if (pants === 'trackpants') for (const dz of [-0.012, 0.012]) seg(A.knee, G9.sideStripe, white, [sx * 0.054 * w * 1.05 * (1 + off), -0.02, dz], [sx * 0.04 * w * 1.05 * (1 + off), -R2.SH * 0.9, dz]);
+  }
+}
+// the bits on the body for pants: jeans' belt and back pockets, joggers' drawstrings
+function pantsParts139(K, pants) {
+  const { add, hips, seg, fz, surf, shorts, white, small, C } = K;
+  if (pants === 'jeans' || pants === 'jorts') {
+    for (const sx of [1, -1]) add(hips, G9.backPocket, new THREE.Color().copy(shorts).multiplyScalar(0.9), 0.072 * sx, -0.045, surf(0.072 * sx, -0.045, -1) - 0.003, { r: [0, Math.PI, 0], outline: false });
+    if (pants === 'jeans') add(hips, G9.buckle, C(0xc9ced6), 0, 0.041, fz(0.041) + 0.008, small);
+  }
+  if (pants === 'joggers' || pants === 'trackpants') for (const sx of [1, -1]) seg(hips, G9.drawstring, white, [0.018 * sx, 0.045, fz(0.045) + 0.01], [0.024 * sx, -0.03, fz(-0.03) + 0.012]);
+}
+// ---- the aloha shirt's flowers: drawn where the shirt is (like the flannel's plaid), from where each point sits on you
+const FLORAL_GLSL = [
+  'if ( vPlaid > 0.01 ) {',
+  '  vec2 p = vec2( vPlP.x * 1.1 + 0.6 * vPlP.z, vPlP.y ) / 0.085;',
+  '  vec2 c = floor( p ), f = fract( p ) - 0.5;',
+  '  float h = fract( sin( dot( c, vec2( 12.9898, 78.233 ) ) ) * 43758.5453 );',
+  '  vec2 o = vec2( fract( h * 7.1 ), fract( h * 3.7 ) ) - 0.5; f -= o * 0.34;',
+  '  float a = atan( f.y, f.x ), r = length( f );',
+  '  float petal = 0.24 + 0.1 * cos( 5.0 * a + h * 6.28 );',
+  '  float flower = 1.0 - smoothstep( petal - 0.03, petal, r );',
+  '  float eye = 1.0 - smoothstep( 0.05, 0.075, r );',
+  '  vec2 g = f + vec2( 0.3, -0.24 ); float leaf = 1.0 - smoothstep( 0.1, 0.13, length( g * vec2( 1.0, 2.4 ) ) );',
+  '  vec3 base = diffuseColor.rgb, pc = mix( vec3( 1.0, 0.95, 0.86 ), vec3( 1.0, 0.55, 0.62 ), step( 0.5, h ) );',
+  '  vec3 col = mix( base, base * 0.55 + vec3( 0.04, 0.22, 0.1 ), leaf * 0.85 );',
+  '  col = mix( col, pc, flower );',
+  '  col = mix( col, vec3( 1.0, 0.85, 0.3 ), eye );',
+  '  diffuseColor.rgb = mix( diffuseColor.rgb, col, vPlaid );',
+  '}'].join('\n');
+const SKIN_FLORAL = (() => {
+  const m = toonMat({ color: 0xffffff, vertexColors: true, gradientMap: toonGrad, skinning: true });
+  const base = m.onBeforeCompile;
+  m.onBeforeCompile = (sh) => {
+    base(sh);
+    sh.vertexShader = 'attribute float plaid;\nvarying float vPlaid;\nvarying vec3 vPlP;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvPlaid = plaid; vPlP = position;');
+    sh.fragmentShader = 'varying float vPlaid;\nvarying vec3 vPlP;\n' + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n' + FLORAL_GLSL);
+  };
+  m.customProgramCacheKey = () => 'grass-floral';
+  return m;
+})();
 function addHead(H, look, hair, gear, skin, jersey) {
   const SH = shirtOf(look), small = { outline: false }, st = look.hair || 'buzz', hw = SH.hoodUp ? 'hood' : look.head || 'none';   // (v11.1: a hood up covers any hat)
   const hat = look.hatColor != null ? new THREE.Color(look.hatColor) : gear;   // (v11.1: a hat in its own colour, or your gear colour)
-  const covered = hw === 'cap' || hw === 'capf' || hw === 'bandana' || hw === 'hood' || hw === 'bear' || hw === 'trucker' || XM_COVER[hw] === true;   // (v13.4: the tall Christmas hats)
-  const style = hw === 'hood' ? 'bald' : covered && ['afro', 'hightop', 'mohawk', 'curly', 'bun', 'spacebuns', 'spiky', 'topknot', 'puffs', 'twists', 'bowl', 'shaggy', 'surfcurls'].includes(st) ? 'buzz' : st;   // tall hair tucks under a cap (and all of it under a hood)
+  const covered = hw === 'cap' || hw === 'capf' || hw === 'bandana' || hw === 'hood' || hw === 'bear' || hw === 'trucker' || XM_COVER[hw] === true || COVER9[hw] === true;   // (v13.4: the tall Christmas hats; v13.9: the new ones)
+  const style = hw === 'hood' ? 'bald' : covered && st === 'halfup' ? 'long' : covered && TALL9.includes(st) ? 'buzz' : covered && ['afro', 'hightop', 'mohawk', 'curly', 'bun', 'spacebuns', 'spiky', 'topknot', 'puffs', 'twists', 'bowl', 'shaggy', 'surfcurls'].includes(st) ? 'buzz' : st;   // tall hair tucks under a cap (and all of it under a hood)
   const bucket = hw === 'bucket';   // (v11: a bucket hat sits down over the hair; what's below the brim still shows)
   const tiltB = H.v2 ? [-0.38, 0, 0] : [0, 0, 0];   // (v12: the hairline sits up off the brow and comes down the back of the neck; cropped hair sits closer)
   const scalp = () => H(G2.cap, hair, 0, 0.004, -0.006, { s: H.v2 ? [0.92, 1.07, 0.995] : [0.93, 1.08, 1.0], r: tiltB });
-  if (style === 'buzz') scalp();
+  if (hair139(H, style, hair, skin, gear, scalp, tiltB)) { /* (v13.9) */ }
+  else if (style === 'buzz') scalp();
   else if (style === 'afro') H(G2.afro, hair, 0, 0.075, -0.025, { s: [1, 0.86, 1] });
   else if (style === 'mohawk') {   // shaved sides and a row of spikes from the crown to the forehead
     H(G2.cap, new THREE.Color().copy(skin).lerp(hair, 0.4), 0, 0.002, -0.006, { s: [0.92, 1.06, 1.0], r: tiltB, outline: false });
@@ -13649,7 +14222,8 @@ function addHead(H, look, hair, gear, skin, jersey) {
     curls.forEach(([x, y, z, ring], i) => { if (bucket && ring < 2) return; H(G2.puff, hair, x, y, z, { k: 0.95 + ((i * 29) % 7) / 18 }); });
   }
   // headwear
-  if (hw === 'headband') H(G2.band, hat, 0, 0.055, -0.005, { r: [-0.12, 0, 0], s: [0.93, 1, 0.99] });
+  if (hat139(H, hw, hat, look)) { /* (v13.9) */ }
+  else if (hw === 'headband') H(G2.band, hat, 0, 0.055, -0.005, { r: [-0.12, 0, 0], s: [0.93, 1, 0.99] });
   else if (hw === 'visor') { H(G2.thinband, hat, 0, 0.05, -0.005, { r: [-0.1, 0, 0], s: [0.93, 1, 0.99] }); H(G2.brim, hat, 0, 0.045, 0.02, { r: [0.14, 0, 0] }); }
   else if (hw === 'cap' || hw === 'capf') {
     const fwd = hw === 'capf';
@@ -13679,9 +14253,9 @@ function addHead(H, look, hair, gear, skin, jersey) {
     H(G2.bucketTop, Wt, 0, 0.164, -0.006, { s: [0.97, 1, 0.97] });
   } else if (hw === 'hood') {   // v11: a hood up; v11.1: the hoodie's hood, in its colour, the lining in its trim
     const hc = new THREE.Color().copy(jersey || gear).multiplyScalar(0.9), lining = look.trimColor != null ? new THREE.Color(look.trimColor) : ribOf(hc).multiplyScalar(0.8);
-    H(G2.hoodBack, hc, 0, 0.0, -0.016, { s: [1.02, 1.16, 1.06] });
-    H(G2.dome, hc, 0, 0.02, -0.01, { s: [1.04, 1.06, 1.04] });
-    H(G2.hoodRim, lining, 0, 0.012, 0.098, { r: [0, 0, -0.24], s: [1.0, 1.12, 0.7] });   // the edge of it, round the face
+    H(G2.hoodBack, hc, 0, -0.004, -0.014, { s: [0.95, 1.1, 0.99] });   // (v13.9: closer round the head)
+    H(G2.dome, hc, 0, 0.018, -0.01, { s: [0.99, 1.02, 0.99] });
+    H(G2.hoodRim, lining, 0, 0.008, 0.094, { r: [0, 0, -0.24], s: [0.95, 1.07, 0.66] });   // the edge of it, round the face
   } else if (hw === 'bear') {   // v11.1: Chrome's bear hat (Truss's photo of Rome): plush, round ears, the bear's snout up top,
     // the face framed all round, flaps down the jaw to two pom-poms under the chin
     const B = new THREE.Color(look.hatColor != null ? look.hatColor : 0x8f5a2a), Lt = new THREE.Color().copy(B).lerp(new THREE.Color(0xf2dcc0), 0.3), Dk = new THREE.Color().copy(B).multiplyScalar(0.62);
@@ -14289,16 +14863,21 @@ function makeRig(look) {
   // waistband of your shorts showing under a shirt). A shirt hangs a little loose at its hem; so do shorts.
   const SH = shirtOf(look), rib = ribOf(jersey), trimC = look.trimColor != null ? C(look.trimColor) : null, trimOr = (d) => trimC || d;
   const rashC = trimOr(gear), hem = SH.hem, tb = [];
-  const loose0 = (y) => (look.muzzle != null ? 0.004 : 1) * (y > hem ? SH.puff + 0.035 * (1 - _sm((y - hem) / 0.22)) : 0.045 * _sm((hem - y) / 0.08));   // (v13.6: fur doesn't hang off you)
+  const loose0 = (y) => (look.muzzle != null ? 0.004 : 1) * (SH.crop && y <= hem && y > SH.crop - 0.005 ? 0 : SH.crop && y <= hem ? 0.045 * _sm((SH.crop - y) / 0.08) : y > hem ? SH.puff + 0.035 * (1 - _sm((y - hem) / 0.22)) : 0.045 * _sm((hem - y) / 0.08));   // (v13.6: fur doesn't hang off you)
   const belly = (BODY.build[look.build] || BODY.build.athletic).belly || 0;   // (v12.4: BIG: a belly, the shirt over it)
   const loose = belly ? (y) => loose0(y) + belly * 0.17 * Math.exp(-Math.pow((y - 0.17) / 0.14, 2)) : loose0;
   if (SH.shirt === 'hoodie' || SH.shirt === 'sweat') tb.push([hem + 0.05, hem, trimOr(rib), -0.02]);
   else tb.push([0.06, 0.022, new THREE.Color().copy(shorts).multiplyScalar(0.8), 0]);
   if (SH.shirt === 'rash') tb.push([0.42, 0.33, rashC, 0]);
+  shirtBands139(SH.shirt, tb, hem, jersey, skin, trimOr, rib, white, C);   // (v13.9)
   tb.push([hem, -9, shorts, 0]);
   xmTorsoBands(look, tb, hem, C);   // (v13.4: costumes)
-  add(hips, ringSkin(TORSO2, TORSO_YS, 18, { color: jersey, bands: tb, kx: w, kz: wz, grow: loose, tipLo: 0.02, tipHi: 0.004 }), null, 0, 0, 0, SH.shirt === 'flannel' ? { plaid: jersey } : undefined);
-  add(hips, ringSkin(NECK2, NECK_YS, 10, { color: skin, kx: wn, kz: wn, tipLo: 0.002, tipHi: 0.002 }), null, 0, 0, 0);
+  add(hips, ringSkin(TORSO2, TORSO_YS, 18, { color: jersey, bands: tb, kx: w, kz: wz, grow: loose, tipLo: 0.02, tipHi: 0.004 }), null, 0, 0, 0, SH.shirt === 'flannel' || SH.shirt === 'aloha' ? { plaid: jersey } : undefined);
+  if (SH.shirt === 'turtle' && !SH.hoodUp) add(hips, ringSkin(NECK2, NECK_YS, 10, { color: new THREE.Color().copy(jersey).multiplyScalar(0.96), kx: wn * 1.1, kz: wn * 1.12, grow: (y) => 0.05 + 0.2 * (1 - _sm((y - 0.555) / 0.08)), tipLo: 0.002, tipHi: 0.002 }), null, 0, 0, 0);   // (v13.9: a turtleneck)
+  else if (SH.hoodUp) {   // (v13.9: the hood comes down round the neck: no gap)
+    const hn = new THREE.Color().copy(jersey).multiplyScalar(0.9);
+    add(hips, ringSkin(NECK2, NECK_YS, 10, { color: hn, kx: wn * 1.16, kz: wn * 1.2, grow: (y) => 0.05 + 0.42 * (1 - _sm((y - 0.555) / 0.11)), tipLo: 0.002, tipHi: 0.002 }), null, 0, 0, 0);
+  } else add(hips, ringSkin(NECK2, NECK_YS, 10, { color: skin, kx: wn, kz: wn, tipLo: 0.002, tipHi: 0.002 }), null, 0, 0, 0);
   // where the body's surface is: how far forward (sd 1) or back (sd -1) of the middle, at (x, y)
   const tp = [];
   const surf = (x, y, sd) => {
@@ -14348,7 +14927,7 @@ function makeRig(look) {
     add(hips, G2.placket, cc, 0, 0.5, fz(0.5) + 0.003, { s: [1, 0.09, 1], r: [-0.38, 0, 0], outline: false });
     for (const y of [0.535, 0.49]) add(hips, G2.button, white, 0, y, fz(y) + 0.008, small);
   }
-  if (shirt === 'collar' || shirt === 'flannel') {   // a collared shirt, open at the neck, buttons down the front, a pocket (v12.5: a flannel, two)
+  if (shirt === 'collar' || shirt === 'flannel' || shirt === 'aloha') {   // a collared shirt, open at the neck, buttons down the front, a pocket (v12.5: a flannel, two; v13.9: the aloha shirt)
     const cc = trimOr(shirt === 'flannel' ? new THREE.Color().copy(jersey).multiplyScalar(0.7) : new THREE.Color().copy(jersey).lerp(white, 0.2)), dk = new THREE.Color().copy(jersey).multiplyScalar(0.8), k = ringOn(0.083, 0.59, 0.012);
     add(hips, G2.collar, cc, 0, 0.59, k.z - 0.006, { s: [k.sx, 1.3, k.sz] });
     add(hips, G2.vneck, skin, 0, 0.556, fz(0.556) + 0.002, { s: [1.05, 1, 0.35], outline: false });   // open at the neck
@@ -14379,12 +14958,16 @@ function makeRig(look) {
         add(hips, G2.aglet, strC, x + 0.004 * sx, y1 - 0.012, surf(x, y1 - 0.012, 1) + 0.01, small);
       }
       if (!SH.hoodUp) {   // the hood down: rolled round the back of your neck, flat on your back
-        add(hips, G2.hoodRoll, hcol, 0, 0.59, -0.012, { s: [1.0 * wn, 1, 1.02] });
-        add(hips, G2.hoodFlat, hcol, 0, 0.58, surf(0, 0.5, -1) + 0.014, { s: [1.12 * w, 1.25, 0.5], r: [-0.12, 0, 0] });
+        add(hips, G2.hoodRoll, hcol, 0, 0.59, -0.01, { s: [0.95 * wn, 0.78, 0.95] });   // (v13.9: a slimmer roll)
+        add(hips, G2.hoodFlat, hcol, 0, 0.575, surf(0, 0.5, -1) + 0.01, { s: [1.0 * w, 1.12, 0.4], r: [-0.12, 0, 0] });
         const k = ringOn(0.08, 0.594, 0.002); add(hips, G2.neckRib, ribC, 0, 0.594, k.z, { s: [k.sx, 0.9, k.sz], outline: false });
       }
     }
   }
+  const lum9 = jersey.r * 0.3 + jersey.g * 0.59 + jersey.b * 0.11;
+  const K9 = { add, hips, neck, seg, fz, surf, ringOn, w, wn, jersey, white, skin, trimOr, rib, hem, small, look, C, shirt, shorts, gear,
+    raglanC: trimC || (lum9 > 0.55 ? C(0x1f2a4a) : white), varsityC: trimC || C(0xefe7d4) };   // (v13.9: the new shirts' and pants' bits)
+  shirtParts139(K9);
   if (look.chain === 'scarf') xmScarf(add, hips, look, fz, wn, true);   // (v13.4)
   if (look.icing) xmGumdrops(add, hips, fz);
   if (look.chain === 'gold' || look.chain === 'chrome') {   // chains on the chest, in any metal
@@ -14424,9 +15007,10 @@ function makeRig(look) {
   xmCostume(look, { add, hips, fz, surf, ringOn, seg, w, hem, C, L, Rt });   // (v13.4: the North Pole's costumes)
   const glove = look.gloves != null ? C(look.gloves) : null;
   // Legs: shorts, swim trunks, sweatpants or slacks; socks unless the shoes are flip-flops or slides; then the shoes
-  const pants = look.pants || 'shorts', long = pants === 'sweats' || pants === 'slacks', shoeT = look.shoeType || 'low';
+  const pants = look.pants || 'shorts', long = LONG_PANTS.includes(pants), shoeT = look.shoeType || 'low';   // (v13.9: the new long ones)
   const bare = shoeT === 'flipflops' || shoeT === 'slides', sock = bare ? skin : shoeT === 'dress' || (long && pants === 'slacks') ? C(0x26262e) : white;
   const cuff = new THREE.Color().copy(shorts).multiplyScalar(0.8);
+  pantsParts139(K9, pants);   // (v13.9)
   for (const A of [L, Rt]) {
     const sx = A.sx, iE = bi(A.elbow), iW = bi(A.wrist), iK = bi(A.knee), iF = bi(A.foot);
     // ---- the arm: one skin from the shoulder to the wrist (bands in its own heights: the elbow at -L1, the wrist at -(L1 + L2))
@@ -14435,11 +15019,16 @@ function makeRig(look) {
     const longS = ['longsleeve', 'rash', 'hoodie', 'sweat'].includes(shirt), baggy = shirt === 'hoodie' || shirt === 'sweat', hemC = trimOr(rib);
     const U = (a) => -R2.L1 * a, F = (a) => -R2.L1 - R2.L2 * a, ab = [];
     let slvEnd = 9, slvOff = 0;   // where the sleeve stops, and how far it stands off the arm (less over the shoulder)
-    if (shirt === 'flannel') { slvEnd = F(0.4); slvOff = 0.1; ab.push([F(0.26), F(0.4), new THREE.Color().copy(jersey).multiplyScalar(0.78), 0.065], [9, F(0.26), jersey, 0]); }   // (v12.5: rolled to the forearm)
+    const s9 = sleeve139(shirt, K9, U, F, ab, armC);   // (v13.9: the new shirts)
+    if (s9) {
+      slvEnd = s9.end; slvOff = s9.off;
+      if (!LONG_SLEEVES.includes(shirt)) { if (look.bands) ab.push([F(0.76), F(0.94), gear, 0.07]); if (armC === skin && tat(look.tatArm, sx) && shirt !== 'raglan') ab.push([U(0.5), U(0.58), tatInk, 0], [U(0.63), U(0.66), tatInk, 0], [U(0.71), U(0.8), tatInk, 0]); }
+      ab.push(...s9.bands);
+    } else if (shirt === 'flannel') { slvEnd = F(0.4); slvOff = 0.1; ab.push([F(0.26), F(0.4), new THREE.Color().copy(jersey).multiplyScalar(0.78), 0.065], [9, F(0.26), jersey, 0]); }   // (v12.5: rolled to the forearm)
     else if (longS) {
       const c0 = baggy ? 0.8 : 0.84, c1 = shirt === 'rash' || baggy ? 0.92 : 0.9;
-      slvEnd = F(c0); slvOff = baggy ? 0.2 : shirt === 'rash' ? 0.035 : 0.09;
-      ab.push([F(c0), F(c1), shirt === 'rash' ? rashC : baggy ? trimOr(rib) : hemC, baggy ? 0.1 : slvOff * 0.6]);
+      slvEnd = F(c0); slvOff = shirt === 'hoodie' ? 0.075 : baggy ? 0.2 : shirt === 'rash' ? 0.035 : 0.09;   // (v13.9: a slimmer hoodie)
+      ab.push([F(c0), F(c1), shirt === 'rash' ? rashC : baggy ? trimOr(rib) : hemC, shirt === 'hoodie' ? 0.05 : baggy ? 0.1 : slvOff * 0.6]);
       if (shirt === 'rash') ab.push([9, -0.055, rashC, 0]);
       ab.push([9, F(c0), jersey, 0]);
     } else {
@@ -14453,7 +15042,8 @@ function makeRig(look) {
     if (look.sweater) knitArmBands(look, ab, F);   // (v13.6)
     const slv = (y) => (y > slvEnd ? slvOff * (0.3 + 0.7 * _sm((0.02 - y) / 0.07)) : 0);
     tatLimb(TQ, 'arm', A.arm, sx, skinA, armC !== skin, slvEnd, w * 1.06);   // (v13.7: what of your arm tattoos shows)
-    add(A.arm, ringSkin(ARM2, ARM_YS, 10, { color: armC, bands: ab, grow: slv, kx: w * 1.06, kz: w * 1.06, mx: sx, tipLo: 0.002, tipHi: 0.003 }), null, 0, 0, 0, { skin: skinA, ink: (x, y) => 1 - 0.92 * _sm((0.012 - x * sx) / 0.03) * _sm((y + 0.075) / 0.05), plaid: shirt === 'flannel' ? jersey : null });
+    add(A.arm, ringSkin(ARM2, ARM_YS, 10, { color: armC, bands: ab, grow: slv, kx: w * 1.06, kz: w * 1.06, mx: sx, tipLo: 0.002, tipHi: 0.003 }), null, 0, 0, 0, { skin: skinA, ink: (x, y) => 1 - 0.92 * _sm((0.012 - x * sx) / 0.03) * _sm((y + 0.075) / 0.05), plaid: shirt === 'flannel' || shirt === 'aloha' ? jersey : null });
+    armParts139(K9, A, sx, shirt, slvOff);   // (v13.9)
     // ---- the hand: a palm, four fingers that curl at two joints, a thumb (the palm faces back when the arm hangs)
     const m = -sx, hk = 0.97 + 0.07 * w, skH = handSkin2(bi(A.hand), bi(A.fingA), bi(A.fingB));
     add(A.hand, G2X.palm, glove || skin, 0, 0, 0, { s: [hk, hk, hk], ink: 0.8 });
@@ -14471,7 +15061,9 @@ function makeRig(look) {
     xmLegBands(look, lb, T_, S_, C);   // (v13.4)
     if (!long && tat(look.tatLeg, sx)) lb.push([S_(0.22), S_(0.3), tatInk, 0], [S_(0.35), S_(0.38), tatInk, 0], [S_(0.43), S_(0.52), tatInk, 0]);
     let legEnd = T_(0.4), legOff = 0.12;   // where the shorts or the trousers stop, and how far they stand off the leg (nothing up inside the hips)
-    if (pants === 'sweats') { legEnd = S_(0.84); legOff = 0.2; lb.push([S_(0.84), S_(0.93), cuff, 0.1], [S_(0.93), -9, sock, 0.02], [9, S_(0.84), shorts, 0]); }
+    const p9 = pants139(pants, lb, T_, S_, shorts, sock, cuff, white, bare, C);   // (v13.9: the new pants and shorts)
+    if (p9) { legEnd = p9[0]; legOff = p9[1]; }
+    else if (pants === 'sweats') { legEnd = S_(0.84); legOff = 0.2; lb.push([S_(0.84), S_(0.93), cuff, 0.1], [S_(0.93), -9, sock, 0.02], [9, S_(0.84), shorts, 0]); }
     else if (pants === 'slacks') { legEnd = S_(0.95); legOff = 0.14; lb.push([S_(0.95), -9, sock, 0.02], [9, S_(0.95), shorts, 0]); }
     else {
       lb.push([S_(0.8), -9, sock, bare ? 0 : 0.035]);
@@ -14481,12 +15073,13 @@ function makeRig(look) {
     const lgw = (y) => (y > legEnd ? legOff * _sm(-y / 0.07) : 0);
     tatLimb(TQ, 'leg', A.leg, sx, skinL, long, legEnd, w * 1.05);   // (v13.7)
     add(A.leg, ringSkin(LEG2, LEG_YS, 10, { color: skin, bands: lb, grow: lgw, kx: w * 1.05, kz: w * 1.05, mx: sx, tipLo: 0.004, tipHi: 0.003 }), null, 0, 0, 0, { skin: skinL });
+    legParts139(K9, A, sx, pants, legOff);   // (v13.9)
     if (look.knees && !long) add(A.knHalf, G2.kneepad, gear, 0, -0.012, 0.006, { s: [0.83 * w, 0.95, 0.86 * w] });
     if (look.gooseFoot && sx === 1) gooseFoot2(add, A.foot, small); else addShoe2(add, A.foot, shoeT, shoe, skin, white, small);   // (v13.8: Frau Perchta's goose foot)
   }
   const merged = mergeSkin(parts), geo = merged.geo, inkGeo = merged.inkGeo;
   const skeleton = new THREE.Skeleton(bones);
-  const body = new THREE.SkinnedMesh(geo, geo.attributes.plaid ? SKIN_PLAID : SKIN_MAT), ink = new THREE.SkinnedMesh(inkGeo, OUTLINE_SKIN2);   // (v12.5: a flannel's plaid)
+  const body = new THREE.SkinnedMesh(geo, geo.attributes.plaid ? (SH.shirt === 'aloha' ? SKIN_FLORAL : SKIN_PLAID) : SKIN_MAT), ink = new THREE.SkinnedMesh(inkGeo, OUTLINE_SKIN2);   // (v12.5: a flannel's plaid; v13.9: the aloha shirt's flowers)
   root.add(body, ink);
   body.bind(skeleton); ink.bind(skeleton, body.bindMatrix);
   body.frustumCulled = ink.frustumCulled = false;   // limbs swing outside the rest-pose bounds
@@ -14495,7 +15088,7 @@ function makeRig(look) {
   const numMat = new THREE.MeshBasicMaterial({ map: num.t, transparent: true, depthWrite: false, skinning: true });
   const numG = numGeo2(surf, tSkin, HIP), numMesh = new THREE.SkinnedMesh(numG, numMat);
   root.add(numMesh); numMesh.bind(skeleton, body.bindMatrix); numMesh.frustumCulled = false;
-  numMesh.visible = look.shirtNum !== false;
+  numMesh.visible = look.shirtNum !== false && SH.shirt !== 'crop';   // (v13.9: a crop top's too short for it)
   let logoMesh = null;   // (v12.5: your team logo, over your heart; off like the number)
   const lgo = look.logoOn !== false ? logoOf(look) : null;   // (v13.7: one you made, or a sticker)
   if (lgo) {
@@ -15404,7 +15997,7 @@ function celebOf(p) {
   const L = p.look || {}, m = CELEB_MOMENTS[G.celebM | 0], v = m && m !== 'kill' ? L[CELEB_FIELD[m]] : null;
   return CELEBRATIONS.includes(v) ? v : p.celebration;
 }
-function customLook() { return Object.assign(lookFromProfile(profile), { custom: true }); }
+function customLook() { return Object.assign(lookFromProfile(crLookSrc()), { custom: true }); }
 // `stats` are levels (0-5, a mastered one 6); players without them play at level 3
 function makePlayer(team, role, idx, look, stats, mastery, name) {
   const rig = makeRig(look);
@@ -20969,6 +21562,7 @@ function showPanel(id) {
   G.panel = id;
   G.showcase = id === 'creator' || id === 'legendPanel' || id === 'menu';   // your player, in 3D beside the court
   G.dogShow = id === 'dogPanel';   // your Watch Dog there instead
+  crPanel(id);   // (v13.9)
   syncTabs();   // (v12.2: the tabs show under the menu screens)
 }
 function hideGameUi() { $('hud').hidden = true; $('controls').hidden = true; setHidden(callBar, true); setHidden($('hostPause'), true); $('prompt').hidden = true; $('tossMeter').hidden = true; $('replayTag').hidden = true; $('btnReplay').hidden = true; }
@@ -22169,7 +22763,7 @@ $('verNum').textContent = VERSION;
 let creatingLegend = false, creatorThen = null;
 function beginCreation(then) {
   creatingLegend = true; creatorThen = then || null; panelStack.length = 0;
-  creatorTab = 'look';
+  creatorTab = 'look'; crBegin();   // (v13.9: a step at a time)
   showPanel('creator'); onPanelShown('creator');
 }
 // The first press of a play button goes full screen where the browser allows it (not on iPhone)
@@ -22179,7 +22773,7 @@ function syncCreatorMode() {
   $('creatorTitle').textContent = creatingLegend && !legend.created ? 'CREATE YOUR LEGEND' : 'YOUR LOOK';
   $('creatorDone').textContent = creatingLegend ? "THAT'S ME" : 'DONE';
   const note = $('creatorNote');
-  if (creatingLegend && !legend.created && !note.dataset.msg) { note.hidden = false; note.textContent = HOME && HOME.on ? 'Make it you. Your stats come after: your dad wants to see what kind of legend you are.' : 'You start at level 0. Your stats level up as you play.'; }
+  if (creatingLegend && !legend.created && !note.dataset.msg) { note.hidden = false; note.textContent = CR.step > 0 && CR_STEPS[CR.step] ? CR_STEPS[CR.step].note : HOME && HOME.on ? 'Make it you. Your stats come after: your dad wants to see what kind of legend you are.' : 'You start at level 0. Your stats level up as you play.'; }
   else if (!note.dataset.msg) note.hidden = true;
 }
 function creatorNote(msg) {
@@ -22600,6 +23194,7 @@ $('loEquip').addEventListener('click', loToggle);   // (v13.0)
 onTap($('btnPauseSettings'), () => openPanel('settingsPanel'));
 onTap($('settingsDone'), () => closePanel());
 $('creatorDone').addEventListener('click', () => {
+  crTryClear(false); CR.step = -1;   // (v13.9: what you were trying on goes back)
   saveProfile();
   if (creatingLegend) {
     creatingLegend = false; legend.created = true; saveLegend();
@@ -24197,6 +24792,570 @@ function storyContinue() {
     playScene(crew.outro, toLadder);
   } else toLadder();
 }
+// ---- 13.9: the creator, overhauled. Ten parts (NAME, FACE, HAIR, HAT, TOP, BOTTOM, SHOES, EXTRAS, BODY, MOVES); a
+// picture of you in every hair, hat, shirt, pair of pants and pair of shoes; a big you beside the card that the camera
+// closes in on for the part you're on (drag to turn); locked things to try on before you unlock them; UNDO, RANDOM and
+// ready-made OUTFITS; and the first time, a step at a time (BACK / NEXT, then THAT'S ME).
+// (var, not const: customLook and syncCreator can run before this part of the page has)
+var CR = { cat: 'hair', back: 'hair', focus: 'head', step: -1, hist: [], last: '', tryOn: null, spin: 0, spinV: 0, yawS: 0, whole: false,
+  drag: null, hinted: false, open: false, dirty: true, vx: 0, vy: 0, vOn: false, vSnap: true, rect: null, rectT: 0, fov: 48, tapT: 0, M0: null };
+var CR_CATS = ['name', 'face', 'hair', 'hat', 'top', 'bottom', 'shoes', 'extras', 'body', 'moves'];
+var CR_FOCUS = { name: 'full', face: 'face', hair: 'head', hat: 'head', top: 'top', bottom: 'legs', shoes: 'feet', extras: 'top', body: 'full', moves: 'full', outfits: 'full' };
+var CR_STEPS = [
+  { name: 'NAME', cats: ['name'], note: '' },   // (the first step says what creating is for: see syncCreatorMode)
+  { name: 'FACE', cats: ['face'], note: 'Your skin, your eyes, your face.' },
+  { name: 'HAIR', cats: ['hair'], note: 'Every hair is free. Tap one to see it on you.' },
+  { name: 'OUTFIT', cats: ['top', 'bottom', 'shoes', 'hat'], note: 'Locked gear: tap it to try it on. OUTFITS has looks ready to go.' },
+  { name: 'BODY', cats: ['body'], note: 'Taller reaches higher. Shorter moves quicker.' },
+  { name: 'MOVES', cats: ['moves'], note: 'How you celebrate a big point, and what you do while you wait.' },
+];
+// Ready-made outfits (everything in them can be unlocked with points; colours are the swatches' places)
+var CR_OUTFITS = [
+  { id: 'fresh', name: 'FRESH START', set: { shirt: 'tee', shirtCol: 0, trimCol: -1, shirtNum: true, pants: 'shorts', shorts: 0, shoeType: 'low', shoe: 0, head: 'none', sleeves: 'none', bands: false, knees: false, chain: 'none', ears: 'none' } },
+  { id: 'court', name: 'COURT CLASSIC', set: { shirt: 'tank', shirtCol: -1, trimCol: -1, shirtNum: true, pants: 'shorts', shorts: 0, shoeType: 'low', shoe: 0, head: 'headband', hatCol: -1, sleeves: 'none', bands: true, knees: true, chain: 'none', ears: 'none' } },
+  { id: 'hoop', name: 'HOOPER', set: { shirt: 'jersey', shirtCol: -1, trimCol: 0, shirtNum: true, pants: 'bball', shorts: 0, shoeType: 'high', shoe: 0, head: 'none', sleeves: 'one', bands: true, knees: false, chain: 'none', ears: 'none' } },
+  { id: 'street', name: 'STREET', set: { shirt: 'hoodie', shirtCol: 1, trimCol: -1, hoodUp: false, shirtNum: false, pants: 'jeans', shorts: 6, shoeType: 'high', shoe: 0, head: 'snapback', hatCol: 4, sleeves: 'none', bands: false, knees: false, chain: 'none', ears: 'none' } },
+  { id: 'track', name: 'TRACK STAR', set: { shirt: 'track', shirtCol: 9, trimCol: 0, shirtNum: false, pants: 'trackpants', shorts: 2, shoeType: 'low', shoe: 0, head: 'none', sleeves: 'none', bands: false, knees: false, chain: 'none', ears: 'none' } },
+  { id: 'beach', name: 'BEACH DAY', set: { shirt: 'aloha', shirtCol: 8, trimCol: -1, shirtNum: false, pants: 'trunks', shorts: 1, shoeType: 'flipflops', shoe: 0, head: 'sunhat', hatCol: -1, sleeves: 'none', bands: false, knees: false, chain: 'none', ears: 'none' } },
+  { id: 'snow', name: 'SNOW DAY', set: { shirt: 'puffer', shirtCol: 4, trimCol: -1, shirtNum: false, pants: 'joggers', shorts: 3, shoeType: 'high', shoe: 1, head: 'pombeanie', hatCol: 0, sleeves: 'none', bands: false, knees: false, chain: 'none', ears: 'none' } },
+  { id: 'varsity', name: 'VARSITY', set: { shirt: 'varsity', shirtCol: 9, trimCol: -1, shirtNum: false, pants: 'jeans', shorts: 6, shoeType: 'low', shoe: 0, head: 'cap', hatCol: 9, sleeves: 'none', bands: false, knees: false, chain: 'none', ears: 'none' } },
+  { id: 'retro', name: 'RETRO', set: { shirt: 'raglan', shirtCol: 0, trimCol: -1, shirtNum: true, pants: 'jorts', shorts: 7, shoeType: 'high', shoe: 2, head: 'visor', hatCol: -1, sleeves: 'none', bands: true, knees: false, chain: 'none', ears: 'none' } },
+  { id: 'ranch', name: 'RANCH HAND', set: { shirt: 'collar', shirtCol: 3, trimCol: -1, shirtNum: false, pants: 'jeans', shorts: 6, shoeType: 'dress', shoe: 1, head: 'cowboy', hatCol: -1, sleeves: 'none', bands: false, knees: false, chain: 'none', ears: 'none' } },
+];
+// Where the camera looks for each part (yaw: round to your left; pitch: from above). Heights come from the bones.
+var CR_FRAMES = {
+  full: { yaw: 0.3, pitch: 0.05 }, head: { yaw: 0.5, pitch: 0.06 }, face: { yaw: 0.28, pitch: 0.04 }, ears: { yaw: 1.0, pitch: 0.04 },
+  chest: { yaw: 0.32, pitch: 0.1 }, top: { yaw: 0.36, pitch: 0.04 }, arms: { yaw: 0.72, pitch: 0.04 }, legs: { yaw: 0.36, pitch: 0.02 }, feet: { yaw: 0.95, pitch: 0.3 },
+};
+const _crV = new V3(), _crV2 = new V3(), _crL = new V3();
+// standing easy, arms a little out so the sleeves show (t: breathing; 0 for a still picture)
+function crStand(o, t) {
+  o.shLz = 0.3; o.shRz = -0.3; o.shLx = o.shRx = -0.1; o.elL = o.elR = -0.24;
+  o.thL = 0.06; o.thR = -0.06; o.knL = o.knR = 0.06; o.hipY = -0.012; o.lean = 0.04;
+  if (t) { const b = Math.sin(t * 1.7); o.lean += b * 0.012; o.shLz += b * 0.018; o.shRz -= b * 0.018; o.headX = Math.sin(t * 0.55) * 0.035; }
+}
+// the bones' heights for a rig standing at the origin, unturned, at its own size (k: 1 at RIG_SCALE)
+function crMeasure(r) {
+  const o = Object.assign({}, BASE_POSE); crStand(o, 0); applyRig(r, o);
+  const p = r.root.position.clone(), q = r.root.rotation.y;
+  r.root.position.set(0, 0, 0); r.root.rotation.y = 0; r.root.updateMatrixWorld(true);
+  const w = (b) => b.getWorldPosition(_crV), k = r.root.scale.y / RIG_SCALE, M = { k };
+  M.head = w(r.head).y; M.headZ = _crV.z; M.neck = w(r.neck).y; M.neckZ = _crV.z; M.hips = w(r.hips).y;
+  M.foot = Math.min(w(r.footL).y, w(r.footR).y); M.footZ = _crV.z;
+  r.root.position.copy(p); r.root.rotation.y = q; r.root.updateMatrixWorld(true);
+  return M;
+}
+// ...the same, for a rig of another size (from one standard rig, measured the first time it's needed)
+function crM(k) {
+  if (!CR.M0) { const r = makeRig(customLook()); r.root.scale.setScalar(RIG_SCALE); CR.M0 = crMeasure(r); disposeRig(r); }
+  const A = CR.M0, s = k / A.k, M = { k };
+  for (const key of ['head', 'headZ', 'neck', 'neckZ', 'hips', 'foot', 'footZ']) M[key] = A[key] * s;
+  return M;
+}
+// a part's middle (height y, depth z) and how much of you it takes in (h: top to bottom, w: across)
+function crFrameOf(M, kind) {
+  const k = M.k;
+  switch (kind) {
+    case 'head': return { y: M.head + 0.17 * k, z: M.headZ + 0.02 * k, h: 0.66 * k, w: 0.62 * k };
+    case 'face': return { y: M.head + 0.14 * k, z: M.headZ + 0.05 * k, h: 0.44 * k, w: 0.44 * k };
+    case 'ears': return { y: M.head + 0.14 * k, z: M.headZ, h: 0.5 * k, w: 0.5 * k };
+    case 'chest': return { y: M.neck - 0.1 * k, z: M.neckZ + 0.04 * k, h: 0.6 * k, w: 0.6 * k };
+    case 'top': return { y: (M.neck + M.hips) / 2 - 0.03 * k, z: 0.02 * k, h: M.neck - M.hips + 0.44 * k, w: 0.9 * k };
+    case 'arms': return { y: (M.neck + M.hips) / 2 + 0.02 * k, z: 0.02 * k, h: M.neck - M.hips + 0.5 * k, w: 0.9 * k };
+    case 'legs': return { y: (M.hips + M.foot) / 2 + 0.05 * k, z: 0, h: M.hips - M.foot + 0.42 * k, w: 0.8 * k };
+    case 'feet': return { y: M.foot * 0.55 + 0.05 * k, z: M.footZ + 0.08 * k, h: 0.3 * k, w: 0.54 * k };
+    default: return { y: (M.head + 0.34 * k) / 2, z: 0, h: M.head + 0.5 * k, w: 1.0 * k };
+  }
+}
+function crFocusNow() { return CR.whole ? 'full' : CR.focus; }
+function crHeadClose(F, M) { F.y = M.head + 0.11 * M.k; F.h = 0.52 * M.k; F.w = 0.52 * M.k; }   // (no hat on: the big you comes a little closer)
+
+// ---- pictures: your player in each thing, drawn off screen (one a frame, the ones you can see first)
+var TS = { scene: null, cam: null, rt: null, light: null, px: 112, buf: null, big: null, img: null, cache: new Map(), off: false, ms: 0, wait: 0, n: 0 };
+function tsStudio() {
+  if (TS.scene) return;
+  const S = new THREE.Scene();
+  S.fog = new THREE.Fog(0x000000, 60, 90);   // (the same lights as the court's, so nothing needs building again)
+  S.add(new THREE.HemisphereLight(0xfff3e2, 0x5a4636, 0.72)); S.add(new THREE.AmbientLight(0xffffff, 0.13));
+  const d = new THREE.DirectionalLight(0xfff1de, 0.74); d.position.set(2.6, 6, 8); S.add(d, d.target);
+  const sc = d.shadow.camera; sc.left = -2; sc.right = 2; sc.top = 2.5; sc.bottom = -2.5; sc.near = 1; sc.far = 20; sc.updateProjectionMatrix();
+  TS.light = d; TS.scene = S;
+  TS.px = settings.gfx === 'low' ? 84 : 112;
+  const N = TS.px * 2;
+  TS.cam = new THREE.PerspectiveCamera(24, 1, 0.05, 40);
+  TS.rt = new THREE.WebGLRenderTarget(N, N);
+  TS.buf = new Uint8Array(N * N * 4);
+  TS.big = document.createElement('canvas'); TS.big.width = TS.big.height = N;
+  TS.img = TS.big.getContext('2d').createImageData(N, N);
+}
+// draw a look, framed on a part (kind), into a canvas
+function tsDraw(look, kind, cv) {
+  tsStudio();
+  const r = makeRig(look);
+  try {
+    if (r.blob) r.blob.visible = false;
+    TS.scene.add(r.root);
+    const M = crMeasure(r), o = Object.assign({}, BASE_POSE); crStand(o, 0); applyRig(r, o);
+    r.root.position.set(0, 0, 0); r.root.rotation.set(0, 0, 0); r.root.updateMatrixWorld(true);
+    const F = crFrameOf(M, kind), Fr = CR_FRAMES[kind] || CR_FRAMES.full, cam = TS.cam, t = Math.tan((cam.fov * Math.PI) / 360);
+    const d = Math.max(F.h, F.w) / (2 * t * 0.94), cp = Math.cos(Fr.pitch);
+    _crL.set(0, F.y, F.z);
+    cam.position.set(Math.sin(Fr.yaw) * cp * d, F.y + Math.sin(Fr.pitch) * d, F.z + Math.cos(Fr.yaw) * cp * d); cam.lookAt(_crL); cam.updateMatrixWorld();
+    TS.light.castShadow = sunLight.castShadow;
+    const prev = renderer.getRenderTarget(), cc = renderer.getClearColor(new THREE.Color()), ca = renderer.getClearAlpha(), N = TS.px * 2;
+    renderer.setRenderTarget(TS.rt); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(TS.scene, cam);
+    renderer.readRenderTargetPixels(TS.rt, 0, 0, N, N, TS.buf);
+    renderer.setRenderTarget(prev); renderer.setClearColor(cc, ca);
+    const row = N * 4, data = TS.img.data;
+    for (let y = 0; y < N; y++) data.set(TS.buf.subarray((N - 1 - y) * row, (N - y) * row), y * row);   // (it comes out upside down)
+    TS.big.getContext('2d').putImageData(TS.img, 0, 0);
+    const g = cv.getContext('2d'); g.clearRect(0, 0, cv.width, cv.height); g.imageSmoothingEnabled = true; g.drawImage(TS.big, 0, 0, N, N, 0, 0, cv.width, cv.height);
+  } finally { TS.scene.remove(r.root); disposeRig(r); }
+}
+// the look in a picture: yours with the one thing changed (and what the picture can't see made plain, so changing it
+// doesn't draw the picture again)
+var TS_PLAIN = {
+  head: { pants: 'shorts', shorts: 0x26262e, shoeType: 'low', shoe: 0xf4f1ea, knees: false, tatLeg: 'none', tatArm: 'none', sleeves: 'none', bands: false, number: 0 },
+  low: { hair: 'buzz', hairColor: 0x1b1410, head: 'none', face: 'none', eyes: 'none', ears: 'none', burns: 'none', eyeShape: 'round', eyeColor: 0x3a2213, eyeColor2: null, hatColor: null, chain: 'none' },
+  feet: { shirt: 'tank', shirtColor: null, trimColor: null, shirtNum: false, logoOn: false, sleeves: 'none', bands: false, tatArm: 'none', hoodUp: false, number: 0, color: 0xf2433a },
+  top: { shoeType: 'low', shoe: 0xf4f1ea, knees: false, tatLeg: 'none' },
+};
+var TS_PLAIN_OF = { head: ['head'], face: ['head'], ears: ['head'], chest: ['top'], top: ['top'], arms: ['top'], legs: ['low'], feet: ['low', 'feet'], full: [] };
+function tsLook(kind, set) {
+  const L = Object.assign({}, profile, set), look = Object.assign(lookFromProfile(L), { custom: true });
+  look.celebrate = look.celAce = look.celBlock = look.celWin = 'flex'; look.idle = 'mix'; look.hand = 'right'; look.trail = '';
+  for (const p of TS_PLAIN_OF[kind] || []) Object.assign(look, TS_PLAIN[p]);
+  return look;
+}
+// what each picture changes: the thing itself, with whatever would hide it taken off
+function tsSet(key, v) {
+  const s = {}; s[key] = v;
+  if (key === 'hair' || key === 'face' || key === 'eyes' || key === 'ears') { s.head = 'none'; s.hoodUp = false; }
+  if (key === 'head') s.hoodUp = false;
+  if (key === 'shirt') s.hoodUp = false;
+  return s;
+}
+function tsSync() {   // every picture on the part that's open gets the look it should show
+  const pane = crPane();
+  if (!pane) return;
+  pane.querySelectorAll('.tile').forEach((b) => {
+    const el = b.parentElement, kind = el.dataset.frame || 'full';
+    const set = el.id === 'crOutfitTiles' ? crOutfit(b.dataset.v).set : tsSet(el.dataset.chips, b.dataset.v);
+    b._want = kind + ':' + lookHash(tsLook(kind, set)); b._kind = kind; b._set = set;
+  });
+}
+function tsTick() {   // (each frame the creator's open)
+  if (TS.off || window.__grassNoDraw || !CR.open) return;
+  const pane = crPane();
+  if (!pane) return;
+  if (CR.dirty) { CR.dirty = false; tsSync(); }
+  if (TS.wait > 0) { TS.wait--; return; }   // (a slow phone: a frame or two between pictures)
+  const pr = pane.getBoundingClientRect(), all = pane.querySelectorAll('.tile');
+  let later = null;
+  for (const b of all) {
+    if (!b._want || b._have === b._want) continue;
+    const hit = TS.cache.get(b._want), cv = b.firstChild;
+    if (hit) { const g = cv.getContext('2d'); g.clearRect(0, 0, cv.width, cv.height); g.drawImage(hit, 0, 0); b._have = b._want; continue; }
+    const r = b.getBoundingClientRect();
+    const on = r.right > pr.left - 60 && r.left < pr.right + 60 && r.bottom > pr.top - 60 && r.top < pr.bottom + 60;
+    if (!on) { if (!later) later = b; continue; }
+    tsOne(b); return;
+  }
+  if (later) tsOne(later);
+}
+function tsOne(b) {
+  const t0 = performance.now(), cv = b.firstChild;
+  try { tsDraw(tsLook(b._kind, b._set), b._kind, cv); }
+  catch (e) { TS.off = true; document.querySelectorAll('#creator .tiles').forEach((el) => el.classList.add('text')); console.warn('Grass: pictures off', e); return; }
+  b._have = b._want;
+  const keep = document.createElement('canvas'); keep.width = cv.width; keep.height = cv.height; keep.getContext('2d').drawImage(cv, 0, 0);
+  TS.cache.set(b._want, keep);
+  if (TS.cache.size > 90) TS.cache.delete(TS.cache.keys().next().value);
+  const ms = performance.now() - t0; TS.ms = TS.n++ ? TS.ms * 0.8 + ms * 0.2 : ms;
+  TS.wait = TS.ms > 70 ? 2 : TS.ms > 35 ? 1 : 0;
+}
+// the tiles' canvases (made with the buttons)
+function tsTile(b) {
+  const cv = document.createElement('canvas'); cv.width = cv.height = settings.gfx === 'low' ? 84 : 112;
+  b.insertBefore(cv, b.firstChild); b.classList.add('tile');
+}
+
+// ---- the parts, the panes, the steps
+function crPane() { return document.querySelector('#creator .cpane[data-pane="' + CR.cat + '"]'); }
+function crSetCat(cat) {
+  if (cat !== 'outfits') CR.back = cat;
+  CR.cat = cat; CR.focus = CR_FOCUS[cat] || 'full'; CR.dirty = true;
+  const pane = crPane(); if (pane) pane.scrollTop = 0;
+  if (cat === 'moves' || cat === 'name') { showAnim.t = 0; }
+  syncCreator();
+  crRailTo(cat);
+}
+function crStepGo(i) {
+  CR.step = clamp(i, 0, CR_STEPS.length - 1);
+  crSetCat(CR_STEPS[CR.step].cats[0]);
+  fadeSoon();
+}
+function crBegin() { CR.step = 0; CR.cat = 'name'; CR.back = 'name'; CR.focus = 'full'; CR.whole = false; CR.spin = 0; CR.hist.length = 0; CR.last = ''; CR.tryOn = null; }
+function crSnap() { const o = {}; for (const k in profile) if (k !== 'name' && k !== 'number') o[k] = profile[k]; return JSON.stringify(o); }
+function crHist() {   // (called after every change: what it was goes on the UNDO pile)
+  const s = crSnap();
+  if (CR.last && s !== CR.last) { CR.hist.push(CR.last); if (CR.hist.length > 40) CR.hist.shift(); }
+  CR.last = s;
+}
+function crUndo() {
+  if (!CR.hist.length) return;
+  crTryClear(false);
+  const s = CR.hist.pop();
+  Object.assign(profile, JSON.parse(s)); CR.last = s;
+  saveProfile(); CR.dirty = true; syncCreator(); buildShowcase(); syncMenus();
+  if (CR.cat === 'moves') showAnim.t = SHOW_IDLE;
+}
+// RANDOM: a new take on the part you're on (on NAME: on all of you), only from what's free or yours
+function crRandom() {
+  const R = Math.random, pick = (a) => a[Math.floor(R() * a.length)], own = (key, list) => list.filter((v) => hasGear(key, v));
+  const idx = (n) => { const a = []; for (let i = 0; i < n; i++) a.push(i); return a; };
+  const some = (key, list, chance) => { const a = own(key, list); return a.length && R() < chance ? pick(a) : 'none'; };
+  const P = {}, cat = CR.cat;
+  const face = () => { P.skin = pick(own('skin', idx(SKINS.length))); P.eyeShape = pick(own('eyeShape', EYE_SHAPES)); P.eyeColor = pick(own('eyeColor', idx(EYE_COLORS.length))); P.face = some('face', FACE_HAIR.slice(1), 0.4); P.burns = some('burns', SIDEBURNS.slice(1), 0.2); P.eyes = some('eyes', EYEWEAR.slice(1), 0.25); };
+  const hair = () => { P.hair = pick(own('hair', HAIR_STYLES)); P.hairColor = pick(own('hairColor', idx(HAIR_COLORS.length))); };
+  const hat = () => { P.head = some('head', HAT_PICKS.slice(1), 0.55); P.hatCol = R() < 0.4 ? -1 : pick(own('hatCol', idx(ITEM_COLORS.length))); };
+  const top = () => { P.shirt = pick(own('shirt', SHIRTS)); P.shirtCol = R() < 0.3 ? -1 : pick(own('shirtCol', idx(ITEM_COLORS.length))); P.trimCol = R() < 0.6 ? -1 : pick(own('trimCol', idx(ITEM_COLORS.length))); P.hoodUp = P.shirt === 'hoodie' && R() < 0.3; };
+  const bottom = () => { P.pants = pick(own('pants', PANTS)); P.shorts = pick(own('shorts', idx(SHORTS_COLORS.length))); };
+  const shoes = () => { P.shoeType = pick(own('shoeType', SHOE_TYPES)); P.shoe = pick(own('shoe', idx(SHOE_COLORS.length))); };
+  const extras = () => {
+    P.gear = pick(own('gear', idx(GEAR_COLORS.length))); P.sleeves = some('sleeves', SLEEVES.slice(1), 0.3); P.bands = R() < 0.5 && hasGear('bands', true); P.knees = R() < 0.4 && hasGear('knees', true);
+    P.chain = some('chain', CHAINS.slice(1), 0.25); P.chainCol = pick(own('chainCol', idx(METAL_COLORS.length))); P.ears = some('ears', EARS.slice(1), 0.25); P.earCol = pick(own('earCol', idx(ITEM_COLORS.length)));
+  };
+  const body = () => { P.height = inToH(HT_LO + Math.floor(R() * (HT_HI - HT_LO + 1))); P.build = pick(own('build', BUILDS)); };
+  const moves = () => { P[CELEB_FIELD[celebFor] || 'celebrate'] = pick(own('celebrate', CELEBRATIONS)); P.idle = pick(own('idle', IDLE_MOVES)); };
+  const by = { face, hair, hat, top, bottom, shoes, extras, body, moves };
+  if (by[cat]) by[cat]();
+  else if (cat === 'outfits') { top(); bottom(); shoes(); hat(); }
+  else { face(); hair(); hat(); top(); bottom(); shoes(); extras(); }
+  crTryClear(false);
+  Object.assign(profile, P); creatorChanged();
+  if (cat === 'moves' || cat === 'body') showAnim.t = cat === 'moves' ? SHOW_IDLE : 0;
+}
+function crOutfit(id) { return CR_OUTFITS.find((o) => o.id === id) || CR_OUTFITS[0]; }
+
+// ---- trying things on: a locked thing goes on the big you (not saved) till you unlock it or put it back
+function crWhy(key, v) {   // where a thing you can't buy comes from
+  const id = gearId(key, v);
+  return HOME_GEAR[id] ? 'From ' + HOME_GEAR[id] + ', on THE WALK TO THE BLOCK' : XM_FROM[id] ? 'From ' + XM_FROM[id] : 'Comes in a DUFFLE BAG, at the SWEAT STOP';
+}
+function crLabel(key, v) {
+  if (key === 'celebrate' || key === 'idle' || CHIP_LISTS[key]) return LABELS[v] || String(v).toUpperCase();
+  return { shirtCol: 'SHIRT COLOR', hatCol: 'HAT COLOR', trimCol: 'TRIM COLOR', shorts: 'PANTS COLOR', shoe: 'SHOE COLOR', gear: 'GEAR COLOR', earCol: 'EARBUD COLOR', chainCol: 'CHAIN METAL', knees: 'KNEE PADS', bands: 'WRISTBANDS', hetero: 'TWO EYE COLORS' }[key] || 'THIS';
+}
+function crField(key) { return key === 'celebrate' ? CELEB_FIELD[celebFor] || 'celebrate' : key; }
+function crTryOne(key, v) {
+  const T = CR.tryOn;
+  if (T && T.keys.length === 1 && T.keys[0][0] === key && T.keys[0][1] === v) { crTryClear(true); return; }   // (tapped again: put it back)
+  const set = {}; set[crField(key)] = v;
+  CR.tryOn = { keys: [[key, v]], set, name: crLabel(key, v), outfit: null };
+  crTryShow();
+}
+function crTryOutfit(id) {
+  const O = crOutfit(id);
+  if (CR.tryOn && CR.tryOn.outfit === id) { crTryClear(true); return; }
+  CR.tryOn = { keys: Object.keys(O.set).map((k) => [k, O.set[k]]), set: Object.assign({}, O.set), name: O.name, outfit: id };
+  crTryShow();
+}
+function crMissing(T) { return T.keys.filter((kv) => !hasGear(kv[0], kv[1])); }
+function crTryShow() {
+  CR.dirty = true; syncCreator(); buildShowcase();
+  const k = CR.tryOn && CR.tryOn.keys[0][0];
+  if (k === 'celebrate') showAnim.t = SHOW_IDLE; else if (k === 'idle') { showAnim.t = 0; showAnim.idle = true; }
+}
+function crTryClear(rebuild) {
+  if (!CR.tryOn) return;
+  CR.tryOn = null;
+  if (rebuild) { syncCreator(); buildShowcase(); }
+}
+async function crTryBuy() {
+  const T = CR.tryOn;
+  if (!T) return;
+  const miss = crMissing(T), price = miss.reduce((s, kv) => s + Math.max(0, gearPrice(kv[0], kv[1])), 0);
+  if (miss.some((kv) => gearPrice(kv[0], kv[1]) < 0)) return;
+  if (price > legend.points) { creatorNote(T.name + ' unlocks for ' + fmtPts(price) + ' points. You have ' + fmtPts(legend.points) + '.'); return; }
+  if (price > 0 && !(await confirmBox('UNLOCK ' + T.name + '?', fmtPts(price) + ' points. ' + (miss.length > 1 ? 'They\'re' : 'It\'s') + ' yours for good.', 'UNLOCK', 'CANCEL'))) return;
+  if (CR.tryOn !== T) return;   // (changed while you were deciding)
+  const miss2 = crMissing(T), price2 = miss2.reduce((s, kv) => s + Math.max(0, gearPrice(kv[0], kv[1])), 0);
+  if (price2 > legend.points) return;
+  legend.points -= price2;
+  for (const kv of miss2) if (!legend.gear.includes(gearId(kv[0], kv[1]))) legend.gear.push(gearId(kv[0], kv[1]));
+  CR.tryOn = null;
+  Object.assign(profile, T.set);
+  creatorChanged();
+  if (T.keys[0][0] === 'celebrate') showAnim.t = SHOW_IDLE;
+}
+// a tap on anything with a price: yours already (or free) goes on; locked, it's tried on
+function crPick(key, v, apply) {
+  if (key === 'hand') { crTryClear(true); pickLook(key, v, apply); return; }   // (nothing to see: the old way)
+  if (!hasGear(key, v)) { crTryOne(key, v); return; }
+  crTryClear(false);
+  apply();
+}
+// your look as the creator shows it: with whatever you're trying on
+function crLookSrc() { return CR && CR.tryOn && G.panel === 'creator' ? Object.assign({}, profile, CR.tryOn.set) : profile; }
+
+// ---- the card: which part, which step, what's tried on, which buttons
+// the card's shape from the game's own size (a phone held upright is drawn sideways: the page's media queries see the
+// phone, not the game): short (a phone on its side), portrait (a tall window: the card along the bottom)
+function crLayout() {
+  const ov = $('creator'), short = VIEW.h <= 430, portrait = !VIEW.rot && VIEW.w < VIEW.h * 0.8;
+  if (ov.classList.contains('short') !== short) ov.classList.toggle('short', short);
+  if (ov.classList.contains('portrait') !== portrait) ov.classList.toggle('portrait', portrait);
+}
+function crSync() {
+  const card = document.querySelector('#creator .card');
+  if (!card) return;
+  crLayout();
+  const stepping = CR.step >= 0 && isCreating(), st = stepping ? CR_STEPS[CR.step] : null;
+  if (stepping && !st.cats.includes(CR.cat) && CR.cat !== 'outfits') CR.cat = st.cats[0];
+  document.querySelectorAll('#cTabs button').forEach((b) => {
+    b.hidden = !!st && !st.cats.includes(b.dataset.tab);
+    b.setAttribute('aria-pressed', String(b.dataset.tab === CR.cat));
+  });
+  $('cTabs').hidden = !!st && st.cats.length < 2;
+  crRailFade();
+  document.querySelectorAll('#creator .cpane').forEach((el) => { el.hidden = el.dataset.pane !== CR.cat; });
+  $('crOutfits').setAttribute('aria-pressed', String(CR.cat === 'outfits'));
+  $('crUndo').disabled = !CR.hist.length;
+  $('crRandom').setAttribute('aria-label', CR.cat === 'name' ? 'A random look' : 'Random ' + (CR.cat === 'outfits' ? 'outfit' : CR.cat));
+  // the steps
+  $('crStep').hidden = !st;
+  if (st) {
+    $('crStepName').textContent = st.name; $('crStepN').textContent = 'STEP ' + (CR.step + 1) + ' OF ' + CR_STEPS.length;
+    const pips = $('crPips');
+    if (pips.children.length !== CR_STEPS.length) { pips.textContent = ''; for (let i = 0; i < CR_STEPS.length; i++) pips.appendChild(document.createElement('i')); }
+    [...pips.children].forEach((p, i) => { p.className = i < CR.step ? 'done' : i === CR.step ? 'on' : ''; });
+  }
+  const last = !!st && CR.step === CR_STEPS.length - 1;
+  $('crBack').hidden = !st || CR.step === 0;
+  $('crNext').hidden = !st || last;
+  $('creatorDone').hidden = !!st && !last;
+  let tabs = false; try { tabs = tabsOn(); } catch (_) { /* (still loading) */ }
+  $('crFoot').hidden = !st && tabs;
+  // what's tried on
+  const T = CR.tryOn, bar = $('crTry');
+  bar.hidden = !T;
+  if (T) {
+    const miss = crMissing(T), price = miss.reduce((s, kv) => s + Math.max(0, gearPrice(kv[0], kv[1])), 0), never = miss.find((kv) => gearPrice(kv[0], kv[1]) < 0);
+    $('crTryK').textContent = T.outfit ? 'OUTFIT' : 'TRYING ON';
+    $('crTryName').textContent = T.name;
+    const buy = $('crTryBuy');
+    buy.hidden = !!never; buy.disabled = price > legend.points;
+    buy.textContent = !miss.length ? 'WEAR IT' : (T.outfit ? 'UNLOCK ALL · ' : 'UNLOCK · ') + fmtPts(price);
+    $('crTryWhy').textContent = never ? crWhy(never[0], never[1]) : price > legend.points ? 'You have ' + fmtPts(legend.points) + ' points' : miss.length ? 'Yours for good' : '';
+    bar.classList.toggle('info', !!never || price > legend.points);
+  }
+  card.classList.toggle('stepping', !!st); card.classList.toggle('wearing', !!T);
+  document.querySelectorAll('#creator .trying').forEach((b) => b.classList.remove('trying'));
+  if (T && !T.outfit) {
+    const kv = T.keys[0], sel = '[data-chips="' + kv[0] + '"] [data-v="' + kv[1] + '"], [data-sw="' + kv[0] + '"] [data-i="' + kv[1] + '"], [data-toggle="' + kv[0] + '"] [data-v="' + kv[1] + '"]';
+    document.querySelectorAll('#creator ' + sel.split(', ').join(', #creator ')).forEach((b) => b.classList.add('trying'));
+  }
+  // the outfits: what each would cost you
+  document.querySelectorAll('#crOutfitTiles .tile').forEach((b) => {
+    const O = crOutfit(b.dataset.v), miss = Object.keys(O.set).filter((k) => !hasGear(k, O.set[k])), price = miss.reduce((s, k) => s + Math.max(0, gearPrice(k, O.set[k])), 0);
+    b.classList.toggle('lock', miss.length > 0); if (miss.length) b.dataset.price = fmtPts(price); else delete b.dataset.price;
+    b.classList.toggle('trying', !!T && T.outfit === O.id);
+    b.setAttribute('aria-pressed', String(Object.keys(O.set).every((k) => profile[k] === O.set[k])));
+  });
+  // the tools' words go when there's no room for them
+  if (G.panel === 'creator') {
+    card.classList.remove('tight');
+    if ($('crTools').scrollWidth > $('crTools').clientWidth + 1 || $('creatorTitle').scrollWidth > $('creatorTitle').clientWidth + 1) card.classList.add('tight');
+  }
+  document.querySelectorAll('#creator .swatches').forEach((sw) => sw.classList.toggle('priced', !!sw.querySelector('.lock')));   // (room for the prices under them)
+  if (G.panel === 'creator') crFitLabels(crPane());
+  CR.dirty = true; CR.rect = null;
+}
+function crRailTo(cat) {   // (the part you're on, scrolled into view on its row: by hand, older browsers' scrollIntoView jumps the page)
+  const rail = $('cTabs'), b = rail.querySelector('[data-tab="' + cat + '"]');
+  if (!b || b.hidden || rail.hidden) return;
+  const x = b.offsetLeft - rail.offsetLeft, l = rail.scrollLeft, w = rail.clientWidth;
+  if (x < l + 4) rail.scrollLeft = Math.max(0, x - 24); else if (x + b.offsetWidth > l + w - 4) rail.scrollLeft = x + b.offsetWidth - w + 24;
+  crRailFade();
+}
+function crRailFade() { const c = $('cTabs'); c.classList.toggle('more', c.scrollWidth - c.scrollLeft - c.clientWidth > 4); c.classList.toggle('less', c.scrollLeft > 4); }
+// a name too long for its picture gets smaller letters (once the part's on screen)
+function crFitLabels(pane) {
+  if (!pane || pane._fitW === pane.clientWidth || !pane.clientWidth) return;
+  pane._fitW = pane.clientWidth;
+  pane.querySelectorAll('.tile > span').forEach((sp) => {
+    sp.style.fontSize = '';
+    let f = parseFloat(getComputedStyle(sp).fontSize) || 11;
+    while (sp.scrollWidth > sp.clientWidth + 1 && f > 8.5) { f -= 0.5; sp.style.fontSize = f + 'px'; }
+  });
+  // (and a row of colours that would run onto a second line: a little smaller, so it doesn't)
+  pane.querySelectorAll('.swatches').forEach((sw) => {
+    sw.classList.remove('snug');
+    const a = sw.firstElementChild, b = sw.lastElementChild;
+    if (a && b && b.offsetTop > a.offsetTop + 4) sw.classList.add('snug');
+  });
+}
+// the creator opening and closing (showPanel tells it)
+function crPanel(id) {
+  $('app').classList.toggle('cr', id === 'creator');   // (the stick and buttons hide under it)
+  if (id === 'creator') {
+    if (!CR.open) {
+      CR.open = true; CR.last = crSnap(); CR.hist.length = 0; CR.tryOn = null; CR.spin = 0; CR.spinV = 0; CR.vSnap = true; CR.rect = null;
+      if (CR.step < 0 && !CR_CATS.includes(CR.cat) && CR.cat !== 'outfits') CR.cat = 'hair';
+      CR.focus = CR_FOCUS[CR.cat] || 'full'; CR.dirty = true;
+      $('crSpinHint').classList.toggle('gone', CR.hinted);
+      if (!CR.hinted) setTimeout(() => { CR.hinted = true; $('crSpinHint').classList.add('gone'); }, 7000);
+    }
+    return;
+  }
+  if (CR.open) { CR.open = false; CR.tryOn = null; CR.drag = null; if (!isCreating()) CR.step = -1; }
+}
+// ---- the big you: where the camera sits, where on the screen you are
+function crRect() {   // beside the card (or above it on a tall screen), in the page's own pixels
+  const now = performance.now();
+  if (CR.rect && now - CR.rectT < 300) return CR.rect;
+  CR.rectT = now;
+  crLayout();
+  const ov = $('creator'), C = ov.querySelector('.card'), W = VIEW.w, H = VIEW.h;
+  const cs = getComputedStyle(ov), pt = parseFloat(cs.paddingTop) || 0, pb = parseFloat(cs.paddingBottom) || 0;
+  let R;
+  if (C.offsetLeft > W * 0.25) R = { x: 0, y: Math.min(pt, 24), w: C.offsetLeft, h: H - pb - Math.min(pt, 24) };
+  else R = { x: 0, y: pt, w: W, h: Math.max(80, C.offsetTop - pt) };
+  const old = CR.rect;
+  CR.rect = R;
+  if (!old || old.x !== R.x || old.y !== R.y || old.w !== R.w || old.h !== R.h) {
+    const s = $('crStage').style; s.left = R.x + 'px'; s.top = R.y + 'px'; s.width = R.w + 'px'; s.height = R.h + 'px';
+  }
+  return R;
+}
+function crSpinStep(dt) {   // (let go of a spin and it carries on a little)
+  if (!CR.drag && Math.abs(CR.spinV) > 0.01) { CR.spin += CR.spinV * dt; CR.spinV *= Math.exp(-dt * 4); }
+  const f = crFocusNow(), Fr = CR_FRAMES[f] || CR_FRAMES.full;
+  CR.yawS += (-Fr.yaw * 0.85 - CR.yawS) * (1 - Math.exp(-dt * 5));
+}
+// standing easy for every part but NAME and MOVES (they keep the bounce and your celebration); true: it's done
+function crStage(dt) {
+  if (!CR.open) return false;
+  crSpinStep(dt);
+  const s = showcase;
+  if (s.tag) s.tag.visible = crFocusNow() === 'full';
+  if (CR.cat === 'moves' || CR.cat === 'name') return false;
+  const o = SHOW_POSE;
+  Object.assign(o, BASE_POSE); crStand(o, G.time);
+  const k = 1 - Math.exp(-dt * 10), P = s.pose;
+  for (const key in o) P[key] += (o[key] - P[key]) * k;
+  s.root.position.set(SHOW_AT.x, 0, SHOW_AT.z);
+  s.root.rotation.y = 0.1 + CR.yawS + CR.spin;
+  applyRig(s, P);
+  placeBlob(s);
+  if (s.tag) s.tag.position.set(SHOW_AT.x, 2.55 * s.root.scale.y / RIG_SCALE + (s.tag.userData.lift || 0), SHOW_AT.z);
+  return true;
+}
+// the camera on the court: in front of you, back far enough for the part you're on to fill the space beside the card
+function crCamWant(dt, P, L) {
+  const R = crRect(), f = crFocusNow(), Fr = CR_FRAMES[f] || CR_FRAMES.full, M = crM(showcase.root.scale.y / RIG_SCALE), F = crFrameOf(M, f);
+  if (CR.cat === 'moves' && f === 'full') { F.y += 0.28 * M.k; F.h += 0.56 * M.k; F.w += 0.4 * M.k; }   // (room to jump)
+  else if (f === 'head' && crLookSrc().head === 'none') crHeadClose(F, M);
+  else if (f === 'feet') { F.y += 0.1 * M.k; F.h *= 1.8; F.w *= 1.4; }
+  const t = Math.tan((camera.fov * Math.PI) / 360), fh = 0.84 * R.h / VIEW.h, fw = 0.86 * R.w / VIEW.w;
+  const d = Math.max(F.h / (2 * t * fh), F.w / (2 * t * camera.aspect * fw)), cp = Math.cos(Fr.pitch), side = 0.08;
+  L.set(SHOW_AT.x, F.y, SHOW_AT.z);
+  P.set(SHOW_AT.x + Math.sin(side) * cp * d, F.y + Math.sin(Fr.pitch) * d, SHOW_AT.z + Math.cos(side) * cp * d);
+  const cx = R.x + R.w / 2, cy = R.y + R.h / 2, k = CR.vSnap ? 1 : 1 - Math.exp(-dt * 6);
+  CR.vx += (cx - CR.vx) * k; CR.vy += (cy - CR.vy) * k; CR.vSnap = false; CR.vOn = true;
+}
+function crView() {   // (each frame, before the court's drawn: the camera's middle where you are)
+  const on = CR.vOn && CR.open && G.panel === 'creator' && !!showcase && !(HOME && HOME.on);
+  CR.vOn = false;
+  if (on) { const W = VIEW.w, H = VIEW.h; camera.setViewOffset(W, H, W / 2 - CR.vx, H / 2 - CR.vy, W, H); }
+  else if (camera.view && camera.view.enabled) camera.clearViewOffset();
+}
+// at home you're in the mirror: the camera can't go through the glass, so the lens closes in instead
+function crHomeWant(outPos, outLook) {
+  const M = HW.mirror, R = HOME.refl;
+  outPos.set(M.x + 0.55, 1.45, -4.55);
+  if (!R) { outLook.set(M.x, 0.95, M.z - 1); return; }
+  const f = crFocusNow(), MM = crM(R.root.scale.y / RIG_SCALE), F = crFrameOf(MM, f);
+  if (f === 'head' && crLookSrc().head === 'none') crHeadClose(F, MM); else if (f === 'feet') F.y += 0.1 * MM.k;
+  R.root.getWorldPosition(_crV2);
+  outLook.set(_crV2.x, _crV2.y + F.y, _crV2.z);
+  if (f === 'feet') outPos.y = 1.1; else if (f === 'legs') outPos.y = 1.25;
+}
+function crHomeCam(dt) {
+  const cam = HOME.cam, on = HOME.camMode === 'creator' && G.panel === 'creator' && CR.open && !!HOME.refl;
+  if (!on) {
+    if (cam.view && cam.view.enabled) cam.clearViewOffset();
+    if (cam.fov !== 48) { cam.fov = 48; cam.updateProjectionMatrix(); }
+    CR.fov = 48; return;
+  }
+  const R = crRect(), f = crFocusNow(), MM = crM(HOME.refl.root.scale.y / RIG_SCALE), F = crFrameOf(MM, f);
+  if (CR.cat === 'moves' && f === 'full') { F.h += 0.5 * MM.k; F.w += 0.4 * MM.k; }
+  else if (f === 'head' && crLookSrc().head === 'none') crHeadClose(F, MM);
+  else if (f === 'feet') { F.h *= 1.8; F.w *= 1.4; }
+  const d = HOME.camPos.distanceTo(HOME.camLook), fh = 0.84 * R.h / VIEW.h, fw = 0.86 * R.w / VIEW.w;
+  const want = clamp((2 * Math.atan(Math.max(F.h / (2 * d * fh), F.w / (2 * d * cam.aspect * fw))) * 180) / Math.PI, 8, 70);
+  CR.fov += (want - CR.fov) * (CR.vSnap ? 1 : Math.min(1, dt * 4));
+  const cx = R.x + R.w / 2, cy = R.y + R.h / 2, k = CR.vSnap ? 1 : 1 - Math.exp(-dt * 6);
+  CR.vx += (cx - CR.vx) * k; CR.vy += (cy - CR.vy) * k; CR.vSnap = false;
+  cam.fov = CR.fov;
+  const W = VIEW.w, H = VIEW.h; cam.setViewOffset(W, H, W / 2 - CR.vx, H / 2 - CR.vy, W, H);   // (updates the projection)
+  crSpinStep(dt);
+  tsTick();   // (the pictures: the court's frame isn't running)
+}
+// drag on yourself to turn (a double tap puts you back), the round button for all of you
+(function crStageInit() {
+  const ov = $('creator');
+  ov.addEventListener('pointerdown', (e) => {
+    if (e.target !== ov && e.target !== $('crStage')) return;
+    const now = performance.now();
+    if (now - CR.tapT < 320) { CR.spin = 0; CR.spinV = 0; CR.tapT = 0; return; }
+    CR.tapT = now;
+    CR.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: now, v: 0 };
+    try { ov.setPointerCapture(e.pointerId); } catch (_) { /* fine */ }
+  });
+  ov.addEventListener('pointermove', (e) => {
+    const D = CR.drag;
+    if (!D || D.id !== e.pointerId) return;
+    const dx = VIEW.rot ? e.clientY - D.y : e.clientX - D.x, now = performance.now(), dt = Math.max(1, now - D.t) / 1000;
+    const a = dx * 0.011;
+    CR.spin += a; D.v = D.v * 0.6 + (a / dt) * 0.4;
+    D.x = e.clientX; D.y = e.clientY; D.t = now;
+    if (Math.abs(dx) > 2 && !CR.hinted) { CR.hinted = true; $('crSpinHint').classList.add('gone'); }
+  });
+  const end = (e) => { const D = CR.drag; if (!D || D.id !== e.pointerId) return; CR.spinV = performance.now() - D.t < 90 ? clamp(D.v, -9, 9) : 0; CR.drag = null; };
+  ov.addEventListener('pointerup', end); ov.addEventListener('pointercancel', end);
+  $('crWhole').addEventListener('click', () => { CR.whole = !CR.whole; $('crWhole').setAttribute('aria-pressed', String(CR.whole)); });
+  // a tap on a part of the card: the camera goes to what that part's about
+  document.querySelectorAll('#creator .cpane').forEach((p) => p.addEventListener('click', (e) => {
+    const f = e.target.closest && e.target.closest('.field');
+    if (f && f.dataset.focus) CR.focus = f.dataset.focus;
+  }, true));
+  document.querySelectorAll('#cTabs button').forEach((b) => b.addEventListener('click', () => crSetCat(b.dataset.tab)));
+  $('crUndo').addEventListener('click', crUndo);
+  $('cTabs').addEventListener('scroll', crRailFade, { passive: true });
+  addEventListener('resize', () => setTimeout(() => { if (CR.open) { CR.rect = null; crSync(); crRailTo(CR.cat); } }, 160));
+  $('crRandom').addEventListener('click', crRandom);
+  $('crOutfits').addEventListener('click', () => crSetCat(CR.cat === 'outfits' ? CR.back : 'outfits'));
+  $('crTryBuy').addEventListener('click', crTryBuy);
+  $('crTryBack').addEventListener('click', () => crTryClear(true));
+  $('crNext').addEventListener('click', () => { crTryClear(true); crStepGo(CR.step + 1); });
+  $('crBack').addEventListener('click', () => { crTryClear(true); crStepGo(CR.step - 1); });
+  // the outfits' pictures
+  const box = $('crOutfitTiles');
+  for (const O of CR_OUTFITS) {
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.v = O.id;
+    const sp = document.createElement('span'); sp.textContent = O.name; b.appendChild(sp); tsTile(b);
+    b.addEventListener('click', () => {
+      const miss = Object.keys(O.set).filter((k) => !hasGear(k, O.set[k]));
+      if (!miss.length) { crTryClear(false); Object.assign(profile, O.set); creatorChanged(); return; }   // (all yours: on it goes)
+      crTryOutfit(O.id);
+    });
+    box.appendChild(b);
+  }
+})();
+// a controller's A: the next step (or DONE)
+function crPadA() { if (!$('crNext').hidden) $('crNext').click(); else $('creatorDone').click(); }
 // ---- Create your player: LOOK / GEAR / BODY tabs, every change shows on the live 3D model.
 // Some gear starts locked: tap it to unlock it with points.
 const SW_LISTS = { color: TEAM_COLORS, skin: SKINS, hairColor: HAIR_COLORS, gear: GEAR_COLORS, shoe: SHOE_COLORS, shorts: SHORTS_COLORS, eyeColor: EYE_COLORS, eyeColor2: EYE_COLORS,
@@ -24207,7 +25366,7 @@ SW_LISTS.shirtCol = ITEM_COLORS;
 const CHIP_LISTS = { hair: HAIR_STYLES, face: FACE_HAIR, eyes: EYEWEAR, head: HAT_PICKS, sleeves: SLEEVES, build: BUILDS, celebrate: CELEBRATIONS, hand: HANDS,
   burns: SIDEBURNS, eyeShape: EYE_SHAPES, shirt: SHIRTS, pants: PANTS, shoeType: SHOE_TYPES, tatArm: TATS, tatLeg: TATS, chain: CHAINS, ears: EARS, idle: IDLE_MOVES };
 let creatorTab = 'look';
-function creatorChanged(rebuild) { saveProfile(); syncCreator(); if (rebuild !== false) buildShowcase(); syncMenus(); }
+function creatorChanged(rebuild) { crHist(); saveProfile(); syncCreator(); if (rebuild !== false) buildShowcase(); syncMenus(); }
 async function pickLook(key, v, apply) {
   const price = gearPrice(key, v), id = gearId(key, v);
   if (price < 0 && !legend.gear.includes(id)) { creatorNote(HOME_GEAR[id] ? gearName(id) + ' comes from ' + HOME_GEAR[id] + ', on THE WALK TO THE BLOCK (it\'s in LEGEND).' : XM_FROM[id] ? gearName(id) + ' comes from ' + XM_FROM[id] + '.' : gearName(id) + ' comes in a DUFFLE BAG, at the SWEAT STOP.'); return; }   // (v12.4; v12.5)
@@ -24229,7 +25388,7 @@ document.querySelectorAll('[data-sw]').forEach((el) => {
     else if (c === null) { b.classList.add('auto'); b.textContent = 'A'; b.setAttribute('aria-label', 'The usual color'); }
     else if (c < 0) { b.classList.add('team'); b.textContent = 'T'; b.setAttribute('aria-label', 'Team color'); }
     else { b.style.background = hexCss(c); b.setAttribute('aria-label', 'Color ' + (i + 1)); }
-    b.addEventListener('click', () => pickLook(key, i, () => { profile[key] = i; creatorChanged(); }));
+    b.addEventListener('click', () => crPick(key, i, () => { profile[key] = i; creatorChanged(); }));
     el.appendChild(b);
   });
 });
@@ -24237,8 +25396,10 @@ document.querySelectorAll('[data-chips]').forEach((el) => {
   const key = el.dataset.chips;
   CHIP_LISTS[key].forEach((v) => {
     const b = document.createElement('button');
-    b.type = 'button'; b.dataset.v = v; b.textContent = LABELS[v] || v.toUpperCase();
-    b.addEventListener('click', () => pickLook(key, v, () => {
+    b.type = 'button'; b.dataset.v = v;
+    if (el.classList.contains('tiles')) { const sp = document.createElement('span'); sp.textContent = LABELS[v] || v.toUpperCase(); b.appendChild(sp); tsTile(b); }   // (v13.9: a picture of you in it)
+    else b.textContent = LABELS[v] || v.toUpperCase();
+    b.addEventListener('click', () => crPick(key, v, () => {
       if (key === 'celebrate') profile[CELEB_FIELD[celebFor]] = v; else profile[key] = v;   // (v12.3: the moment that's picked)
       if (key === 'celebrate') { creatorChanged(false); showAnim.t = SHOW_IDLE; }   // play it right away on the model
       else if (key === 'idle') { creatorChanged(); showAnim.t = 0; showAnim.idle = true; }   // (v11: and your waiting move)
@@ -24248,12 +25409,12 @@ document.querySelectorAll('[data-chips]').forEach((el) => {
   });
 });
 document.querySelectorAll('#celebFor button').forEach((b) => b.addEventListener('click', () => { celebFor = b.dataset.m; syncCreator(); showAnim.t = SHOW_IDLE; }));   // (v12.3)
-function celebNow() { return celebSlot(profile, celebFor); }
+function celebNow() { return celebSlot(crLookSrc(), celebFor); }   // (v13.9: or the one you're trying)
 document.querySelectorAll('[data-toggle] button').forEach((b) => b.addEventListener('click', () => {
   const key = b.parentElement.dataset.toggle, v = b.dataset.v === 'true';
-  pickLook(key, v, () => { profile[key] = v; creatorChanged(); });
+  crPick(key, v, () => { profile[key] = v; creatorChanged(); });
 }));
-document.querySelectorAll('#cTabs button').forEach((b) => b.addEventListener('click', () => { creatorTab = b.dataset.tab; syncCreator(); }));
+// (v13.9: the parts' buttons: see crStageInit)
 $('pName').addEventListener('input', (e) => {
   const v = e.target.value.toUpperCase().replace(/[^A-Z0-9 .'-]/g, '').slice(0, 10);
   if (v !== e.target.value) e.target.value = v;
@@ -24304,20 +25465,19 @@ function syncCreator() {
     if (locked) b.dataset.price = gearPrice(key, v) < 0 ? (HOME_GEAR[gearId(key, v)] ? 'THE WALK' : XM_FROM[gearId(key, v)] ? XM_TAG[gearId(key, v)] || 'NORTH POLE' : 'DUFFLE') : fmtPts(gearPrice(key, v)); else delete b.dataset.price;
   };
   document.querySelectorAll('[data-sw]').forEach((el) => [...el.children].forEach((b) => { const i = Number(b.dataset.i); b.setAttribute('aria-pressed', String(i === profile[el.dataset.sw])); lockUp(b, el.dataset.sw, i); }));
-  document.querySelectorAll('[data-chips]').forEach((el) => [...el.children].forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.v === (el.dataset.chips === 'celebrate' ? celebNow() : profile[el.dataset.chips]))); lockUp(b, el.dataset.chips, b.dataset.v); }));
+  document.querySelectorAll('[data-chips]').forEach((el) => [...el.children].forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.v === (el.dataset.chips === 'celebrate' ? celebSlot(profile, celebFor) : profile[el.dataset.chips]))); lockUp(b, el.dataset.chips, b.dataset.v); }));
   document.querySelectorAll('#celebFor button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === celebFor)));   // (v12.3)
   document.querySelectorAll('[data-toggle]').forEach((el) => [...el.children].forEach((b) => { b.setAttribute('aria-pressed', String(String(profile[el.dataset.toggle]) === b.dataset.v)); lockUp(b, el.dataset.toggle, b.dataset.v); }));
   document.querySelectorAll('.sw.team').forEach((b) => { b.style.background = hexCss(TEAM_COLORS[profile.color]); });
   $('eye2Field').hidden = !profile.hetero;
   // v11.1: a colour row shows when you've got the thing on; the A swatch shows what the usual colour is
-  $('hatColField').hidden = profile.head === 'none'; $('chainColField').hidden = profile.chain === 'none'; $('earColField').hidden = profile.ears === 'none';
+  const LS = crLookSrc(); $('hatColField').hidden = LS.head === 'none'; $('chainColField').hidden = LS.chain === 'none'; $('earColField').hidden = LS.ears === 'none';   // (v13.9: or what you're trying on)
   $('hoodField').hidden = profile.shirt !== 'hoodie';
   $('logoField').hidden = !(profile.logo >= 0);   // (v12.5: once Unknown's printed you one)
   const hatAuto = profile.head === 'bucket' ? 0x2f6fd0 : profile.head === 'bear' ? 0x8f5a2a : GEAR_COLORS[profile.gear];
   document.querySelectorAll('[data-sw="hatCol"] .sw.auto').forEach((b) => { b.style.background = hexCss(hatAuto); });
   document.querySelectorAll('[data-sw="trimCol"] .sw.auto').forEach((b) => { const t = new THREE.Color(profile.shirtCol >= 0 ? ITEM_COLORS[profile.shirtCol] : TEAM_COLORS[profile.color]); b.style.background = '#' + ribOf(t).getHexString(); });
-  document.querySelectorAll('#cTabs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tab === creatorTab)));
-  document.querySelectorAll('.cpane').forEach((el) => { el.hidden = el.dataset.pane !== creatorTab; });
+  crSync();   // (v13.9: the part, the step, what's tried on)
   fadeSoon();
   const h = profile.height, B = BODY.build[profile.build] || BODY.build.athletic;
   heightShow(h);
@@ -24349,18 +25509,20 @@ function hideShowcase() {
 const SHOW_POSE = Object.assign({}, BASE_POSE);
 function updateShowcase(dt) {
   if (!showcase) return;
+  if (G.panel === 'creator' && crStage(dt)) return;   // (v13.9: standing easy for the part you're on)
   showAnim.t += dt;
   if (showAnim.t > SHOW_IDLE + SHOW_CELEB) showAnim.t = 0;
   const ct = showAnim.t - SHOW_IDLE, o = SHOW_POSE;
   Object.assign(o, BASE_POSE);
   let hop = 0, spin = 0;
-  if (ct < 0 && profile.idle && profile.idle !== 'mix' && showAnim.idle) { Object.assign(o, BASE_POSE); idleMove(o, profile.idle, Math.sin(clamp(showAnim.t / SHOW_IDLE, 0, 1) * Math.PI), G.time * 7, showAnim.t / SHOW_IDLE * 0.62); showAnim.yaw += dt * 0.3; }   // (v11)
+  const idl = crLookSrc().idle;
+  if (ct < 0 && idl && idl !== 'mix' && showAnim.idle) { Object.assign(o, BASE_POSE); idleMove(o, idl, Math.sin(clamp(showAnim.t / SHOW_IDLE, 0, 1) * Math.PI), G.time * 7, showAnim.t / SHOW_IDLE * 0.62); showAnim.yaw += dt * 0.3; }   // (v11)
   else if (ct < 0) { readyPose(o, G.time, 0); showAnim.yaw += dt * 0.6; }
   else { const c = celebratePose(o, celebNow(), ct); hop = c.hop; spin = c.spin; showAnim.yaw += (Math.atan2(Math.sin(-showAnim.yaw), Math.cos(-showAnim.yaw))) * Math.min(1, dt * 5); }
   const k = 1 - Math.exp(-dt * 16), P = showcase.pose;
   for (const key in o) P[key] += (o[key] - P[key]) * k;
   showcase.root.position.set(SHOW_AT.x, hop, SHOW_AT.z);
-  showcase.root.rotation.y = 0.15 + showAnim.yaw + spin;
+  showcase.root.rotation.y = 0.15 + showAnim.yaw + spin + (CR.open ? CR.spin : 0);
   applyRig(showcase, P);
   placeBlob(showcase);
   if (showcase.tag) showcase.tag.position.set(SHOW_AT.x, hop + 2.55 * showcase.root.scale.y / RIG_SCALE + (showcase.tag.userData.lift || 0), SHOW_AT.z);
@@ -25016,6 +26178,7 @@ function render(dt) {
     shakeT = Math.max(0, shakeT - dt * 1.35);
   }
   updateCoachUi(replaying);
+  crView(); if (CR.open) tsTick();   // (v13.9: the creator's camera, and its pictures, one a frame)
   sky.position.copy(camera.position);
   if (!window.__grassNoDraw && !(G.panel === 'courtsPanel' && MV.raf)) renderer.render(scene, camera);   // (tests that run several phones at once skip the drawing; v13.8: so does the COURTS map, over it)
 }
@@ -25053,6 +26216,8 @@ function updateCamera(dt) {
     const sz = dogPreview.B.size, right = VIEW.w > VIEW.h * 1.2 ? 1 : 0;
     _tp.set(DOG_AT.x + 0.3 + right * 0.6 * sz, 0.45 + 0.7 * sz, DOG_AT.z + 0.6 + 2.0 * sz);
     _tl.set(DOG_AT.x + right * 0.85 * sz, 0.12 + 0.36 * sz, DOG_AT.z);
+  } else if (G.showcase && showcase && G.panel === 'creator' && CR.open) {
+    crCamWant(dt, _tp, _tl);   // (v13.9: closed in on the part you're on, in the space beside the card)
   } else if (G.showcase && showcase) {
     const right = VIEW.w > VIEW.h * 1.2 ? 1.25 : 0;      // landscape: keep the player left of the card
     _tp.set(SHOW_AT.x + 0.4 + right * 0.7, 1.5, SHOW_AT.z + 3.8);
@@ -26119,13 +27284,22 @@ function packLook133(L) {
 }
 // v13.4: the Christmas looks: in 13.3's slots the nearest thing a 13.3 phone has (a Santa hat is a bear hat in your
 // colour there, antlers cat ears), then the real hat, beard, ears, scarf and celebrations on the end
-function packLook(L) {
+function packLook138(L) {
   L = L || profile;
   const C = Object.assign({}, L), old = (k, v) => (XM_OLD[k] && XM_OLD[k][v]) || v;
   C.head = old('head', L.head); C.face = old('face', L.face); C.ears = old('ears', L.ears || 'none'); C.chain = old('chain', L.chain || 'none');
   for (const k of ['celebrate', 'celAce', 'celBlock', 'celWin']) if (L[k]) C[k] = old('celebrate', L[k]);
   return packLook133(C).concat([HEADWEAR.indexOf(L.head), FACE_HAIR.indexOf(L.face), EARS.indexOf(L.ears || 'none'), CHAINS.indexOf(L.chain || 'none'),
     CELEBRATIONS.indexOf(L.celebrate), CELEBRATIONS.indexOf(celebSlot(L, 'ace')), CELEBRATIONS.indexOf(celebSlot(L, 'block')), CELEBRATIONS.indexOf(celebSlot(L, 'win'))]);
+}
+// v13.9: the new hairs, hats, shirts, pants and pants colours: in 13.8's places the nearest thing a 13.8 phone has (a
+// beanie is a bandana there, jeans slacks, a puffer jacket a sweatshirt), then the real ones on the end
+function packLook(L) {
+  L = L || profile;
+  const C = Object.assign({}, L);
+  for (const k of ['hair', 'head', 'shirt', 'pants']) if (LOOK_OLD9[k][L[k]]) C[k] = LOOK_OLD9[k][L[k]];
+  if (L.shorts >= OLD_SHORTS_N) C.shorts = LOOK_OLD9.shorts[L.shorts - OLD_SHORTS_N] || 0;
+  return packLook138(C).concat([HAIR_STYLES.indexOf(L.hair), HEADWEAR.indexOf(L.head), SHIRTS.indexOf(L.shirt), PANTS.indexOf(L.pants), L.shorts | 0]);
 }
 const OLD_HEADS = 8, OLD_SHIRTS = 6;   // (what a v11.0 phone has)
 // (v12.5: to a phone without them, the trucker hat is a cap, the flannel a collared shirt, Dad's old shoes high-tops)
@@ -26134,7 +27308,7 @@ const lookCompatShirt = (L) => (L.shirt === 'flannel' ? SHIRTS.indexOf('collar')
 const lookOldShoe = (L) => (L.shoeType === 'retro' ? SHOE_TYPES.indexOf('high') : SHOE_TYPES.indexOf(L.shoeType));
 const lookOldHead = (L) => (L.shirt === 'hoodie' && L.hoodUp ? HEADWEAR.indexOf('hood') : Math.max(0, lookCompatHead(L)) < OLD_HEADS ? Math.max(0, lookCompatHead(L)) : 0);
 const lookOldShirt = (L) => { const i = lookCompatShirt(L); return i >= 0 && i < OLD_SHIRTS ? i : SHIRTS.indexOf('longsleeve'); };
-const LOOK_LEN = 64;   // (v13.4: 56 in 12.5 to 13.3, 49 in 12.4, 41 in 12.3, 38 until 12.2)
+const LOOK_LEN = 69;   // (v13.9: 64 in 13.4 to 13.8, 56 in 12.5 to 13.3, 49 in 12.4, 41 in 12.3, 38 until 12.2)
 // A packed look back into the option form `profile` uses (cleaned), and into a look to build a rig from
 function unpackProfile(a) {
   a = Array.isArray(a) ? a : [];
@@ -26153,6 +27327,7 @@ function unpackProfile(a) {
     ...(a.length > 48 ? { trail: n(44) > 0 ? TRAIL_IDS[n(44) - 1] || '' : '', celebrate: of(CELEBRATIONS, 45), celAce: of(CELEBRATIONS, 46), celBlock: of(CELEBRATIONS, 47), celWin: of(CELEBRATIONS, 48) } : {}),   // (v12.4)
     ...(a.length > 55 ? { head: of(HEADWEAR, 49), shirt: of(SHIRTS, 50), shoeType: of(SHOE_TYPES, 51), logo: n(52) - 1, logoA: n(53), logoB: n(54), logoOn: !!a[55] } : {}),   // (v12.5)
     ...(a.length > 63 ? { head: of(HEADWEAR, 56), face: of(FACE_HAIR, 57), ears: of(EARS, 58), chain: of(CHAINS, 59), celebrate: of(CELEBRATIONS, 60), celAce: of(CELEBRATIONS, 61), celBlock: of(CELEBRATIONS, 62), celWin: of(CELEBRATIONS, 63) } : {}),   // (v13.4)
+    ...(a.length > 68 ? { hair: of(HAIR_STYLES, 64), head: of(HEADWEAR, 65), shirt: of(SHIRTS, 66), pants: of(PANTS, 67), shorts: n(68) } : {}),   // (v13.9)
   });
 }
 function unpackLook(a, team) { return lookFromProfile(unpackProfile(a), team.color); }
@@ -31682,11 +32857,7 @@ const _hv = new V3(), _hv2 = new V3(), _hp = new V3();
 function homeCamWant(outPos, outLook) {
   const P = HOME.pos, m = HOME.camMode, M = HW.mirror;
   if (m === 'mirror') { outPos.set(M.x, 1.48, -4.05); outLook.set(M.x, 1.25, M.z); return; }
-  if (m === 'creator') {   // you in the mirror on the left of the screen (LOOK is on the right)
-    outPos.set(M.x + 0.55, 1.45, -4.55);
-    const R = _hv2.set(M.x, 0.95, 2 * M.z - P.z), d = R.clone().sub(outPos), ang = Math.atan(Math.tan(Math.atan(Math.tan((HOME.cam.fov * Math.PI) / 360) * HOME.cam.aspect)) * 0.5);
-    d.applyAxisAngle(new V3(0, 1, 0), -ang); outLook.copy(outPos).add(d); return;
-  }
+  if (m === 'creator') { crHomeWant(outPos, outLook); return; }   // you in the mirror, beside LOOK (v13.9: closed in on the part you're on)
   if (m === 'house') { outPos.set(clamp(P.x * 0.6 - 3.6, -11.6, -6.4), 5.4, 3.9); outLook.set(clamp(P.x * 0.75 - 2.2, -12.2, -5.8), 0.5, -3.4 + (P.z + 3.2) * 0.25); return; }
   if (m === 'fix' && HOME.camFix) { outPos.copy(HOME.camFix.pos); outLook.copy(HOME.camFix.look); return; }
   outPos.set(P.x + 0.3, 3.5, clamp(P.z + 7.9, 9.5, 13.2)); outLook.set(P.x + 1.6, 1.05, P.z - 1.3);
@@ -31706,7 +32877,7 @@ function homePadTick() {   // (a controller: walking, its buttons as you've set 
   for (let i = 0; i < n; i++) {
     if (now[i] && !was[i]) {
       if (!$('logoPick').hidden) { if (i === 0) lpDone(true); else if (i === 1) lpDone(false); continue; }
-      if (G.panel === 'creator') { if (i === 0 && document.activeElement !== $('pName')) $('creatorDone').click(); continue; }
+      if (G.panel === 'creator') { if (i === 0 && document.activeElement !== $('pName')) crPadA(); continue; }   // (v13.9: the next step)
       if (!$('hmStyle').hidden) { if (i === 0) $('hsGo').click(); else if (i === 1) $('hsBack').click(); continue; }
       if (homePress(i === 0 ? 'ok' : null)) continue;
       const a = settings.pad && settings.pad[i];
@@ -31778,6 +32949,7 @@ function homeFrame(dt) {
     Object.assign(R.pose, S.me.pose); applyRig(R, R.pose);
     R.root.position.set(S.me.root.position.x, S.me.root.position.y, S.me.root.position.z - HW.mirror.z);
     R.root.rotation.copy(S.me.root.rotation);
+    if (S.camMode === 'creator' && CR.open) R.root.rotation.y -= CR.yawS + CR.spin;   // (v13.9: turned the way you've dragged it)
     placeBlob(R);
   }
   homePeople(dt);
@@ -31801,6 +32973,7 @@ function homeFrame(dt) {
   const Lk = S.key; Lk.castShadow = sunLight.castShadow;
   Lk.position.set(S.pos.x + 4, 12, S.pos.z + 7); Lk.target.position.set(S.pos.x, 0, S.pos.z - 1); Lk.target.updateMatrixWorld();
   if (Lk.shadow.mapSize.x !== sunLight.shadow.mapSize.x) { Lk.shadow.mapSize.copy(sunLight.shadow.mapSize); if (Lk.shadow.map) { Lk.shadow.map.dispose(); Lk.shadow.map = null; } }
+  crHomeCam(dt);   // (v13.9)
   if (!window.__grassNoDraw) renderer.render(S.scene, cam);
   homeUiFrame(dt);
 }
@@ -32915,6 +34088,8 @@ window.__grass = {
   TAT_SPOTS, TAT_PRICE, TAT_GEO, tatParse, tatStr, tatClean, tatCover, tatQueue, shopTattoo, shopLogo, LOGO_PRICE, dzPeerLook, palDesigns, palConfig, netTrim, dzAdd, dzShapeTo, dzSync, dzUndo, dzMix, dzHit, dzBoxAt, homeUnknown, homeStick, shopCardSync, cleanLook,   // (v13.7)
   PERCHTA_LOOK, PERCHTA_TIPS, PERCHTA_LINES, PERCHTA_SAY, refPerchta, coachChairFor, coach, coachDress, crewParkOf, buildKrampus2, KN_FIRE, recruitDef, crewById, PARKS, setPark,   // (v13.8)
   MV, CM, CM_AT, cmSelect, cmGoTo, cmToScreen, cmIds, cmCrews, cmStatus, cmFog, cmWorld, courtShown, KN_COURT, courtCrew, parkOpen, xmShown, showTab, MAP, KN_COURT_ID: 'krampus',   // (v13.8: the COURTS map)
+  CHIP_LISTS, SW_LISTS, gearPrice, gearId, hasGear, HAIR_STYLES, HEADWEAR, HAT_PICKS, SHIRTS, PANTS, SHORTS_COLORS, NEW_HAIRS, NEW_HATS, NEW_SHIRTS, NEW_PANTS, LOOK_OLD9, LABELS, packLook138: typeof packLook138 === 'function' ? packLook138 : null,   // (v13.9)
+  CR, CR_STEPS, CR_OUTFITS, CR_FRAMES, CR_CATS, TS, tsDraw, tsLook, tsSet, tsSync, crFrameOf, crM, crMeasure, crRect, crSetCat, crStepGo, crBegin, crPick, crRandom, crUndo, crTryOne, crTryOutfit, crTryBuy, crTryClear, crSync, crLookSrc, syncCreator, beginCreation, creatorChanged, get creatingLegend() { return creatingLegend; },   // (v13.9: the creator)
   renderRaw() { sky.position.copy(camera.position); renderer.render(scene, camera); },
   info: () => Object.assign({}, renderer.info.render, { geometries: renderer.info.memory.geometries, programs: renderer.info.programs.length }),
 };
