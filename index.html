@@ -2310,6 +2310,40 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
 #creator:not(.short) .crcats button { flex: 1 0 17%; }
 #creator.portrait { align-items: end; justify-items: stretch; background: linear-gradient(180deg, transparent 38%, rgba(5, 11, 24, 0.55) 66%); }
 #creator.portrait .card.creator.cr2 { width: 100%; height: min(60%, 640px); }
+/* ---------- v14.0: the neighbourhood ---------- */
+#homeUI .hdmap, #homeUI .hdride { top: var(--hdTop, calc(52px + var(--st))); }
+#homeUI .hdpick { top: calc(var(--hdTop, calc(52px + var(--st))) + 38px); }
+#homeUI #hmHint { top: var(--hdTop, calc(54px + var(--st))); max-width: min(620px, calc(100% - 2 * clamp(118px, calc(25vmin + 34px), 166px))); }
+#homeUI .hdgame { top: var(--hdTop, calc(52px + var(--st))); bottom: auto; }
+#homeUI.hdgameon #hmHint { top: calc(var(--hdTop, calc(52px + var(--st))) + 44px); }
+.hdgame { position: absolute; left: 50%; bottom: calc(50px + var(--sb)); transform: translateX(-50%); display: flex; align-items: baseline; gap: 10px; padding: 5px 14px; background: rgba(9, 20, 40, 0.88); border-bottom: 3px solid #ffd23f; color: #fff; pointer-events: none; white-space: nowrap; }
+.hdgame b { font: italic 800 13px var(--font-ui); letter-spacing: 0.14em; color: #ffd23f; }
+.hdgame span { font: italic 800 clamp(16px, 4.4vmin, 22px) var(--font-ui); letter-spacing: 0.06em; }
+.hdbubs { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.hdbub { position: absolute; transform: translate(-50%, -100%); padding: 4px 10px; border-radius: 10px; background: #fff; color: var(--md-navy2); font: italic 800 12.5px var(--font-ui); letter-spacing: 0.03em; white-space: nowrap; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); }
+.hdbub::after { content: ''; position: absolute; left: 50%; bottom: -6px; margin-left: -6px; border: 6px solid transparent; border-bottom: 0; border-top-color: #fff; }
+.hdmap { position: absolute; left: max(12px, var(--sl)); top: calc(52px + var(--st)); width: clamp(84px, 25vmin, 132px); height: clamp(84px, 25vmin, 132px); border-radius: 50%; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); pointer-events: none; }
+.hdgoal { position: absolute; left: 50%; bottom: calc(12px + var(--sb)); transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 5px 14px 5px 9px; border-radius: 999px; background: rgba(9, 20, 40, 0.8); color: #fff; font: italic 800 13px var(--font-ui); letter-spacing: 0.12em; pointer-events: none; white-space: nowrap; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3); }
+.hdgoal svg { width: 20px; height: 20px; fill: #ffd23f; stroke: #17110d; stroke-width: 1.4; stroke-linejoin: round; }
+.mdhood { display: inline-flex; align-items: center; gap: 7px; margin-top: 8px; padding: 6px 13px 6px 10px; border: 0; background: rgba(9, 20, 40, 0.84); color: #fff; font: italic 800 13px var(--font-ui); letter-spacing: 0.12em; transform: skewX(-12deg); cursor: pointer; pointer-events: auto; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); width: max-content; }
+.mdhood > * { transform: skewX(12deg); }
+.mdhood svg { width: 17px; height: 17px; fill: none; stroke: var(--md-gold); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.mdhood i { color: var(--md-gold); font-style: normal; }
+.hdflash { position: absolute; left: 50%; top: 34%; z-index: 6; pointer-events: none; white-space: nowrap; opacity: 0; font-family: var(--font-display); font-size: clamp(30px, 8vmin, 64px); color: #ffd23f; -webkit-text-stroke: 2px #17110d; text-shadow: 4px 4px 0 #17110d; transform: translate(-50%, -50%) rotate(-4deg); }
+.hdflash.bad { color: #ff4b3e; }
+.hdflash.go { animation: pop 0.95s ease-out forwards; }
+.hdpops { position: absolute; left: 50%; top: 47%; transform: translateX(-50%); display: grid; justify-items: center; gap: 2px; pointer-events: none; z-index: 5; }
+.hdpops b { font: italic 800 clamp(16px, 4.4vmin, 24px) var(--font-ui); letter-spacing: 0.06em; white-space: nowrap; text-shadow: 0 2px 0 rgba(9, 20, 40, 0.9), 0 0 12px rgba(0, 0, 0, 0.45); animation: hdPopA 1.3s ease-out forwards; }
+@keyframes hdPopA { 0% { opacity: 0; transform: translateY(10px) scale(0.7); } 12% { opacity: 1; transform: translateY(0) scale(1.08); } 25% { transform: scale(1); } 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(-22px); } }
+.hdride { position: absolute; right: max(12px, var(--sr)); top: calc(52px + var(--st)); pointer-events: auto; display: flex; align-items: center; gap: 7px; padding: 6px 12px 6px 10px; border: 0; border-left: 5px solid #ffd23f; background: rgba(9, 20, 40, 0.88); color: #fff; font: italic 800 14px var(--font-ui); letter-spacing: 0.12em; cursor: pointer; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35); }
+.hdride svg { width: 26px; height: 15px; color: #ffd23f; }
+.hdride[data-r="foot"] svg { color: #fff; }
+.hdpick { position: absolute; right: max(12px, var(--sr)); top: calc(90px + var(--st)); display: grid; gap: 4px; pointer-events: auto; z-index: 3; }
+.hdpick button { padding: 7px 14px; border: 0; border-left: 4px solid var(--md-teal); background: rgba(9, 20, 40, 0.94); color: #fff; font: italic 800 13px var(--font-ui); letter-spacing: 0.1em; text-align: left; cursor: pointer; }
+.hdpick button.on { border-left-color: #ffd23f; background: #24304a; }
+#pad .btn.hdchg { box-shadow: 0 0 0 4px rgba(63, 208, 122, 0.25); }
+#pad .btn.hdchg::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; border: 0; animation: none; background: conic-gradient(#3fd07a var(--hdc), rgba(255, 255, 255, 0.14) 0); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px)); mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px)); pointer-events: none; }
+#pad .btn.hdmax::after { background: #ffd23f; }
 </style>
 </head>
 <body>
@@ -2373,7 +2407,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
   <!-- v12.2 PLAY (matchday): your next Be a Legend game, your quick game, online and practice as cards on the right;
        your name and LOOT down on the left, under your player in 3D -->
   <div class="overlay menu8 mdhome" id="menu" hidden>
-    <div class="mdhead"><div class="row1"><b class="mdlogo">GRASS</b><span class="mdlive"><i></i>MATCHDAY</span></div><small class="mdwhere" id="mdWhere">THE BLOCK · NEIGHBORHOOD PARK</small></div>
+    <div class="mdhead"><div class="row1"><b class="mdlogo">GRASS</b><span class="mdlive"><i></i>MATCHDAY</span></div><small class="mdwhere" id="mdWhere">THE BLOCK · NEIGHBORHOOD PARK</small><button type="button" class="mdhood" id="btnHood" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8M10 20v-5.5h4V20"/></svg><span id="hoodLab">THE NEIGHBORHOOD</span><i>▸</i></button></div>
     <div class="mdcards">
       <div class="mdcard up"><button class="mdtx" id="btnStory" type="button"><span class="k" id="upKick">BE A LEGEND</span><b id="upHead">BE A LEGEND</b><small id="upSub"></small><small id="storySub" hidden>START YOUR STORY</small></button><button class="mdgo" id="upPlay" type="button">PLAY<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg></button></div>
       <div class="mdcard qk"><button class="mdtx" id="btnPickup" type="button"><span class="k">QUICK GAME · <u>CHANGE IT</u></span><b id="qkHead">3V3 · NORMAL</b><small id="qkSub">THE BLOCK</small></button><button class="mdgo" id="qkPlay" type="button">PLAY<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg></button></div>
@@ -2949,6 +2983,14 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
         <div class="row"><button type="button" class="big alt" id="hsBack" hidden>BACK</button><button type="button" class="big" id="hsGo" hidden>THAT'S MY GAME</button></div>
       </div>
     </div>
+    <canvas class="hdmap" id="hdMap" width="264" height="264" hidden aria-hidden="true"></canvas>
+    <div class="hdgoal" id="hdGoal" hidden><svg id="hdGoalA" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l7.5 16-7.5-4.2-7.5 4.2z"/></svg><b id="hdGoalT">THE BLOCK</b></div>
+    <div class="hdbubs" id="hdBubs"></div>
+    <div class="hdgame" id="hdGame" hidden><b id="hdGameT">KEEP-UPS</b><span id="hdGameV">0</span></div>
+    <div class="hdflash" id="hdFlash"></div>
+    <div class="hdpops" id="hdPops"></div>
+    <button type="button" class="hdride" id="hdRide" hidden aria-label="Your ride"><svg viewBox="0 0 40 22" aria-hidden="true"><path d="M3 9 Q3 5 7 5 H33 Q37 5 37 9 Z" fill="currentColor"/><circle cx="11" cy="15" r="3.4" fill="currentColor"/><circle cx="29" cy="15" r="3.4" fill="currentColor"/></svg><b id="hdRideLab">RIDE</b></button>
+    <div class="hdpick" id="hdRidePick" hidden><button type="button" data-r="foot">ON FOOT</button><button type="button" data-r="board">SKATEBOARD</button><button type="button" data-r="scooter">SCOOTER</button><button type="button" data-r="bike">BIKE</button></div>
     <div class="hmfade" id="hmFade"></div>
   </div>
   <div id="homeSay" hidden role="status"><b id="hmWho">MOM</b><span id="hmSayTxt"></span></div>
@@ -3038,7 +3080,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
 (() => {
 'use strict';
 // The version: shown in SETTINGS and on the cover of the guide book. Raise it with every update, then rebuild the guide.
-const VERSION = '13.9';
+const VERSION = '14.0';
 const $ = (id) => document.getElementById(id);
 const errBox = $('err');
 function showError(msg) { errBox.textContent = msg; errBox.hidden = false; }
@@ -5664,7 +5706,7 @@ function freshLegend() {
     pity: { duffle: 0, card: 0, gb: 0, xcard: 0, xgb: 0 }, bought: { duffle: 0, card: 0, gb: 0, xcard: 0, xgb: 0 }, sweat: { seen: false, duffle: false, card: false, gb: false, xcard: false, xgb: false },   // (pulls since a LEGENDARY+, how many bought, firsts)
     prac: { day: '', pts: 0 },              // v10: practice points today (300 a day)
     sent: [], reqs: [], nope: [],           // v10.1: friend requests you've sent, ones waiting for you, ones you said no to
-    home: { new: true, step: 0, done: false, walked: false, style: '', got: { mom: false, dad: false, jack: false, squirrel: false, logo: false }, logoY: 0, logoX: 0 },   // v12.5: the walk to the Block (logoY/X: where your sticker went up on Unknown's wall)
+    home: { new: true, step: 0, done: false, walked: false, style: '', got: { mom: false, dad: false, jack: false, squirrel: false, logo: false }, logoY: 0, logoX: 0, rides: [], lastRide: '', best: {}, prize: [], stickers: [] },   // v12.5: the walk to the Block (logoY/X: where your sticker went up on Unknown's wall)
   };
 }
 // Anything read back (this device or the cloud) is checked field by field
@@ -5738,6 +5780,16 @@ function cleanLegend(src) {
   L.home = { new: hm ? hm.new === true : !L.created, step: hm ? clamp(Math.round(Number(hm.step) || 0), 0, 3) : 0, done: !!(hm && hm.done), walked: !!(hm && hm.walked),
     style: hm && HM_STYLE_IDS.includes(hm.style) ? hm.style : '', got: {}, logoY: hm ? clamp(Number(hm.logoY) || 0, 0, 9) : 0, logoX: hm ? clamp(Number(hm.logoX) || 0, 0, 99) : 0 };
   for (const k of ['mom', 'dad', 'jack', 'squirrel', 'logo']) L.home.got[k] = got[k] === true;
+  // v14.0: the neighbourhood: your rides, your bests, what's paid out (once each), Unknown's stickers you've found
+  const RIDES = ['board', 'scooter', 'bike'], PRIZES = ['keep15', 'skate2000', 'race', 'stickers'], bst = hm && hm.best && typeof hm.best === 'object' ? hm.best : {};
+  L.home.rides = hm && Array.isArray(hm.rides) ? hm.rides.filter((k, i, a) => RIDES.includes(k) && a.indexOf(k) === i) : [];
+  L.home.lastRide = hm && RIDES.includes(hm.lastRide) ? hm.lastRide : '';
+  L.home.best = {};
+  if (Number(bst.keep) > 0) L.home.best.keep = clamp(Math.round(Number(bst.keep)), 0, 9999);
+  if (Number(bst.skate) > 0) L.home.best.skate = clamp(Math.round(Number(bst.skate)), 0, 9999999);
+  if (Number(bst.race) > 0) L.home.best.race = clamp(Math.round(Number(bst.race) * 10) / 10, 1, 999);
+  L.home.prize = hm && Array.isArray(hm.prize) ? hm.prize.filter((k, i, a) => PRIZES.includes(k) && a.indexOf(k) === i) : [];
+  L.home.stickers = hm && Array.isArray(hm.stickers) ? hm.stickers.map(Number).filter((n, i, a) => Number.isInteger(n) && n >= 0 && n < 12 && a.indexOf(n) === i) : [];
   // v13.0: XP (a legend from before 13.0 starts with every point it ever earned as XP), the loadout (one from before 13.0
   // gets the best of what it has, while it fits; the LOADOUT screen says so once)
   L.xp = Number.isFinite(Number(src.xp)) && src.xp !== null && src.xp !== '' ? Math.max(0, Math.round(Number(src.xp))) : L.earned;
@@ -22641,6 +22693,7 @@ function syncPartyBits() {   // (runs on every update from the room: it only tou
   syncFriendDot();
 }
 function syncMenus() {
+  if ($('btnHood')) { $('btnHood').hidden = !legend.created; $('hoodLab').textContent = legend.home && legend.home.walked ? 'THE NEIGHBORHOOD' : 'THE WALK TO THE BLOCK'; }   // (v14.0)
   if (settings.pickupPark === 'pole' && !xmasOn()) { settings.pickupPark = 'hood'; saveSettings(); }   // (v13.4: the North Pole's closed till next December)
   if (settings.pickupPark === 'krampus' && !parkOpen(KN_COURT)) { settings.pickupPark = 'hood'; saveSettings(); }   // (v13.8: not yours yet)
   syncPartyBits();
@@ -23049,15 +23102,23 @@ function whiteFlash() {
 // v12.5: the walk to the Block in LEGEND, until you've walked it (what's left on it, and what it's worth)
 function syncWalkGo() {
   const H = legend.home, on = legend.created && !H.walked, el = $('stWalk');
-  el.hidden = !on;
+  el.hidden = !legend.created;   // (v14.0: after the walk, THE NEIGHBORHOOD, any time)
+  el.querySelector('.k').textContent = H.walked ? 'ANY TIME' : 'ONCE'; el.querySelector('b').textContent = H.walked ? 'THE NEIGHBORHOOD' : 'THE WALK TO THE BLOCK';
   if (!on) return;
   const g = H.got, pts = (g.mom ? 0 : 1000) + (g.jack ? 0 : 200) + (g.squirrel ? 0 : 500), stuff = [];
   if (!g.dad) stuff.push('Dad\'s old shoes'); if (!g.jack) stuff.push('a flannel and a trucker hat'); if (!g.squirrel) stuff.push('a coconut ball'); if (!g.logo) stuff.push('your team logo');
   $('stWalkSub').textContent = 'Home, Mom and Dad, Slumber Jack, a buff squirrel and Unknown, down the street to the Block.' + (pts || stuff.length ? ' On the way: ' + [pts ? fmtPts(pts) + ' points' : ''].concat(stuff).filter(Boolean).join(', ') + '.' : '');
 }
+$('btnHood').addEventListener('click', () => {   // (v14.0: from PLAY)
+  playTap();
+  if (HOME && HOME.on) return;
+  if (!legend.created) { openStory(); return; }
+  if (legend.home.walked) openHome({ resume: 'street' }); else $('stWalk').click();
+});
 $('stWalk').addEventListener('click', async () => {
   playTap();
-  const go = await confirmBox('THE WALK TO THE BLOCK', $('stWalkSub').textContent + ' Once: get to the Block and it\'s done.', 'GO ▸', 'NOT NOW');
+  if (legend.home.walked) { if (!(HOME && HOME.on)) openHome({ resume: 'street' }); return; }   // (v14.0: the neighbourhood)
+  const go = await confirmBox('THE WALK TO THE BLOCK', $('stWalkSub').textContent + ' Get to the Block and the walk\'s done: after that the neighborhood\'s yours, any time.', 'GO ▸', 'NOT NOW');
   if (go && !(HOME && HOME.on) && !legend.home.walked) openHome({ mission: true });
 });
 function playParents() {
@@ -30195,6 +30256,7 @@ function shopOff() {   // (out of the shop, wherever to)
 function closeShop() {
   if (!SHOP.on) return;
   shopOff();
+  if (SHOP.fromHood) { const o = SHOP.fromHood; SHOP.fromHood = null; panelStack.length = 0; openHome({ resume: 'street', at: [HD.door.x, HD.door.z + 1.4, 0, 0.5], mission: o.mission }); return; }   // (v14.0)
   panelStack.length = 0;
   showPanel('menu'); onPanelShown('menu');
 }
@@ -32342,6 +32404,7 @@ function startOnlinePractice(cfg) {
    Its own little scene, like the Sweat Stop: the park isn't drawn while you're here.
    ===================================================================== */
 var HOME = {   // (var: showPanel asks after it, and may before this part has run)
+  ground: true, floor: 0, yaw: -1.22, pitch: 0.3, ride: null,   // (v14.0)
   on: false, scene: null, cam: null, key: null, me: null, meKey: '', refl: null, mirrorG: null, reflRoom: null, glass: null, fog: null,
   pos: new V3(-13.2, 0, -5.15), vel: { x: 0, z: 0 }, y: 0, vy: 0, face: Math.PI, stride: 0, t: 0, act: null, down: 0,
   camPos: new V3(), camLook: new V3(), camMode: 'mirror', camK: 3, lock: true, walked: false, inside: true, goto: null, gotoT: 0,
@@ -32359,9 +32422,9 @@ const HM_WALK = [
   [-12.25, -10.55, -4.55, -3.65],   // its door (well into both rooms: the step from one to the next never falls between them)
   [-14.72, -3.28, -2.72, -0.32], [-11.12, -3.28, -6.18, -0.32],   // the living room and the kitchen
   [-8.52, -7.68, -0.7, 0.9],        // the front door
-  [-16, 73.6, 0.45, 5.45],          // the yards and the sidewalk
+  [-16, 73.6, 0.45, 5.45],          // the yards and the sidewalk (v14.0: the neighbourhood's, in hood_world.js, replace this)
 ];
-const hmIn = (x, z) => x > HW.x0 - 0.05 && x < HW.x1 + 0.05 && z < 0.05;   // inside the house
+const hmIn = (x, z) => x > HW.x0 - 0.05 && x < HW.x1 + 0.05 && z < 0.05 && z > HW.z0 - 0.05;   // inside the house
 const hmPick = (a) => a[Math.floor(Math.random() * a.length)];
 const hmCol = (h) => new THREE.Color(h);
 // ---- who's who: your mom and dad look like you (your skin, your hair colour, your eyes), with their own styles and years
@@ -32416,35 +32479,396 @@ function hmHouse(P, x0, x1, z0, z1, wall, roof, o) {
     P.push({ geo: PG.box, matrix: partMatrix(null, wx, 1.65, z1 + 0.09, { s: [0.05, 0.85, 0.03] }), color: C(0xf4f1ea) });
   }
 }
+/* =====================================================================
+   v14.0: THE NEIGHBORHOOD. The walk to the Block, overhauled (Truss: "Over haul the walk to the block"). Out the
+   front door it's a whole neighbourhood in 3D with the camera behind you: Maple St (your street, the old walk: its
+   stops, Slumber Jack, the squirrel, Unknown), Elm and Oak, 1st and 2nd Ave, backyards; the Block's park and its court
+   at the end of Maple; Chai T's (the Sweat Stop) on Oak; a skate spot, a pocket park, a sand pit; and roads out to the
+   other courts. This part builds it (into buildHome's scene); hood_roam.js moves you round it.
+   ===================================================================== */
+const HD = {
+  maple: [5.85, 13.5], oak: [46.5, 54.15], elm: [-38, -30.35], west: [-62, -54.35], east: [104.35, 112], first: [-1.6, 2.4], second: [38, 42.4],
+  park: [60, 101.8, -27.9, 1.0], gate: 66.4, court: { x: 81, z: -12, hx: 8, hz: 4.5 },
+  store: [44.65, 58, 33, 41], door: { x: 51.3, z: 41.9 },
+  skate: [44.65, 62, 15.75, 30], pocket: [4.5, 16, 15.75, 27], pit: [60.5, 73.5, 33, 44.2],
+  ramps: [], rails: [], cars: [], fx: null,
+};
+// where you can go outdoors (x0, x1, z0, z1): everywhere but your house (its front door's the way in), out to the far
+// sidewalks; and the three roads out
+const HD_WALK = [
+  [-64, 114.2, 0.45, 56.3], [-64, -15.4, -40, 1.2], [-2.6, 114.2, -40, 1.2], [-16, -2.0, -40, -6.9],
+  [-84, -63, 5.85, 13.5], [-1.6, 2.4, -60, -39], [113, 134, 46.5, 54.15],
+];
+// the roads out: walk far enough down one and it asks where you're going (the COURTS map, that court picked)
+HM_WALK.splice(HM_WALK.length - 1, 1, ...HD_WALK);   // (v14.0: the whole neighbourhood)
+const HD_EXITS = [
+  { id: 'west', x: -72, z: 9.7, at: (x, z) => x < -66.5, courts: ['vegas'], sign: 'VEGAS UNITED', sub: 'THE GYM', back: [-61, 9.7, Math.PI / 2], sx: -64.6, sz: 4.9, sr: Math.PI / 2 },
+  { id: 'north', x: 0.4, z: -50, at: (x, z) => z < -43.5, courts: ['city', 'dokja'], sign: 'MIDTOWN · DOKJA', sub: 'CITY PARK · NEON CITY', back: [0.4, -38.5, 0], sx: -2.6, sz: -41.2, sr: 0 },
+  { id: 'east', x: 126, z: 50.3, at: (x, z) => x > 117.5, courts: ['pier', 'isles'], sign: 'THE PIER · THE ISLES', sub: 'BEACH PARK · ISLAND CLIFFS', back: [111, 50.3, -Math.PI / 2], sx: 114.8, sz: 45.3, sr: -Math.PI / 2 },
+];
+// the houses round the neighbourhood: [x0, x1, the front's z, which way it faces (1: south, -1: north)]
+const HD_LOTS = [
+  [-51, -41, -0.5, 1], [-38, -28, -0.5, 1],   // Maple, north side (west of you: the old street's houses are already there)
+  [-51, -41, -25, -1], [-38, -28, -25, -1], [-24, -15, -25, -1], [-12, -4, -25, -1], [4.5, 13.5, -25, -1], [16, 25, -25, -1], [28, 36.5, -25, -1], [39.5, 47.5, -25, -1], [50, 58, -25, -1],   // Elm, south side
+  [-51, -41, 19, -1], [-38, -28, 19, -1], [-24, -15, 19, -1], [-12, -4.4, 19, -1], [18, 27, 19, -1], [28.5, 35.5, 19, -1], [64, 73, 19, -1], [76, 85, 19, -1], [88, 100, 19, -1],   // Maple, south side
+  [-51, -41, 41, 1], [-38, -28, 41, 1], [-24, -15, 41, 1], [-12, -4.4, 41, 1], [4.5, 13.5, 41, 1], [16, 25, 41, 1], [28, 35.5, 41, 1], [76, 86, 41, 1], [89, 100, 41, 1],   // Oak, north side
+];
+const HD_WALLS = [0xf2c8a0, 0xf7e7a1, 0xc9b8e8, 0xf2b8b8, 0xbfe0f2, 0xd8e8c0, 0xf4f1ea, 0xe8c8a8, 0xa8d8c8, 0xf0d0e0, 0xd0c8b8, 0xb8c8e8];
+const HD_ROOFS = [0x8a4a3a, 0x6b4a3a, 0x4a3a6a, 0x7a3a3a, 0x3a5a7a, 0x4a5a3a, 0x5a5a62, 0x6a4a2a];
+// a thin triangle (a gable end): base along z from -0.5 to 0.5, its peak 1 up
+const HD_GAB = (() => {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute([0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 1, 0, -0.5, 0, -0.5, -0.5, 0, 0.5, -0.5, 1, 0], 3));
+  g.computeVertexNormals(); return g;
+})();
+// flat pieces of ground, one mesh a kind: the texture tiled in world metres (rep), so pieces that overlap match
+function hdGround(S, rects, tex, y, rep) {
+  const n = rects.length, pos = new Float32Array(n * 12), uv = new Float32Array(n * 8), nor = new Float32Array(n * 12), idx = [];
+  rects.forEach(([x0, x1, z0, z1], i) => {
+    const P = [[x0, z1], [x1, z1], [x1, z0], [x0, z0]];
+    P.forEach(([x, z], k) => { pos.set([x, y, z], i * 12 + k * 3); nor.set([0, 1, 0], i * 12 + k * 3); uv.set([x / rep, -z / rep], i * 8 + k * 2); });
+    const b = i * 4; idx.push(b, b + 1, b + 2, b, b + 2, b + 3);
+  });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.anisotropy = 4;
+  const m = new THREE.Mesh(g, toonMat({ map: tex, gradientMap: toonGrad }));
+  m.receiveShadow = true; S.add(m);
+  return m;
+}
+// upright see-through panels (picket fences, the park's chain-link): [x0, z0, x1, z1, height], one mesh a kind
+function hdPanels(S, list, tex, perM) {
+  const n = list.length, pos = new Float32Array(n * 12), uv = new Float32Array(n * 8), idx = [];
+  list.forEach(([x0, z0, x1, z1, h], i) => {
+    const L = Math.hypot(x1 - x0, z1 - z0) * perM;
+    pos.set([x0, 0, z0, x1, 0, z1, x1, h, z1, x0, h, z0], i * 12); uv.set([0, 0, L, 0, L, 1, 0, 1], i * 8);
+    const b = i * 4; idx.push(b, b + 1, b + 2, b, b + 2, b + 3);
+  });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  tex.wrapS = THREE.RepeatWrapping;
+  const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: tex, alphaTest: 0.5, side: THREE.DoubleSide }));
+  m.receiveShadow = true; S.add(m);
+  return m;
+}
+// a house: walls, a roof (a gable or a hip), its door, windows round it, a step (a porch, a garage, a chimney, maybe);
+// local +z is the front. Solid unless it's one far off (deco).
+function hdHouse(P, cx, cz, rot, w, d, o) {
+  o = o || {};
+  const C = hmCol, base = partMatrix(null, cx, 0, cz, { r: [0, rot, 0] }), h = o.h || 3.0, rnd = o.rnd || Math.random;
+  const put = (geo, x, y, z, s, col, r) => P.push({ geo, matrix: partMatrix(base, x, y, z, { s, r }), color: C(col) });
+  const wall = o.wall, roof = o.roof, trim = o.trim || 0xf4f1ea;
+  put(PG.box, 0, h / 2, 0, [w, h, d], wall);
+  put(PG.box, 0, 0.12, d / 2 + 0.02, [w + 0.1, 0.24, 0.1], 0x8a8f96);
+  if (o.gable) {
+    const rise = 1.5 + rnd() * 0.5, rd = d + 0.7, slope = Math.hypot(rd / 2, rise);
+    for (const s of [-1, 1]) put(PG.box, 0, h + rise / 2, s * rd / 4, [w + 0.5, 0.14, slope + 0.1], roof, [s * Math.atan2(rise, rd / 2), 0, 0]);
+    for (const s of [-1, 1]) put(HD_GAB, s * w / 2, h, 0, [0.1, rise, d], wall);
+  } else put(PG.roof, 0, h + 0.95, 0, [w * 0.75, 1.9, d * 0.78], roof);
+  if (o.deco) { put(PG.box, 0, 1.05, d / 2 + 0.03, [0.95, 2.1, 0.06], 0x5a3a2a); for (const sx of [-1, 1]) put(PG.box, sx * w * 0.28, 1.65, d / 2 + 0.04, [1.1, 1.0, 0.06], 0x9fc6e6); return; }
+  const dx = o.door != null ? o.door : (rnd() < 0.5 ? -1 : 1) * w * (0.1 + rnd() * 0.12);
+  put(PG.box, dx, 1.05, d / 2 + 0.03, [0.95, 2.1, 0.06], o.doorCol || [0x5a3a2a, 0x2f86e8, 0xc8402a, 0x2a2a30, 0x2fbf71][Math.floor(rnd() * 5)]);
+  put(PG.box, dx + 0.32, 1.05, d / 2 + 0.08, [0.06, 0.06, 0.05], 0xf2c230);
+  put(PG.box, dx, 0.1, d / 2 + 0.45, [1.5, 0.2, 0.8], 0xb9bdc4);
+  if (o.porch) { put(PG.box, dx, 2.35, d / 2 + 0.6, [2.4, 0.1, 1.2], roof); for (const s of [-1, 1]) put(PG.cyl, dx + s * 1.05, 1.18, d / 2 + 1.05, [0.11, 2.3, 0.11], trim); }
+  const wins = [];
+  for (let x = -w / 2 + 1.2; x <= w / 2 - 1.1; x += 2.3) if (Math.abs(x - dx) > 1.15) wins.push(x);
+  for (const wx of wins) {
+    put(PG.box, wx, 1.65, d / 2 + 0.04, [1.15, 1.05, 0.06], trim);
+    put(PG.box, wx, 1.65, d / 2 + 0.06, [0.95, 0.85, 0.05], 0x9fc6e6);
+    put(PG.box, wx, 1.65, d / 2 + 0.09, [0.05, 0.85, 0.03], trim);
+    if (o.boxes) put(PG.box, wx, 1.0, d / 2 + 0.18, [1.1, 0.2, 0.28], 0x8a5a2b);
+  }
+  for (const s of [-1, 1]) {   // a window round each side, and on the back
+    put(PG.box, s * (w / 2 + 0.03), 1.65, -d * 0.12, [0.06, 1.0, 1.1], trim); put(PG.box, s * (w / 2 + 0.05), 1.65, -d * 0.12, [0.05, 0.82, 0.92], 0x9fc6e6);
+    put(PG.box, s * w * 0.25, 1.65, -d / 2 - 0.03, [1.1, 1.0, 0.06], trim); put(PG.box, s * w * 0.25, 1.65, -d / 2 - 0.05, [0.92, 0.82, 0.05], 0x9fc6e6);
+  }
+  if (o.chimney) put(PG.box, w * 0.28, h + 1.5, -d * 0.12, [0.55, 1.4, 0.55], 0x8a5a3a);
+  if (o.garage) {   // on one side: its door to the front
+    const gx = o.garage * (w / 2 + 1.7);
+    put(PG.box, gx, 1.45, 0.2, [3.4, 2.9, d - 0.4], wall); put(PG.box, gx, 3.0, 0.2, [3.6, 0.22, d - 0.2], roof);
+    put(PG.box, gx, 1.12, d / 2 + 0.03, [2.8, 2.2, 0.06], trim);
+    for (let k = 0; k < 4; k++) put(PG.box, gx, 0.3 + k * 0.55, d / 2 + 0.07, [2.8, 0.03, 0.04], 0xd8d2c6);
+  }
+}
+// a car, parked or driving: long along x (its nose at +x)
+function hdCarParts(P, base, col) {
+  const C = hmCol, put = (geo, x, y, z, s, c, r) => P.push({ geo, matrix: partMatrix(base, x, y, z, { s, r }), color: typeof c === 'number' ? C(c) : c });
+  const dark = C(col).multiplyScalar(0.82);
+  put(PG.box, 0, 0.62, 0, [4.1, 0.6, 1.82], col);
+  put(PG.box, -0.25, 1.17, 0, [2.2, 0.5, 1.64], dark);
+  put(PG.box, -0.25, 1.15, 0, [2.0, 0.36, 1.7], 0x8fc0dc); put(PG.box, -0.25, 1.15, 0, [2.26, 0.34, 1.4], 0x8fc0dc);
+  for (const s of [-1, 1]) put(PG.box, s * 2.07, 0.42, 0, [0.12, 0.2, 1.84], 0xdfe6ee);
+  for (const s of [-1, 1]) { put(PG.box, 2.08, 0.66, s * 0.62, [0.05, 0.14, 0.32], 0xfff4c8); put(PG.box, -2.08, 0.66, s * 0.62, [0.05, 0.14, 0.32], 0xd62d2d); }
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) put(PG.cyl, sx * 1.3, 0.34, sz * 0.84, [0.68, 0.26, 0.68], 0x1b1b22, [Math.PI / 2, 0, 0]);
+}
+const HD_CAR_COLS = [0x2f86e8, 0xc8402a, 0xf4f1ea, 0x2a2a30, 0x2fbf71, 0xf2c230, 0x8b5cf6, 0x9aa1aa];
+function hdBuildWorld(S, L) {
+  const C = hmCol, town = L.solid, small = L.small, rnd = seededRandom(1400);
+  const box = (P, x, y, z, sx, sy, sz, col, r) => P.push({ geo: PG.box, matrix: partMatrix(null, x, y, z, { s: [sx, sy, sz], r }), color: C(col) });
+  const cyl = (P, x, y, z, r0, h, col) => P.push({ geo: PG.cyl, matrix: partMatrix(null, x, y, z, { s: [r0 * 2, h, r0 * 2] }), color: C(col) });
+  const solid = (x0, x1, z0, z1, top, stand, bot) => HOME.solids.push([x0, x1, z0, z1, top == null ? 99 : top, !!stand, bot || 0]);
+  const round = (x, z, r, top) => HOME.rounds.push([x, z, r, top == null ? 99 : top]);
+  const tree = (x, z, s, i) => { addTree(L, x, z, s, i); round(x, z, 0.3 * s); };
+  // ---- the ground: grass everywhere, the streets, the sidewalks (and their curbs), driveways and paths
+  hdGround(S, [[-140, 190, -120, 140]], hmTex(256, 256, (g, W) => { g.fillStyle = '#5cb84a'; g.fillRect(0, 0, W, W); for (let k = 0; k < 1500; k++) { g.fillStyle = ['#4fa83f', '#6cc457', '#57b046', '#78cc5f'][k % 4]; g.fillRect(Math.random() * W, Math.random() * W, 2, 4); } }), 0, 4);
+  const M = HD.maple, O = HD.oak, E = HD.elm, Wr = HD.west, Er = HD.east, F = HD.first, Sd = HD.second;
+  hdGround(S, [[-92, 114.2, M[0], M[1]], [-64, 140, O[0], O[1]], [-64, 114.2, E[0], E[1]], [Wr[0], Wr[1], -40.1, 56.4], [Er[0], Er[1], -40.1, 56.4], [F[0], F[1], -62, O[0]], [Sd[0], Sd[1], M[1], O[0]]],
+    hmTex(256, 256, (g, W) => { g.fillStyle = '#4a4d55'; g.fillRect(0, 0, W, W); hmNoise(g, W, W, 1800, 0.14); g.globalAlpha = 0.12; g.fillStyle = '#000'; for (let k = 0; k < 6; k++) g.fillRect(Math.random() * W, Math.random() * W, 30 + Math.random() * 60, 3); g.globalAlpha = 1; }), 0.02, 8);
+  const walks = [
+    [-54.1, -1.6, 3.6, 5.6], [2.4, 104.1, 3.6, 5.6],   // Maple's north side (the old walk's sidewalk)
+    [-54.1, -3.6, 13.74, 15.74], [2.4, 38, 13.74, 15.74], [42.4, 104.1, 13.74, 15.74],   // Maple's south side
+    [-54.1, -3.6, 44.26, 46.26], [2.4, 38, 44.26, 46.26], [42.4, 104.1, 44.26, 46.26], [-64.1, 114.25, 54.4, 56.4],   // Oak
+    [-54.1, -1.6, -30.1, -28.1], [2.4, 104.1, -30.1, -28.1], [-64.1, 114.25, -40.1, -38.1],   // Elm
+    [-54.1, -52.1, -30.1, 5.6], [-54.1, -52.1, 13.74, 46.26], [-64.1, -62.1, -40.1, 56.4],   // West Rd
+    [102.1, 104.1, -30.1, 5.6], [102.1, 104.1, 13.74, 46.26], [112.25, 114.25, -40.1, 56.4],   // East Rd
+    [-3.6, -1.6, 13.74, 46.26], [2.4, 4.4, 13.74, 46.26], [36, 38, 13.74, 46.26], [42.4, 44.4, 13.74, 46.26],   // 1st and 2nd Ave, south of Maple
+  ];
+  hdGround(S, walks, hmTex(128, 128, (g, W) => { g.fillStyle = '#c9c5bb'; g.fillRect(0, 0, W, W); g.strokeStyle = 'rgba(0,0,0,0.2)'; g.lineWidth = 3; g.strokeRect(0, 0, W, W); hmNoise(g, W, W, 500, 0.12); }), 0.04, 2);
+  // the curbs: along each sidewalk's street side
+  const curb = (x0, x1, z0, z1) => box(small, (x0 + x1) / 2, 0.07, (z0 + z1) / 2, Math.max(0.24, x1 - x0), 0.14, Math.max(0.24, z1 - z0), 0xb0aca2);
+  for (const [x0, x1] of [[-54.1, -1.6], [2.4, 104.1]]) { curb(x0, x1, 5.6, 5.84); curb(x0, x1, -30.34, -30.1); }
+  for (const [x0, x1] of [[-54.1, -3.6], [2.4, 38], [42.4, 104.1]]) { curb(x0, x1, 13.5, 13.74); curb(x0, x1, 46.26, 46.5); }
+  curb(-64.1, 114.25, 54.15, 54.4); curb(-64.1, 114.25, -38.1, -37.86);
+  for (const [z0, z1] of [[-30.1, 5.6], [13.74, 46.26]]) { curb(-52.34, -52.1, z0, z1); curb(102.1, 102.34, z0, z1); }
+  curb(-62.1, -61.86, -40.1, 56.4); curb(112.0, 112.24, -40.1, 56.4);
+  for (const [a, b] of [[-3.84, -3.6], [2.4, 2.64], [36.0, 36.24], [42.16, 42.4]]) curb(a, b, 13.74, 46.26);
+  // the lines down the streets, and crosswalks where the sidewalks cross them
+  const dash = (x, z, along) => box(small, x, 0.03, z, along ? 1.6 : 0.14, 0.01, along ? 0.14 : 1.6, 0xf2d24a);
+  for (let x = -60; x < 112; x += 4) if (!(x > -3 && x < 4) && !(x > 37 && x < 43.5)) { dash(x, (M[0] + M[1]) / 2, true); dash(x, (O[0] + O[1]) / 2, true); }
+  for (let x = -52; x < 104; x += 4) if (!(x > -3 && x < 4)) dash(x, (E[0] + E[1]) / 2, true);
+  for (let z = -36; z < 54; z += 4) if (!(z > 4 && z < 15) && !(z > 45 && z < 55) && !(z > -39 && z < -29)) { dash((Wr[0] + Wr[1]) / 2, z, false); dash((Er[0] + Er[1]) / 2, z, false); }
+  const zebra = (cx, cz, along, n) => { for (let k = 0; k < (n || 6); k++) box(small, along ? cx - 1.4 + k * 0.56 : cx, 0.032, along ? cz : cz - 1.4 + k * 0.56, along ? 0.3 : 3.4, 0.01, along ? 3.4 : 0.3, 0xf4f1ea); };
+  for (const x of [-53.1, 103.1]) { zebra(x, 9.7, false); zebra(x, 50.3, false); zebra(x, -34.2, false); }
+  zebra(0.4, 4.6, true); zebra(0.4, 14.7, true); zebra(0.4, 45.3, true); zebra(40.2, 14.7, true); zebra(40.2, 45.3, true); zebra(0.4, -29.1, true);
+  // ---- your street's old houses (built before this) are solid now, and so is what's round them
+  solid(-24.1, -16.9, -8.1, -0.4); solid(3.5, 9.3, -8.1, -0.5); solid(9.1, 12.7, -6.7, -0.5); solid(14.5, 23.7, -8.1, -0.5); solid(25.5, 33.5, -8.1, -0.5);
+  solid(36.3, 46.5, -8.1, -0.5); solid(47.9, 58.7, -8.6, -0.3);
+  solid(30.9, 32.6, -1.1, 0.55, 0.84, true);   // Jack's woodpile (climb it)
+  solid(26.4, 29.25, 6.55, 8.45, 1.2, true); solid(29.0, 31.6, 6.55, 8.45, 1.98, true);   // Jack's truck: its bed of logs, its cab (up on the roof)
+  solid(-15.9, -12.1, 7.3, 9.1, 0.93, true); solid(-15.1, -12.9, 7.4, 9.0, 1.43, true);   // the parked car out front (its hood, its roof)
+  // ---- the houses round the neighbourhood (and their front yards)
+  HD_LOTS.forEach(([x0, x1, zf, face], i) => {
+    const r = seededRandom(900 + i * 37), w = x1 - x0, d = 7.5, cx = (x0 + x1) / 2, cz = zf - face * d / 2;
+    const garage = w >= 9.5 && r() < 0.55 ? (r() < 0.5 ? -1 : 1) : 0, bw = garage ? w - 3.6 : w, bx = cx - garage * 1.8;
+    hdHouse(town, bx, cz, face > 0 ? 0 : Math.PI, bw, d, { rnd: r, wall: HD_WALLS[Math.floor(r() * HD_WALLS.length)], roof: HD_ROOFS[Math.floor(r() * HD_ROOFS.length)], gable: r() < 0.5, porch: r() < 0.35, chimney: r() < 0.4, boxes: r() < 0.4, garage: garage * face });
+    solid(x0 - 0.1, x1 + 0.1, Math.min(zf, zf - face * d) - 0.1, Math.max(zf, zf - face * d) + 0.1);
+    // the yard: a path to the sidewalk, a mailbox, hedges, a tree
+    const yd = face > 0 ? [zf, zf + (zf < 10 && zf > -5 ? 4.1 : zf > 30 ? 3.26 : 3.1)] : [zf - (zf < -20 ? 3.1 : 3.26), zf];
+    const mb = x0 + 0.6;
+    if (garage) { const gx = cx + garage * (w / 2 - 1.9), zc = face > 0 ? zf + 2.6 : zf - 2.6; box(small, gx, 0.045, (yd[0] + yd[1]) / 2, 3.0, 0.01, yd[1] - yd[0], 0xcfcac0); if (r() < 0.6) { hdCarParts(town, partMatrix(null, gx, 0, zc, { r: [0, Math.PI / 2, 0] }), HD_CAR_COLS[Math.floor(r() * HD_CAR_COLS.length)]); solid(gx - 0.92, gx + 0.92, zc - 2.1, zc + 2.1, 0.93, true); solid(gx - 0.83, gx + 0.83, zc + 0.25 - 1.1, zc + 0.25 + 1.1, 1.43, true); } }
+    const sw = face > 0 ? yd[1] - 0.25 : yd[0] + 0.25;
+    hmPost(small, mb, sw, 1.05, 0x6b4423, 0.05); box(small, mb, 1.16, sw, 0.26, 0.24, 0.45, [0x2f86e8, 0xc8402a, 0x2a2a30, 0x2fbf71, 0xf2c230][i % 5]); round(mb, sw, 0.16);
+    for (let x = x0 + 1.2; x < x1 - 0.6; x += 0.6) if (r() < 0.75 && Math.abs(x - cx) > 1.6 && !(garage && Math.abs(x - (cx + garage * (w / 2 - 1.9))) < 2)) small.push({ geo: PG.leaf, matrix: partMatrix(null, x, 0.35, zf + face * 0.5, { s: [0.32, 0.26, 0.28] }), color: C(0x2f8a3a) });
+    if (r() < 0.75) { const tx = r() < 0.5 ? x0 + 1.4 : x1 - 1.4, tz = face > 0 ? zf + 2.0 : zf - 2.0; if (!(garage && Math.abs(tx - (cx + garage * (w / 2 - 1.9))) < 2.4)) tree(tx, tz, 0.8 + r() * 0.5, i % 3); }
+  });
+  // ---- deco: houses off past the far streets (you can't get to them: they make the neighbourhood go on)
+  for (let x = -60; x < 110; x += 13) {
+    if (Math.abs(x - 0.4) > 6) hdHouse(town, x, -46.5, 0, 9, 7, { deco: true, wall: HD_WALLS[(x / 13 + 20) % HD_WALLS.length | 0], roof: HD_ROOFS[(x / 13 + 20) % HD_ROOFS.length | 0] });
+    hdHouse(town, x + 6, 63, Math.PI, 9, 7, { deco: true, wall: HD_WALLS[(x / 13 + 23) % HD_WALLS.length | 0], roof: HD_ROOFS[(x / 13 + 27) % HD_ROOFS.length | 0] });
+    if (rnd() < 0.7) addTree(L, x + 6.5, -41.6, 1.2, x & 3); if (rnd() < 0.7) addTree(L, x, 58.6, 1.2, (x + 1) & 3);
+  }
+  for (let z = -34; z < 56; z += 13) {
+    if (Math.abs(z - 9.7) > 6) hdHouse(town, -70, z, Math.PI / 2, 9, 7, { deco: true, wall: HD_WALLS[(z / 13 + 30) % HD_WALLS.length | 0], roof: HD_ROOFS[(z / 13 + 31) % HD_ROOFS.length | 0] });
+    if (Math.abs(z - 50.3) > 6) hdHouse(town, 120, z, -Math.PI / 2, 9, 7, { deco: true, wall: HD_WALLS[(z / 13 + 34) % HD_WALLS.length | 0], roof: HD_ROOFS[(z / 13 + 35) % HD_ROOFS.length | 0] });
+  }
+  // ---- the backyards: fences along the lot lines (hop them: they're low), sheds, a clothesline, a pool
+  const pickets = [], picket = (x0, z0, x1, z1) => { pickets.push([x0, z0, x1, z1, 1.1]); solid(Math.min(x0, x1) - 0.05, Math.max(x0, x1) + 0.05, Math.min(z0, z1) - 0.05, Math.max(z0, z1) + 0.05, 1.12); };
+  for (const [a, b] of [[-52.1, -40.5], [-38.5, -1.6], [2.4, 25.7], [27.7, 59.8]]) picket(a, -12.75, b, -12.75);
+  for (const [a, b] of [[-52.1, -26.8], [-24.8, -3.6], [4.4, 15], [17, 36], [62, 86.2], [88.2, 102.1]]) picket(a, 30, b, 30);
+  hdPanels(S, pickets, hmTex(128, 64, (g, W, H) => { g.clearRect(0, 0, W, H); g.fillStyle = '#f4f1ea'; for (let x = 4; x < W; x += 16) { g.beginPath(); g.moveTo(x, H); g.lineTo(x, 10); g.lineTo(x + 5, 3); g.lineTo(x + 10, 10); g.lineTo(x + 10, H); g.fill(); } g.fillRect(0, 18, W, 6); g.fillRect(0, H - 18, W, 6); }), 1 / 2);
+  for (const [x, z, c] of [[-46, -10.5, 0x8a5a3a], [19, -15.4, 0x6a8a5a], [-33, 28.2, 0x7a5a8a], [93, 31.8, 0x8a6a3a]]) {   // sheds: MAX JUMP onto the roof
+    box(town, x, 1.0, z, 2.6, 2.0, 2.0, c); box(town, x, 2.08, z, 2.9, 0.16, 2.3, 0x4a3a2a); box(town, x, 0.85, z + 1.01, 1.0, 1.7, 0.05, 0xd8d2c6);
+    solid(x - 1.45, x + 1.45, z - 1.15, z + 1.15, 2.16, true);
+  }
+  for (const k of [0, 1, 2, 3]) hmPost(small, 6 + k * 3.5, -10.4, 2.0, 0x8a8f96, 0.05);   // a clothesline
+  box(small, 11.25, 1.92, -10.4, 10.5, 0.02, 0.02, 0xf4f1ea);
+  for (let k = 0; k < 7; k++) box(small, 6.8 + k * 1.4, 1.55, -10.4, 0.9, 0.7, 0.02, [0xf4f1ea, 0x2f86e8, 0xffd23f, 0xec4899, 0x2fbf71][k % 5]);
+  const pool = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 0.5, 20), toonMat({ color: 0x3b9bff, gradientMap: toonGrad })); pool.position.set(-20, 0.25, 28.2); S.add(pool);
+  cyl(small, -20, 0.27, 28.2, 1.62, 0.54, 0xf4f1ea); solid(-21.5, -18.5, 26.7, 29.7, 0.55, true);
+  // ---- the Block's park: a chain-link fence, the arch over its gate, the court, bleachers, trees, a playground
+  const Pk = HD.park, chain = [[Pk[0], Pk[3], HD.gate - 1.95, Pk[3], 1.8], [HD.gate + 1.95, Pk[3], Pk[1], Pk[3], 1.8], [Pk[0], Pk[2], Pk[1], Pk[2], 1.8], [Pk[0], Pk[2], Pk[0], Pk[3], 1.8], [Pk[1], Pk[2], Pk[1], Pk[3], 1.8]];
+  hdPanels(S, chain, hmTex(64, 64, (g, W) => { g.clearRect(0, 0, W, W); g.strokeStyle = 'rgba(170,176,184,1)'; g.lineWidth = 3; g.beginPath(); for (let k = -W; k < W * 2; k += 12) { g.moveTo(k, 0); g.lineTo(k + W, W); g.moveTo(k + W, 0); g.lineTo(k, W); } g.stroke(); g.fillStyle = '#8a8f96'; g.fillRect(0, 0, W, 4); }), 1 / 1.8);
+  for (const [x0, z0, x1, z1] of chain) { const L2 = Math.hypot(x1 - x0, z1 - z0), n = Math.ceil(L2 / 3); for (let k = 0; k <= n; k++) hmPost(small, x0 + (x1 - x0) * k / n, z0 + (z1 - z0) * k / n, 1.9, 0x8a8f96, 0.07); solid(Math.min(x0, x1) - 0.06, Math.max(x0, x1) + 0.06, Math.min(z0, z1) - 0.06, Math.max(z0, z1) + 0.06, 1.85); }
+  for (const sx of [-1, 1]) { box(town, HD.gate + sx * 1.9, 1.75, Pk[3], 0.6, 3.5, 0.6, 0xb3563d); box(town, HD.gate + sx * 1.9, 3.58, Pk[3], 0.75, 0.16, 0.75, 0x8a8f96); round(HD.gate + sx * 1.9, Pk[3], 0.42); }
+  box(town, HD.gate, 3.72, Pk[3], 4.4, 0.22, 0.32, 0x2a2f3a);
+  for (const sg of [1, -1]) {   // (it reads from both sides)
+    const arch = shopSign('THE BLOCK', 3.4, 0.85, '#1b8a3a', '#ffffff', { border: '#ffd23f', fs: 150 }); arch.position.set(HD.gate, 4.3, Pk[3] + sg * 0.2); if (sg < 0) arch.rotation.y = Math.PI; S.add(arch);
+    const arch2 = shopSign('NEIGHBORHOOD PARK', 2.8, 0.32, '#ffd23f', '#1b1b22', { fs: 110 }); arch2.position.set(HD.gate, 3.68, Pk[3] + sg * 0.19); if (sg < 0) arch2.rotation.y = Math.PI; S.add(arch2);
+  }
+  hdGround(S, [[HD.gate - 1.2, HD.gate + 1.2, -6, Pk[3] + 2.7], [HD.gate - 1.2, HD.court.x - 9.5, -7.2, -4.8]], hmTex(64, 64, (g, W) => { g.fillStyle = '#d6c7a3'; g.fillRect(0, 0, W, W); hmNoise(g, W, W, 300, 0.12); }), 0.03, 2);
+  const Ct = HD.court;
+  hdGround(S, [[Ct.x - Ct.hx - 2.5, Ct.x + Ct.hx + 2.5, Ct.z - Ct.hz - 2.2, Ct.z + Ct.hz + 2.2]], hmTex(256, 256, (g, W) => { g.fillStyle = '#e4cf98'; g.fillRect(0, 0, W, W); hmNoise(g, W, W, 2600, 0.16); }), 0.035, 6);
+  const line = (x, z, sx, sz) => box(small, x, 0.05, z, sx, 0.01, sz, 0xf4f1ea);
+  line(Ct.x, Ct.z - Ct.hz, Ct.hx * 2 + 0.1, 0.1); line(Ct.x, Ct.z + Ct.hz, Ct.hx * 2 + 0.1, 0.1); line(Ct.x - Ct.hx, Ct.z, 0.1, Ct.hz * 2); line(Ct.x + Ct.hx, Ct.z, 0.1, Ct.hz * 2);
+  for (const s of [-1, 1]) { hmPost(town, Ct.x, Ct.z + s * (Ct.hz + 0.6), 2.5, 0xd8d8d8, 0.1); round(Ct.x, Ct.z + s * (Ct.hz + 0.6), 0.14); }
+  box(town, Ct.x, 2.2, Ct.z, 0.04, 0.8, Ct.hz * 2 + 1.2, 0x2a2a30); box(town, Ct.x, 2.62, Ct.z, 0.06, 0.06, Ct.hz * 2 + 1.2, 0xf4f1ea);
+  for (let k = 0; k < 4; k++) {   // the bleachers (steps up: sit on top)
+    const zb = Ct.z - Ct.hz - 3.0 - k * 0.7, y = 0.45 * (k + 1);
+    box(town, Ct.x, y - 0.06, zb, 12, 0.12, 0.7, 0x9aa1aa); box(town, Ct.x, (y - 0.12) / 2, zb + 0.3, 12, y - 0.12, 0.08, 0x6a7078);
+    solid(Ct.x - 6, Ct.x + 6, zb - 0.35, zb + 0.35, y, true);
+  }
+  const chair = partMatrix(null, Ct.x - 10.4, 0, Ct.z - 3.5, { r: [0, Math.PI / 2 + 0.3, 0] });   // Chai T's lawn chair and flip board, by the court
+  for (const [x, y, z, sx, sy, sz, c] of [[0, 0.42, 0, 0.62, 0.06, 0.55, 0x2fbf71], [0, 0.75, -0.3, 0.62, 0.6, 0.06, 0x2fbf71], [-0.3, 0.21, 0, 0.04, 0.42, 0.5, 0xd8d8d8], [0.3, 0.21, 0, 0.04, 0.42, 0.5, 0xd8d8d8]]) small.push({ geo: PG.box, matrix: partMatrix(chair, x, y, z, { s: [sx, sy, sz] }), color: C(c) });
+  box(town, Ct.x - 10.4, 1.0, Ct.z - 5.4, 0.12, 0.9, 1.3, 0x1b1b22); box(town, Ct.x - 10.33, 1.0, Ct.z - 5.7, 0.04, 0.7, 0.5, 0xf4f1ea); box(town, Ct.x - 10.33, 1.0, Ct.z - 5.1, 0.04, 0.7, 0.5, 0xf4f1ea);
+  for (const s of [-1, 1]) hmPost(town, Ct.x - 10.4, Ct.z - 5.4 + s * 0.55, 1.0, 0x6b4423, 0.05);
+  solid(Ct.x - 10.5, Ct.x - 10.3, Ct.z - 6.1, Ct.z - 4.7, 1.45);
+  for (const [x, z, s, i] of [[61.3, -4.5, 1.4, 0], [70, -24, 1.6, 1], [74, -1.3, 1.2, 2], [61.2, -15, 1.8, 0], [98.6, -5.2, 1.5, 1], [96.5, -24.2, 1.4, 2], [90, -1.3, 1.1, 0], [66, -24.4, 1.3, 2]]) tree(x, z, s, i);
+  for (const [x, z, a] of [[71, -3.6, 0], [89, -3.6, 0], [94, -8, -Math.PI / 2], [94, -16, -Math.PI / 2]]) { addBench(L, x, z, a); solid(x - (a ? 0.3 : 0.9), x + (a ? 0.3 : 0.9), z - (a ? 0.9 : 0.3), z + (a ? 0.9 : 0.3), 0.5, true); }
+  // the playground: a slide off a platform (up the ladder side), a seesaw
+  const pg = [96, -21.5];
+  hdGround(S, [[pg[0] - 4, pg[0] + 3, pg[1] - 3.5, pg[1] + 3]], hmTex(64, 64, (g, W) => { g.fillStyle = '#8a5a3a'; g.fillRect(0, 0, W, W); hmNoise(g, W, W, 400, 0.2); }), 0.03, 2);
+  for (const [sx, sz] of [[-0.7, -0.7], [0.7, -0.7], [-0.7, 0.7], [0.7, 0.7]]) hmPost(town, pg[0] + sx, pg[1] + sz, 2.4, 0xff6a1a, 0.08);
+  box(town, pg[0], 1.5, pg[1], 1.6, 0.12, 1.6, 0xffd23f); box(town, pg[0], 2.45, pg[1], 1.8, 0.1, 1.8, 0x2f86e8);
+  solid(pg[0] - 0.82, pg[0] + 0.82, pg[1] - 0.82, pg[1] + 0.82, 1.56, true);
+  box(town, pg[0] - 2.15, 0.78, pg[1], 3.0, 0.08, 0.7, 0xec4899, [0, 0, 0.52]); HD.ramps.push({ x0: pg[0] - 3.5, x1: pg[0] - 0.85, z0: pg[1] - 0.35, z1: pg[1] + 0.35, h0: 0.05, h1: 1.52, ax: 'x', slide: true });
+  for (let k = 0; k < 4; k++) box(town, pg[0] + 0.85 + 0.2, 0.35 + k * 0.38, pg[1], 0.06, 0.06, 0.6, 0xd8d8d8);
+  // ---- Chai T's: the Sweat Stop, on Oak (its door opens the shop)
+  const St = HD.store, scx = (St[0] + St[1]) / 2;
+  box(town, scx, 2.3, (St[2] + St[3]) / 2, St[1] - St[0], 4.6, St[3] - St[2], 0x1d4f5c);
+  box(town, scx, 4.75, (St[2] + St[3]) / 2, St[1] - St[0] + 0.3, 0.3, St[3] - St[2] + 0.3, 0x163a44);
+  box(town, scx, 1.55, St[3] + 0.04, St[1] - St[0], 0.12, 0.06, 0xff7a1a);
+  box(town, HD.door.x, 1.15, St[3] + 0.04, 1.8, 2.3, 0.06, 0x8fc0dc); box(town, HD.door.x, 1.15, St[3] + 0.07, 0.06, 2.3, 0.04, 0xdfe6ee);
+  for (const wx of [46.6, 55.9]) { box(town, wx, 1.7, St[3] + 0.04, 2.6, 1.6, 0.06, 0x8fc0dc); box(town, wx, 0.85, St[3] + 0.04, 2.8, 0.12, 0.08, 0xdfe6ee); }
+  box(town, HD.door.x, 2.75, St[3] + 0.7, 3.4, 0.1, 1.4, 0xff7a1a);
+  const ss = shopSign('SWEAT STOP', 6.2, 1.25, '#163a44', '#ffd23f', { border: '#ff7a1a', fs: 150 }); ss.position.set(scx, 3.92, St[3] + 0.06); S.add(ss);
+  const ss2 = shopSign("CHAI T'S", 2.0, 0.42, '#ff7a1a', '#ffffff', { fs: 140 }); ss2.position.set(HD.door.x, 2.48, St[3] + 1.42); S.add(ss2);
+  for (const [wx, t] of [[46.6, 'BALLS · BAGS'], [55.9, 'GEAR · TRAILS']]) { const p = shopSign(t, 2.3, 0.34, '#ffd23f', '#163a44', { fs: 120 }); p.position.set(wx, 2.25, St[3] + 0.08); S.add(p); }
+  solid(St[0] - 0.1, St[1] + 0.1, St[2] - 0.1, St[3] + 0.1);
+  hdGround(S, [[St[0], St[1], St[3], 44.26]], hmTex(128, 128, (g, W) => { g.fillStyle = '#9a9ea6'; g.fillRect(0, 0, W, W); hmNoise(g, W, W, 600, 0.14); g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = 3; g.strokeRect(0, 0, W, W); }), 0.035, 3);
+  addBench(L, 47.2, 43.2, 0); solid(46.3, 48.1, 42.9, 43.5, 0.5, true);
+  box(town, 56.6, 0.6, 42.6, 1.2, 1.2, 0.9, 0xdfe6ee); box(town, 56.6, 0.85, 43.06, 1.0, 0.3, 0.02, 0x3b9bff); solid(55.95, 57.25, 42.1, 43.1, 1.22, true);   // the ice machine
+  for (let k = 0; k < 4; k++) box(small, 44.9 + k * 0.5, 0.45, 43.4, 0.05, 0.9, 0.7, 0xd8d8d8);   // a bike rack
+  // ---- the skate spot (south side of Maple): a funbox with a rail, a quarter pipe, a kicker, a ledge, a flat rail
+  const Sk = HD.skate;
+  hdGround(S, [[Sk[0], Sk[1], Sk[2], Sk[3]]], hmTex(128, 128, (g, W) => { g.fillStyle = '#b9bcc2'; g.fillRect(0, 0, W, W); hmNoise(g, W, W, 700, 0.14); g.strokeStyle = 'rgba(0,0,0,0.18)'; g.lineWidth = 2; g.strokeRect(0, 0, W, W); }), 0.035, 3);
+  const ramp = (x0, x1, z0, z1, h0, h1, ax, col, o) => {   // a sloped box (and what you can ride up)
+    const L2 = ax === 'x' ? x1 - x0 : z1 - z0, W2 = ax === 'x' ? z1 - z0 : x1 - x0, ang = Math.atan2(h1 - h0, L2), len = Math.hypot(L2, h1 - h0);
+    const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, cy = (h0 + h1) / 2 - 0.06;
+    if (ax === 'x') box(town, cx, cy, cz, len, 0.12, W2, col, [0, 0, ang]); else box(town, cx, cy, cz, W2, 0.12, len, col, [-ang, 0, 0]);
+    const lo = Math.min(h0, h1), hi = Math.max(h0, h1);   // (its side, filled in below the slope)
+    if (hi > 0.2) { const ex = ax === 'x' ? (h1 > h0 ? x1 - 0.1 : x0 + 0.1) : cx, ez = ax === 'x' ? cz : (h1 > h0 ? z1 - 0.1 : z0 + 0.1); box(town, ex, hi / 2, ez, ax === 'x' ? 0.2 : W2, hi, ax === 'x' ? W2 : 0.2, 0x6a7078); }
+    void lo;
+    HD.ramps.push(Object.assign({ x0, x1, z0, z1, h0, h1, ax }, o || {}));
+  };
+  const fb = { x0: 50, x1: 55, z0: 21, z1: 24.5, h: 0.55 };
+  box(town, (fb.x0 + fb.x1) / 2, fb.h / 2, (fb.z0 + fb.z1) / 2, fb.x1 - fb.x0, fb.h, fb.z1 - fb.z0, 0x8a8f96); solid(fb.x0, fb.x1, fb.z0, fb.z1, fb.h, true);
+  ramp(48.4, fb.x0, fb.z0, fb.z1, 0.02, fb.h, 'x', 0x9aa1aa); ramp(fb.x1, 56.6, fb.z0, fb.z1, fb.h, 0.02, 'x', 0x9aa1aa);
+  const rail = (x0, z0, x1, z1, y) => {
+    for (const [x, z] of [[x0, z0], [x1, z1]]) hmPost(small, x, z, y, 0x6a7078, 0.06);
+    const L2 = Math.hypot(x1 - x0, z1 - z0); box(small, (x0 + x1) / 2, y, (z0 + z1) / 2, L2, 0.07, 0.07, 0xffd23f, [0, -Math.atan2(z1 - z0, x1 - x0), 0]);
+    HD.rails.push({ x0, z0, x1, z1, y });
+  };
+  rail(50.4, 22.75, 54.6, 22.75, fb.h + 0.38); solid(50.3, 54.7, 22.68, 22.82, fb.h + 0.38);
+  rail(56.5, 18.6, 59.2, 18.6, 0.58); solid(56.4, 59.3, 18.53, 18.67, 0.58);
+  ramp(59.6, 61.5, 17, 28, 0.02, 1.7, 'x', 0x9aa1aa, { qp: true });   // the quarter pipe (rides you back the way you came)
+  box(town, 61.75, 0.95, 22.5, 0.5, 1.9, 11, 0x6a7078); box(town, 61.55, 1.76, 22.5, 0.1, 0.1, 11, 0xdfe6ee); solid(61.5, 62.0, 17, 28);
+  ramp(46.0, 47.9, 26.6, 28.6, 0.02, 0.85, 'x', 0x9aa1aa);   // a kicker
+  box(town, 49.5, 0.22, 17.4, 6, 0.44, 0.9, 0x9aa1aa); box(town, 49.5, 0.45, 17.4, 6.04, 0.04, 0.94, 0xdfe6ee); solid(46.5, 52.5, 16.95, 17.85, 0.46, true);   // a ledge
+  HD.rails.push({ x0: 46.5, z0: 17.4, x1: 52.5, z1: 17.4, y: 0.46, ledge: true });
+  // the wall at the back: paint on it (shapes, colours), SKATE SPOT
+  const mural = new THREE.Mesh(new THREE.PlaneGeometry(Sk[1] - Sk[0], 3.2), toonMat({ gradientMap: toonGrad, map: hmTex(1024, 192, (g, W, H) => {
+    g.fillStyle = '#e8e2d4'; g.fillRect(0, 0, W, H);
+    const cols = ['#ff4b3e', '#ffd23f', '#3b9bff', '#2fbf71', '#ec4899', '#8b5cf6', '#ff7a1a'];
+    for (let k = 0; k < 26; k++) { g.fillStyle = cols[k % cols.length]; g.beginPath(); const x = Math.random() * W, y = Math.random() * H, r = 18 + Math.random() * 50; if (k % 3) g.arc(x, y, r, 0, 7); else { g.moveTo(x, y - r); g.lineTo(x + r, y + r); g.lineTo(x - r, y + r); } g.fill(); }
+    g.font = '400 96px Bungee, Impact, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 12; g.strokeStyle = '#17110d'; g.strokeText('SKATE SPOT', W / 2, H / 2 + 4); g.fillStyle = '#fff'; g.fillText('SKATE SPOT', W / 2, H / 2 + 4);
+  }) }));
+  mural.position.set((Sk[0] + Sk[1]) / 2, 1.6, Sk[3] - 0.13); mural.rotation.y = Math.PI; S.add(mural);
+  box(town, (Sk[0] + Sk[1]) / 2, 1.6, Sk[3] + 0.02, Sk[1] - Sk[0], 3.2, 0.25, 0x8a8f96); solid(Sk[0], Sk[1], Sk[3] - 0.12, Sk[3] + 0.16);
+  // ---- the pocket park (south side of Maple, across from House A): a lemonade stand, a picnic table, a fountain
+  const Pp = HD.pocket;
+  hdGround(S, [[Pp[0] + 2, Pp[0] + 3.4, Pp[2], Pp[3] - 2], [Pp[0] + 2, Pp[1] - 1, Pp[3] - 3.4, Pp[3] - 2]], hmTex(64, 64, (g, W) => { g.fillStyle = '#d6c7a3'; g.fillRect(0, 0, W, W); hmNoise(g, W, W, 300, 0.12); }), 0.03, 2);
+  box(town, 12.2, 0.5, 18.6, 1.8, 1.0, 0.8, 0xffd23f); box(town, 12.2, 1.85, 18.6, 2.1, 0.1, 1.1, 0xec4899);
+  for (const s of [-1, 1]) hmPost(small, 12.2 + s * 0.95, 18.3, 1.85, 0xf4f1ea, 0.04);
+  const lem = shopSign('LEMONADE 25¢', 1.7, 0.36, '#f4f1ea', '#c8402a', { fs: 110 }); lem.position.set(12.2, 0.62, 18.18); lem.rotation.y = Math.PI; S.add(lem);
+  solid(11.25, 13.15, 18.15, 19.05, 1.02, true);
+  box(town, 7.2, 0.75, 23.2, 2.0, 0.08, 0.9, 0x9a6436); for (const s of [-1, 1]) box(town, 7.2, 0.44, 23.2 + s * 0.75, 2.0, 0.06, 0.32, 0x9a6436);
+  for (const sx of [-0.8, 0.8]) box(town, 7.2 + sx, 0.37, 23.2, 0.08, 0.74, 1.6, 0x6d4a35);
+  solid(6.2, 8.2, 22.75, 23.65, 0.79, true);
+  cyl(town, 10.8, 0.35, 24.6, 0.9, 0.7, 0x9aa1aa); cyl(town, 10.8, 0.72, 24.6, 0.72, 0.06, 0x3b9bff); cyl(town, 10.8, 1.0, 24.6, 0.12, 0.6, 0x9aa1aa); round(10.8, 24.6, 0.95, 0.72);
+  tree(5.6, 18.0, 1.2, 1); tree(15.2, 25.6, 1.0, 2);
+  // ---- the sand pit (north side of Oak): a low net, keep-ups
+  const Sp = HD.pit;
+  hdGround(S, [[Sp[0], Sp[1], Sp[2], Sp[3]]], hmTex(128, 128, (g, W) => { g.fillStyle = '#e4cf98'; g.fillRect(0, 0, W, W); hmNoise(g, W, W, 1200, 0.16); }), 0.035, 4);
+  for (const x of [Sp[0], Sp[1]]) for (const z of [Sp[2], Sp[3]]) box(small, x, 0.1, (z === Sp[2] ? Sp[2] : Sp[3]), 0.2, 0.2, 0.2, 0x6d4a35);
+  for (const s of [-1, 1]) box(small, (Sp[0] + Sp[1]) / 2, 0.1, s < 0 ? Sp[2] : Sp[3], Sp[1] - Sp[0], 0.2, 0.2, 0x6d4a35);
+  for (const s of [-1, 1]) box(small, s < 0 ? Sp[0] : Sp[1], 0.1, (Sp[2] + Sp[3]) / 2, 0.2, 0.2, Sp[3] - Sp[2], 0x6d4a35);
+  const pnz = (Sp[2] + Sp[3]) / 2;
+  for (const s of [-1, 1]) { hmPost(town, (Sp[0] + Sp[1]) / 2, pnz + s * 4.2, 2.3, 0xd8d8d8, 0.08); round((Sp[0] + Sp[1]) / 2, pnz + s * 4.2, 0.12); }
+  box(town, (Sp[0] + Sp[1]) / 2, 2.0, pnz, 0.04, 0.7, 8.4, 0x2a2a30);
+  tree(62, 35, 1.3, 0); tree(72.5, 35.5, 1.1, 1);
+  // ---- lamps and fire hydrants along the streets, stop signs at the corners, trees on the far sidewalks
+  for (const x of [-48, -30, -12, 4, 23.6, 36, 50, 61.4, 84, 98]) { addLamp(L, x, 5.95, 0xfff2c8); round(x, 5.95, 0.16); }
+  for (let x = -37; x < 102; x += 22) { addLamp(L, x, 13.4, 0xfff2c8); round(x, 13.4, 0.16); }
+  for (let x = -46; x < 102; x += 24) { const lx = Math.abs(x - HD.door.x) < 3 ? x - 5 : x; addLamp(L, lx, 46.05, 0xfff2c8); round(lx, 46.05, 0.16); addLamp(L, x + 12, -29.9, 0xfff2c8); round(x + 12, -29.9, 0.16); }
+  for (const [x, z] of [[-30, 5.3], [33, 14.1], [70, 44.6], [-20, -28.5], [103.5, 25], [-53, -10]]) { cyl(small, x, 0.3, z, 0.14, 0.6, 0xd62d2d); cyl(small, x, 0.64, z, 0.1, 0.12, 0xd62d2d); round(x, z, 0.18, 0.7); }
+  const stop = (x, z, a) => {
+    hmPost(small, x, z, 2.2, 0x8a8f96, 0.07); round(x, z, 0.12);
+    const s = shopSign('STOP', 0.8, 0.8, '#d62d2d', '#ffffff', { fs: 150 }); s.position.set(x, 2.35, z); s.rotation.y = a; S.add(s);
+  };
+  stop(3.1, 15.0, Math.PI / 2); stop(-2.3, 45.4, -Math.PI / 2); stop(37.3, 15.0, -Math.PI / 2); stop(43.1, 45.4, Math.PI / 2); stop(-53.4, 5.0, Math.PI); stop(103.4, 14.6, 0);
+  // the parked cars along the curbs (climb them: the hood, then the roof)
+  const park = (x, z, a, col) => {
+    hdCarParts(town, partMatrix(null, x, 0, z, { r: [0, a, 0] }), col);
+    const ax = Math.abs(Math.sin(a)) > 0.5, hx = ax ? 0.92 : 2.1, hz = ax ? 2.1 : 0.92, f = Math.cos(a) || 0, g2 = Math.sin(a) || 0;
+    solid(x - hx, x + hx, z - hz, z + hz, 0.93, true);
+    const cx = x - 0.25 * f, cz = z + 0.25 * g2;
+    solid(cx - (ax ? 0.83 : 1.1), cx + (ax ? 0.83 : 1.1), cz - (ax ? 1.1 : 0.83), cz + (ax ? 1.1 : 0.83), 1.43, true);
+  };
+  park(20, 12.45, Math.PI, 0xf2c230); park(-36, 6.95, 0, 0xc8402a); park(90, 12.45, Math.PI, 0x2fbf71); park(10, 47.55, 0, 0x8b5cf6); park(34, 53.1, Math.PI, 0xf4f1ea);
+  park(-26, 53.1, Math.PI, 0x2a2a30); park(66, 47.55, 0, 0x2f86e8); park(24, -31.4, 0, 0x9aa1aa); park(-40, -37.0, Math.PI, 0xec4899); park(-55.35, 30, Math.PI / 2, 0xffd23f);
+  // ---- the roads out: signs over them
+  for (const X of HD_EXITS) {
+    const sg = new THREE.Group(); sg.position.set(X.sx, 0, X.sz); sg.rotation.y = X.sr; S.add(sg);
+    const post = new THREE.Mesh(PG.cyl, toonMat({ color: 0x8a8f96, gradientMap: toonGrad })); post.scale.set(0.12, 3.4, 0.12); post.position.y = 1.7; sg.add(post);
+    const s1 = shopSign(X.sign + ' ▸', 2.9, 0.55, '#1b8a3a', '#ffffff', { border: '#f4f1ea', fs: 120 }); s1.position.set(0, 3.1, 0.08); sg.add(s1);
+    const s2 = shopSign(X.sub, 2.9, 0.3, '#f4f1ea', '#1b8a3a', { fs: 100 }); s2.position.set(0, 2.62, 0.08); sg.add(s2);
+    round(X.sx, X.sz, 0.14);
+  }
+  // a bus stop on Oak (its roof: a MAX JUMP), a bench in it
+  box(town, -16, 2.24, 44.9, 3.4, 0.12, 1.5, 0x2a2f3a); for (const s of [-1, 1]) hmPost(town, -16 + s * 1.6, 44.3, 2.22, 0x8a8f96, 0.06);
+  box(town, -16, 1.25, 44.25, 3.2, 1.7, 0.05, 0x8fc0dc); addBench(L, -16, 44.9, 0); solid(-17.75, -14.25, 44.15, 45.65, 2.3, true, 2.18); solid(-17.7, -14.3, 44.15, 44.4, 2.18); solid(-16.9, -15.1, 44.6, 45.2, 0.5, true);
+}
+// merge what's been built into chunks (about 40 m square): each its own mesh, so the camera skips the ones off screen
+function hdMergeChunks(S, parts, cast) {
+  const B = new Map();
+  for (const p of parts) { const e = p.matrix.elements, k = Math.floor((e[12] + 100) / 40) + ',' + Math.floor((e[14] + 80) / 40); let a = B.get(k); if (!a) B.set(k, (a = [])); a.push(p); }
+  const out = [];
+  for (const a of B.values()) { const m = new THREE.Mesh(mergeParts(a), VCOL); m.castShadow = !!cast; m.receiveShadow = true; m.geometry.computeBoundingSphere(); S.add(m); out.push(m); }
+  return out;
+}
+// the sky: a dome of late-afternoon colour that goes with the camera
+function hdSky(S) {
+  const geo = new THREE.SphereGeometry(400, 24, 14), p = geo.attributes.position, col = new Float32Array(p.count * 3), c = new THREE.Color();
+  const top = new THREE.Color(0x5f9fd8), mid = new THREE.Color(0xa9cfe8), low = new THREE.Color(0xf6d3a8);
+  for (let i = 0; i < p.count; i++) { const y = p.getY(i) / 400; if (y > 0.25) c.copy(mid).lerp(top, Math.min(1, (y - 0.25) / 0.6)); else c.copy(low).lerp(mid, clamp(y / 0.25, 0, 1)); col.set([c.r, c.g, c.b], i * 3); }
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false }));
+  m.renderOrder = -2; S.add(m);
+  return m;
+}
 function hmPost(P, x, z, h, col, r) { P.push({ geo: PG.cyl, matrix: partMatrix(null, x, h / 2, z, { s: [r || 0.12, h, r || 0.12] }), color: hmCol(col) }); }
 function buildHome() {
   const S = new THREE.Scene();
-  S.background = new THREE.Color(0xa8d8f0);
-  S.fog = new THREE.Fog(0xa8d8f0, 45, 95);
-  S.add(new THREE.HemisphereLight(0xfff6e8, 0x6a7a5a, 0.62)); S.add(new THREE.AmbientLight(0xffffff, 0.1));
-  const key = new THREE.DirectionalLight(0xfff1de, 0.74); key.position.set(4, 12, 7); S.add(key, key.target);
-  const sc = key.shadow.camera; sc.left = -12; sc.right = 12; sc.top = 12; sc.bottom = -12; sc.near = 1; sc.far = 40; sc.updateProjectionMatrix();
+  S.background = new THREE.Color(0xf3d6b0);
+  S.fog = new THREE.Fog(0xf3d6b0, 60, 175);   // (v14.0: the neighbourhood: late afternoon, a long way to see)
+  S.add(new THREE.HemisphereLight(0xffeedd, 0x6a7a5a, 0.64)); S.add(new THREE.AmbientLight(0xffffff, 0.1));
+  const key = new THREE.DirectionalLight(0xffe2bc, 0.8); key.position.set(4, 12, 7); S.add(key, key.target);
+  const sc = key.shadow.camera; sc.left = -16; sc.right = 16; sc.top = 16; sc.bottom = -16; sc.near = 1; sc.far = 70; sc.updateProjectionMatrix();
+  HOME.sky = hdSky(S);
   key.shadow.bias = -0.0006; key.shadow.normalBias = 0.035;
   HOME.key = key;
-  HOME.cam = new THREE.PerspectiveCamera(48, 2, 0.05, 120);
+  HOME.cam = new THREE.PerspectiveCamera(48, 2, 0.05, 420);
   const C = hmCol, town = [], inside = [], small = [];
   const L = { solid: town, small, glow: [], blobs: [] };
   const box = (P, x, y, z, sx, sy, sz, col, r) => P.push({ geo: PG.box, matrix: partMatrix(null, x, y, z, { s: [sx, sy, sz], r }), color: C(col) });
   const cyl = (P, x, y, z, r0, h, col) => P.push({ geo: PG.cyl, matrix: partMatrix(null, x, y, z, { s: [r0 * 2, h, r0 * 2] }), color: C(col) });
   HOME.solids = []; HOME.rounds = [];
-  const solid = (x0, x1, z0, z1) => HOME.solids.push([x0, x1, z0, z1]);
-  const round = (x, z, r) => HOME.rounds.push([x, z, r]);
+  const solid = (x0, x1, z0, z1, top, stand, bot) => HOME.solids.push([x0, x1, z0, z1, top == null ? 99 : top, !!stand, bot || 0]);   // (v14.0: [.., top, stand on it, bottom])
+  const round = (x, z, r, top) => HOME.rounds.push([x, z, r, top == null ? 99 : top]);
+  HD.ramps = []; HD.rails = [];
   // ---- the ground: grass, the sidewalk, the street, the cross street, driveways and the path to your door
-  const grass = hmTex(256, 256, (g, W) => { g.fillStyle = '#5cb84a'; g.fillRect(0, 0, W, W); for (let k = 0; k < 1400; k++) { g.fillStyle = ['#4fa83f', '#6cc457', '#57b046', '#78cc5f'][k % 4]; g.fillRect(Math.random() * W, Math.random() * W, 2, 4); } }, [40, 14]);
-  hmFloor(S, -40, 110, -22, 30, grass, 0);
-  const concrete = hmTex(256, 256, (g, W) => { g.fillStyle = '#c9c5bb'; g.fillRect(0, 0, W, W); g.strokeStyle = 'rgba(0,0,0,0.2)'; g.lineWidth = 3; g.strokeRect(0, 0, W, W); hmNoise(g, W, W, 600, 0.12); }, [45, 1]);
-  hmFloor(S, -22, 78, HW.walk[0], HW.walk[1], concrete, 0.012);
-  const asphalt = hmTex(256, 256, (g, W) => { g.fillStyle = '#4a4d55'; g.fillRect(0, 0, W, W); hmNoise(g, W, W, 1600, 0.14); g.fillStyle = '#f2d24a'; g.fillRect(0, W * 0.47, W * 0.55, W * 0.06); }, [25, 1]);
-  hmFloor(S, -22, 78, 5.85, 13.5, asphalt, 0.008);
-  const asphalt2 = hmTex(128, 128, (g, W) => { g.fillStyle = '#4a4d55'; g.fillRect(0, 0, W, W); hmNoise(g, W, W, 500, 0.14); }, [1, 5]);
-  hmFloor(S, -1.6, 2.4, -22, 5.85, asphalt2, 0.009);   // the cross street
-  for (let k = 0; k < 6; k++) box(town, 0.4, 0.016, HW.walk[0] + 0.2 + k * 0.33, 3.6, 0.01, 0.18, 0xf4f1ea);   // its crosswalk
-  box(town, -6, 0.07, 5.72, 200, 0.14, 0.24, 0xb0aca2);   // the curb
   hmFloor(S, -8.55, -7.65, 0.05, HW.walk[0], hmTex(64, 64, (g, W) => { g.fillStyle = '#d6cfc0'; g.fillRect(0, 0, W, W); g.strokeStyle = 'rgba(0,0,0,0.18)'; g.lineWidth = 2; g.strokeRect(0, 0, W, W); }, [1, 4]), 0.011);   // your front path
   hmFloor(S, 9.4, 12.6, -0.5, HW.walk[0], hmTex(64, 64, (g, W) => { g.fillStyle = '#cfcac0'; g.fillRect(0, 0, W, W); hmNoise(g, W, W, 200, 0.1); }, [2, 3]), 0.011);   // a driveway
   // ---- your house, inside: floors (bathroom tiles, wood, kitchen tiles), walls that face in (the camera sees in through
@@ -32582,23 +33006,10 @@ function buildHome() {
   for (let k = 0; k < 6; k++) box(town, 31.2 + (k % 3) * 0.55, 0.22 + Math.floor(k / 3) * 0.42, -0.25, 0.5, 0.4, 1.6, 0x8a5a2b, [Math.PI / 2, 0, 0]);   // his woodpile
   hmHouse(town, 36.4, 46.4, -8, -0.6, 0xbfe0f2, 0x3a5a7a, { door: 44.6, wins: [38.4, 41.0] });
   hmHouse(town, 48.0, 58.6, -8.5, -0.4, 0xb3563d, 0x4a2a20, { h: 4.0, noDoor: true, wins: [] });   // the brick one (its wall's the sticker wall)
-  hmHouse(town, 76, 84, -8, -0.6, 0xf2e2c2, 0x6a5a3a);
-  // the Block: a fence along the park, the arch over the sidewalk, trees and the court beyond
-  for (let x = 60.5; x < 78; x += 2.5) { hmPost(town, x, 0.0, 1.5, 0x8a8f96, 0.07); if (x + 2.5 < 78) box(town, x + 1.25, 1.42, 0.0, 2.5, 0.05, 0.05, 0x8a8f96); }
-  const fence = new THREE.Mesh(new THREE.PlaneGeometry(17.5, 1.4), new THREE.MeshBasicMaterial({ map: hmTex(64, 64, (g, W) => { g.strokeStyle = 'rgba(160,168,176,0.9)'; g.lineWidth = 2; g.beginPath(); for (let k = -W; k < W * 2; k += 10) { g.moveTo(k, 0); g.lineTo(k + W, W); g.moveTo(k + W, 0); g.lineTo(k, W); } g.stroke(); }, [30, 2.4]), transparent: true, side: THREE.DoubleSide, depthWrite: false }));
-  fence.position.set(69.25, 0.72, 0.0); S.add(fence);
-  for (const sx of [-1, 1]) { box(town, HW.gate + sx * 1.6, 1.6, 4.6, 0.6, 3.2, 0.6, 0xb3563d); box(town, HW.gate + sx * 1.6, 3.28, 4.6, 0.75, 0.16, 0.75, 0x8a8f96); round(HW.gate + sx * 1.6, 4.6, 0.42); }
-  box(town, HW.gate, 3.4, 4.6, 3.8, 0.2, 0.3, 0x2a2f3a);
-  const arch = shopSign('THE BLOCK', 3.2, 0.8, '#1b8a3a', '#ffffff', { border: '#ffd23f', fs: 150 }); arch.position.set(HW.gate, 3.95, 4.62); S.add(arch);
-  const arch2 = shopSign('NEIGHBORHOOD PARK', 2.6, 0.3, '#ffd23f', '#1b1b22', { fs: 110 }); arch2.position.set(HW.gate, 3.38, 4.78); S.add(arch2);
-  for (const [x, z, s, i] of [[63, -4, 1.4, 0], [70, -6, 1.6, 1], [74, -3, 1.2, 2], [67, -10, 1.8, 0]]) addTree(L, x, z, s, i);
-  box(town, 70, 1.25, -5.5, 0.08, 2.5, 0.08, 0xd8d8d8); box(town, 75, 1.25, -5.5, 0.08, 2.5, 0.08, 0xd8d8d8); box(town, 72.5, 2.3, -5.5, 5, 0.6, 0.02, 0x2a2a30);   // the net!
   // the street: lamps, hedges, mailboxes, a parked car, trees in the yards, the far side's trees
-  for (const x of [-12, 4, 23.6, 36, 50, 61.4]) addLamp(L, x, 5.95, 0xfff2c8);
-  for (const [x, z, s, i] of [[-19, 2.4, 1.1, 0], [-1.2, -9, 1.3, 1], [24.6, 1.8, 0.9, 2], [33.8, 2.0, 1.0, 0], [47.2, 2.0, 0.9, 1], [-16.2, 2.6, 0.8, 2]]) { addTree(L, x, z, s, i); round(x, z, 0.32 * s); }
+  for (const [x, z, s, i] of [[-19, 2.4, 1.1, 0], [-2.3, -9.5, 1.1, 1], [24.6, 1.8, 0.9, 2], [33.8, 2.0, 1.0, 0], [47.2, 2.0, 0.9, 1], [-16.2, 2.6, 0.8, 2]]) { addTree(L, x, z, s, i); round(x, z, 0.32 * s); }
   for (const x of [-9.6, 4.8, 21.0, 27.6, 45.0]) { hmPost(town, x, 3.25, 1.05, 0x6b4423, 0.05); box(town, x, 1.16, 3.25, 0.26, 0.24, 0.45, [0x2f86e8, 0xc8402a, 0x2a2a30, 0x2fbf71, 0xf2c230][Math.abs(Math.round(x)) % 5]); round(x, 3.25, 0.16); }
   for (const [x0, x1] of [[-16.5, -14.0], [-10.4, -9.0], [-7.2, -6.3], [13.0, 14.4], [24.0, 25.2], [34.0, 36.0], [46.6, 47.8]]) for (let x = x0; x < x1; x += 0.6) town.push({ geo: PG.leaf, matrix: partMatrix(null, x, 0.35, 3.2, { s: [0.32, 0.26, 0.28] }), color: C(0x2f8a3a) });
-  for (const x of [8, 24, 40, 56, 72]) addTree(L, x, 15.5, 1.5, x % 3);
   box(town, -14, 0.5, 8.2, 3.8, 0.7, 1.7, 0x2f86e8); box(town, -14.2, 1.05, 8.2, 2.0, 0.55, 1.5, 0x8fc0dc);   // a parked car
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) cyl(town, -14 + sx * 1.25, 0.25, 8.2 + sz * 0.82, 0.25, 0.2, 0x1b1b22);
   // ---- in your front yard: a tetherball (its pole, rope and ball) and an in-ground trampoline
@@ -32655,7 +33066,7 @@ function buildHome() {
   round(37.4, 0.9, 0.12); round(37.4, 2.7, 0.12);
   const gnet = new THREE.Mesh(new THREE.BoxGeometry(1.0, 1.6, 1.8), new THREE.MeshBasicMaterial({ map: hmTex(64, 64, (g, W) => { g.strokeStyle = '#f4f1ea'; g.lineWidth = 2; g.beginPath(); for (let k = 0; k <= W; k += 10) { g.moveTo(k, 0); g.lineTo(k, W); g.moveTo(0, k); g.lineTo(W, k); } g.stroke(); }, [2, 2]), transparent: true, side: THREE.DoubleSide, depthWrite: false }));
   gnet.position.set(36.95, 0.8, 1.8); S.add(gnet); HOME.props.gnet = { m: gnet, w: 0, at: new V3(37.0, 0.75, 1.8) };
-  box(town, 51.3, 0.3, 2.3, 0.7, 0.6, 0.6, 0x8a5a2b); solid(50.9, 51.7, 1.95, 2.65);   // Unknown's crate
+  box(town, 51.3, 0.3, 2.3, 0.7, 0.6, 0.6, 0x8a5a2b); solid(50.9, 51.7, 1.95, 2.65, 0.62, true);   // Unknown's crate
   const printer = new THREE.Group(); printer.position.set(51.3, 0.6, 2.3); S.add(printer);
   const pb = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.26, 0.38), toonMat({ color: 0x2a2f3a, gradientMap: toonGrad })); pb.position.y = 0.13; pb.castShadow = true; printer.add(pb);
   const pl = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.02), new THREE.MeshBasicMaterial({ color: 0x3cff8a })); pl.position.set(0.16, 0.2, 0.2); printer.add(pl);
@@ -32670,8 +33081,8 @@ function buildHome() {
   homeWallDraw();
   // ---- your trail's particles, the leaves' bits, the fire
   HOME.fx = makeTrailFx(S, 300);
-  const town2 = town.concat(small);
-  const townM = new THREE.Mesh(mergeParts(town2), VCOL); townM.castShadow = townM.receiveShadow = true; S.add(townM);
+  hdBuildWorld(S, L);   // (v14.0: the neighbourhood)
+  HOME.chunks = hdMergeChunks(S, town.concat(small), true);
   if (L.glow.length) S.add(new THREE.Mesh(mergeParts(L.glow), GLOW));
   if (L.blobs.length) { const bm = new THREE.Mesh(mergeParts(L.blobs), blobMat); bm.renderOrder = -1; S.add(bm); }
   // ---- the people: your mom and dad, Slumber Jack in his cab, Unknown by his crate; the squirrel up his tree
@@ -32757,6 +33168,7 @@ function openHome(opts) {
   opts = opts || {};
   audioInit();
   if (!HOME.scene) buildHome();
+  hdYardRides();   // (v14.0: your rides by the door)
   hideGameUi(); panelStack.length = 0;
   homeMeRebuild();
   HOME.opts = opts; HOME.run++; HOME.t = 0; HOME.waits = []; HOME.untils = [];
@@ -32772,16 +33184,19 @@ function openHome(opts) {
   homeWallDraw();
   $('hmFade').classList.remove('on');
   const st = opts.resume === 'street' ? 'street' : opts.resume === 'house' ? 'house' : 'mirror';
+  Object.assign(HOME, { ground: true, floor: 0, gvy: 0, charge: null, trick: null, grind: null, qpAir: null, onRamp: null, camY: 0, pitch: 0.3, yaw: -1.22, dragT: -9, camBlend: 0, camPrev: '', sliding: 0, camStick: 0 });   // (v14.0)
+  if (HOME.ride) hdRideSet(null);
   if (st === 'street') { HOME.pos.set(HW.door, 0, 1.2); HOME.face = 0; }
   else if (st === 'house') { HOME.pos.set(-12.4, 0, -3.95); HOME.face = Math.PI / 2; }
   else { HOME.pos.set(HW.mirror.x, 0, -5.15); HOME.face = Math.PI; }
+  if (st === 'street' && opts.at) { HOME.pos.set(opts.at[0], 0, opts.at[1]); HOME.face = opts.at[2] || 0; HOME.yaw = opts.at[3] != null ? opts.at[3] : HOME.face + Math.PI; }   // (v14.0: back where you were)
   homeFogReset(st !== 'mirror');
   HOME.camMode = st === 'mirror' ? 'mirror' : st === 'house' ? 'house' : 'street';
   homeCamSnap();
   showPanel('homeUI');
   HOME.on = true; $('app').classList.add('home'); $('app').classList.remove('homepad'); $('controls').hidden = false;
   releaseAll();
-  $('hmLeave').hidden = !opts.mission; $('hmSkip').hidden = true; $('hmHint').hidden = true; $('homeSay').hidden = true; $('hmChoice').hidden = true; $('hmToast').hidden = true; $('hmStyle').hidden = true; $('hmPrompt').hidden = true;
+  $('hmLeave').hidden = !(opts.mission || legend.home.walked);   // (v14.0: the neighbourhood: leave any time) $('hmSkip').hidden = true; $('hmHint').hidden = true; $('homeSay').hidden = true; $('hmChoice').hidden = true; $('hmToast').hidden = true; $('hmStyle').hidden = true; $('hmPrompt').hidden = true;
   homeSync();
   homeFadeIn();
   homeStory(st);
@@ -32860,7 +33275,7 @@ function homeCamWant(outPos, outLook) {
   if (m === 'creator') { crHomeWant(outPos, outLook); return; }   // you in the mirror, beside LOOK (v13.9: closed in on the part you're on)
   if (m === 'house') { outPos.set(clamp(P.x * 0.6 - 3.6, -11.6, -6.4), 5.4, 3.9); outLook.set(clamp(P.x * 0.75 - 2.2, -12.2, -5.8), 0.5, -3.4 + (P.z + 3.2) * 0.25); return; }
   if (m === 'fix' && HOME.camFix) { outPos.copy(HOME.camFix.pos); outLook.copy(HOME.camFix.look); return; }
-  outPos.set(P.x + 0.3, 3.5, clamp(P.z + 7.9, 9.5, 13.2)); outLook.set(P.x + 1.6, 1.05, P.z - 1.3);
+  hdCamWant(outPos, outLook);   // (v14.0: behind you, round you)
 }
 function homeCamSnap() { homeCamWant(HOME.camPos, HOME.camLook); }
 // ---- each frame: you walk (or don't, while someone's talking), jump and do things; everyone else does theirs
@@ -32873,6 +33288,8 @@ function homePadTick() {   // (a controller: walking, its buttons as you've set 
   x += (now[15] ? 1 : 0) - (now[14] ? 1 : 0); y += (now[13] ? 1 : 0) - (now[12] ? 1 : 0);
   const free = G.panel === 'homeUI' && $('hmStyle').hidden && $('logoPick').hidden;
   input.pjx = free ? x : 0; input.pjy = free ? y : 0;
+  HOME.camStick = free && Math.abs(ax[2] || 0) > 0.2 ? ax[2] : 0;   // (v14.0: the right stick looks round)
+  if (free && Math.abs(ax[3] || 0) > 0.2) HOME.pitch = clamp((HOME.pitch || 0.3) + ax[3] * 0.02, 0.04, 0.95);
   const was = HOME.pad || [];
   for (let i = 0; i < n; i++) {
     if (now[i] && !was[i]) {
@@ -32882,10 +33299,434 @@ function homePadTick() {   // (a controller: walking, its buttons as you've set 
       if (homePress(i === 0 ? 'ok' : null)) continue;
       const a = settings.pad && settings.pad[i];
       if (a && btnEls[a]) actDown(a, 'p');
+      else if (a === 'switch') input.edge.switchDown = true;   // (v14.0: your ride)
+      else if (a === 'pause' && !HOME.say && !HOME.choice && !HOME.card) { if (HOME.opts.mission || legend.home.walked) homeLeave(); else if (!$('hmSkip').hidden) homeSkip(); }
     } else if (!now[i] && was[i]) { const a = settings.pad && settings.pad[i]; if (a && btnEls[a]) actUp(a, 'p'); }
   }
   HOME.pad = now;
 }
+/* =====================================================================
+   v14.0: getting round the neighbourhood. Outdoors the camera's behind you (drag to look round; it swings in behind
+   you as you go) and the stick goes the way the camera looks. You run, you stand on things (cars, sheds, the
+   bleachers, the funbox), you jump: tap JUMP for a hop, hold it for a MAX JUMP. And you can ride: a skateboard, a
+   scooter, a bike (ollies, tricks in the air, grinds, ramps, the quarter pipe).
+   ===================================================================== */
+const HDM = { G: 18, STEP: 0.32, RUN: 6.2, ramp: null };
+const hdHops = () => clamp((legend.stats && legend.stats.hops) || 0, 0, 6);
+// how high the ground is under you at (x, z): standable tops you're over (or can step up onto), and ramps
+function hdRampH(r, x, z) { const f = r.ax === 'x' ? (x - r.x0) / (r.x1 - r.x0) : (z - r.z0) / (r.z1 - r.z0); return r.h0 + (r.h1 - r.h0) * clamp(f, 0, 1); }
+function hdFloorAt(x, z, y) {
+  let f = 0; const lim = y + HDM.STEP; HDM.ramp = null;
+  for (const s of HOME.solids) {
+    if (!s[5] || s[4] > lim || s[4] <= f) continue;
+    if (x > s[0] - 0.1 && x < s[1] + 0.1 && z > s[2] - 0.1 && z < s[3] + 0.1) f = s[4];
+  }
+  for (const r of HD.ramps) {
+    if (x < r.x0 || x > r.x1 || z < r.z0 || z > r.z1) continue;
+    const h = hdRampH(r, x, z); if (h <= y + 0.45 && h >= f) { f = h; HDM.ramp = r; }
+  }
+  return f;
+}
+// up and down: on the ground you stay on it (up a step, down a slope); off an edge you fall (off a ramp's top you
+// fly: you keep how fast you were going up it); in the air you come down on whatever's under you
+function hdVertical(h) {
+  const S = HOME;
+  if (S.ground) {
+    if (S.vy > 0) S.ground = false;   // (a jump)
+    else {
+      const fl = hdFloorAt(S.pos.x, S.pos.z, S.y), r = HDM.ramp;
+      if (fl >= S.y - 0.36) { S.gvy = S.gvy * 0.5 + 0.5 * ((fl - S.y) / h); S.y = fl; S.floor = fl; S.onRamp = r; return; }
+      S.ground = false; S.vy = clamp(S.gvy || 0, 0, 12); S.airT = 0;
+      if (S.ride && S.vy > 0.8) S.vy = Math.min(12, S.vy * 1.35 + 0.8);   // (off a ramp on a ride: big air)
+      S.onRamp = null;
+    }
+  }
+  const y0 = S.y;
+  S.vy -= HDM.G * h; S.y += S.vy * h;
+  if (S.vy > 0) hdHead();
+  const fl = hdFloorAt(S.pos.x, S.pos.z, Math.max(y0, S.y));
+  S.floor = fl;
+  if (S.y <= fl && S.vy <= 0) { S.y = fl; S.vy = 0; S.gvy = 0; S.ground = true; S.onRamp = HDM.ramp; hdLanded(); }
+}
+function hdHead() {   // (a roof over you: you bonk it)
+  const S = HOME, x = S.pos.x, z = S.pos.z;
+  for (const s of S.solids) if (s[6] > 0 && x > s[0] && x < s[1] && z > s[2] && z < s[3] && S.y + 1.7 > s[6] && S.y < s[6]) { S.y = s[6] - 1.7; S.vy = 0; homeSnd('bonk', 0.4); }
+}
+function hdLanded() {
+  const S = HOME, big = (S.jumpK || 0) > 0.9;
+  S.jumpK = 0;
+  if (S.ride) hdRideLand(); else homeLand();
+  if (big && S.fx) for (let i = 0; i < 10; i++) trailEmit(S.fx, 'land' + i, S.pos.x + Math.cos(i) * 0.4, S.pos.z + Math.sin(i) * 0.4, S.y, Math.cos(i) * 2, Math.sin(i) * 2, 'dust', 0.05);
+}
+// on foot: run where the stick says (up to a run outdoors), turn to face it
+function hdFootStep(h, jx, jz) {
+  const S = HOME, SP = S.inside ? 3.0 : (HDM.RUN + 0.2 * ((legend.stats && legend.stats.speed) || 0)) * (S.boostT > 0 ? 1.25 : 1);   // (a lemonade: faster)
+  const air = !S.ground, k = Math.min(1, h * (S.inside ? 9 : 7)), m = S.charge ? 0.5 : 1;
+  S.vel.x += (jx * SP * m - S.vel.x) * (air ? k * 0.45 : k); S.vel.z += (jz * SP * m - S.vel.z) * (air ? k * 0.45 : k);
+  if (S.act && S.act.kind === 'dig' && S.act.t < 0.32) { const f = 2.4 * (1 - S.act.t / 0.32); S.vel.x = Math.sin(S.face) * f; S.vel.z = Math.cos(S.face) * f; }
+  if (S.onRamp && S.onRamp.slide && S.ground) { const r = S.onRamp, d = Math.sign(r.h0 - r.h1); if (r.ax === 'x') S.vel.x += d * 9 * h; else S.vel.z += d * 9 * h; S.sliding = 0.3; }   // (down the slide)
+  const sp = Math.hypot(S.vel.x, S.vel.z);
+  if (sp > 0.25 && !(S.act && S.act.kind === 'dig')) { const want = Math.atan2(S.vel.x, S.vel.z); let d = want - S.face; d = Math.atan2(Math.sin(d), Math.cos(d)); S.face += d * Math.min(1, h * 12); }
+  homeMove(S.pos.x + S.vel.x * h, S.pos.z + S.vel.z * h);
+  hdVertical(h);
+}
+// JUMP: tap for a hop, hold to crouch and charge it, let go to go (full: MAX JUMP). Right away by the trampoline and
+// the swing (they're JUMP's stops). Inside the house, only a hop (the ceiling).
+function hdJumpInput(dt, E, busy) {
+  const S = HOME;
+  if (busy || S.camMode === 'mirror' || S.camMode === 'creator') { S.charge = null; hdChargeUi(0); return; }
+  if (E.jumpDown) {
+    if (S.near && S.near.btn === 'jump' && !S.ride) { homeAct('jump'); return; }
+    if (S.ride && S.grind) { hdRideJump(0.45); return; }
+    if (S.ground && !S.charge && !(S.down > 0)) S.charge = { t: 0, k: 0, hold: 0 };
+  }
+  const C = S.charge;
+  if (!C) { hdChargeUi(0); return; }
+  if (!S.ground) { S.charge = null; hdChargeUi(0); return; }
+  C.t += dt; C.k = S.inside ? 0 : Math.min(1, C.t / HUMAN.chargeT); if (C.k >= 1) C.hold += dt;
+  hdChargeUi(C.k);
+  if (!input.held.jump || C.hold > 0.35 + 0.05 * hdHops()) {
+    S.charge = null; hdChargeUi(0);
+    if (S.ride) hdRideJump(C.k); else hdJump(C.k);
+  }
+}
+function hdJump(k) {
+  const S = HOME, hp = hdHops();
+  S.vy = lerp(JUMP_V[0] * (1 + 0.03 * hp), JUMP_V[1] * (1 + 0.04 * hp), k); S.ground = false; S.jumpK = k;
+  S.act = { kind: 'jump', t: 0, dur: 0.3 };
+  S.pressAt = S.pressAt || {}; S.pressAt.jump = S.t;
+  homeSnd('jump', 0.7 + 0.5 * k);
+  if (k > 0.95) { hdFlash('MAX JUMP'); homeSnd('whoosh', 0.7); }
+  if (S.onAct) S.onAct('jump');
+}
+function hdChargeUi(k) { const b = btnEls.jump; if (!b) return; const on = k > 0.02; if (on !== !!hdChargeUi.on) { hdChargeUi.on = on; b.classList.toggle('hdchg', on); } if (on) b.style.setProperty('--hdc', (k * 100).toFixed(0) + '%'); b.classList.toggle('hdmax', k >= 1); }
+// the camera: round you (yaw, pitch), a little ahead of you, pulled in off walls; it swings in behind you as you go
+// forward (riding, more), never while you've just dragged it
+const _hdA = new V3(), _hdB = new V3();
+function hdCamWant(outPos, outLook) {
+  const S = HOME, P = S.pos, ride = !!S.ride, d = (ride ? 7.4 : 6.4) * (S.camZoom || 1), yaw = S.yaw, pit = S.pitch;
+  const fx = -Math.sin(yaw), fz = -Math.cos(yaw), lift = Math.max(0, S.y - (S.camY || 0)), ly = (S.camY || 0) + 1.3 + lift * 0.55;
+  const ahead = hdCamHit(P.x + fx * 1.4, ly, P.z + fz * 1.4) ? 0 : 1.4;   // (a little ahead of you: not inside a wall)
+  outLook.set(P.x + fx * ahead, ly, P.z + fz * ahead);
+  const cp = Math.cos(pit), sp = Math.sin(pit);
+  const cx = outLook.x + Math.sin(yaw) * cp * d, cy = ly + sp * d, cz = outLook.z + Math.cos(yaw) * cp * d;
+  // then pulled in toward you off anything solid between (and up a bit, to see over your shoulder)
+  const vx = cx - P.x, vy = cy - ly, vz = cz - P.z, L = Math.hypot(vx, vy, vz);
+  let t = L;
+  for (let u = 0.5; u <= L; u += 0.3) if (hdCamHit(P.x + vx / L * u, ly + vy / L * u, P.z + vz / L * u)) { t = Math.max(0.9, u - 0.45); break; }
+  outPos.set(P.x + vx / L * t, ly + vy / L * t + (1 - t / L) * 1.4, P.z + vz / L * t);
+  const fl = hdFloorAt(outPos.x, outPos.z, outPos.y) + 0.4; if (outPos.y < fl) outPos.y = fl;
+}
+const HD_CAMSOLID = [[-15.2, -2.8, -6.7, 0.2, 5.0]];   // (your house: not one of the solids, it has a door)
+function hdCamHit(x, y, z) {   // (something big and solid there: a house, a wall, a car)
+  for (const s of HOME.solids) if (s[4] > y + 0.2 && (s[6] || 0) < y && x > s[0] - 0.25 && x < s[1] + 0.25 && z > s[2] - 0.25 && z < s[3] + 0.25 && (s[1] - s[0]) * (s[3] - s[2]) > 2.5) return true;
+  for (const s of HD_CAMSOLID) if (s[4] > y && x > s[0] && x < s[1] && z > s[2] && z < s[3]) return true;
+  return false;
+}
+function hdCamFollow(dt) {
+  const S = HOME, sp = Math.hypot(S.vel.x, S.vel.z);
+  S.yaw -= (S.camStick || 0) * 2.4 * dt;
+  if (S.camKeys) S.yaw -= S.camKeys * 2.0 * dt;
+  if (S.t - (S.dragT || -9) < 1.6 || sp < 1.2 || S.camKeys || Math.abs(S.camStick || 0) > 0.1) return;
+  const fx = -Math.sin(S.yaw), fz = -Math.cos(S.yaw), mx = S.vel.x / sp, mz = S.vel.z / sp, dot = mx * fx + mz * fz;
+  if (dot < (S.ride ? -0.2 : 0.2)) return;   // (coming at the camera, or sideways on foot: leave it be)
+  const want = Math.atan2(-mx, -mz); let d = want - S.yaw; d = Math.atan2(Math.sin(d), Math.cos(d));
+  const rate = S.ride ? 2.2 * Math.min(1, sp / 4) : 1.1 * dot * dot * Math.min(1, sp / 5);
+  S.yaw += d * Math.min(1, dt * rate);
+}
+// looking round: drag on the screen (not the stick, not the buttons); a tap still walks you there
+const HDD = { id: null, x: 0, y: 0, moved: 0 };
+function hdDragDown(e) {
+  if (!HOME.on || HOME.camMode !== 'street' || G.panel !== 'homeUI' || HOME.say || HOME.choice || HOME.card) return false;
+  HDD.id = e.pointerId; HDD.x = e.clientX; HDD.y = e.clientY; HDD.moved = 0; HDD.sx = e.clientX; HDD.sy = e.clientY;
+  return true;
+}
+window.addEventListener('pointermove', (e) => {
+  if (HDD.id == null || e.pointerId !== HDD.id || !HOME.on) return;
+  const p0 = appPoint(HDD.x, HDD.y), p1 = appPoint(e.clientX, e.clientY), dx = p1.x - p0.x, dy = p1.y - p0.y;
+  HDD.x = e.clientX; HDD.y = e.clientY; HDD.moved += Math.abs(dx) + Math.abs(dy);
+  if (HDD.moved < 7) return;
+  const k = 5.2 / Math.max(320, VIEW.w);
+  HOME.yaw -= dx * k * 1.15; HOME.pitch = clamp(HOME.pitch + dy * k * 0.7, 0.04, 0.95); HOME.dragT = HOME.t;
+});
+['pointerup', 'pointercancel'].forEach((ev) => window.addEventListener(ev, (e) => {
+  if (HDD.id == null || e.pointerId !== HDD.id) return;
+  const tap = HDD.moved < 7; HDD.id = null;
+  if (!tap || !HOME.on || HOME.lock || HOME.camMode !== 'street') return;
+  const p = appPoint(e.clientX, e.clientY), ndc = new THREE.Vector2((p.x / VIEW.w) * 2 - 1, -(p.y / VIEW.h) * 2 + 1), ray = new THREE.Raycaster();
+  ray.setFromCamera(ndc, HOME.cam);
+  const o = ray.ray.origin, d = ray.ray.direction;
+  if (d.y < -0.05 && !HOME.ride) { const t = (HOME.y - o.y) / d.y; HOME.goto = [o.x + d.x * t, o.z + d.z * t]; HOME.gotoT = 0; }
+}));
+// ---- rides: a skateboard, a scooter, a bike. Each its own speed and its own three tricks (HIT, SET, DIG in the air).
+const HD_RIDES = {
+  board: { name: 'SKATEBOARD', short: 'BOARD', max: 8.5, acc: 4.2, turn: 2.7, fric: 0.55, jump: [5.4, 7.9], grind: true, deck: 0.13, tricks: { hit: ['KICKFLIP', 100, 0.42], set: ['SHOVE-IT', 80, 0.42], dig: ['GRAB', 60, 0.5] } },
+  scooter: { name: 'SCOOTER', short: 'SCOOTER', max: 7.5, acc: 5.2, turn: 3.3, fric: 0.6, jump: [5.2, 7.5], grind: true, deck: 0.15, tricks: { hit: ['TAILWHIP', 120, 0.5], set: ['BARSPIN', 90, 0.42], dig: ['NO-FOOTER', 70, 0.5] } },
+  bike: { name: 'BIKE', short: 'BIKE', max: 11, acc: 5.0, turn: 2.2, fric: 0.45, jump: [5.6, 8.3], grind: false, deck: 0.34, tricks: { hit: ['360', 150, 0.6], set: ['BARSPIN', 90, 0.42], dig: ['SUPERMAN', 110, 0.55] } },
+};
+const HD_RIDE_IDS = ['board', 'scooter', 'bike'];
+const hdMyCol = () => (typeof profile !== 'undefined' && TEAM_COLORS[profile.color] != null ? TEAM_COLORS[profile.color] : 0x2f86e8);   // (your team colour)
+// their models: a group, the bits that move (wheels spin; the deck flips, the bars spin) kept to hand
+function hdRideModel(kind, col) {
+  const g = new THREE.Group(), parts = [], C = hmCol, put = (P, geo, x, y, z, s, c, r) => P.push({ geo, matrix: partMatrix(null, x, y, z, { s, r }), color: C(c) });
+  const mesh = (P) => { const m = new THREE.Mesh(mergeParts(P), VCOL); m.castShadow = true; return m; };
+  const R = { g, kind, wheels: [], spin: null, bars: null };
+  const wheel = (parent, x, y, z, r, w, c) => { const m = new THREE.Mesh(PG.cyl, toonMat({ color: c, gradientMap: toonGrad })); m.scale.set(r * 2, w, r * 2); m.rotation.z = Math.PI / 2; m.position.set(x, y, z); m.castShadow = true; parent.add(m); R.wheels.push({ m, r }); return m; };
+  if (kind === 'board') {
+    const deck = new THREE.Group(); deck.position.y = 0.1; g.add(deck); R.spin = deck;
+    put(parts, PG.box, 0, 0, 0, [0.26, 0.04, 0.76], 0x1b1b22); put(parts, PG.box, 0, -0.024, 0, [0.25, 0.014, 0.74], col);
+    for (const s of [-1, 1]) { put(parts, PG.box, 0, 0.04, s * 0.45, [0.26, 0.04, 0.18], 0x1b1b22, [s * -0.35, 0, 0]); put(parts, PG.box, 0, -0.04, s * 0.31, [0.16, 0.045, 0.06], 0xb9bdc4); }
+    deck.add(mesh(parts));
+    for (const s of [-1, 1]) for (const sx of [-1, 1]) wheel(deck, sx * 0.09, -0.07, s * 0.31, 0.04, 0.04, 0xf4f1ea);
+  } else if (kind === 'scooter') {
+    const deck = new THREE.Group(); g.add(deck); R.spin = deck;
+    put(parts, PG.box, 0, 0.09, -0.05, [0.13, 0.04, 0.56], 0x2a2a30); put(parts, PG.box, 0, 0.115, -0.05, [0.11, 0.012, 0.5], col);
+    put(parts, PG.box, 0, 0.1, -0.36, [0.05, 0.03, 0.1], 0x9aa1aa);
+    deck.add(mesh(parts));
+    wheel(deck, 0, 0.09, -0.36, 0.09, 0.04, 0x1b1b22);
+    const front = new THREE.Group(); front.position.set(0, 0.1, 0.27); g.add(front); R.bars = front;
+    const fp = []; put(fp, PG.cyl, 0, 0.45, 0, [0.05, 0.9, 0.05], 0xb9bdc4); put(fp, PG.box, 0, 0.9, 0, [0.5, 0.035, 0.035], 0xb9bdc4); for (const s of [-1, 1]) put(fp, PG.box, s * 0.22, 0.9, 0, [0.09, 0.05, 0.05], col);
+    front.add(mesh(fp)); wheel(front, 0, -0.01, 0, 0.09, 0.04, 0x1b1b22);
+  } else {
+    const frame = new THREE.Group(); g.add(frame); R.spin = frame;
+    const tube = (a, b, r, c) => { const d = new V3(b[0] - a[0], b[1] - a[1], b[2] - a[2]), L2 = d.length(); const m = new THREE.Matrix4().compose(new V3((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2), new THREE.Quaternion().setFromUnitVectors(new V3(0, 1, 0), d.normalize()), new V3(r, L2, r)); parts.push({ geo: PG.cyl, matrix: m, color: C(c) }); };
+    const BB = [0, 0.3, -0.02], seat = [0, 0.72, -0.2], head = [0, 0.76, 0.36], rear = [0, 0.33, -0.48], fr = [0, 0.33, 0.52];
+    tube(BB, seat, 0.05, col); tube(seat, head, 0.05, col); tube(BB, head, 0.055, col); tube(BB, rear, 0.035, col); tube(seat, rear, 0.03, col);
+    put(parts, PG.box, 0, 0.76, -0.22, [0.11, 0.05, 0.24], 0x1b1b22);
+    for (const s of [-1, 1]) put(parts, PG.box, s * 0.13, 0.3, -0.02, [0.1, 0.03, 0.05], 0x2a2a30);
+    frame.add(mesh(parts));
+    wheel(frame, 0, 0.33, -0.48, 0.32, 0.06, 0x1b1b22);
+    const front = new THREE.Group(); front.position.set(0, 0.76, 0.36); frame.add(front); R.bars = front;
+    const fp = []; const ftube = (a, b, r, c) => { const d = new V3(b[0] - a[0], b[1] - a[1], b[2] - a[2]), L2 = d.length(); fp.push({ geo: PG.cyl, matrix: new THREE.Matrix4().compose(new V3((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2), new THREE.Quaternion().setFromUnitVectors(new V3(0, 1, 0), d.normalize()), new V3(r, L2, r)), color: C(c) }); };
+    ftube([0, 0, 0], [0, -0.43, 0.16], 0.04, 0xb9bdc4); ftube([0, 0, 0], [0, 0.22, -0.04], 0.04, 0xb9bdc4); put(fp, PG.box, 0, 0.22, -0.04, [0.62, 0.035, 0.035], 0xb9bdc4);
+    for (const s of [-1, 1]) put(fp, PG.box, s * 0.27, 0.22, -0.04, [0.1, 0.05, 0.05], 0x1b1b22);
+    front.add(mesh(fp)); wheel(front, 0, -0.43, 0.16, 0.32, 0.06, 0x1b1b22);
+  }
+  return R;
+}
+// on (or off): your last one when you just want to go
+function hdRideSet(kind) {
+  const S = HOME;
+  if (S.ride && S.ride.kind === kind) return;
+  if (S.ride) { S.scene.remove(S.ride.m.g); S.ride = null; }
+  hdChargeUi(0); S.charge = null; S.trick = null; S.grind = null;
+  if (kind && HD_RIDES[kind]) {
+    S.rideM = S.rideM || {};
+    const m = S.rideM[kind] || (S.rideM[kind] = hdRideModel(kind, hdMyCol()));
+    S.ride = { kind, R: HD_RIDES[kind], m, sp: 0, h: S.face, spin: 0, lean: 0, pedal: 0, score: 0, combo: [], bars: 0, flip: 0, yaw: 0, airYaw: 0 };
+    S.scene.add(m.g);
+    S.ride.sp = Math.min(HD_RIDES[kind].max * 0.6, Math.hypot(S.vel.x, S.vel.z)); S.ride.h = S.face;
+    legend.home.lastRide = kind; saveLegend();
+    homeSnd('door', 0.5);
+  } else homeSnd('land', 0.6);
+  hdRideSync();
+}
+// a step on a ride: steer toward the stick (sharper slow), push up to its top speed, coast, brake (pull back); air keeps
+// your speed; you go up ramps and off them; on a rail you grind it
+function hdRideStep(h, wx, wz) {
+  const S = HOME, Rd = S.ride, R = Rd.R, m = Math.hypot(wx, wz);
+  if (S.down > 0) { Rd.sp *= Math.pow(0.1, h); }
+  else if (S.grind) { hdGrindStep(h); return; }
+  else if (S.ground) {
+    if (m > 0.15) {
+      const want = Math.atan2(wx, wz); let d = want - Rd.h; d = Math.atan2(Math.sin(d), Math.cos(d));
+      if (Math.abs(d) < 2.1 || Rd.sp < 0.6) {
+        const tr = R.turn * (1.25 - 0.55 * Math.min(1, Rd.sp / R.max));
+        Rd.h += clamp(d, -tr * h, tr * h); Rd.lean = lerp(Rd.lean, clamp(d, -0.6, 0.6) * Math.min(1, Rd.sp / 4), Math.min(1, h * 6));
+        const top = R.max * m * (S.charge ? 0.85 : 1);
+        if (Rd.sp < top) Rd.sp = Math.min(top, Rd.sp + R.acc * m * h); else Rd.sp = Math.max(top, Rd.sp - R.fric * 2 * h);
+        Rd.push = Math.min(1, (Rd.push || 0) + h * 3);
+      } else { Rd.sp = Math.max(0, Rd.sp - R.acc * 1.8 * h); Rd.push = 0; Rd.lean *= Math.pow(0.1, h); }   // (pulled back: brake)
+    } else { Rd.sp = Math.max(0, Rd.sp - R.fric * h); Rd.push = 0; Rd.lean *= Math.pow(0.05, h); }
+    if (S.onRamp) {
+      const r = S.onRamp, dx = Math.sin(Rd.h), dz = Math.cos(Rd.h), up = r.ax === 'x' ? dx * Math.sign(r.h1 - r.h0) : dz * Math.sign(r.h1 - r.h0);
+      if (!r.qp) Rd.sp = Math.max(0, Rd.sp - up * 2.2 * h);   // (up a ramp you slow, down one you speed up)
+      else if (up > 0.25 && S.y > Math.max(r.h0, r.h1) - 0.45 && Rd.sp > 2.2) { S.ground = false; S.vy = Math.min(10, Rd.sp * 1.05 + 0.6); S.airT = 0; hdQpAir(); }
+      else if (up > 0) { Rd.sp -= 8 * up * h; if (Rd.sp < 0.25) { Rd.h += Math.PI; Rd.sp = 0.4; } }
+      else Rd.sp = Math.min(R.max * 1.2, Rd.sp - 8 * up * h);
+    }
+  }
+  S.face = S.ride.kind === 'board' ? Rd.h - Math.PI / 2 : Rd.h;
+  const vx = Math.sin(Rd.h) * Rd.sp, vz = Math.cos(Rd.h) * Rd.sp;
+  if (S.ground || !S.qpAir) { S.vel.x = vx; S.vel.z = vz; }
+  const px = S.pos.x, pz = S.pos.z, want = Math.hypot(S.vel.x, S.vel.z) * h;
+  homeMove(S.pos.x + S.vel.x * h, S.pos.z + S.vel.z * h);
+  const got = Math.hypot(S.pos.x - px, S.pos.z - pz);
+  if (want > 0.05 && got < want * 0.45) {   // (into something)
+    if (Rd.sp > 5.5 && S.ground) hdBail('WIPEOUT'); else Rd.sp *= 0.25;
+  }
+  const y0 = S.y;
+  hdVertical(h);
+  if (!S.ground) { S.airT = (S.airT || 0) + h; if (S.vy < 0.6 && R.grind) hdGrindTry(y0); }
+  hdTrickStep(h);
+  Rd.roll = (Rd.roll || 0) + Rd.sp * h;
+}
+// off the quarter pipe: straight up, turning round in the air, back down it the other way
+function hdQpAir() {
+  const S = HOME, Rd = S.ride;
+  S.qpAir = { sp: Rd.sp, h0: Rd.h, t: 0 };
+  Rd.h += Math.PI; S.vel.x = Math.sin(Rd.h) * 0.6; S.vel.z = Math.cos(Rd.h) * 0.6;
+  hdTrickPoints('AIR', 50);
+}
+function hdRideJump(k) {
+  const S = HOME, Rd = S.ride, R = Rd.R;
+  if (S.grind) { hdGrindEnd(); S.vy = R.jump[0] * 0.8; }
+  else S.vy = lerp(R.jump[0], R.jump[1], k) * (1 + 0.025 * hdHops());
+  S.ground = false; S.jumpK = k; S.airT = 0;
+  homeSnd('slap', 0.35); homeSnd('jump', 0.5 + 0.4 * k);
+  if (k > 0.95) hdFlash(Rd.kind === 'board' ? 'MAX OLLIE' : 'MAX HOP');
+}
+// tricks: one at a time in the air; land it before it's done and you bail
+function hdTrick(kind) {
+  const S = HOME, Rd = S.ride;
+  if (!Rd || S.ground || S.grind || S.trick || S.down > 0) return false;
+  const T = Rd.R.tricks[kind]; if (!T) return false;
+  S.trick = { kind, name: T[0], pts: T[1], T: T[2], t: 0 };
+  homeSnd('whoosh', 0.6);
+  return true;
+}
+function hdTrickStep(h) {
+  const S = HOME, T = S.trick;
+  if (!T) return;
+  T.t += h;
+  if (T.t >= T.T) { S.trick = null; hdTrickPoints(T.name, T.pts); }
+}
+function hdTrickPoints(name, pts) {
+  const S = HOME, Rd = S.ride; if (!Rd) return;
+  Rd.combo.push(name); Rd.comboPts = (Rd.comboPts || 0) + pts;
+  hdPop(name + (Rd.combo.length > 1 ? ' ×' + Rd.combo.length : ''), '#ffd23f');
+  if (HOME.onTrick) HOME.onTrick(name, pts);
+}
+function hdRideLand() {
+  const S = HOME, Rd = S.ride;
+  homeSnd('land', 0.8); homeSnd('slap', 0.25);
+  if (S.qpAir) { Rd.sp = S.qpAir.sp * 0.92; S.qpAir = null; }
+  if (S.trick) { S.trick = null; hdBail('BAIL'); return; }
+  if (Rd.combo.length) {
+    const n = Rd.combo.length, tot = Rd.comboPts * n;
+    if (n > 1 || (S.airT || 0) > 0.6) hdPop((n > 1 ? n + ' TRICKS  ' : '') + '+' + tot, '#3fd07a');
+    if (S.onCombo) S.onCombo(tot, Rd.combo.slice());
+    Rd.combo = []; Rd.comboPts = 0;
+  }
+  if ((S.airT || 0) > 0.9 && !S.onCombo) hdPop('BIG AIR', '#ffffff');
+}
+function hdBail(what) {
+  const S = HOME, Rd = S.ride;
+  S.down = 1.0; S.trick = null; S.grind = null; S.qpAir = null; if (Rd) { Rd.sp = 0; Rd.combo = []; Rd.comboPts = 0; }
+  S.vel.x *= 0.2; S.vel.z *= 0.2;
+  homeSnd('thud', 1); homeSnd('dig', 0.5);
+  hdFlash(what || 'BAIL', true);
+  if (S.onBail) S.onBail();
+}
+// grinds: come down on a rail (or the ledge's edge) and slide along it
+function hdGrindTry(y0) {
+  const S = HOME, Rd = S.ride;
+  if (S.trick || S.down > 0) return;
+  for (const r of HD.rails) {
+    const ax = r.x1 - r.x0, az = r.z1 - r.z0, L2 = ax * ax + az * az, t = clamp(((S.pos.x - r.x0) * ax + (S.pos.z - r.z0) * az) / L2, 0, 1);
+    const cx = r.x0 + ax * t, cz = r.z0 + az * t, d = Math.hypot(S.pos.x - cx, S.pos.z - cz);
+    if (d > 0.42 || t <= 0.02 || t >= 0.98) continue;
+    if (!(y0 >= r.y - 0.05 && S.y <= r.y + 0.22)) continue;
+    const L = Math.sqrt(L2), dir = Math.sin(Rd.h) * ax + Math.cos(Rd.h) * az >= 0 ? 1 : -1;
+    S.grind = { r, t, dir, L, sp: Math.max(3.2, Rd.sp * 0.95), pts: 0 };
+    S.y = r.y; S.vy = 0; S.ground = false; Rd.h = Math.atan2(ax * dir, az * dir);
+    S.pos.x = cx; S.pos.z = cz;
+    hdPop(r.ledge ? (Rd.kind === 'board' ? '5-0 GRIND' : 'LEDGE GRIND') : (Rd.kind === 'board' ? '50-50' : 'RAIL GRIND'), '#ffd23f');
+    homeSnd('metal', 0.5);
+    return;
+  }
+}
+function hdGrindStep(h) {
+  const S = HOME, Gd = S.grind, r = Gd.r, Rd = S.ride;
+  Gd.t += Gd.dir * Gd.sp * h / Gd.L; Gd.pts += 70 * h; Gd.sp = Math.max(2.5, Gd.sp - 0.4 * h);
+  S.pos.x = r.x0 + (r.x1 - r.x0) * Gd.t; S.pos.z = r.z0 + (r.z1 - r.z0) * Gd.t; S.y = r.y; S.vy = 0;
+  Rd.sp = Gd.sp; S.face = Rd.kind === 'board' ? Rd.h - Math.PI / 2 : Rd.h;
+  S.vel.x = Math.sin(Rd.h) * Rd.sp; S.vel.z = Math.cos(Rd.h) * Rd.sp;
+  homeFx('grind', S.pos.x, r.y, S.pos.z, 'sparks', 40, h, 0.06);
+  if (Gd.t <= 0 || Gd.t >= 1) { hdGrindEnd(); S.vy = 1.6; }
+}
+function hdGrindEnd() {
+  const S = HOME, Gd = S.grind; if (!Gd) return;
+  S.grind = null; S.ground = false; S.airT = 0;
+  hdTrickPoints(Gd.r.ledge ? 'GRIND' : 'RAIL', Math.round(40 + Gd.pts));
+}
+// the ride and you on it, each frame: where it is, how it's turned (into turns, up ramps), wheels, the trick it's doing
+function hdRidePose(o, dt) {
+  const S = HOME, Rd = S.ride; if (!Rd) return;
+  const g = Rd.m.g, T = S.trick, k = T ? clamp(T.t / T.T, 0, 1) : 0, sm = _sm(k), air = !S.ground && !S.grind;
+  g.position.set(S.pos.x, S.y, S.pos.z);
+  let pitch = 0; if (S.onRamp && S.ground) { const r = S.onRamp, dir = r.ax === 'x' ? Math.sin(Rd.h) : Math.cos(Rd.h), L = r.ax === 'x' ? r.x1 - r.x0 : r.z1 - r.z0; pitch = -Math.atan((r.h1 - r.h0) / L) * dir; }
+  if (air) pitch = clamp(-S.vy * 0.04, -0.4, 0.4);
+  Rd.pitch = lerp(Rd.pitch || 0, pitch, Math.min(1, dt * 10));
+  if (S.qpAir) S.qpAir.t += dt;
+  const qpSpin = S.qpAir ? Math.PI * (1 - _sm(clamp(S.qpAir.t / 0.7, 0, 1))) : 0;
+  g.rotation.set(0, 0, 0); g.rotateY(Rd.h - qpSpin); g.rotateX(Rd.pitch); g.rotateZ(-Rd.lean * 0.35);
+  const M = Rd.m;
+  for (const w of M.wheels) w.m.rotation.x = (Rd.roll || 0) / w.r;
+  // the trick: the deck flips (KICKFLIP) or spins (SHOVE-IT, TAILWHIP); the bars spin; the bike goes round (360)
+  if (M.spin) { M.spin.rotation.set(0, 0, 0); if (T && T.name === 'KICKFLIP') M.spin.rotation.z = sm * Math.PI * 2; else if (T && (T.name === 'SHOVE-IT' || T.name === 'TAILWHIP')) M.spin.rotation.y = sm * Math.PI * 2; }
+  if (M.bars) M.bars.rotation.y = T && T.name === 'BARSPIN' ? sm * Math.PI * 2 : 0;
+  const spin360 = T && T.name === '360' ? sm * Math.PI * 2 : 0;
+  if (spin360) g.rotateY(spin360);
+  // you, on it
+  const rr = S.me.root, deck = Rd.R.deck + (Rd.kind === 'board' && T && T.name === 'KICKFLIP' ? 0.25 * Math.sin(k * Math.PI) : 0);
+  rr.position.set(S.pos.x, S.y + deck, S.pos.z);
+  rr.rotation.set(0, 0, 0); rr.rotateY(Rd.h - qpSpin + spin360); rr.rotateX(Rd.pitch); rr.rotateZ(-Rd.lean * 0.5);
+  if (Rd.kind === 'board') rr.rotateY(-Math.PI / 2);
+  Object.assign(o, BASE_POSE);
+  const ch = S.charge ? S.charge.k : 0;
+  if (Rd.kind === 'board') {
+    crouch(o, 0.12 + 0.18 * ch + (air ? 0.12 : 0), 0); o.abL = 0.34; o.abR = -0.34; o.knL += 0.1; o.knR += 0.1;
+    o.shLz = 0.95; o.shRz = -0.95; o.shLx = o.shRx = -0.25; o.elL = o.elR = -0.35; o.twist = 0.5; o.headX = -0.05; o.roll = Rd.lean * 0.4;
+    if (S.ground && (Rd.push || 0) > 0.3 && Rd.sp < Rd.R.max * 0.95 && !ch) { const p = Math.sin(S.t * 7); o.thR = -0.1 + 0.6 * p; o.knR = 0.4 - 0.3 * p; }   // (pushing)
+    if (T && T.name === 'GRAB') { crouch(o, 0.42 * Math.sin(k * Math.PI) + 0.12, 0); o.shRx = 0.5; o.elR = -0.1; o.lean = 0.5; o.abL = 0.3; o.abR = -0.3; }
+  } else if (Rd.kind === 'scooter') {
+    crouch(o, 0.08 + 0.16 * ch, 0); o.thL = -0.25; o.knL = 0.4; o.thR = 0.2; o.knR = 0.35;
+    o.shLx = o.shRx = -1.15; o.shLz = 0.28; o.shRz = -0.28; o.elL = o.elR = -0.45; o.lean = 0.12;
+    if (S.ground && (Rd.push || 0) > 0.3 && Rd.sp < Rd.R.max * 0.95 && !ch) { const p = Math.sin(S.t * 6); o.thR = 0.25 + 0.55 * p; o.knR = 0.4 + 0.2 * p; }
+    if (T && T.name === 'NO-FOOTER') { const e = Math.sin(k * Math.PI); o.thL = lerp(o.thL, 0.9, e); o.thR = lerp(o.thR, 1.1, e); o.lean = lerp(o.lean, 0.6, e); }
+    if (T && T.name === 'BARSPIN') { const e = Math.sin(k * Math.PI); o.shLz = lerp(o.shLz, 1.2, e); o.shRz = lerp(o.shRz, -1.2, e); }
+  } else {
+    crouch(o, 0.14 + 0.14 * ch, 0); o.lean = 0.42; o.shLx = o.shRx = -1.0; o.shLz = 0.3; o.shRz = -0.3; o.elL = o.elR = -0.55; o.headX = -0.3;
+    Rd.pedal = (Rd.pedal || 0) + (S.ground && (Rd.push || 0) > 0.2 ? dt * 8 : 0);
+    const p = Math.sin(Rd.pedal); o.thL = -0.75 + 0.35 * p; o.knL = 1.1 - 0.4 * p; o.thR = -0.75 - 0.35 * p; o.knR = 1.1 + 0.4 * p;
+    if (T && T.name === 'SUPERMAN') { const e = Math.sin(k * Math.PI); o.thL = lerp(o.thL, 0.8, e); o.thR = lerp(o.thR, 0.9, e); o.knL = lerp(o.knL, 0.2, e); o.knR = lerp(o.knR, 0.2, e); o.lean = lerp(o.lean, 1.1, e); }
+    if (T && T.name === 'BARSPIN') { const e = Math.sin(k * Math.PI); o.shLz = lerp(o.shLz, 1.2, e); o.shRz = lerp(o.shRz, -1.2, e); }
+  }
+  if (S.down > 0) { const k2 = Math.min(1, S.down / 0.3); crouch(o, 0.42 * k2, 0.4 * k2); o.lean = 0.7 * k2; o.shLx = o.shRx = -0.6 * k2; o.elL = o.elR = -1.2 * k2; rr.position.y = S.y; }
+}
+// the RIDE button: tap it for the picker (or E / Q, a controller's SWITCH: the next one)
+function hdRideOwned() { const H = legend.home; return Array.isArray(H.rides) ? H.rides : []; }
+function hdRideSync() {
+  const own = hdRideOwned(), b = $('hdRide'); if (!b) return;
+  b.hidden = !own.length || !HOME.on || HOME.inside;
+  b.dataset.r = HOME.ride ? HOME.ride.kind : 'foot';
+  $('hdRideLab').textContent = HOME.ride ? HD_RIDES[HOME.ride.kind].short : 'RIDE';
+  for (const el of document.querySelectorAll('#hdRidePick button')) { const k = el.dataset.r; el.hidden = k !== 'foot' && !own.includes(k); el.classList.toggle('on', (HOME.ride ? HOME.ride.kind : 'foot') === k); }
+  if (HOME.yard) for (const k of HD_RIDE_IDS) HOME.yard[k].visible = !(HOME.ride && HOME.ride.kind === k);
+}
+function hdRideNext() {
+  const own = hdRideOwned(); if (!own.length || HOME.inside) return;
+  const L = ['foot'].concat(HD_RIDE_IDS.filter((k) => own.includes(k))), cur = HOME.ride ? HOME.ride.kind : 'foot';
+  const nx = L[(L.indexOf(cur) + 1) % L.length];
+  hdRideSet(nx === 'foot' ? null : nx);
+}
+// ---- what pops up: MAX JUMP (big, in the middle), trick names over you
+function hdFlash(msg, bad) {
+  const el = $('hdFlash'); if (!el) return;
+  el.textContent = msg; el.classList.toggle('bad', !!bad);
+  el.classList.remove('go'); void el.offsetWidth; el.classList.add('go');
+  if (window.__grassFlashes) window.__grassFlashes.push(msg);
+}
+function hdPop(text, col) {
+  const box = $('hdPops'); if (!box) return;
+  const el = document.createElement('b'); el.textContent = text; el.style.color = col || '#fff';
+  box.append(el); setTimeout(() => el.remove(), 1300);
+  while (box.children.length > 4) box.firstChild.remove();
+  if (window.__grassFlashes) window.__grassFlashes.push(text);
+}
+// ---- each frame: you walk (or don't, while someone's talking), jump and do things; everyone else does theirs
+// (v14.0: outdoors the stick goes the way the camera looks; JUMP charges; rides; the camera round you)
 function homeFrame(dt) {
   const S = HOME;
   S.t += dt;
@@ -32901,41 +33742,44 @@ function homeFrame(dt) {
     if (input.jx || input.jy) homeWipe(F.cur.u, F.cur.v);
     for (const k of ['hitDown', 'setDown', 'digDown', 'jumpDown']) if (E[k]) { homeWipe(F.cur.u, F.cur.v); F.cur.u = clamp(F.cur.u + (Math.random() - 0.5) * 0.4, 0, 1); }
   }
-  // walking
+  // walking: the stick (outdoors, the way the camera looks), an encounter walking you, or to where you tapped
   let jx = busy || S.camMode === 'mirror' ? 0 : input.jx, jz = busy || S.camMode === 'mirror' ? 0 : input.jy;
-  if (S.autoTo) { const dx = S.autoTo[0] - S.pos.x, dz = S.autoTo[1] - S.pos.z, d = Math.hypot(dx, dz); jx = d > 0.05 ? (dx / d) * Math.min(1, d / 0.5) : 0; jz = d > 0.05 ? (dz / d) * Math.min(1, d / 0.5) : 0; }
+  if ((jx || jz) && S.camMode === 'street') { const c = Math.cos(S.yaw), s = Math.sin(S.yaw), x = jx, y = jz; jx = x * c + y * s; jz = -x * s + y * c; }
+  if (S.autoTo) { const dx = S.autoTo[0] - S.pos.x, dz = S.autoTo[1] - S.pos.z, d = Math.hypot(dx, dz); jx = d > 0.05 ? (dx / d) * Math.min(1, d / 0.5) * 0.6 : 0; jz = d > 0.05 ? (dz / d) * Math.min(1, d / 0.5) * 0.6 : 0; }
   else if (jx || jz) { S.goto = null; if (!S.walked) { S.walked = true; } }
   else if (S.goto && !busy) {   // (walking to where you tapped)
     const dx = S.goto[0] - S.pos.x, dz = S.goto[1] - S.pos.z, d = Math.hypot(dx, dz);
     S.gotoT += dt;
-    if (d < 0.12 || S.gotoT > 8) S.goto = null; else { const k = Math.min(1, d / 0.6); jx = (dx / d) * k; jz = (dz / d) * k; }
+    if (d < 0.12 || S.gotoT > 8) S.goto = null; else { const k = Math.min(1, d / 0.6) * (S.inside ? 1 : 0.7); jx = (dx / d) * k; jz = (dz / d) * k; }
   }
   const mg = Math.hypot(jx, jz); if (mg > 1) { jx /= mg; jz /= mg; }
-  // moving and jumping, in small steps (a slow phone takes bigger frames)
+  if (S.encounterOn && S.ride) hdRideSet(null);   // (off your ride for Jack, the squirrel, Unknown)
+  hdJumpInput(dt, E, busy);
+  // moving, in small steps (a slow phone takes bigger frames)
   const nSub = Math.max(1, Math.ceil(dt / 0.034)), h = dt / nSub;
   for (let i = 0; i < nSub; i++) {
-    const SP = S.inside ? 3.0 : 4.0, k = Math.min(1, h * 9), air = S.y > 0.01;
-    S.vel.x += (jx * SP - S.vel.x) * (air ? k * 0.4 : k); S.vel.z += (jz * SP - S.vel.z) * (air ? k * 0.4 : k);
-    if (S.act && S.act.kind === 'dig' && S.act.t < 0.32) { const f = 2.4 * (1 - S.act.t / 0.32); S.vel.x = Math.sin(S.face) * f; S.vel.z = Math.cos(S.face) * f; }
-    const sp = Math.hypot(S.vel.x, S.vel.z);
-    if (sp > 0.25 && !(S.act && S.act.kind === 'dig')) { const want = Math.atan2(S.vel.x, S.vel.z); let d = want - S.face; d = Math.atan2(Math.sin(d), Math.cos(d)); S.face += d * Math.min(1, h * 12); }
-    homeMove(S.pos.x + S.vel.x * h, S.pos.z + S.vel.z * h);
-    if (S.y > 0 || S.vy > 0) { S.vy -= 15 * h; S.y = Math.max(0, S.y + S.vy * h); if (S.y === 0 && S.vy < 0) { S.vy = 0; homeLand(); } }
+    if (S.ride && !S.inside) hdRideStep(h, jx, jz); else hdFootStep(h, jx, jz);
     homeLogs(h); homeCocoStep(h);
   }
   S.down = Math.max(0, S.down - dt);
-  // what you pressed
+  S.sliding = Math.max(0, (S.sliding || 0) - dt);
+  // what you pressed (on a ride, in the air: tricks)
   if (!busy) {
-    if (E.jumpDown && S.y === 0) homeAct('jump');
-    for (const a of ['hit', 'set', 'dig']) if (E[a + 'Down']) homeAct(a);
+    for (const a of ['hit', 'set', 'dig']) if (E[a + 'Down'] && !(S.ride && hdTrick(a))) homeAct(a);
+    if (E.switchDown) hdRideNext();
   }
   if (S.act) { S.act.t += dt; if (S.act.t > (S.act.dur || 0.5)) S.act = null; }
-  // inside or out: the house's outside comes and goes, the camera with it
+  // inside or out: the house's outside comes and goes, the camera with it (out the front door: looking down the street)
   const ins = hmIn(S.pos.x, S.pos.z);
-  if (ins !== S.inside) { S.inside = ins; S.groups.OUT.visible = !ins; if (S.camMode === 'house' || S.camMode === 'street') S.camMode = ins ? 'house' : 'street'; }
+  if (ins !== S.inside) {
+    S.inside = ins; S.groups.OUT.visible = !ins;
+    if (S.camMode === 'house' || S.camMode === 'street') { S.camMode = ins ? 'house' : 'street'; if (!ins) { S.yaw = -1.22; S.pitch = 0.3; S.camY = S.y; } }
+    if (ins && S.ride) hdRideSet(null);
+    hdRideSync();
+  }
   S.groups.OUT.visible = !ins;
   const lab = ins ? 'crib' : 'walk';
-  if (S.lab !== lab) { S.lab = lab; $('hmLab').textContent = ins ? 'THE CRIB' : 'THE WALK'; $('hmLabS').textContent = ins ? 'MOM & DAD\'S' : 'TO THE BLOCK'; }
+  if (S.lab !== lab) { S.lab = lab; $('hmLab').textContent = ins ? 'THE CRIB' : (legend.home.walked ? 'THE NEIGHBORHOOD' : 'THE WALK'); $('hmLabS').textContent = ins ? 'MOM & DAD\'S' : (legend.home.walked ? 'MAPLE ST' : 'TO THE BLOCK'); }
   const inMirror = S.camMode === 'mirror' || S.camMode === 'creator';
   S.mirrorG.visible = inMirror; S.glass.visible = !inMirror;
   S.fog.mesh.visible = !S.fog.done || S.fog.k > 0;
@@ -32956,38 +33800,65 @@ function homeFrame(dt) {
   homeProps(dt);
   homeStops(dt);
   if (S.encounter) S.encounter(dt);
+  if (typeof hdWorldFrame === 'function') hdWorldFrame(dt);   // (the neighbourhood's own: cars, people, games)
   // your trail, out here too
   const tr = profile.trail;
   if (S.fx) {
-    if (tr && !inMirror && S.y < 0.05) trailEmit(S.fx, 'me', S.pos.x, S.pos.z, 0, S.vel.x * 1.6, S.vel.z * 1.6, tr, dt);
+    if (tr && !inMirror && S.ground && !S.ride) trailEmit(S.fx, 'me', S.pos.x, S.pos.z, S.y, S.vel.x * 1.6, S.vel.z * 1.6, tr, dt);
     S.fx.soft.m.uniforms.scale.value = S.fx.glow.m.uniforms.scale.value = renderer.domElement.height * 0.5 / Math.tan((S.cam.fov * Math.PI) / 360);
     trailStep(S.fx, dt);
   }
   // the camera
   const cam = S.cam, asp = VIEW.w / Math.max(1, VIEW.h);
   if (Math.abs(cam.aspect - asp) > 1e-3) { cam.aspect = asp; cam.updateProjectionMatrix(); }
+  const street = S.camMode === 'street';
+  if (S.camPrev !== S.camMode) { S.camPrev = S.camMode; S.camBlend = 0; const nr = street || S.camMode === 'fix' ? 0.12 : 0.05; if (cam.near !== nr) { cam.near = nr; cam.updateProjectionMatrix(); } }
+  S.camBlend = Math.min(1, (S.camBlend || 0) + dt / 0.9);
+  if (street) { hdCamFollow(dt); const tgt = S.ground || S.grind ? S.y : Math.min(S.camY || 0, S.y); S.camY = (S.camY || 0) + (tgt - (S.camY || 0)) * Math.min(1, dt * 5); }
   homeCamWant(_hv, _hv2);
-  const ck = S.camMode === 'street' ? 3.2 : S.camMode === 'fix' ? 2.2 : 4;
+  const ck = street ? (S.camBlend < 1 ? 3.2 + 10 * S.camBlend * S.camBlend : 14) : S.camMode === 'fix' ? 2.2 : 4;
   S.camPos.lerp(_hv, Math.min(1, dt * ck)); S.camLook.lerp(_hv2, Math.min(1, dt * (ck + 1)));
   cam.position.copy(S.camPos); cam.lookAt(S.camLook); cam.updateMatrixWorld();
+  if (S.sky) S.sky.position.copy(cam.position);
+  // the sun: low in the west; its shadows cover what's round you and ahead of you
   const Lk = S.key; Lk.castShadow = sunLight.castShadow;
-  Lk.position.set(S.pos.x + 4, 12, S.pos.z + 7); Lk.target.position.set(S.pos.x, 0, S.pos.z - 1); Lk.target.updateMatrixWorld();
+  const indoor = S.camMode === 'house' || S.camMode === 'mirror' || S.camMode === 'creator', ax = street ? -Math.sin(S.yaw) * 5 : 0, az = street ? -Math.cos(S.yaw) * 5 : -1;
+  if (indoor) Lk.position.set(S.pos.x + 4, 12, S.pos.z + 7); else Lk.position.set(S.pos.x + ax - 11, 13, S.pos.z + az + 6);   // (in the house: the light as it was)
+  Lk.target.position.set(S.pos.x + ax, 0, S.pos.z + az); Lk.target.updateMatrixWorld();
   if (Lk.shadow.mapSize.x !== sunLight.shadow.mapSize.x) { Lk.shadow.mapSize.copy(sunLight.shadow.mapSize); if (Lk.shadow.map) { Lk.shadow.map.dispose(); Lk.shadow.map = null; } }
   crHomeCam(dt);   // (v13.9)
   if (!window.__grassNoDraw) renderer.render(S.scene, cam);
   homeUiFrame(dt);
 }
-// moving: kept inside where you can walk, and out of anything solid
+// moving: kept inside where you can walk, and out of anything solid (v14.0: what you're above, or can step up onto,
+// doesn't stop you; what's over your head doesn't either; ramps stop you from the side)
 function homeMove(nx, nz) {
-  const S = HOME, R = 0.3;
+  const S = HOME, R = 0.3, foot = S.y + HDM.STEP, head = S.y + 1.7;
   const ok = (x, z) => HM_WALK.some(([x0, x1, z0, z1]) => x > x0 + R * 0.5 && x < x1 - R * 0.5 && z > z0 + R * 0.5 && z < z1 - R * 0.5) && homeFence(x, z);
-  for (const [x0, x1, z0, z1] of S.solids) {
-    if (nx > x0 - R && nx < x1 + R && nz > z0 - R && nz < z1 + R) {
-      const dl = nx - (x0 - R), dr = x1 + R - nx, db = nz - (z0 - R), df = z1 + R - nz, mn = Math.min(dl, dr, db, df);
-      if (mn === dl) nx = x0 - R; else if (mn === dr) nx = x1 + R; else if (mn === db) nz = z0 - R; else nz = z1 + R;
-    }
+  for (const s of S.solids) {
+    const x0 = s[0], x1 = s[1], z0 = s[2], z1 = s[3];
+    if (nx <= x0 - R || nx >= x1 + R || nz <= z0 - R || nz >= z1 + R) continue;
+    if ((s[4] == null ? 99 : s[4]) <= foot || (s[6] || 0) >= head) continue;
+    const dl = nx - (x0 - R), dr = x1 + R - nx, db = nz - (z0 - R), df = z1 + R - nz, mn = Math.min(dl, dr, db, df);
+    if (mn === dl) nx = x0 - R; else if (mn === dr) nx = x1 + R; else if (mn === db) nz = z0 - R; else nz = z1 + R;
   }
-  for (const [x, z, r] of S.rounds) { const dx = nx - x, dz = nz - z, d = Math.hypot(dx, dz), mn = r + R; if (d < mn && d > 1e-4) { nx = x + (dx / d) * mn; nz = z + (dz / d) * mn; } }
+  for (const r of S.rounds) { if (r[3] != null && r[3] <= foot) continue; const dx = nx - r[0], dz = nz - r[1], d = Math.hypot(dx, dz), mn = r[2] + R; if (d < mn && d > 1e-4) { nx = r[0] + (dx / d) * mn; nz = r[1] + (dz / d) * mn; } }
+  for (const r of HD.dyn) { if (r[3] <= foot) continue; const dx = nx - r[0], dz = nz - r[1], d = Math.hypot(dx, dz), mn = r[2] + R; if (d < mn && d > 1e-4) { nx = r[0] + (dx / d) * mn; nz = r[1] + (dz / d) * mn; } }   // (the cars going round)
+  for (const r of HD.ramps) {   // (a ramp from its side, or its high end: a wall that high)
+    if (nx <= r.x0 - R || nx >= r.x1 + R || nz <= r.z0 - R || nz >= r.z1 + R) continue;
+    const cx = clamp(nx, r.x0, r.x1), cz = clamp(nz, r.z0, r.z1);
+    if (hdRampH(r, cx, cz) <= foot) continue;
+    const inX = nx > r.x0 && nx < r.x1, inZ = nz > r.z0 && nz < r.z1;
+    if (inX && inZ) continue;   // (on it already: the floor has you)
+    const faces = [];
+    const hx0 = r.ax === 'x' ? r.h0 : hdRampH(r, cx, cz), hx1 = r.ax === 'x' ? r.h1 : hdRampH(r, cx, cz), hz0 = r.ax === 'z' ? r.h0 : hdRampH(r, cx, cz), hz1 = r.ax === 'z' ? r.h1 : hdRampH(r, cx, cz);
+    if (hx0 > foot) faces.push([nx - (r.x0 - R), 'x0']); if (hx1 > foot) faces.push([r.x1 + R - nx, 'x1']);
+    if (hz0 > foot) faces.push([nz - (r.z0 - R), 'z0']); if (hz1 > foot) faces.push([r.z1 + R - nz, 'z1']);
+    if (!faces.length) continue;
+    faces.sort((a, b) => a[0] - b[0]);
+    const f = faces[0][1];
+    if (f === 'x0') nx = r.x0 - R; else if (f === 'x1') nx = r.x1 + R; else if (f === 'z0') nz = r.z0 - R; else nz = r.z1 + R;
+  }
   const px = S.pos.x, pz = S.pos.z;
   if (ok(nx, nz)) { S.pos.x = nx; S.pos.z = nz; return; }
   const dx = nx - px, dz = nz - pz, L = Math.hypot(dx, dz);
@@ -32996,7 +33867,7 @@ function homeMove(nx, nz) {
   if (Math.abs(dz) > L * 0.35 && ok(px, nz)) { S.pos.z = nz; S.vel.x *= 0.5; return; }
   // (nearly) straight into a wall with a doorway just to the side (within 0.7 m): you're drawn into it, so a thumb on the
   // stick finds doors (v12.5.1)
-  if (L > 1e-5) {
+  if (L > 1e-5 && px > HW.x0 - 1 && px < HW.x1 + 1 && pz < 2.5 && pz > HW.z0 - 1) {   // (only round your house)
     const qx = -dz / L, qz = dx / L;
     for (let s = 0.05; s < 0.72; s += 0.05) for (const sg of [1, -1]) {
       if (!ok(nx + qx * s * sg, nz + qz * s * sg)) continue;
@@ -33008,6 +33879,15 @@ function homeMove(nx, nz) {
   else if (ok(px, nz)) { S.pos.z = nz; S.vel.x *= 0.5; }
   else { S.vel.x *= 0.3; S.vel.z *= 0.3; }
 }
+// your rides, by the front door (until you're on one: then that one's under you)
+function hdYardRides() {
+  const S = HOME; if (S.yard) return;
+  const col = hdMyCol();
+  S.yard = {};
+  const b = hdRideModel('board', col); b.g.position.set(-6.55, 0.34, 0.3); b.g.rotation.set(-1.84, 0.15, 0); S.scene.add(b.g); S.yard.board = b.g;
+  const sc = hdRideModel('scooter', col); sc.g.position.set(-5.3, 0, 0.62); sc.g.rotation.y = -Math.PI / 2 + 0.3; S.scene.add(sc.g); S.yard.scooter = sc.g;
+  const bk = hdRideModel('bike', col); bk.g.position.set(-10.3, 0, 0.62); bk.g.rotation.set(0, Math.PI / 2, 0.12); S.scene.add(bk.g); S.yard.bike = bk.g;
+}
 // an encounter can hold you to where it's happening (Slumber Jack's logs, the squirrel's yard)
 function homeFence(x, z) { const f = HOME.fence; return !f || (x > f[0] && x < f[1] && z > f[2] && z < f[3]); }
 // ---- what you do: a jump, a hit (in the air or not), a set, a dig. Whatever's right there answers.
@@ -33015,8 +33895,8 @@ function homeAct(kind) {
   const S = HOME;
   S.pressAt = S.pressAt || {}; S.pressAt[kind] = S.t;   // (kept a moment: a press just early still counts for a coconut)
   if (S.act && S.act.t < 0.18 && kind !== 'hit') return;
-  if (kind === 'jump') { S.vy = 4.3 + 0.24 * (legend.stats.hops || 0); S.y = 0.001; S.act = { kind: 'jump', t: 0, dur: 0.3 }; homeSnd('jump'); }
-  else S.act = { kind, t: 0, dur: kind === 'dig' ? 0.62 : kind === 'set' ? 0.5 : 0.46, air: S.y > 0.05 };
+  if (kind === 'jump') { S.vy = JUMP_V[0] * (1 + 0.03 * hdHops()); S.ground = false; S.act = { kind: 'jump', t: 0, dur: 0.3 }; homeSnd('jump'); }
+  else S.act = { kind, t: 0, dur: kind === 'dig' ? 0.62 : kind === 'set' ? 0.5 : 0.46, air: !S.ground };
   if (S.onAct && S.onAct(kind)) return;   // (an encounter takes it first)
   homeStopAct(kind);
 }
@@ -33027,16 +33907,19 @@ function homeHand() { const r = HOME.me, h = (profile.hand === 'left' ? r.handL 
 // ---- poses: walking, standing, the four moves, knocked down, riding the tire swing
 function homePoseMe(dt) {
   const S = HOME, me = S.me, o = me.pose, B = BASE_POSE;
+  if (S.ride && !S.inside) { hdRidePose(o, dt); applyRig(me, o); placeBlob(me); return; }   // (v14.0: on your ride)
   Object.assign(o, B);
-  const sp = Math.hypot(S.vel.x, S.vel.z), w = Math.min(1, sp / 2.4);
-  S.stride += sp * dt * 2.5;
-  const sw = Math.sin(S.stride);
-  o.thL = sw * 0.6 * w; o.thR = -sw * 0.6 * w; o.knL = 0.12 + Math.max(0, -sw) * 0.8 * w; o.knR = 0.12 + Math.max(0, sw) * 0.8 * w;
-  o.shLx = -sw * 0.5 * w - 0.12; o.shRx = sw * 0.5 * w - 0.12; o.elL = o.elR = -0.35 - 0.25 * w; o.lean = 0.04 + 0.08 * w;
-  o.hipY = -0.02 - Math.abs(Math.cos(S.stride)) * 0.03 * w + Math.sin(S.t * 2) * 0.008 * (1 - w);
+  const sp = Math.hypot(S.vel.x, S.vel.z), w = Math.min(1, sp / 2.4), run = S.ground ? clamp((sp - 3.2) / 3, 0, 1) : 0;   // (v14.0: a run)
+  S.stride += sp * dt * (2.5 - 0.95 * run);
+  const sw = Math.sin(S.stride), aw = 0.6 + 0.3 * run;
+  o.thL = sw * aw * w; o.thR = -sw * aw * w; o.knL = 0.12 + Math.max(0, -sw) * (0.8 + 0.6 * run) * w; o.knR = 0.12 + Math.max(0, sw) * (0.8 + 0.6 * run) * w;
+  o.shLx = -sw * (0.5 + 0.45 * run) * w - 0.12; o.shRx = sw * (0.5 + 0.45 * run) * w - 0.12; o.elL = o.elR = -0.35 - 0.25 * w - 0.95 * run; o.lean = 0.04 + 0.08 * w + 0.17 * run;
+  o.hipY = -0.02 - Math.abs(Math.cos(S.stride)) * (0.03 + 0.04 * run) * w + Math.sin(S.t * 2) * 0.008 * (1 - w);
   const hitR = profile.hand !== 'left';
   const A = S.act;
-  if (S.y > 0.01) { o.thL = -0.6; o.thR = -0.35; o.knL = 1.0; o.knR = 0.7; o.shLx = o.shRx = -2.3; o.shLz = 0.3; o.shRz = -0.3; o.elL = o.elR = -0.5; o.lean = -0.05; }
+  if (!S.ground) { o.thL = -0.6; o.thR = -0.35; o.knL = 1.0; o.knR = 0.7; o.shLx = o.shRx = -2.3; o.shLz = 0.3; o.shRz = -0.3; o.elL = o.elR = -0.5; o.lean = -0.05; }
+  if (S.charge && S.ground) { const k = S.charge.k; crouch(o, 0.1 + 0.24 * k, 0.12); o.shLx = o.shRx = 0.3 + 0.5 * k; o.shLz = 0.2; o.shRz = -0.2; o.elL = o.elR = -0.25; o.lean = 0.22 + 0.18 * k; }   // (v14.0: loading a jump)
+  if (S.sliding > 0 && !S.charge) { o.hipY = -0.42; o.thL = o.thR = -1.45; o.knL = o.knR = 0.25; o.lean = -0.35; o.shLx = o.shRx = -0.9; o.shLz = 0.7; o.shRz = -0.7; }   // (down the slide)
   if (A) {
     const t = A.t;
     if (A.kind === 'hit') {   // a swing: back, through, down
@@ -33055,10 +33938,10 @@ function homePoseMe(dt) {
       const k1 = clamp(t / 0.12, 0, 1), k3 = clamp((t - 0.42) / 0.2, 0, 1), on = k1 * (1 - k3);
       crouch(o, 0.3 * on, 0.3 * on);
       o.shLx = o.shRx = lerp(o.shLx, -0.95, on); o.elL = o.elR = lerp(o.elL, -0.05, on); o.shLz = 0.05; o.shRz = -0.05; o.lean = lerp(o.lean, 0.55, on); o.headX = -0.2 * on;
-    } else if (A.kind === 'jump' && S.y < 0.01) crouch(o, 0.2 * (1 - t / 0.3), 0.1);
+    } else if (A.kind === 'jump' && S.ground) crouch(o, 0.2 * (1 - t / 0.3), 0.1);
   }
   if (S.down > 0) { const k = Math.min(1, S.down / 0.3); crouch(o, 0.42 * k, 0.4 * k); o.lean = 0.7 * k; o.shLx = o.shRx = -0.6 * k; o.elL = o.elR = -1.2 * k; o.headX = 0.3 * k; }
-  if (S.flip) { S.flip.t += dt; const k = clamp(S.flip.t / S.flip.T, 0, 1); if (k > 0.15 && k < 0.85) { crouch(o, 0.32, 0.2); o.thL = o.thR = -1.6; o.knL = o.knR = 2.1; o.shLx = o.shRx = -1.2; o.elL = o.elR = -1.8; o.lean = 0.5; } if (S.y === 0 && S.flip.t > 0.2) S.flip = null; }
+  if (S.flip) { S.flip.t += dt; const k = clamp(S.flip.t / S.flip.T, 0, 1); if (k > 0.15 && k < 0.85) { crouch(o, 0.32, 0.2); o.thL = o.thR = -1.6; o.knL = o.knR = 2.1; o.shLx = o.shRx = -1.2; o.elL = o.elR = -1.8; o.lean = 0.5; } if (S.ground && S.flip.t > 0.2) S.flip = null; }
   if (S.pose) S.pose(o, dt);   // (an encounter's: on the tire swing, at the mirror)
   applyRig(me, o);
   const sw2 = S.props.swing.ride;
@@ -33094,6 +33977,7 @@ function homePeople(dt) {
   const S = HOME, talk = S.say && S.say.who;
   for (const k of ['MOM', 'DAD']) {
     const r = S.parents[k]; if (!r) continue;
+    r.root.visible = S.inside || S.camMode === 'house' || S.camMode === 'mirror' || S.camMode === 'creator';   // (v14.0: out on the street you can't see them: not drawn)
     if (r.walkTo) { const dx = r.walkTo.x - r.root.position.x, dz = r.walkTo.z - r.root.position.z, d = Math.hypot(dx, dz); if (d > 0.08) { r.root.position.x += (dx / d) * Math.min(d, 2.4 * dt); r.root.position.z += (dz / d) * Math.min(d, 2.4 * dt); homeLookAt(r, r.walkTo.x, r.walkTo.z, dt, 8); } else r.walkTo = null; }
     else homeLookAt(r, S.pos.x, S.pos.z, dt, 4);
     homeNpcPose(r, dt, talk === k, r.mode);
@@ -33144,7 +34028,7 @@ function homeSnd(kind, k) {
 // ---- v12.5 (the walk, continued): who's talking, what you're near, the rewards, the story itself
 const HM_NAMES = { MOM: 'MOM', DAD: 'DAD', JACK: 'SLUMBER JACK', UNKNOWN: '???', SQUIRREL: 'BUFF SQUIRREL' };
 const hmTouch = () => matchMedia('(pointer: coarse)').matches;
-function homeSync() { $('hmPts').textContent = fmtPts(legend.points); }
+function homeSync() { $('hmPts').textContent = fmtPts(legend.points); hdRideSync(); }
 function homeHint(text) { $('hmHint').textContent = text || ''; $('hmHint').hidden = !text; }
 // someone says something (a bubble over their head; tap, A or ENTER goes on). auto: it goes on by itself after that long.
 function homeSay(who, text, o) {
@@ -33297,7 +34181,7 @@ function homeUiFrame(dt) {
   const pr = $('hmPrompt'), N = S.near;
   if (N && !S.say && !S.choice && !S.card && G.panel === 'homeUI' && !(S.stopUsed && S.stopUsed.id === N.id && S.t - S.stopUsed.t < 1.6)) {
     const q = homeScreen(_hv.set(N.x, N.y, N.z));
-    if (q) { pr.hidden = false; pr.textContent = N.btn.toUpperCase(); pr.dataset.btn = N.btn; pr.style.left = Math.round(q.x) + 'px'; pr.style.top = Math.round(q.y) + 'px'; } else pr.hidden = true;
+    if (q) { pr.hidden = false; pr.textContent = N.btn.toUpperCase() + (N.lab ? ' · ' + N.lab : ''); pr.dataset.btn = N.btn; pr.style.left = Math.round(q.x) + 'px'; pr.style.top = Math.round(q.y) + 'px'; } else pr.hidden = true;
   } else pr.hidden = true;
   if (S.ringM && S.ringM.visible) { const k = 1 + 0.12 * Math.sin(S.t * 6); S.ringM.scale.set(k, k, k); }
 }
@@ -33311,23 +34195,33 @@ const HM_STOPS = [
   { id: 'leaves', x: 6.4, z: 1.9, y: 1.0, r: 1.7, btn: 'dig' },
   { id: 'hoop', x: 10.9, z: 1.1, y: 3.15, r: 2.5, btn: 'set' },
   { id: 'swing', x: 19.2, z: 1.45, y: 1.8, r: 1.45, btn: 'jump' },
+  { id: 'r_board', x: -6.55, z: 0.95, y: 1.15, r: 0.9, btn: 'set', lab: 'RIDE' },   // (v14.0: your rides)
+  { id: 'r_scooter', x: -5.3, z: 1.05, y: 1.35, r: 0.85, btn: 'set', lab: 'RIDE' },
+  { id: 'r_bike', x: -10.3, z: 1.15, y: 1.45, r: 1.0, btn: 'set', lab: 'RIDE' },
+  { id: 'store', x: 51.3, z: 41.9, y: 2.6, r: 1.8, btn: 'set', lab: "CHAI T'S" },   // (the Sweat Stop's door)
+  { id: 'court', x: 81, z: -12, y: 3.2, r: 5.5, btn: 'set', lab: 'PLAY' },   // (the Block's court)
+  { id: 'lemonade', x: 12.2, z: 17.55, y: 2.3, r: 1.3, btn: 'set', lab: 'LEMONADE 25' },   // (the lemonade stand)
+  { id: 'g_keep', x: 64.0, z: 38.6, y: 1.5, r: 1.6, btn: 'set', lab: 'KEEP-UPS' },   // (the games)
+  { id: 'g_skate', x: 45.0, z: 16.2, y: 2.6, r: 1.6, btn: 'set', lab: 'SKATE SESSION' },
+  { id: 'g_race', x: 8.6, z: 15.6, y: 2.3, r: 1.6, btn: 'set', lab: 'RACE SPOKES' },
 ];
 function homeStops() {
   const S = HOME;
   if (S.camMode !== 'street' || S.encounterOn || S.props.swing.ride) { S.near = null; return; }
   let best = null, bd = 1e9;
-  for (const P of HM_STOPS) { const d = Math.hypot(S.pos.x - P.x, S.pos.z - P.z); if (d < P.r && d < bd) { bd = d; best = P; } }
+  for (const P of HM_STOPS) { if ((S.ride && P.lab === 'RIDE') || (S.game && P.id.slice(0, 2) === 'g_')) continue; const d = Math.hypot(S.pos.x - P.x, S.pos.z - P.z); if (d < P.r && d < bd) { bd = d; best = P; } }
   S.near = best;
 }
 function homeStopAct(kind) {
   const S = HOME, N = S.near;
   if (!N || N.btn !== kind) return;
   S.played = S.played || {}; S.stopUsed = { id: N.id, t: S.t };   // (its bubble steps aside for a moment, so you see what happens)
+  if (hdStopAct(N)) return;   // (v14.0: your rides, Chai T's door, the court, the games)
   if (N.id === 'tether') {   // round it goes, wrapping up the pole
     const T = S.props.tether; T.w = clamp(T.w + (S.pos.x < N.x ? -1 : 1) * (7 + Math.random() * 2), -14, 14);
     homeSnd('hit', 0.85); homeSnd('whoosh', 0.6);
   } else if (N.id === 'tramp') {   // a big bounce and a flip (and again, while you're on it)
-    S.vy = 8.6 + 0.3 * (legend.stats.hops || 0); S.y = 0.001; S.flip = { t: 0, T: 2 * S.vy / 15 }; S.act = null; S.props.tramp.dip = 1;
+    S.vy = 9.4 + 0.3 * (legend.stats.hops || 0); S.ground = false; S.flip = { t: 0, T: 2 * S.vy / HDM.G }; S.act = null; S.props.tramp.dip = 1;
     homeSnd('jump', 1); homeSnd('swish', 0.4);
   } else if (N.id === 'sign') {
     const sg = S.props.sign, side = S.pos.x < N.x ? 1 : -1;
@@ -33419,12 +34313,13 @@ async function homeHerd(f) {
   S.fence = f;
 }
 // ---- SLUMBER JACK'S LOGS: they roll off his truck down the sidewalk at you; jump four, and he wakes up
-function homeLog(speed) {
-  const S = HOME, T = S.props.truck, g = new THREE.Group(), m = new THREE.Mesh(PG.cyl, toonMat({ color: hmPick([0x8a5a2b, 0x7a4a22, 0x9a6a3a]), gradientMap: toonGrad }));
-  m.scale.set(0.4, 1.8, 0.4); m.rotation.x = Math.PI / 2; m.castShadow = true; g.add(m);
-  const ends = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 1.81, 10), toonMat({ color: 0xd9b27a, gradientMap: toonGrad })); ends.rotation.x = Math.PI / 2; g.add(ends);
+function homeLog(speed, big) {
+  const S = HOME, T = S.props.truck, g = new THREE.Group(), r = big ? 0.75 : 0.2, len = big ? 2.1 : 1.8, m = new THREE.Mesh(PG.cyl, toonMat({ color: big ? 0x7a4a22 : hmPick([0x8a5a2b, 0x7a4a22, 0x9a6a3a]), gradientMap: toonGrad }));
+  m.scale.set(r * 2, len, r * 2); m.rotation.x = Math.PI / 2; m.castShadow = true; g.add(m);
+  const ends = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.86, r * 0.86, len + 0.01, big ? 18 : 10), toonMat({ color: 0xd9b27a, gradientMap: toonGrad })); ends.rotation.x = Math.PI / 2; g.add(ends);
+  if (big) for (const k of [0.3, 0.55]) { const ring = new THREE.Mesh(new THREE.TorusGeometry(r * k, 0.025, 4, 20), toonMat({ color: 0xa8804a, gradientMap: toonGrad })); for (const s2 of [-1, 1]) { const q = ring.clone(); q.position.z = s2 * (len / 2 + 0.01); g.add(q); } }
   S.scene.add(g);
-  const log = { m: g, x: T.x - 1.7, y: 1.05, z: T.z, vx: -1.5, vy: 1.0, vz: 0, phase: 'off', sp: speed, roll: 0, cleared: false, hit: false, done: false, t: 0 };
+  const log = { m: g, r, big: !!big, len, lane: clamp(S.pos.z, HW.walk[0] + 0.35, HW.walk[1] - 0.35), x: T.x - 1.7, y: 0.8 + r, z: T.z, vx: -1.5, vy: 1.0, vz: 0, phase: 'off', sp: speed, roll: 0, cleared: false, hit: false, done: false, t: 0 };   // (v14.0: it rolls down your line)
   S.logs.push(log); homeSnd('roll', 0.8);
   return log;
 }
@@ -33434,24 +34329,24 @@ function homeLogs(dt) {
     L.t += dt;
     if (L.phase === 'off') {   // off the tailgate, down onto the street
       L.vy -= 12 * dt; L.y += L.vy * dt; L.x += L.vx * dt;
-      if (L.y <= 0.2) { L.y = 0.2; L.phase = 'roll'; homeSnd('thud', 0.7); }
+      if (L.y <= L.r) { L.y = L.r; L.phase = 'roll'; homeSnd('thud', L.big ? 1.2 : 0.7); }
     } else if (L.phase === 'roll') {   // across the curb to the sidewalk, then down it at you
       const want = -L.sp;
       L.vx += (want - L.vx) * Math.min(1, dt * 3);
-      L.z += (lane - L.z) * Math.min(1, dt * 2.6);
-      L.x += L.vx * dt; L.y = 0.2 + (Math.abs(L.z - 5.72) < 0.3 ? 0.1 * (1 - Math.abs(L.z - 5.72) / 0.3) : 0);
+      L.z += ((L.lane || lane) - L.z) * Math.min(1, dt * 2.6);
+      L.x += L.vx * dt; L.y = L.r + (Math.abs(L.z - 5.72) < 0.3 ? 0.1 * (1 - Math.abs(L.z - 5.72) / 0.3) : 0);
       // you: over it (clear), or not (down you go)
       if (!L.hit && !L.cleared) {
-        const dx = L.x - S.pos.x;
-        if (Math.abs(dx) < 0.44 && Math.abs(S.pos.z - L.z) < 0.95 && S.y < 0.34) {
+        const dx = L.x - S.pos.x, ax = Math.abs(dx), f = Math.max(0, ax - 0.2), top = f < L.r ? L.r + Math.sqrt(L.r * L.r - f * f) : 0;   // (v14.0: how high it is under your feet)
+        if (ax < L.r + 0.2 && Math.abs(S.pos.z - L.z) < L.len / 2 + 0.25 && S.y < Math.max(0.34, top - 0.05)) {
           L.hit = true; L.done = true; L.phase = 'stop'; L.vx = 1.2;
           S.down = 0.95; S.vel.x = -2.6; S.act = null; homeSnd('thud', 1); homeSnd('dig', 0.5);
           if (!S.oofT || S.t - S.oofT > 3) { S.oofT = S.t; homeSay('YOU', hmPick(['OOF!', 'OW! Okay. Okay.', 'Who parks a truck full of logs on a hill?!']), { auto: 1.3 }); }
-        } else if (dx < -0.5) { L.done = true; if (Math.abs(S.pos.z - L.z) < 0.95) { L.cleared = true; homeSnd('coin'); } }
+        } else if (dx < -(L.r + 0.3)) { L.done = true; if (Math.abs(S.pos.z - L.z) < L.len / 2 + 0.25) { L.cleared = true; homeSnd('coin'); } }
       }
       if (L.x < 16.5) L.phase = 'stop';
     } else if (L.phase === 'stop') { L.vx *= Math.pow(0.05, dt); L.x += L.vx * dt; L.fade = (L.fade || 0) + dt; if (L.fade > 1.4) L.gone = true; }
-    L.roll += (-L.vx / 0.2) * dt;
+    L.roll += (-L.vx / L.r) * dt;
     L.m.position.set(L.x, L.y, L.z); L.m.rotation.z = L.roll;
   }
   const keep = [];
@@ -33461,8 +34356,8 @@ function homeLogs(dt) {
 async function homeJack() {
   const S = HOME, J = S.npc.JACK, T = S.props.truck;
   S.encounterOn = true;
-  S.camFix = { pos: new V3(22.8, 3.1, 11.6), look: new V3(24.2, 0.9, 4.2) }; S.camMode = 'fix';
-  await homeHerd([19.2, 25.4, HW.walk[0] + 0.05, HW.walk[1] - 0.12]);
+  S.camFix = { pos: new V3(17.2, 2.9, 9.6), look: new V3(23.8, 0.9, 4.3) }; S.camMode = 'fix';   // (v14.0: from the corner: they come at you)
+  await homeHerd([19.2, 22.0, HW.walk[0] + 0.05, HW.walk[1] - 0.12]);   // (v14.0: well back from the truck, whichever way you came)
   homeSnd('snore');
   await homeSay('JACK', 'Zzzzz... mmf... five more minutes, boss...', { auto: 2.2 });
   await homeWait(0.3);
@@ -33476,12 +34371,25 @@ async function homeJack() {
     await homeWait(L.cleared ? 0.85 - jumped * 0.08 : 1.3);
     if (jumped && jumped % 2 === 0 && jumped < 4) homeSnd('snore');
   }
+  // v14.0: and his prize log (a MAX JUMP: hold JUMP)
   homeHint('');
-  await homeUntil(() => S.down <= 0 && S.y === 0);
+  await homeSay('JACK', 'Zzz... mmf... not the big one... not my prize log...', { auto: 2.0 });
+  homeHint('THE BIG ONE! HOLD JUMP FOR A MAX JUMP');
+  for (;;) {
+    const L = homeLog(3.2, true);
+    await homeUntil(() => L.done);
+    if (L.cleared) break;
+    homeHint('TOO LOW! HOLD JUMP LONGER: MAX JUMP');
+    await homeWait(1.5);
+    homeHint('THE BIG ONE! HOLD JUMP FOR A MAX JUMP');
+  }
+  hdFlash('OVER IT!');
+  homeHint('');
+  await homeUntil(() => S.down <= 0 && S.ground);
   S.lock = true;
   await homeWait(0.5);
   homeSnd('door');
-  await homeSay('JACK', 'HNNGH?! Wha— who— oh no. Oh, NO. My logs!', { auto: 2.0 });
+  await homeSay('JACK', 'HNNGH?! Wha— who— oh no. Oh, NO. My logs! My PRIZE log!', { auto: 2.2 });
   J.mode = 'stand'; J.root.position.set(T.x + 2.3, 0.4, T.z - 1.25);
   J.walkTo = new V3(clamp(S.pos.x + 1.5, 20, 25.4), 0, HW.walk[0] + 0.5);
   await homeUntil(() => !J.walkTo);
@@ -33527,8 +34435,8 @@ function homeThrow(kind) {
   const tex = ballTexOf(ballArt('coconut')).tex, m = new THREE.Mesh(PG.ball, toonMat({ map: tex, gradientMap: toonGrad }));
   m.scale.setScalar(kind === 'fire' ? 0.36 : 0.3); m.castShadow = true; S.scene.add(m);
   const p0 = Q.g.position.clone().add(new V3(0.15, kind === 'fire' ? 1.15 : 0.62, 0.25));
-  const lead = kind === 'spike' ? 0.75 : kind === 'fire' ? 1.6 : 1.45;
-  const tgt = kind === 'lob' ? new V3(S.pos.x + S.vel.x * 0.3, 1.95, S.pos.z + S.vel.z * 0.3) : kind === 'spike' ? new V3(S.pos.x, 0.55, S.pos.z) : new V3(S.pos.x + (Q.g.position.x - S.pos.x) * 0.25, 0.18, S.pos.z - 0.9);
+  const lead = kind === 'spike' ? 0.75 : kind === 'fire' ? 2.0 : 1.45;   // (v14.0: the fire one, high: spike it)
+  const tgt = kind === 'lob' ? new V3(S.pos.x + S.vel.x * 0.3, 1.95, S.pos.z + S.vel.z * 0.3) : kind === 'spike' ? new V3(S.pos.x, 0.55, S.pos.z) : new V3(S.pos.x, 0.18, S.pos.z + 0.35);
   const v = tgt.clone().sub(p0).sub(new V3(0, -0.5 * 9.8 * lead * lead, 0)).divideScalar(lead);
   const c = { kind, m, p: p0, v, t: 0, T: lead, done: false, result: '', stage: 'in', spin: new V3(Math.random() * 9, Math.random() * 9, 0) };
   S.coco = c;
@@ -33540,7 +34448,7 @@ function homeCocoStep(dt) {
   const S = HOME, c = S.coco;
   if (!c) return;
   c.t += dt;
-  if (c.stage === 'in' || c.stage === 'back' || c.stage === 'net' || c.stage === 'loose') {
+  if (c.stage === 'in' || c.stage === 'back' || c.stage === 'net' || c.stage === 'loose' || c.stage === 'spiked') {
     c.v.y -= 9.8 * dt; c.p.addScaledVector(c.v, dt);
     c.m.rotation.x += c.spin.x * dt; c.m.rotation.y += c.spin.y * dt;
   }
@@ -33549,6 +34457,10 @@ function homeCocoStep(dt) {
     // you can get it: a SET at a lob up around your head, a DIG at a spike down low (pressed just before counts too)
     const hx = S.pos.x, hz = S.pos.z, dh = Math.hypot(c.p.x - hx, c.p.z - hz);
     const pressed = (k) => S.pressAt && S.pressAt[k] != null && S.t - S.pressAt[k] < 0.2;
+    if (c.kind === 'fire' && pressed('hit') && !S.ground) {   // (v14.0: in the air, your hand to it: spiked)
+      const hd = homeHand();
+      if (hd && hd.distanceTo(c.p) < 1.3) { S.pressAt.hit = null; c.stage = 'spiked'; c.t = 0; c.v.set(Math.sin(S.face) * 3, -15, Math.cos(S.face) * 3); homeSnd('hit', 1.1); hdFlash('SPIKED!'); S.spiked = true; c.m.position.copy(c.p); return; }
+    }
     if (c.kind === 'lob' && pressed('set') && dh < 1.35 && c.p.y > 1.0 && c.p.y < 3.4 && c.v.y < 2) {
       S.pressAt.set = null;
       const Q = S.sq, tgt = Q.g.position.clone().add(new V3(0, 0.72, 0)), T = 0.8;
@@ -33572,6 +34484,9 @@ function homeCocoStep(dt) {
     if (c.p.y <= 0.15) { c.p.y = 0.15; if (c.v.y < -1) c.v.y = -c.v.y * 0.4; else { c.v.y = 0; c.v.x *= 0.9; c.v.z *= 0.9; } }
     if (c.t > 0.9 && !c.done) { c.done = true; c.result = c.result || 'miss'; }
     if (c.t > 2.5) { homeCocoClear(); return; }
+  } else if (c.stage === 'spiked') {   // (v14.0: down it goes, on fire, and cracks)
+    homeFx('fire', c.p.x, c.p.y, c.p.z, 'flames', 90, dt, 0.13);
+    if (c.p.y <= 0.15) { c.p.y = 0.15; c.stage = 'cracked'; c.t = 0; c.result = 'spiked'; c.done = true; homeSnd('crack', 1.2); homeSnd('thud', 1); homeCrack(c); }
   } else if (c.stage === 'in-net') { c.restT += dt; c.p.y = Math.max(0.15, c.p.y - dt * 0.8); if (c.restT > 2) { homeCocoClear(); return; } }
   else if (c.stage === 'cracked') { if (c.t > 6) { homeCocoClear(); return; } }
   c.m.position.copy(c.p);
@@ -33648,14 +34563,17 @@ async function homeSquirrel() {
   }
   homeHint('');
   Q.mode = 'fire'; homeSnd('fire', 1);
+  S.spiked = false;
   await homeSay('SQUIRREL', '!!!!!!', { auto: 1.2 });
+  homeHint('IT\'S ON FIRE! JUMP + HIT IT AS IT COMES DOWN: SPIKE IT');
   const f = homeThrow('fire');
   Q.mode = 'mad';
   await homeUntil(() => f.done);
   S.lock = true;
   await homeWait(0.7);
   Q.mode = 'flee'; Q.mad = 0; homeSnd('squeak', 1.2);
-  await homeSay('YOU', 'It cracked open... wait. That\'s a ball in there.', { auto: 2.2 });
+  homeHint('');
+  await homeSay('YOU', S.spiked ? 'SPIKED IT! And it cracked open... wait. That\'s a ball in there.' : 'It cracked open... wait. That\'s a ball in there.', { auto: 2.2 });
   homeAward('squirrel', [{ pts: 500 }, { ball: 'coconut' }]);
   const u = await homeCard('FROM A BUFF SQUIRREL', [{ pts: 500 }, { ball: 'coconut', name: 'COCONUT BALL', sub: 'It came down on fire. Play with it any time.' }], ['PLAY WITH IT', 'LATER']);
   if (u === 0) { legend.ball = 'coconut'; saveLegend(); syncMenus(); }
@@ -33666,7 +34584,8 @@ async function homeSquirrel() {
 async function homeUnknown() {
   const S = HOME, U = S.npc.UNKNOWN, W = S.props.wall;
   S.encounterOn = true; U.watch = true;
-  await homeUntil(() => Math.hypot(S.pos.x - U.at.x, S.pos.z - U.at.z) < 2.7);
+  await homeUntil(() => { const d = Math.hypot(S.pos.x - U.at.x, S.pos.z - U.at.z); return d < 2.7 || d > 9; });
+  if (Math.hypot(S.pos.x - U.at.x, S.pos.z - U.at.z) > 9) { S.encounterOn = false; U.watch = false; return; }   // (v14.0: you walked off: he'll be here)
   S.lock = true;
   S.camFix = { pos: new V3(52.6, 2.6, 8.4), look: new V3(52.2, 1.4, 1.2) }; S.camMode = 'fix';
   S.face = Math.atan2(U.at.x - S.pos.x, U.at.z - S.pos.z);
@@ -33687,7 +34606,7 @@ async function homeUnknown() {
   S.scene.remove(st); S.holding = true;
   homeMeRebuild();   // (it's on your shirt already)
   await homeSay('UNKNOWN', '(He points at the wall. Up high.)', { auto: 1.8 });
-  homeHint('JUMP + HIT BY THE WALL TO STICK IT UP THERE: THE HIGHER YOU JUMP, THE HIGHER IT GOES');
+  homeHint('BY THE WALL: JUMP + HIT TO STICK IT UP THERE. HOLD JUMP FOR A MAX JUMP, HIT AT THE TOP: THE HIGHER, THE BETTER');
   S.camFix = { pos: new V3(53.0, 2.9, 7.6), look: new V3(53.0, 1.9, -0.3) };
   S.lock = false;
   await homeHerd([48.5, 58.2, 0.45, 2.6]);
@@ -33735,6 +34654,671 @@ function homeStick(x, y, pick, rot) {
   legend.home.logoY = Math.round(y * 100) / 100; legend.home.logoX = Math.round(x * 100) / 100;
 }
 
+/* =====================================================================
+   v14.0: THE NEIGHBORHOOD: what happens out there. Slumber Jack, the squirrel and Unknown as you come to them (any
+   order); the first time, the Block's park at the end of Maple (then Dre); the roads out to the other courts; Chai
+   T's door (the Sweat Stop, then back out onto Oak); the court (a game, or your crews); a map in the corner; an
+   arrow to where you're headed; a "!" over whoever's waiting for you.
+   ===================================================================== */
+const hdInPark = (x, z) => x > HD.park[0] + 0.3 && x < HD.park[1] - 0.3 && z > HD.park[2] + 0.3 && z < HD.park[3] - 0.15;
+const HD_ENC = [{ id: 'jack', x: 26.5, z: 5.0, r: 6.2, mk: [28.6, 3.4, 7.5] }, { id: 'squirrel', x: 40.5, z: 3.4, r: 6.2, mk: [41.9, 8.6, 0.6] }, { id: 'logo', x: 51.3, z: 3.8, r: 5.6, mk: [51.3, 2.9, 2.3] }];
+const hdEncDone = (id) => !!legend.home.got[id === 'logo' ? 'logo' : id];
+// the street: the stops any time; whoever's waiting as you come to them; the first time, the Block
+async function homeStreet() {
+  const S = HOME, H = legend.home, first = !H.walked, run = S.run;
+  S.lock = false; $('app').classList.add('homepad'); $('hmSkip').hidden = !first;
+  if (!S.inside && S.camMode !== 'fix') S.camMode = 'street';
+  hdRideSync();
+  const hint = first ? 'THE BLOCK\'S AT THE END OF MAPLE: FOLLOW THE ARROW' + (hdRideOwned().length ? '' : '  ·  YOUR BOARD, SCOOTER AND BIKE ARE BY THE DOOR (SET)')
+    : 'THE NEIGHBORHOOD: GO ANYWHERE' + (hdRideOwned().length ? '' : '  ·  YOUR RIDES ARE BY THE DOOR (SET)') + '  ·  HOLD JUMP: MAX JUMP';
+  homeHint(hint);
+  homeWait(8).then(() => {
+    if ($('hmHint').textContent === hint) homeHint('');
+    if (S.on && S.run === run && S.dragT < 0 && !$('hmHint').textContent) {   // (never dragged: show them)
+      const t = (hmTouch() ? 'DRAG THE SCREEN TO LOOK ROUND' : 'DRAG WITH THE MOUSE TO LOOK ROUND') + '  ·  HOLD JUMP FOR A MAX JUMP';
+      homeHint(t); homeWait(6).then(() => { if ($('hmHint').textContent === t) homeHint(''); });
+    }
+  });
+  hdEncounters();
+  if (!first) return;
+  await homeUntil(() => hdInPark(S.pos.x, S.pos.z) && !S.encounterOn && !S.game);
+  if (!S.on || S.run !== run) return;
+  homeHint('');
+  await homeArrive(true);
+}
+// whoever you get near (Jack by his truck, the squirrel's yard, Unknown at his crate), till they're all done
+async function hdEncounters() {
+  const S = HOME, run = S.run;
+  while (S.on && S.run === run) {
+    const todo = HD_ENC.filter((e) => !hdEncDone(e.id));
+    if (!todo.length) return;
+    let hit = null;
+    await homeUntil(() => { if (S.encounterOn || S.lock || S.say || S.choice || S.card || S.game || S.inside) return false; hit = todo.find((e) => Math.hypot(S.pos.x - e.x, S.pos.z - e.z) < e.r); return !!hit; });
+    if (!S.on || S.run !== run || !hit) return;
+    if (S.ride) hdRideSet(null);
+    S.vel.x = S.vel.z = 0; S.charge = null;
+    if (hit.id === 'jack') await homeJack(); else if (hit.id === 'squirrel') await homeSquirrel(); else await homeUnknown();
+    if (S.camMode === 'fix') { S.camMode = 'street'; S.camFix = null; }
+  }
+}
+// ---- each frame, out here: the roads out, the map, the arrow, the markers (and the life and games, when there)
+function hdLayout() {
+  const bar = document.querySelector('#homeUI .hmtop'), ui = $('homeUI'); if (!bar || !ui) return;
+  let b = 0; for (const el of bar.children) if (el.offsetWidth) b = Math.max(b, el.offsetTop + el.offsetHeight);
+  b += bar.offsetTop;
+  const v = Math.round(b + 9) + 'px'; if (ui.style.getPropertyValue('--hdTop') !== v) ui.style.setProperty('--hdTop', v);
+}
+window.addEventListener('resize', () => { if (HOME.on) setTimeout(hdLayout, 60); });
+function hdWorldFrame(dt) {
+  if ((HOME.layT = (HOME.layT || 0) - dt) <= 0) { HOME.layT = 0.7; hdLayout(); }
+  const S = HOME, mapOn = !S.inside && (S.camMode === 'street' || S.camMode === 'fix');
+  if ($('hdMap').hidden === mapOn) $('hdMap').hidden = !mapOn;
+  if (!S.inside && S.camMode === 'street') hdExitCheck();
+  hdMarkers(dt);
+  if ((S.mapN = (S.mapN || 0) + 1) % 2 === 0) hdMapDraw();
+  hdGoalFrame();
+  if (typeof hdLifeFrame === 'function') hdLifeFrame(dt);
+  if (typeof hdGamesFrame === 'function') hdGamesFrame(dt);
+}
+// ---- the roads out: to the COURTS map, that court picked (the first walk: the Block first)
+function hdExitCheck() {
+  const S = HOME;
+  if (S.exitAsk || S.lock || S.encounterOn || S.say || S.choice || S.card || S.game) return;
+  const X = HD_EXITS.find((e) => e.at(S.pos.x, S.pos.z));
+  if (X) hdExitAsk(X);
+}
+async function hdExitAsk(X) {
+  const S = HOME, H = legend.home;
+  S.exitAsk = true; S.lock = true; S.vel.x = S.vel.z = 0; S.charge = null; if (S.ride) S.ride.sp = 0;
+  const back = () => { S.pos.x = X.back[0]; S.pos.z = X.back[1]; S.face = X.back[2]; S.yaw = X.back[2] + Math.PI; S.camBlend = 0; S.lock = false; S.exitAsk = false; };
+  if (!H.walked && H.new && !H.done) {   // (a new legend: the Block first)
+    await homeSay('YOU', 'Not yet. The Block\'s first: the end of Maple, by the big arch.', { auto: 2.6, thought: true });
+    await homeFade(back); return;
+  }
+  const opts = X.courts.map((id) => { const c = COURTS.find((q) => q.id === id); return 'GO TO ' + c.name + ' ▸'; });
+  const c = await homeChoice(opts.concat(['STAY IN THE NEIGHBORHOOD']));
+  if (!HOME.on) return;
+  if (c < X.courts.length) {
+    const i = COURTS.findIndex((q) => q.id === X.courts[c]);
+    await homeFade(null);
+    S.exitAsk = false;
+    homeOff();
+    showTab('courtsPanel'); renderCourts(); cmSelect(i, true);
+    return;
+  }
+  await homeFade(back);
+}
+// ---- the stops the neighbourhood adds: your rides, Chai T's door, the court (homeStopAct asks here first)
+function hdStopAct(N) {
+  const S = HOME;
+  if (N.id.slice(0, 2) === 'r_') {   // a ride: yours now, and you're on it
+    const k = N.id.slice(2), H = legend.home; if (!Array.isArray(H.rides)) H.rides = [];
+    if (!H.rides.includes(k)) { H.rides.push(k); saveLegend(); hdPop('YOUR ' + HD_RIDES[k].name + '!', '#ffd23f'); homeSnd('coin'); }
+    hdRideSet(k);
+    return true;
+  }
+  if (N.id === 'store') { hdStoreGo(); return true; }
+  if (N.id === 'court') { hdCourtAsk(); return true; }
+  if (N.id === 'lemonade') { hdLemonade(); return true; }
+  if (typeof hdGameStop === 'function' && hdGameStop(N)) return true;
+  return false;
+}
+// Chai T's: in through the door (the Sweat Stop), and when you leave it, back out onto Oak
+async function hdStoreGo() {
+  const S = HOME;
+  if (S.lock || S.game) return;
+  S.lock = true; homeSnd('door');
+  if (S.ride) hdRideSet(null);
+  await homeFade(null);
+  const o = { mission: !!S.opts.mission };
+  homeOff();
+  if (!G.demo) startDemo('hood');
+  openShop();
+  if (SHOP.on) SHOP.fromHood = o; else openHome({ resume: 'street', at: [HD.door.x, HD.door.z + 1.4, 0, 0.5], mission: o.mission });
+}
+// the court in the park: a game here, or your crews (after the first walk: the first time, the park's where it ends)
+async function hdCourtAsk() {
+  const S = HOME;
+  if (S.lock || S.game || !legend.home.walked) return;
+  S.lock = true; S.vel.x = S.vel.z = 0;
+  const c = await homeChoice(['QUICK GAME HERE ▸', 'BE A LEGEND: THE CREWS ▸', 'NOT NOW']);
+  if (!HOME.on) return;
+  if (c === 2) { S.lock = false; return; }
+  await homeFade(null);
+  homeOff();
+  if (c === 0) { settings.pickupPark = 'hood'; saveSettings(); syncMenus(); showTab('menu'); $('qkPlay').click(); }
+  else { openStory(); }
+}
+// ---- the map in the corner: heading up (where the camera looks is up), you in the middle
+function hdMapBuild() {
+  const K = 2, X0 = -72, Z0 = -48, X1 = 122, Z1 = 64, W = (X1 - X0) * K, Hh = (Z1 - Z0) * K;
+  const c = document.createElement('canvas'); c.width = W; c.height = Hh; const g = c.getContext('2d');
+  const R = (x0, x1, z0, z1, col) => { g.fillStyle = col; g.fillRect((x0 - X0) * K, (z0 - Z0) * K, (x1 - x0) * K, (z1 - z0) * K); };
+  R(X0, X1, Z0, Z1, '#4f9e43');
+  const M = HD.maple, O = HD.oak, E = HD.elm;
+  for (const r of [[-92, 114.2, M[0], M[1]], [-64, 140, O[0], O[1]], [-64, 114.2, E[0], E[1]], [HD.west[0], HD.west[1], -40, 56.4], [HD.east[0], HD.east[1], -40, 56.4], [HD.first[0], HD.first[1], -62, O[0]], [HD.second[0], HD.second[1], M[1], O[0]]]) R(r[0], r[1], r[2], r[3], '#5d616b');
+  R(HD.park[0], HD.park[1], HD.park[2], HD.park[3], '#3c8f37');
+  R(HD.court.x - 9, HD.court.x + 9, HD.court.z - 5.5, HD.court.z + 5.5, '#e4cf98');
+  R(HD.skate[0], HD.skate[1], HD.skate[2], HD.skate[3], '#b9bcc2'); R(HD.pit[0], HD.pit[1], HD.pit[2], HD.pit[3], '#e4cf98'); R(HD.pocket[0], HD.pocket[1], HD.pocket[2], HD.pocket[3], '#62bd52');
+  for (const s of HOME.solids) if (s[4] >= 99 && (s[1] - s[0]) * (s[3] - s[2]) > 20) R(s[0], s[1], s[2], s[3], '#efe2cc');
+  R(HD.store[0], HD.store[1], HD.store[2], HD.store[3], '#ff7a1a');
+  R(HW.x0, HW.x1, HW.z0, 0, '#ffd23f');
+  return { c, K, X0, Z0 };
+}
+function hdMapDraw() {
+  const cv = $('hdMap'); if (!cv || cv.hidden) return;
+  const S = HOME, M = HD.map || (HD.map = hdMapBuild()), g = cv.getContext('2d'), w = cv.width, r = w / 2, s = w / 70;   // (70 m across)
+  g.clearRect(0, 0, w, w);
+  g.save(); g.beginPath(); g.arc(r, r, r - 1, 0, 7); g.clip();
+  g.translate(r, r); g.rotate(S.yaw);
+  const k = s / M.K;
+  g.drawImage(M.c, -(S.pos.x - M.X0) * M.K * k, -(S.pos.z - M.Z0) * M.K * k, M.c.width * k, M.c.height * k);
+  g.restore();
+  const at = (x, z) => { const dx = (x - S.pos.x) * s, dz = (z - S.pos.z) * s, c = Math.cos(S.yaw), sn = Math.sin(S.yaw); let px = dx * c - dz * sn, py = dx * sn + dz * c; const d = Math.hypot(px, py), lim = r - 9; if (d > lim) { px *= lim / d; py *= lim / d; } return [r + px, r + py, d > lim]; };
+  const dot = (x, z, col, txt, edge) => { const [px, py, out] = at(x, z); if (out && !edge) return; g.fillStyle = col; g.beginPath(); g.arc(px, py, txt ? 7 : 4.5, 0, 7); g.fill(); g.strokeStyle = '#17110d'; g.lineWidth = 2; g.stroke(); if (txt) { g.fillStyle = '#17110d'; g.font = '800 10px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, px, py + 0.5); } };
+  dot(HD.door.x, HD.door.z, '#ff7a1a', '$');
+  if (!legend.home.walked) dot(HD.gate, HD.park[3], '#ffd23f', '★', true); else dot(HD.court.x, HD.court.z, '#ffffff', '★');
+  for (const e of HD_ENC) if (!hdEncDone(e.id)) dot(e.mk[0], e.mk[2], '#ffd23f', '!', true);
+  if (typeof hdGameDots === 'function') hdGameDots(dot);
+  // you: an arrow the way you're facing
+  const hd = S.ride ? S.ride.h : S.face, fx = Math.sin(hd), fz = Math.cos(hd), c = Math.cos(S.yaw), sn = Math.sin(S.yaw), ax = fx * c - fz * sn, ay = fx * sn + fz * c;   // (on a board you stand sideways: the way you're going)
+  g.fillStyle = '#ffffff'; g.strokeStyle = '#17110d'; g.lineWidth = 2; g.beginPath();
+  g.moveTo(r + ax * 8, r + ay * 8); g.lineTo(r - ax * 5 - ay * 5, r - ay * 5 + ax * 5); g.lineTo(r - ax * 2, r - ay * 2); g.lineTo(r - ax * 5 + ay * 5, r - ay * 5 - ax * 5); g.closePath(); g.fill(); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,0.85)'; g.lineWidth = 2.5; g.beginPath(); g.arc(r, r, r - 1.5, 0, 7); g.stroke();
+}
+// ---- the arrow up top: where you're headed (the first time, the Block), and how far
+function hdGoal() {
+  const S = HOME, H = legend.home;
+  if (S.game && S.game.goal) return S.game.goal;
+  if (!H.walked) return { x: HD.gate, z: HD.park[3] - 1.5, name: 'THE BLOCK' };
+  return null;
+}
+function hdGoalFrame() {
+  const el = $('hdGoal'), S = HOME, G2 = !S.inside && S.camMode === 'street' && !S.say && !S.choice && !S.card ? hdGoal() : null;
+  if (!G2) { if (!el.hidden) el.hidden = true; return; }
+  const dx = G2.x - S.pos.x, dz = G2.z - S.pos.z, d = Math.hypot(dx, dz);
+  if (d < 4) { el.hidden = true; return; }
+  const fx = -Math.sin(S.yaw), fz = -Math.cos(S.yaw), rx = Math.cos(S.yaw), rz = -Math.sin(S.yaw), a = Math.atan2(dx * rx + dz * rz, dx * fx + dz * fz);
+  el.hidden = false;
+  $('hdGoalA').style.transform = 'rotate(' + a.toFixed(3) + 'rad)';
+  const t = G2.name + '  ' + Math.round(d) + ' M'; if ($('hdGoalT').textContent !== t) $('hdGoalT').textContent = t;
+}
+// ---- a "!" over whoever's waiting (Jack, the squirrel, Unknown); the first time, a light over the Block's arch
+function hdMarkers(dt) {
+  const S = HOME;
+  if (!S.marks) {
+    const tex = canvasTex2(128, 128, (g, W) => { g.fillStyle = '#ffd23f'; g.beginPath(); g.arc(W / 2, W / 2, W * 0.42, 0, 7); g.fill(); g.lineWidth = 8; g.strokeStyle = '#17110d'; g.stroke(); g.fillStyle = '#17110d'; g.font = '900 84px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('!', W / 2, W / 2 + 4); });
+    S.marks = HD_ENC.map((e) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthWrite: false })); m.scale.set(0.8, 0.8, 1); m.position.set(e.mk[0], e.mk[1], e.mk[2]); S.scene.add(m); return m; });
+    const beam = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.6, 34, 16, 1, true), new THREE.MeshBasicMaterial({ color: 0xffd23f, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
+    beam.position.set(HD.gate, 17, HD.park[3] - 2.5); S.scene.add(beam); S.beam = beam;
+  }
+  const bob = Math.sin(S.t * 3) * 0.15;
+  HD_ENC.forEach((e, i) => { const m = S.marks[i]; m.visible = !hdEncDone(e.id) && !S.encounterOn && !S.inside; m.position.y = e.mk[1] + bob; });
+  S.beam.visible = !legend.home.walked && !S.inside;
+  if (S.beam.visible) S.beam.material.opacity = 0.18 + 0.06 * Math.sin(S.t * 2);
+}
+/* =====================================================================
+   v14.0: the neighbourhood, lively: cars going round (they stop for you, and beep if you stand there); neighbours out
+   walking (two with dogs; they say hi as you go by); kids (one skating the spot, two playing catch in the pocket park,
+   one selling lemonade: 25 points, and you run faster for a bit); music off a porch on Maple.
+   ===================================================================== */
+const HDL = { built: false, cars: [], walkers: [], kids: [], bubbles: [], beat: null, box: null };
+HD.dyn = [];
+// a path: corners, rounded (r); its length; where along it (s) you are and which way it goes
+function hdPath(corners, r, loop) {
+  const n = corners.length, pts = [];
+  for (let i = 0; i < n; i++) {
+    const c = corners[i];
+    if (!loop && (i === 0 || i === n - 1)) { pts.push(c); continue; }
+    const p = corners[(i - 1 + n) % n], q = corners[(i + 1) % n];
+    const la = Math.hypot(p[0] - c[0], p[1] - c[1]), lb = Math.hypot(q[0] - c[0], q[1] - c[1]), rr = Math.min(r, la / 2, lb / 2);
+    const a = [c[0] + (p[0] - c[0]) / la * rr, c[1] + (p[1] - c[1]) / la * rr], b = [c[0] + (q[0] - c[0]) / lb * rr, c[1] + (q[1] - c[1]) / lb * rr];
+    for (let k = 0; k <= 4; k++) { const t = k / 4, u = 1 - t; pts.push([u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]); }
+  }
+  if (loop) pts.push(pts[0]);
+  const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  return { pts, cum, L: cum[cum.length - 1], loop };
+}
+function hdPathAt(P, s) {
+  const L = P.L; s = P.loop ? ((s % L) + L) % L : clamp(s, 0, L);
+  let i = 1; while (i < P.cum.length - 1 && P.cum[i] < s) i++;
+  const a = P.pts[i - 1], b = P.pts[i], seg = P.cum[i] - P.cum[i - 1] || 1, f = (s - P.cum[i - 1]) / seg;
+  return { x: a[0] + (b[0] - a[0]) * f, z: a[1] + (b[1] - a[1]) * f, dx: (b[0] - a[0]) / seg, dz: (b[1] - a[1]) / seg };
+}
+// the round the cars go: east on Maple, south on East Rd, west on Oak, north on West Rd (on the right, out of the parking)
+const HD_CARPATH = hdPath([[-57.3, 10.6], [107.3, 10.6], [107.3, 49.4], [-57.3, 49.4]], 3.6, true);
+const HD_WALKS = [
+  { p: hdPath([[-53.1, 14.74], [-2.6, 14.74], [-2.6, 45.26], [-53.1, 45.26]], 1, true), dog: 0x8a5a2b },
+  { p: hdPath([[3.4, 14.74], [37, 14.74], [37, 45.26], [3.4, 45.26]], 1, true) },
+  { p: hdPath([[43.4, 14.74], [103.1, 14.74], [103.1, 45.26], [43.4, 45.26]], 1, true) },
+  { p: hdPath([[-50, 4.6], [101, 4.6]], 1, false) },
+  { p: hdPath([[63.6, -2.6], [100.5, -2.6], [100.5, -26.6], [63.6, -26.6]], 1.5, true), dog: 0xf4f1ea },
+  { p: hdPath([[-52, -29.1], [100, -29.1]], 1, false) },
+];
+const HD_HI = ['Hey, legend!', 'Big game today?', 'Say hi to your mom for me!', 'Saw you at the Block. Nice spike.', 'Chai T\'s got new stuff in.', 'Beautiful day for it.', 'Go get \'em!', 'Hey! Long time no see!'];
+function hdLifeBuild() {
+  const S = HOME, rnd = seededRandom(1414);
+  HDL.built = true;
+  // cars: three going round, a way apart
+  [0x2f86e8, 0xec4899, 0x2fbf71].forEach((col, i) => {
+    const P = []; hdCarParts(P, new THREE.Matrix4(), col);
+    const m = new THREE.Mesh(mergeParts(P), VCOL); m.castShadow = true; S.scene.add(m);
+    HDL.cars.push({ m, s: (i / 3) * HD_CARPATH.L + 6, sp: 7, yaw: 0, stopT: 0, honkT: -9 });
+  });
+  // neighbours, out walking (two with dogs)
+  HD_WALKS.forEach((W, i) => {
+    const look = randomLook({ color: [0xf4f1ea, 0x2f86e8, 0xec4899, 0x2fbf71, 0xffd23f, 0x8b5cf6][i] }, 'hitter', new Set(), rnd);
+    Object.assign(look, { sleeves: 'none', knees: false, bands: false, shirtNum: false, number: 0, head: rnd() < 0.3 ? 'capf' : 'none', shorts: [0x26262e, 0x3d4d7a, 0x8a7a5a][i % 3], pants: rnd() < 0.5 ? 'sweats' : 'shorts', shirt: rnd() < 0.5 ? 'tee' : 'hoodie' });
+    const rig = makeRig(look); rig.numMesh.visible = false; S.scene.add(rig.root);
+    const w = { rig, W, pose: Object.assign({}, BASE_POSE), s: rnd() * W.p.L, dir: rnd() < 0.5 ? 1 : -1, sp: 1.15 + rnd() * 0.35, ph: rnd() * 6, hiT: -99, line: i };
+    if (W.dog != null) {
+      w.dog = makeDog(W.dog, i === 0 ? 0.9 : 0.7); S.scene.add(w.dog.root);
+      const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3));
+      w.leash = new THREE.Line(lg, leashMat); w.leash.frustumCulled = false; S.scene.add(w.leash);
+    }
+    HDL.walkers.push(w);
+  });
+  // kids: one skating the spot, two playing catch, one at the lemonade stand
+  const kidLook = (c, k) => { const L = randomLook({ color: c }, 'setter', new Set(), seededRandom(77 + k)); return Object.assign(L, { height: -2, build: 'slim', sleeves: 'none', knees: false, bands: false, shirtNum: false, number: 0, head: k === 0 ? 'capf' : 'none' }); };
+  const kid = (c, k, x, z, face) => { const r = makeRig(kidLook(c, k)); r.numMesh.visible = false; r.root.position.set(x, 0, z); r.root.rotation.y = face; S.scene.add(r.root); const o = { rig: r, pose: Object.assign({}, BASE_POSE), x, z, face, t: 0 }; HDL.kids.push(o); return o; };
+  const sk = kid(0xff7a1a, 0, 45.8, 19.8, Math.PI / 2); sk.board = hdRideModel('board', 0x8b5cf6); S.scene.add(sk.board.g); sk.dir = 1; sk.sx = 45.8; sk.y = 0; sk.vy = 0; sk.turn = 0; sk.ollieT = 1.5; sk.kind = 'skate';
+  const ca = kid(0x2fbf71, 1, 5.8, 25.6, 0), cb = kid(0x3b9bff, 2, 14.6, 21.0, 0); ca.kind = cb.kind = 'catch';
+  const ball = new THREE.Mesh(PG.ball, toonMat({ color: 0xff4b3e, gradientMap: toonGrad })); ball.scale.setScalar(0.22); ball.castShadow = true; S.scene.add(ball);
+  HDL.catch = { a: ca, b: cb, ball, from: 0, t: 0, fly: 0, wait: 0.6 };
+  const lem = kid(0xffd23f, 3, 12.2, 19.5, Math.PI); lem.kind = 'lemon';
+  // the porch with the music: a boombox on the lawn, a chair by it
+  const bp = []; const C = hmCol;
+  bp.push({ geo: PG.box, matrix: partMatrix(null, 0, 0.19, 0, { s: [0.62, 0.36, 0.22] }), color: C(0x2a2a30) });
+  bp.push({ geo: PG.box, matrix: partMatrix(null, 0, 0.42, 0, { s: [0.5, 0.05, 0.05] }), color: C(0x9aa1aa) });
+  for (const sx of [-0.18, 0.18]) bp.push({ geo: PG.cyl, matrix: partMatrix(null, sx, 0.19, -0.115, { s: [0.22, 0.02, 0.22], r: [Math.PI / 2, 0, 0] }), color: C(0x9aa1aa) });
+  const box = new THREE.Mesh(mergeParts(bp), VCOL); box.position.set(-10.6, 0, 17.95); box.rotation.y = Math.PI + 0.3; box.castShadow = true; S.scene.add(box);
+  HDL.box = box;
+}
+// each frame: cars, walkers, kids, the music, the bubbles over people's heads
+function hdLifeFrame(dt) {
+  const S = HOME;
+  if (window.__hdNoLife) { HD.dyn.length = 0; return; }   // (tests of moving round, by themselves)
+  if (!HDL.built) hdLifeBuild();
+  const out = !S.inside, cx = S.cam.position.x, cz = S.cam.position.z;
+  HD.dyn.length = 0;
+  // ---- the cars: on round; slow and stop for you (and anyone in the road), for the car in front; a beep if you stay
+  for (const c of HDL.cars) {
+    const at = hdPathAt(HD_CARPATH, c.s), fx = at.dx, fz = at.dz;
+    let want = 8.5;
+    const ahead = (x, z, lim) => { const dx = x - at.x, dz = z - at.z, a = dx * fx + dz * fz, l = Math.abs(dx * fz - dz * fx); return a > 0 && a < lim && l < 1.9 ? a : null; };
+    const me = S.on && !S.inside && S.y < 1.5 ? ahead(S.pos.x, S.pos.z, 10) : null;
+    if (me != null) want = Math.min(want, Math.max(0, (me - 3.2) * 2));
+    for (const w of HDL.walkers) { const a = ahead(w.rig.root.position.x, w.rig.root.position.z, 8); if (a != null) want = Math.min(want, Math.max(0, (a - 3) * 2)); }
+    for (const o of HDL.cars) if (o !== c) { const p = hdPathAt(HD_CARPATH, o.s), a = ahead(p.x, p.z, 11); if (a != null) want = Math.min(want, Math.max(0, (a - 6) * 1.6)); }
+    c.sp += clamp(want - c.sp, -10 * dt, 2.8 * dt);
+    c.s += c.sp * dt;
+    if (me != null && c.sp < 0.4) { c.stopT += dt; if (c.stopT > 1.4 && S.t - c.honkT > 4) { c.honkT = S.t; hdHonk(at.x, at.z); } } else c.stopT = 0;
+    const p = hdPathAt(HD_CARPATH, c.s), yaw = Math.atan2(-p.dz, p.dx);
+    let d = yaw - c.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); c.yaw += d * Math.min(1, dt * 8);
+    c.m.position.set(p.x, 0, p.z); c.m.rotation.y = c.yaw;
+    HD.dyn.push([p.x + p.dx * 1.15, p.z + p.dz * 1.15, 1.0, 1.45], [p.x - p.dx * 1.15, p.z - p.dz * 1.15, 1.0, 1.45]);
+  }
+  // ---- the neighbours: along their sidewalks (back and forth on the long ones), a hi as you go by
+  for (const w of HDL.walkers) {
+    const R = w.rig.root, far = Math.hypot(R.position.x - cx, R.position.z - cz);
+    const stop = S.on && !S.encounterOn && Math.hypot(R.position.x - S.pos.x, R.position.z - S.pos.z) < 1.3;
+    if (S.encounterOn) { const a0 = hdPathAt(w.W.p, w.s), ex = S.pos.x - a0.x, ez = S.pos.z - a0.z; if (ex * ex + ez * ez < 196 && (a0.dx * ex + a0.dz * ez) * w.dir > 0) w.dir = -w.dir; }   // (Jack's logs, the squirrel: they turn back)
+    if (!stop) w.s += w.sp * w.dir * dt;
+    if (!w.W.p.loop && (w.s > w.W.p.L || w.s < 0)) { w.dir = -w.dir; w.s = clamp(w.s, 0, w.W.p.L); }
+    const at = hdPathAt(w.W.p, w.s);
+    R.position.set(at.x - at.dz * 0.35 * w.dir, 0, at.z + at.dx * 0.35 * w.dir);
+    R.visible = far < 58;
+    if (!R.visible) { if (w.dog) w.dog.root.visible = false; continue; }
+    const yaw = Math.atan2(at.dx * w.dir, at.dz * w.dir); let dy = yaw - R.rotation.y; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); R.rotation.y += dy * Math.min(1, dt * 6);
+    if (far < 45) {
+      const o = Object.assign({}, BASE_POSE);
+      if (!stop) { w.ph += dt * w.sp * 4.6; const sw = Math.sin(w.ph); o.thL = sw * 0.5; o.knL = 0.1 + Math.max(0, sw) * 0.7; o.thR = -sw * 0.5; o.knR = 0.1 + Math.max(0, -sw) * 0.7; o.shLx = -sw * 0.45; o.shRx = w.dog ? -0.7 : sw * 0.45; o.elL = -0.35; o.elR = w.dog ? -0.6 : -0.35; o.shLz = 0.1; o.shRz = -0.1; o.lean = 0.05; o.hipY = Math.abs(Math.cos(w.ph)) * 0.025; }
+      if (S.t - w.hiT < 1.6) { o.shLx = -2.8; o.shLz = 0.4 + 0.3 * Math.sin(S.t * 9); o.elL = -0.6; }   // (waving)
+      for (const k in o) w.pose[k] += (o[k] - w.pose[k]) * Math.min(1, dt * 10);
+      applyRig(w.rig, w.pose); placeBlob(w.rig);
+    }
+    const dme = Math.hypot(R.position.x - S.pos.x, R.position.z - S.pos.z);
+    if (S.on && out && dme < 3.2 && S.t - w.hiT > 25 && !S.say && !S.encounterOn) { w.hiT = S.t; hdBubble(w.rig, S.ride && S.ride.sp > 6 ? (w.line % 2 ? 'Slow down, speedy!' : 'Nice ' + HD_RIDES[S.ride.kind].short.toLowerCase() + '!') : HD_HI[(w.line + Math.floor(S.t / 30)) % HD_HI.length]); }
+    if (w.dog) {   // the dog: a bit ahead, on the grass side; the lead from the hand
+      const d = w.dog, ah = hdPathAt(w.W.p, w.s + w.dir * 1.2), tx = ah.x + ah.dz * 0.5 * w.dir, tz = ah.z - ah.dx * 0.5 * w.dir;
+      if (!d.placed) { d.placed = true; d.root.position.set(tx, 0, tz); }
+      const dx = tx - d.root.position.x, dz = tz - d.root.position.z, dist = Math.hypot(dx, dz), sp = Math.min(4, dist * 3 + w.sp * 0.6);
+      if (dist > 0.05) { d.root.position.x += dx / dist * Math.min(dist, sp * dt); d.root.position.z += dz / dist * Math.min(dist, sp * dt); d.root.rotation.y = Math.atan2(dx, dz); }
+      d.root.visible = R.visible;
+      d.t = (d.t || 0) + dt * (sp * 4 + 2);
+      const sw = Math.sin(d.t), mv = dist > 0.08 ? 1 : 0;
+      d.legs[0].rotation.x = d.legs[3].rotation.x = sw * 0.6 * mv; d.legs[1].rotation.x = d.legs[2].rotation.x = -sw * 0.6 * mv;
+      d.tail.rotation.z = Math.sin(d.t * 2.2) * 0.5; d.body.position.y = 0.42 + Math.abs(Math.cos(d.t)) * 0.03 * mv;
+      w.rig.handR.getWorldPosition(_hdA); d.head.getWorldPosition(_hdB);
+      const a = w.leash.geometry.attributes.position; a.setXYZ(0, _hdA.x, _hdA.y, _hdA.z); a.setXYZ(1, _hdB.x, _hdB.y - 0.05, _hdB.z); a.needsUpdate = true;
+    }
+  }
+  // ---- the kids
+  for (const k of HDL.kids) {
+    const R = k.rig.root, far = Math.hypot(R.position.x - cx, R.position.z - cz);
+    R.visible = far < 58; if (k.board) k.board.g.visible = R.visible;
+    if ((!R.visible || far > 50) && k.kind !== 'skate') continue;   // (far off: no pose; the skater keeps going)
+    k.t += dt;
+    const o = Object.assign({}, BASE_POSE);
+    if (k.kind === 'skate') {   // back and forth along the spot, an ollie now and then (a kickflip, sometimes)
+      if (k.turn > 0) { k.turn -= dt; } else { k.sx += k.dir * 5.2 * dt; if (k.sx > 58.8 || k.sx < 45.8) { k.dir = -k.dir; k.turn = 0.5; } }
+      k.ollieT -= dt; if (k.ollieT <= 0 && k.y === 0 && k.turn <= 0) { k.vy = 4.6; k.ollieT = 2 + (k.t % 1.7); k.flip = k.t % 2 < 1 ? 0 : 0.42; }
+      if (k.y > 0 || k.vy > 0) { k.vy -= HDM.G * dt; k.y = Math.max(0, k.y + k.vy * dt); if (k.y === 0) k.vy = 0; }
+      if (k.flip > 0) k.flip = Math.max(0, k.flip - dt);
+      const h = k.dir > 0 ? Math.PI / 2 : -Math.PI / 2, ht = k.turn > 0 ? h + Math.PI * (k.turn / 0.5) : h;
+      k.board.g.position.set(k.sx, k.y, 19.8); k.board.g.rotation.set(0, ht, 0); k.board.spin.rotation.z = k.flip > 0 ? (1 - k.flip / 0.42) * Math.PI * 2 : 0;
+      R.position.set(k.sx, k.y + 0.13 + (k.flip > 0 ? 0.2 * Math.sin((k.flip / 0.42) * Math.PI) : 0), 19.8); R.rotation.set(0, ht - Math.PI / 2, 0);
+      crouch(o, 0.12 + (k.y > 0 ? 0.12 : 0), 0); o.abL = 0.34; o.abR = -0.34; o.shLz = 0.95; o.shRz = -0.95; o.shLx = o.shRx = -0.25; o.elL = o.elR = -0.35; o.twist = 0.5;
+    } else if (k.kind === 'lemon') {   // behind the stand: a wave when you're near
+      const near = Math.hypot(S.pos.x - k.x, S.pos.z - k.z) < 6;
+      homeLookAt(k.rig, S.pos.x, S.pos.z, dt, 3);
+      if (near) { o.shRx = -2.8; o.shRz = -0.4 - 0.3 * Math.sin(S.t * 9); o.elR = -0.6; } else { o.shLx = o.shRx = -0.9; o.elL = o.elR = -1.4; }
+    }
+    if (k.kind !== 'catch' && R.visible && far < 50) { for (const q in o) k.pose[q] += (o[q] - k.pose[q]) * Math.min(1, dt * 10); applyRig(k.rig, k.pose); placeBlob(k.rig); }
+  }
+  // catch: a high lob one way, a catch over the head, then back
+  const C = HDL.catch;
+  if (C) {
+    const A = C.from ? C.b : C.a, B = C.from ? C.a : C.b, T = 1.5;
+    if (C.wait > 0) { C.wait -= dt; if (C.wait <= 0) C.fly = 0.0001; C.ball.position.set(A.x, 1.95, A.z); }
+    else { C.fly += dt; const f = Math.min(1, C.fly / T); C.ball.position.set(lerp(A.x, B.x, f), 1.9 + 3.2 * 4 * f * (1 - f), lerp(A.z, B.z, f)); if (f >= 1) { C.from = 1 - C.from; C.wait = 0.8; } }
+    for (const k of [C.a, C.b]) {
+      const o = Object.assign({}, BASE_POSE), other = k === C.a ? C.b : C.a;
+      homeLookAt(k.rig, other.x, other.z, dt, 4);
+      const mine = (k === A && C.wait > 0) || (k === B && C.wait <= 0 && C.fly / T > 0.7);
+      if (mine) { o.shLx = o.shRx = -2.6; o.shLz = 0.3; o.shRz = -0.3; o.elL = o.elR = -0.4; }
+      for (const q in o) k.pose[q] += (o[q] - k.pose[q]) * Math.min(1, dt * 8);
+      if (k.rig.root.visible) { applyRig(k.rig, k.pose); placeBlob(k.rig); }
+    }
+  }
+  // ---- the music off the porch, and its box pumping to it
+  hdBeat();
+  if (HDL.box && HDL.beat && actx) { const k = Math.exp(-Math.max(0, actx.currentTime - (HDL.beat.kick || -9)) * 10); HDL.box.scale.set(1 + 0.08 * k, 1 + 0.12 * k, 1 + 0.08 * k); }
+  hdBubbles(dt);
+  if (S.boostT > 0) S.boostT = Math.max(0, S.boostT - dt);
+}
+function hdHonk(x, z) {
+  if (actx && settings.sound && actx.state === 'running') { const t = actx.currentTime; tone('square', 440, 430, 0.12, 0.05, t); tone('square', 350, 345, 0.12, 0.04, t); tone('square', 440, 430, 0.16, 0.05, t + 0.18); tone('square', 350, 345, 0.16, 0.04, t + 0.18); }
+  hdPop('BEEP BEEP!', '#ffffff');
+}
+// ---- the porch's beat: a two-bar loop (88 a minute, a swing to it), as loud as you are close
+function hdBeat() {
+  const S = HOME;
+  if (!actx || !master || actx.state !== 'running') return;
+  const B = HDL.beat || (HDL.beat = { g: null, next: 0, step: 0, kick: -9 });
+  if (!B.g) { B.g = actx.createGain(); B.g.gain.value = 0; const f = actx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2800; B.g.connect(f).connect(master); }
+  const d = Math.hypot(S.pos.x - HDL.box.position.x, S.pos.z - HDL.box.position.z), v = S.on && !S.inside && settings.sound ? Math.pow(clamp(1 - d / 26, 0, 1), 1.6) * 0.55 : 0;
+  B.g.gain.setTargetAtTime(v, actx.currentTime, 0.2);
+  if (v < 0.003) { B.next = 0; return; }
+  const sixteenth = 60 / 88 / 4, now = actx.currentTime;
+  if (!B.next || B.next < now - 0.1) B.next = now + 0.05;
+  while (B.next < now + 0.22) { hdBeatStep(B, B.step, B.next); B.next += sixteenth * (B.step % 2 ? 0.88 : 1.12); B.step = (B.step + 1) % 32; }
+}
+function hdBeatStep(B, i, t) {
+  const out = B.g;
+  const osc = (type, f0, f1, dur, vol, when) => { const o = actx.createOscillator(), g = actx.createGain(); o.type = type; o.frequency.setValueAtTime(f0, when); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), when + dur); g.gain.setValueAtTime(0.0001, when); g.gain.linearRampToValueAtTime(vol, when + 0.006); g.gain.exponentialRampToValueAtTime(0.0008, when + dur); o.connect(g).connect(out); o.start(when); o.stop(when + dur + 0.02); };
+  const nz = (filter, freq, q, dur, vol, when) => { const s = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain(); s.buffer = noiseBuf; f.type = filter; f.frequency.value = freq; f.Q.value = q; g.gain.setValueAtTime(vol, when); g.gain.exponentialRampToValueAtTime(0.0008, when + dur); s.connect(f).connect(g).connect(out); s.start(when); s.stop(when + dur + 0.02); };
+  const bar2 = i >= 16, j = i % 16;
+  if ((!bar2 && (j === 0 || j === 7 || j === 10)) || (bar2 && (j === 0 || j === 10 || j === 13))) { osc('sine', 120, 42, 0.3, 0.9, t); B.kick = t; }
+  if (j === 4 || j === 12) { nz('bandpass', 1900, 0.9, 0.18, 0.55, t); osc('triangle', 200, 150, 0.1, 0.22, t); }
+  if (j % 2 === 0) nz('highpass', 7200, 0.7, j === 14 ? 0.16 : 0.045, j % 4 === 0 ? 0.16 : 0.1, t);
+  const bass = bar2 ? { 0: [73.4, 0.5], 6: [65.4, 0.22], 10: [73.4, 0.35] } : { 0: [55, 0.5], 6: [55, 0.22], 10: [49, 0.35] };
+  if (bass[j]) osc('sine', bass[j][0], bass[j][0], bass[j][1], 0.5, t);
+  if (j === 0 || j === 8) for (const f of bar2 ? [293.7, 349.2, 440, 523.3] : [220, 261.6, 329.6, 392]) { osc('triangle', f, f, 0.55, j ? 0.045 : 0.07, t + 0.01); osc('sine', f * 2, f * 2, 0.3, 0.015, t + 0.01); }
+}
+// ---- a bubble over someone's head (no stopping you: they're just saying hi)
+function hdBubble(rig, text) {
+  const box = $('hdBubs'); if (!box) return;
+  const el = document.createElement('div'); el.className = 'hdbub'; el.textContent = text; box.append(el);
+  HDL.bubbles.push({ el, rig, t: 0 });
+  while (HDL.bubbles.length > 3) { const b = HDL.bubbles.shift(); b.el.remove(); }
+}
+function hdBubbles(dt) {
+  const keep = [];
+  for (const b of HDL.bubbles) {
+    b.t += dt;
+    if (b.t > 2.6 || !HOME.on) { b.el.remove(); continue; }
+    b.rig.head.getWorldPosition(_hdA); _hdA.y += 0.45;
+    const q = homeScreen(_hdA);
+    if (q && q.x > 0 && q.x < VIEW.w && q.y > 0) { b.el.style.display = ''; b.el.style.left = Math.round(q.x) + 'px'; b.el.style.top = Math.round(q.y) + 'px'; b.el.style.opacity = b.t > 2.2 ? (2.6 - b.t) / 0.4 : 1; } else b.el.style.display = 'none';
+    keep.push(b);
+  }
+  HDL.bubbles = keep;
+}
+// the lemonade stand: 25 points, and you run faster for half a minute
+function hdLemonade() {
+  const S = HOME;
+  if (legend.points < 25) { hdPop('25 POINTS FOR A LEMONADE', '#ffffff'); return; }
+  legend.points -= 25; saveLegend(); homeSync(); syncMenus();
+  S.boostT = 30; homeSnd('coin'); hdFlash('REFRESHED!');
+  const k = HDL.kids.find((q) => q.kind === 'lemon'); if (k) hdBubble(k.rig, 'Thanks! Fresh squeezed!');
+}
+/* =====================================================================
+   v14.0: things to do round the neighbourhood: KEEP-UPS in the sand pit (SET it up, DIG the low ones, don't let it
+   drop); a SKATE SESSION at the spot (a minute: land your tricks); a BIKE RACE round the block against Spokes (two
+   laps, rings at the corners); and Unknown's twelve stickers, hidden all over (some up high: climb, or MAX JUMP).
+   Bests are kept; each one pays out once.
+   ===================================================================== */
+const HDG = { built: false, spokes: null, stk: [], idle: null, ring: null };
+const HD_RACE = hdPath([[4.2, 14.7], [36.6, 14.7], [36.9, 45.2], [3.6, 45.2]], 3, true);
+const HD_RACE_CP = [[36.6, 14.7], [36.9, 45.2], [3.6, 45.2], [6.0, 14.7]];
+// Unknown's stickers: [x, height, z]; you get one when it's within reach (up to 2.2 over your feet)
+const HD_STK = [[-46, 4.3, -10.5], [30.3, 4.0, 7.5], [52.5, 2.7, 22.75], [-16, 4.2, 44.9], [81, 3.6, -21.6], [96, 3.4, -21.5], [66.4, 3.3, 1.0], [12.2, 3.4, 18.6], [51.3, 1.2, 31.8], [-20, 1.1, 28.2], [66, 3.6, 47.55], [56.2, 4.5, -0.1]];
+const hdBests = () => { const H = legend.home; if (!H.best || typeof H.best !== 'object') H.best = {}; return H.best; };
+function hdOnce(key) { const H = legend.home; if (!Array.isArray(H.prize)) H.prize = []; if (H.prize.includes(key)) return false; H.prize.push(key); return true; }
+function hdGamesBuild() {
+  const S = HOME;
+  HDG.built = true;
+  // the ball in the sand pit, waiting
+  const ball = new THREE.Mesh(PG.ball, toonMat({ map: ballTexOf(ballArt('classic')).tex, gradientMap: toonGrad })); ball.scale.setScalar(0.42); ball.castShadow = true; ball.position.set(64.0, 0.21, 38.6); S.scene.add(ball); HDG.ball = ball;
+  // a sign at the skate spot
+  const sg = shopSign('SKATE SESSION', 1.9, 0.42, '#1b1b22', '#ffd23f', { border: '#ffd23f', fs: 120 }); sg.position.set(45.0, 2.05, 15.95); S.scene.add(sg);
+  const post = new THREE.Mesh(PG.cyl, toonMat({ color: 0x8a8f96, gradientMap: toonGrad })); post.scale.set(0.08, 1.85, 0.08); post.position.set(45.0, 0.92, 16.0); S.scene.add(post);
+  // Spokes and his bike, by the pocket park
+  const look = Object.assign(randomLook({ color: 0x2fbf71 }, 'setter', new Set(), seededRandom(4242)), { height: -1, build: 'slim', sleeves: 'none', knees: true, bands: false, shirtNum: false, number: 0, head: 'capf' });
+  const rig = makeRig(look); rig.numMesh.visible = false; S.scene.add(rig.root);
+  const bike = hdRideModel('bike', 0x2fbf71); S.scene.add(bike.g);
+  HDG.spokes = { rig, bike, pose: Object.assign({}, BASE_POSE), s: 0, sp: 0, done: false, ped: 0 };
+  S.npc.SPOKES = rig; HM_NAMES.SPOKES = 'SPOKES';
+  let bs = 0, bd = 1e9; for (let q = 0; q < HD_RACE.L; q += 0.1) { const a = hdPathAt(HD_RACE, q), d = Math.hypot(a.x - 5.0, a.z - 14.7); if (d < bd) { bd = d; bs = q; } } HDG.s0 = bs;   // (where he starts: on the line with you)
+  hdSpokesIdle();
+  // the checkpoint ring
+  const tex = canvasTex2(128, 128, (g, W) => { const gr = g.createRadialGradient(W / 2, W / 2, W * 0.3, W / 2, W / 2, W * 0.5); gr.addColorStop(0, 'rgba(255,210,63,0)'); gr.addColorStop(0.7, 'rgba(255,210,63,0.95)'); gr.addColorStop(0.82, 'rgba(255,255,255,0.95)'); gr.addColorStop(1, 'rgba(255,210,63,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, W); });
+  HDG.ring = new THREE.Mesh(new THREE.PlaneGeometry(5, 5), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  HDG.ring.rotation.x = -Math.PI / 2; HDG.ring.visible = false; HDG.ring.renderOrder = 3; S.scene.add(HDG.ring);
+  // the stickers
+  const got = hdStkGot();
+  HD_STK.forEach(([x, y, z], i) => {
+    const cv = document.createElement('canvas'); cv.width = cv.height = 128; drawSticker(cv, (i * 5 + 3) % STICKERS.length, null, null);
+    const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), depthWrite: false }));
+    m.scale.set(0.75, 0.75, 1); m.position.set(x, y, z); m.visible = !got.includes(i); S.scene.add(m);
+    HDG.stk.push(m);
+  });
+}
+function hdSpokesIdle() {   // standing by his bike, waiting for someone to race
+  const P = HDG.spokes; if (!P) return;
+  P.bike.g.position.set(9.4, 0, 15.0); P.bike.g.rotation.set(0, Math.PI / 2, 0.12);
+  P.rig.root.position.set(8.4, 0, 15.1); P.rig.root.rotation.set(0, Math.PI, 0); P.idle = true;
+}
+const hdStkGot = () => { const H = legend.home; if (!Array.isArray(H.stickers)) H.stickers = []; return H.stickers; };
+// each frame: the stickers (and picking them up), the game that's on
+function hdGamesFrame(dt) {
+  const S = HOME;
+  if (!HDG.built) hdGamesBuild();
+  const got = hdStkGot();
+  for (let i = 0; i < HDG.stk.length; i++) {
+    const m = HDG.stk[i]; if (!m.visible) continue;
+    m.material.rotation = Math.sin(S.t * 1.6 + i) * 0.35; m.position.y = HD_STK[i][1] + Math.sin(S.t * 2 + i) * 0.08;
+    if (S.inside) continue;
+    const dx = S.pos.x - m.position.x, dz = S.pos.z - m.position.z, hy = m.position.y - S.y;
+    if (dx * dx + dz * dz < 0.85 && hy > 0.1 && hy < 2.25) hdStkGet(i);
+  }
+  const P = HDG.spokes;
+  if (P) S.npc.SPOKES = P.rig;
+  if (P && P.idle) { homeLookAt(P.rig, S.pos.x, S.pos.z, dt, 2); const o = P.pose; Object.assign(o, BASE_POSE); o.shRx = -0.5; o.elR = -1.2; o.hipY = Math.sin(S.t * 2) * 0.008; applyRig(P.rig, o); placeBlob(P.rig); }
+  const g = S.game; if (!g) return;
+  if (g.id === 'keep') hdKeepTick(g, dt); else if (g.id === 'skate') hdSkateTick(g, dt); else if (g.id === 'race') hdRaceTick(g, dt);
+}
+function hdStkGet(i) {
+  const got = hdStkGot(); if (got.includes(i)) return;
+  got.push(i); HDG.stk[i].visible = false;
+  legend.points += 25; saveLegend(); homeSync(); syncMenus();
+  homeSnd('coin'); homeSnd('slap', 0.4);
+  hdPop('UNKNOWN\'S STICKER  ' + got.length + '/' + HD_STK.length + '  +25', '#ffd23f');
+  if (got.length >= HD_STK.length && hdOnce('stickers')) {
+    legend.points += 1000; saveLegend(); homeSync(); syncMenus();
+    hdFlash('ALL TWELVE!');
+    homeWait(1.2).then(() => { if (HOME.on && !HOME.card && !HOME.say) homeCard('FROM ???', [{ pts: 1000, sub: 'You found every one. (A nod. Maybe.)' }]); });
+  }
+}
+// ---- the games' stops (homeStopAct asks hdStopAct, which asks here)
+function hdGameStop(N) {
+  if (N.id === 'g_keep') { hdKeepStart(); return true; }
+  if (N.id === 'g_skate') { hdSkateStart(); return true; }
+  if (N.id === 'g_race') { hdRaceAsk(); return true; }
+  return false;
+}
+function hdGameHud(title, val) { const el = $('hdGame'); $('homeUI').classList.toggle('hdgameon', !!title); if (!title) { el.hidden = true; return; } el.hidden = false; $('hdGameT').textContent = title; $('hdGameV').textContent = val; }
+function hdGameEnd() { const S = HOME; S.game = null; S.onAct = null; S.onCombo = null; S.onBail = null; hdGameHud(null); if (HDG.ring) HDG.ring.visible = false; }
+const hdTime = (t) => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+// ---- KEEP-UPS: it comes down to you; SET it back up (DIG the low ones). It drifts further the longer you go.
+function hdKeepStart() {
+  const S = HOME; if (S.game || S.lock) return;
+  if (S.ride) hdRideSet(null);
+  const g = { id: 'keep', n: 0, p: new V3(HDG.ball.position.x, 0.6, HDG.ball.position.z), v: new V3((S.pos.x - HDG.ball.position.x) * 0.5, 6.2, (S.pos.z - HDG.ball.position.z) * 0.5), over: 0 };
+  S.game = g; S.onAct = (k) => hdKeepAct(k);
+  hdGameHud('KEEP-UPS', '0' + (hdBests().keep ? '  ·  BEST ' + hdBests().keep : ''));
+  homeHint('SET IT AS IT COMES DOWN TO YOU (DIG IT IF IT\'S LOW). DON\'T LET IT DROP!');
+  homeSnd('set', 0.6);
+}
+function hdKeepAct(kind) {
+  const S = HOME, g = S.game; if (!g || g.id !== 'keep' || g.over || kind === 'jump' || kind === 'hit') return false;
+  const dh = Math.hypot(g.p.x - S.pos.x, g.p.z - S.pos.z), hy = g.p.y - S.y;
+  const ok = (kind === 'set' && dh < 1.2 && hy > 0.9 && hy < 3.1 && g.v.y < 2.5) || (kind === 'dig' && dh < 1.4 && hy > 0.15 && hy < 1.4 && g.v.y < 1);
+  if (!ok) return false;
+  g.n++;
+  const a = Math.random() * Math.PI * 2, k = Math.min(1, g.n / 25), drift = 0.3 + k * 1.3 + Math.random() * 0.35, P = HD.pit, cx = (P[0] + P[1]) / 2 - 3, cz = (P[2] + P[3]) / 2;
+  let vx = Math.cos(a) * drift, vz = Math.sin(a) * drift;
+  if (Math.hypot(g.p.x - cx, g.p.z - cz) > 2.2) { const dx = cx - g.p.x, dz = cz - g.p.z, d = Math.hypot(dx, dz); vx = dx / d * drift; vz = dz / d * drift; }
+  g.v.set(vx, kind === 'set' ? 6.0 + Math.random() * 1.3 : 5.4 + Math.random() * 0.8, vz);
+  homeSnd(kind, 0.75);
+  hdPop(String(g.n), '#ffd23f');
+  hdGameHud('KEEP-UPS', g.n + (hdBests().keep ? '  ·  BEST ' + hdBests().keep : ''));
+  if (g.n === 1) homeHint('');
+  return false;
+}
+function hdKeepTick(g, dt) {
+  const S = HOME, B = HDG.ball;
+  if (g.over) { g.over += dt; if (g.over > 1.4) { B.position.set(64.0, 0.21, 38.6); hdGameEnd(); } return; }
+  g.v.y -= 9.8 * dt; g.p.addScaledVector(g.v, dt); B.position.copy(g.p); B.rotation.x += dt * 6;
+  const far = Math.hypot(S.pos.x - g.p.x, S.pos.z - g.p.z) > 12;
+  if (g.p.y <= 0.21 || far) {   // down: that's your run
+    g.p.y = 0.21; B.position.copy(g.p); g.over = 0.01; homeSnd('land', 0.7); homeHint('');
+    const b = hdBests(), nb = g.n > (b.keep || 0);
+    if (nb) { b.keep = g.n; saveLegend(); }
+    hdFlash(g.n + ' IN A ROW' + (nb && g.n > 2 ? '!' : ''), g.n < 3);
+    if (nb && g.n > 2) hdPop('NEW BEST', '#3fd07a');
+    if (g.n >= 15 && hdOnce('keep15')) { legend.points += 300; saveLegend(); homeSync(); syncMenus(); homeWait(1.0).then(() => { if (HOME.on) homeCard('KEEP-UPS', [{ pts: 300, sub: 'Fifteen in a row. Chai T would be proud. Quietly.' }]); }); }
+  }
+}
+// ---- SKATE SESSION: a minute on your board at the spot; every trick you land (and grind, and air off the quarter
+// pipe) counts; bail and that one's gone
+function hdSkateStart() {
+  const S = HOME; if (S.game || S.lock) return;
+  const H = legend.home; if (!Array.isArray(H.rides)) H.rides = []; if (!H.rides.includes('board')) { H.rides.push('board'); saveLegend(); hdPop('YOUR SKATEBOARD!', '#ffd23f'); }
+  hdRideSet('board');
+  const g = { id: 'skate', t: 60, score: 0, hud: 0 };
+  S.game = g;
+  S.onCombo = (tot) => { if (S.game === g) { g.score += tot; hdGameHud('SKATE SESSION', hdTime(g.t) + '  ·  ' + fmtPts(g.score)); } };
+  S.onBail = () => { if (S.game === g) hdPop('THAT ONE DIDN\'T COUNT', '#ff4b3e'); };
+  hdGameHud('SKATE SESSION', '1:00  ·  0');
+  homeHint('A MINUTE! JUMP TO OLLIE, THEN HIT / SET / DIG IN THE AIR. GRIND THE RAILS, HIT THE QUARTER PIPE. LAND IT!');
+  homeWait(6).then(() => { if ($('hmHint').textContent.startsWith('A MINUTE')) homeHint(''); });
+  hdFlash('GO!');
+}
+function hdSkateTick(g, dt) {
+  const S = HOME, Sk = HD.skate;
+  g.t -= dt; g.hud -= dt;
+  if (g.hud <= 0) { g.hud = 0.25; hdGameHud('SKATE SESSION', hdTime(Math.max(0, g.t)) + '  ·  ' + fmtPts(g.score)); }
+  const out = S.pos.x < Sk[0] - 8 || S.pos.x > Sk[1] + 8 || S.pos.z < Sk[2] - 8 || S.pos.z > Sk[3] + 8;
+  if (g.t > 0 && !out) return;
+  if (!S.ground && g.t > -3 && !out) return;   // (time's up: land it first)
+  const b = hdBests(), nb = g.score > (b.skate || 0);
+  if (nb) { b.skate = g.score; saveLegend(); }
+  hdGameEnd();
+  hdFlash(out ? 'SESSION OVER' : 'TIME! ' + fmtPts(g.score));
+  if (nb && g.score > 0) hdPop('NEW BEST', '#3fd07a');
+  if (g.score >= 2000 && hdOnce('skate2000')) { legend.points += 300; saveLegend(); homeSync(); syncMenus(); homeWait(1.0).then(() => { if (HOME.on) homeCard('SKATE SESSION', [{ pts: 300, sub: 'Over 2,000 in a minute. The kids at the spot noticed.' }]); }); }
+}
+// ---- BIKE RACE: Spokes, round the block twice (Maple, 2nd, Oak, 1st), through the rings at the corners
+async function hdRaceAsk() {
+  const S = HOME, P = HDG.spokes; if (S.game || S.lock || !P) return;
+  S.lock = true; S.vel.x = S.vel.z = 0; if (S.ride) S.ride.sp = 0;
+  const b = hdBests();
+  await homeSay('SPOKES', b.race ? 'Back for more? Two laps round the block. Your best: ' + b.race.toFixed(1) + 's.' : 'Race me? Two laps round the block: down 2nd, along Oak, up 1st. Rings at the corners. First one back wins.');
+  const c = await homeChoice(['RACE ▸', 'NOT NOW']);
+  if (!HOME.on) return;
+  if (c) { S.lock = false; return; }
+  const H = legend.home; if (!Array.isArray(H.rides)) H.rides = []; if (!H.rides.includes('bike')) { H.rides.push('bike'); saveLegend(); hdPop('YOUR BIKE!', '#ffd23f'); }
+  await homeFade(() => {
+    hdRideSet('bike'); S.pos.set(5.0, 0, 15.1); S.y = 0; S.vy = 0; S.ground = true; S.ride.h = Math.PI / 2; S.ride.sp = 0; S.face = Math.PI / 2; S.yaw = -Math.PI / 2 + 0.2; S.pitch = 0.3; S.camBlend = 0;
+    P.idle = false; P.s = HDG.s0; P.sp = 0; P.done = false;
+  });
+  const g = { id: 'race', t: 0, cp: 0, go: false, P };
+  S.game = g;
+  hdRaceSpokes(g, 0);
+  for (const n of ['3', '2', '1']) { hdFlash(n); homeSnd('coin'); await homeWait(0.75); if (!HOME.on || S.game !== g) return; }
+  hdFlash('GO!'); homeSnd('whoosh', 1);
+  S.lock = false; g.go = true;
+  hdGameHud('RACE SPOKES', '0:00  ·  LAP 1/2');
+}
+function hdRaceTick(g, dt) {
+  const S = HOME, P = g.P;
+  if (!g.go) { hdRaceSpokes(g, 0); return; }
+  g.t += dt;
+  // Spokes: quick on the straights, slower round the corners; he eases off if you're way behind, pushes if you're ahead
+  const lead = (P.s - HDG.s0) - g.cp / 4 * HD_RACE.L;
+  const want = (lead > 25 ? 7.2 : lead < -15 ? 9.4 : 8.4);
+  P.sp += clamp(want - P.sp, -6 * dt, 4 * dt);
+  P.s += P.sp * dt;
+  hdRaceSpokes(g, dt);
+  // your rings: the next one lit
+  const i = g.cp % 4, cp = HD_RACE_CP[i];
+  HDG.ring.visible = true; HDG.ring.position.set(cp[0], 0.06, cp[1]); const k = 1 + 0.08 * Math.sin(S.t * 6); HDG.ring.scale.set(k, k, k);
+  g.goal = { x: cp[0], z: cp[1], name: g.cp === 7 ? 'FINISH' : 'RING ' + (g.cp % 4 + 1) };
+  if (Math.hypot(S.pos.x - cp[0], S.pos.z - cp[1]) < 2.7) { g.cp++; homeSnd('coin'); if (g.cp === 4) hdPop('LAP 2', '#ffd23f'); }
+  if (Math.floor(g.t * 4) !== Math.floor((g.t - dt) * 4)) hdGameHud('RACE SPOKES', hdTime(g.t) + '  ·  LAP ' + Math.min(2, Math.floor(g.cp / 4) + 1) + '/2');
+  const spokesDone = P.s - HDG.s0 >= HD_RACE.L * 2;
+  if (g.cp >= 8 || spokesDone) {
+    const won = g.cp >= 8 && !spokesDone, b = hdBests();
+    hdGameEnd(); g.goal = null;
+    if (won) {
+      const nb = !b.race || g.t < b.race; if (nb) { b.race = Math.round(g.t * 10) / 10; saveLegend(); }
+      hdFlash('YOU WIN!'); hdBubble(P.rig, 'No way! Rematch. Any time.');
+      if (nb) hdPop('BEST ' + b.race.toFixed(1) + 'S', '#3fd07a');
+      if (hdOnce('race')) { legend.points += 400; saveLegend(); homeSync(); syncMenus(); homeWait(1.2).then(() => { if (HOME.on) homeCard('FROM SPOKES', [{ pts: 400, sub: 'You beat him round the block. He wants a rematch.' }]); }); }
+    } else { hdFlash('SPOKES WINS', true); hdBubble(P.rig, 'Ha! Smoked you! Again?'); }
+    homeWait(2.5).then(() => { if (!HOME.game) hdSpokesIdle(); });
+  }
+}
+function hdRaceSpokes(g, dt) {   // Spokes on his bike: where he is on the course, leaning, pedalling
+  const P = g.P, at = hdPathAt(HD_RACE, P.s), x = at.x + at.dz * 0.6, z = at.z - at.dx * 0.6, h = Math.atan2(at.dx, at.dz);
+  P.bike.g.position.set(x, 0, z); P.bike.g.rotation.set(0, h, 0);
+  const R = P.rig.root; R.position.set(x, 0.34, z); R.rotation.set(0, h, 0);
+  P.ped += dt * P.sp * 1.6;
+  const o = P.pose, sw = Math.sin(P.ped); Object.assign(o, BASE_POSE);
+  crouch(o, 0.14, 0); o.lean = 0.42; o.shLx = o.shRx = -1.0; o.shLz = 0.3; o.shRz = -0.3; o.elL = o.elR = -0.55; o.headX = -0.3;
+  o.thL = -0.75 + 0.35 * sw; o.knL = 1.1 - 0.4 * sw; o.thR = -0.75 - 0.35 * sw; o.knR = 1.1 + 0.4 * sw;
+  applyRig(P.rig, o); placeBlob(P.rig);
+  for (const w of P.bike.wheels) w.m.rotation.x = P.s / w.r;
+}
+// the map: where the games are (and the race's next ring)
+function hdGameDots(dot) {
+  const S = HOME;
+  if (S.game && S.game.goal) dot(S.game.goal.x, S.game.goal.z, '#ffd23f', '◎', true);
+  if (S.game) return;
+  dot(64.0, 38.6, '#ffffff', 'K'); dot(45.0, 16.0, '#b9bcc2', 'S'); dot(8.6, 15.4, '#2fbf71', 'R');
+}
 // ---- the story ----
 async function homeStory(st) {
   const run = HOME.run, alive = () => HOME.on && HOME.run === run;
@@ -33857,25 +35441,6 @@ async function homeCrib(fromMirror) {
   P.MOM.mode = null; P.DAD.mode = null;
   await homeUntil(() => !hmIn(S.pos.x, S.pos.z) || S.pos.z > -0.2);
 }
-// the street: the stops are there any time; Jack, the squirrel and Unknown happen as you get to them; then the gate
-async function homeStreet() {
-  const S = HOME, H = legend.home;
-  S.lock = false; $('app').classList.add('homepad'); $('hmSkip').hidden = false;
-  if (!S.inside && S.camMode !== 'fix') S.camMode = 'street';
-  homeHint('THE BLOCK IS DOWN THE STREET ▸  (HIT, SET, DIG AND JUMP WORK OUT HERE TOO)');
-  homeWait(7).then(() => { if ($('hmHint').textContent.startsWith('THE BLOCK')) homeHint(''); });
-  await homeUntil(() => S.pos.x > 21.5);
-  if (!H.got.jack) await homeJack();
-  await homeUntil(() => S.pos.x > 35.0);
-  if (!H.got.squirrel) await homeSquirrel(); else S.sq.gone = true;
-  await homeUntil(() => S.pos.x > 49.0);
-  if (!H.got.logo) await homeUnknown(); else S.npc.UNKNOWN.gone = true;
-  homeHint('THE BLOCK ▸');
-  homeUntil(() => S.pos.x > HW.gate - 6).then(() => { if ($('hmHint').textContent === 'THE BLOCK ▸') homeHint(''); });   // (the gate's own sign says it from there)
-  await homeUntil(() => S.pos.x > HW.gate + 0.3 && S.pos.z > 3.4);
-  homeHint('');
-  await homeArrive(true);
-}
 // at the gate (walked: true), or skipped there
 async function homeArrive(walked) {
   const H = legend.home, first = H.new && !H.done && !legend.story.seen.includes('open');
@@ -33962,10 +35527,17 @@ async function homeSkip() {
 }
 async function homeLeave() {
   if (!HOME.on) return;
+  if (legend.home.walked) {   // (v14.0: the neighbourhood: back to the menu)
+    const ok = await confirmBox('LEAVE THE NEIGHBORHOOD?', 'Back to the menu. Come back any time: THE NEIGHBORHOOD, on PLAY or LEGEND.', 'LEAVE', 'STAY');
+    if (ok && HOME.on) { homeOff(); showTab('menu'); }
+    return;
+  }
   const sure = await confirmBox('LEAVE THE WALK?', 'What you\'ve picked up on the way is yours. You can walk it again from LEGEND.', 'LEAVE', 'STAY');
   if (sure && HOME.on) { homeOff(); showStoryPanel(); }
 }
 onTap($('hmSkip'), (e) => { if (e) e.stopPropagation(); homeSkip(); });
+onTap($('hdRide'), (e) => { if (e) e.stopPropagation(); audioInit(); const p = $('hdRidePick'); p.hidden = !p.hidden; hdRideSync(); });   // (v14.0)
+for (const b of document.querySelectorAll('#hdRidePick button')) onTap(b, (e) => { if (e) e.stopPropagation(); $('hdRidePick').hidden = true; const k = b.dataset.r; if (!HOME.on || HOME.inside) return; hdRideSet(k === 'foot' ? null : k); });
 onTap($('hmLeave'), (e) => { if (e) e.stopPropagation(); homeLeave(); });
 // ---- input: a tap goes on with whoever's talking; a drag wipes the mirror; a tap on the ground walks you there
 $('hmTap').addEventListener('pointerdown', (e) => { e.preventDefault(); audioInit(); homePress('ok'); });
@@ -33976,6 +35548,7 @@ $('game').addEventListener('pointerdown', (e) => {
   if (homePress('ok')) return;
   if (HOME.camMode === 'mirror' && HOME.wiping) { HOME.drag = true; const q = homeMirrorUV(e.clientX, e.clientY); if (q) { homeWipe(q.u, q.v); HOME.fog.cur.u = q.u; HOME.fog.cur.v = q.v; } return; }
   if (HOME.lock || HOME.say || HOME.choice) return;
+  if (HOME.camMode === 'street') { hdDragDown(e); return; }   // (v14.0)
   const p = appPoint(e.clientX, e.clientY), ndc = new THREE.Vector2((p.x / VIEW.w) * 2 - 1, -(p.y / VIEW.h) * 2 + 1), ray = new THREE.Raycaster();
   ray.setFromCamera(ndc, HOME.cam);
   const o = ray.ray.origin, d = ray.ray.direction;
@@ -34010,8 +35583,9 @@ window.addEventListener('keydown', (e) => {
   if (e.code === 'Enter' || e.code === 'NumpadEnter') { e.preventDefault(); homePress('ok'); return; }
   const ka = keyAct(e.code);
   if (ka && btnEls[ka]) { e.preventDefault(); if (!homePress('ok')) actDown(ka, 'k'); return; }
+  if (ka === 'switch') { e.preventDefault(); input.edge.switchDown = true; return; }   // (v14.0: your ride)
   if (e.code === 'Space') { e.preventDefault(); homePress('ok'); return; }
-  if (e.code === 'Escape' || e.code === 'Backspace') { e.preventDefault(); if (HOME.opts.mission) homeLeave(); else if (!$('hmSkip').hidden) homeSkip(); }
+  if (e.code === 'Escape' || e.code === 'Backspace') { e.preventDefault(); if (HOME.opts.mission || legend.home.walked) homeLeave(); else if (!$('hmSkip').hidden) homeSkip(); }
 }, true);
 window.__grass = {
   G, teams, ball, STATS, input, press, release, settings, profile, VIEW,
@@ -34090,6 +35664,7 @@ window.__grass = {
   MV, CM, CM_AT, cmSelect, cmGoTo, cmToScreen, cmIds, cmCrews, cmStatus, cmFog, cmWorld, courtShown, KN_COURT, courtCrew, parkOpen, xmShown, showTab, MAP, KN_COURT_ID: 'krampus',   // (v13.8: the COURTS map)
   CHIP_LISTS, SW_LISTS, gearPrice, gearId, hasGear, HAIR_STYLES, HEADWEAR, HAT_PICKS, SHIRTS, PANTS, SHORTS_COLORS, NEW_HAIRS, NEW_HATS, NEW_SHIRTS, NEW_PANTS, LOOK_OLD9, LABELS, packLook138: typeof packLook138 === 'function' ? packLook138 : null,   // (v13.9)
   CR, CR_STEPS, CR_OUTFITS, CR_FRAMES, CR_CATS, TS, tsDraw, tsLook, tsSet, tsSync, crFrameOf, crM, crMeasure, crRect, crSetCat, crStepGo, crBegin, crPick, crRandom, crUndo, crTryOne, crTryOutfit, crTryBuy, crTryClear, crSync, crLookSrc, syncCreator, beginCreation, creatorChanged, get creatingLegend() { return creatingLegend; },   // (v13.9: the creator)
+  HD, HDM, HD_RIDES, HD_LOTS, HD_EXITS, HM_STOPS, HM_WALK, hdRideSet, hdRideNext, hdJump, hdTrick, hdFloorAt, hdRampH, hdBail, hdCamWant, homeCamSnap, homeStopAct, homeMove, hmIn, renderer, closeShop, openShop, SHOP, hdInPark, homeLeave, HDL, HD_CARPATH, hdPathAt, audioInit, HDG, HD_STK, HD_RACE, HM_STYLES, homeLog, homeHint,   // (v14.0)
   renderRaw() { sky.position.copy(camera.position); renderer.render(scene, camera); },
   info: () => Object.assign({}, renderer.info.render, { geometries: renderer.info.memory.geometries, programs: renderer.info.programs.length }),
 };
