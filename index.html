@@ -529,6 +529,16 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--sun); outli
 #dgCourt.owned { background: var(--sun); }
 #dgCourt:disabled:not(.owned) { opacity: 0.5; }
 .dognote { font-size: 13px; opacity: 0.85; }
+.dgtop { padding: 2px 6px 4px; }
+.dgtabs button { font-size: 15px; padding: 5px 12px; }
+.card.dogcard { grid-template-rows: auto auto minmax(0, 1fr) auto; }
+.dgbar { height: 12px; border-radius: 2px; background: rgba(255, 255, 255, 0.16); overflow: hidden; transform: skewX(-12deg); }
+.dgbar i { display: block; height: 100%; width: 0; background: var(--md-gold, #ffd23f); }
+.dgjoy { color: #ff7a9a; font-size: 18px; letter-spacing: 0.08em; }
+.dgstats { font-size: 13px; opacity: 0.9; }
+#dgGift { justify-self: start; padding: 5px 14px; font-size: 14px; }
+#dgGift:not(:disabled) { background: var(--md-gold, #ffd23f); color: var(--md-navy2, #17110d); }
+.chipset button.gcol::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; background: var(--gc); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7); vertical-align: 0; }
 .card.watch { width: min(460px, 100%); text-align: center; }
 .sub.small { font-size: 13px; opacity: 0.8; }
 /* your dog's trick buttons while you watch */
@@ -2313,6 +2323,12 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
 /* ---------- v14.0: the neighbourhood ---------- */
 #homeUI .hdmap, #homeUI .hdride { top: var(--hdTop, calc(52px + var(--st))); }
 #homeUI .hdpick { top: calc(var(--hdTop, calc(52px + var(--st))) + 38px); }
+#homeUI .hdpet { top: calc(var(--hdTop, calc(52px + var(--st))) + 44px); }
+#homeUI .hdpet.solo { top: var(--hdTop, calc(52px + var(--st))); }
+.hdpet svg { width: 19px; height: 19px; color: #ffd23f; }
+@media (max-height: 380px) { #homeUI .hdpet { top: calc(var(--hdTop, calc(52px + var(--st))) + 32px); padding: 4px 9px; } #homeUI .hdpet b { display: none; } }   /* (a short screen: just the paw, close under RIDE) */
+.hmchoice.two { grid-template-columns: 1fr 1fr; gap: 6px; width: min(640px, 94vw); }
+.hmchoice.two .hmc { padding: 8px 12px; font-size: clamp(14px, 3.6vmin, 17px); }
 #homeUI #hmHint { top: var(--hdTop, calc(54px + var(--st))); max-width: min(620px, calc(100% - 2 * clamp(118px, calc(25vmin + 34px), 166px))); }
 #homeUI .hdgame { top: var(--hdTop, calc(52px + var(--st))); bottom: auto; }
 #homeUI.hdgameon #hmHint { top: calc(var(--hdTop, calc(52px + var(--st))) + 44px); }
@@ -2430,7 +2446,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
     <button type="button" id="btnFriends"><i class="ndot" id="frDot" hidden></i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.4 2.8-5.3 5.5-5.3s4.9 1.9 5.5 5.3"/><circle cx="16.8" cy="9" r="2.5"/><path d="M15.6 14.3c2.6-.5 4.5 1.2 5 4.4"/></svg><span>FRIENDS</span></button>
     <button type="button" id="btnSettings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>SETTINGS</span></button>
   </nav>
-  <div class="subtabs" id="lockerTabs" role="tablist" aria-label="Locker"><button type="button" id="lkLook">LOOK</button><button type="button" id="lkLoot">INVENTORY</button><button type="button" id="btnTricks">TRICKS</button><button type="button" id="btnMyLegend">STATS</button></div>
+  <div class="subtabs" id="lockerTabs" role="tablist" aria-label="Locker"><button type="button" id="lkLook">LOOK</button><button type="button" id="lkLoot">INVENTORY</button><button type="button" id="btnTricks">TRICKS</button><button type="button" id="btnMyLegend">STATS</button><button type="button" id="lkPet">PET</button></div>
   <div class="subtabs" id="settingTabs" role="tablist" aria-label="Settings"><button type="button" id="stGame">GAME</button><button type="button" id="btnHow">HOW TO PLAY</button><button type="button" id="stButtons">BUTTONS</button></div>
   <!-- v12.2 COURTS: the six courts on a map -->
   <div class="overlay mdmap" id="courtsPanel" hidden>
@@ -2790,23 +2806,47 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
     </div>
   </div>
 
-  <!-- Your Watch Dog (v9): the dog you watch friends' games as -->
+  <!-- Your Watch Dog (v9): the dog you watch friends' games as (v14.1: or cat; LOOK, GEAR, TRICKS, LIFE) -->
   <div class="overlay side" id="dogPanel" hidden>
     <div class="card creator dogcard">
-      <div class="ctop"><h2 class="h2">WATCH DOG</h2><div class="pts"><b id="dgPts">0</b>PTS</div></div>
-      <div class="dpane">
-        <div class="cgrid">
+      <div class="ctop"><h2 class="h2" id="dgTitle">WATCH DOG</h2><div class="pts"><b id="dgPts">0</b>PTS</div></div>
+      <div class="dgtop"><div class="chipset dgtabs" id="dgTabs"><button type="button" data-tab="look">LOOK</button><button type="button" data-tab="gear">GEAR</button><button type="button" data-tab="tricks">TRICKS</button><button type="button" data-tab="life">LIFE</button></div></div>
+      <div class="dpane" id="dgPane">
+        <div class="cgrid" data-pane="look">
           <div class="field wide"><label for="dgName">NAME</label><input id="dgName" maxlength="10" autocomplete="off" spellcheck="false"></div>
+          <div class="field wide"><span class="lbl">WHAT IT IS <small>a goat, a reindeer, a lump of coal: beat their boss</small></span><div class="chipset" id="dgKind"></div></div>
           <div class="field wide"><span class="lbl">BREED</span><div class="chipset" id="dgBreed"></div></div>
-          <div class="field wide"><span class="lbl">FUR</span><div class="chipset" id="dgFur"></div></div>
+          <div class="field wide" id="dgFurField"><span class="lbl">FUR</span><div class="chipset" id="dgFur"></div></div>
           <div class="field wide"><span class="lbl">COAT</span><div class="swatches" id="dgCoat"></div></div>
-          <div class="field wide"><span class="lbl">MARKINGS</span><div class="chipset" id="dgSpots"></div></div>
+          <div class="field wide" id="dgSpotsField"><span class="lbl">MARKINGS</span><div class="chipset" id="dgSpots"></div></div>
           <div class="field wide" id="dgSpotField"><span class="lbl">MARKING COLOR</span><div class="swatches" id="dgSpot"></div></div>
-          <div class="field"><span class="lbl">NOSE</span><div class="swatches" id="dgNose"></div></div>
-          <div class="field"><span class="lbl">PAWS</span><div class="swatches" id="dgPaws"></div></div>
-          <div class="field wide"><span class="lbl">TRICKS <small>buttons you get while you watch</small></span><div class="chipset" id="dgTricks"></div></div>
-          <div class="field wide"><span class="lbl">BY THE COURT <small>your dog comes to every match you play</small></span><button class="chip" id="dgCourt" type="button">BUY</button></div>
-          <p class="sub left dognote field wide">Watching a friend's match (FRIENDS, then WATCH), you're your dog: the stick runs, hold SPRINT, tap SIT, FETCH or JUMP. Go anywhere around the court the players can't.</p>
+          <div class="field wide" id="dgEyesField"><span class="lbl">EYES</span><div class="swatches" id="dgEyes"></div></div>
+          <div class="field" id="dgNoseField"><span class="lbl">NOSE</span><div class="swatches" id="dgNose"></div></div>
+          <div class="field" id="dgPawsField"><span class="lbl">PAWS</span><div class="swatches" id="dgPaws"></div></div>
+          <p class="sub left dognote field wide" id="dgSkinNote" hidden></p>
+        </div>
+        <div class="cgrid" data-pane="gear" hidden>
+          <div class="field wide"><span class="lbl">SKIN</span><div class="chipset" id="dgSkin"></div></div>
+          <p class="sub left dognote field wide" id="dgCoalNote" hidden>A lump of coal doesn't wear anything. It rolls.</p>
+          <div class="field wide"><span class="lbl">COLLAR</span><div class="chipset" id="dgG_collar"></div></div>
+          <div class="field wide"><span class="lbl">NECK</span><div class="chipset" id="dgG_neck"></div></div>
+          <div class="field wide"><span class="lbl">HEAD</span><div class="chipset" id="dgG_head"></div></div>
+          <div class="field wide"><span class="lbl">EYES</span><div class="chipset" id="dgG_eyes"></div></div>
+          <div class="field wide"><span class="lbl">JACKET</span><div class="chipset" id="dgG_body"></div></div>
+          <p class="sub left dognote field wide">Bosses bring their pets to the court. Beat a boss and its pet's gear is yours. Beat Sky-Kai, Santa or Krampus and your pet can be what theirs is: a goat, a reindeer, a lump of coal.</p>
+        </div>
+        <div class="cgrid" data-pane="tricks" hidden>
+          <div class="field wide"><span class="lbl">TRICKS</span><div class="chipset" id="dgTricks"></div></div>
+          <p class="sub left dognote field wide" id="dgTrickNote"></p>
+        </div>
+        <div class="cgrid" data-pane="life" hidden>
+          <div class="field wide"><span class="lbl" id="dgLv">FRIENDSHIP</span><div class="dgbar"><i id="dgLvBar"></i></div></div>
+          <div class="field wide"><span class="lbl">HOW HAPPY</span><b class="dgjoy" id="dgJoy"></b></div>
+          <div class="field wide"><span class="lbl">TODAY'S GIFT</span><button class="chip" id="dgGift" type="button">GIFT</button><p class="sub left dognote" id="dgGiftMsg" hidden></p></div>
+          <div class="field wide"><span class="lbl">TOGETHER</span><small class="dgstats" id="dgStats"></small></div>
+          <div class="field wide"><span class="lbl">BY THE COURT <small>your pet watches every match you play</small></span><div class="seg" data-set="petCourt"><button type="button" data-v="true">ON</button><button type="button" data-v="false">OFF</button></div></div>
+          <p class="sub left dognote field wide" id="dgLifeNote"></p>
+          <p class="sub left dognote field wide">Watching a friend's match (FRIENDS, then WATCH), you're your pet: the stick runs, hold SPRINT, tap SIT, FETCH or JUMP, and its tricks. Dig up treats, chase the pigeons.</p>
         </div>
       </div>
       <div class="row"><button class="big" id="dgDone" type="button">DONE</button></div>
@@ -2836,7 +2876,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
       <div class="setrow"><span>Shadows</span><div class="seg" data-set="gfx"><button type="button" data-v="auto">AUTO</button><button type="button" data-v="high">ON</button><button type="button" data-v="low">OFF</button></div></div>
       <div class="setrow"><span>Screen shake</span><div class="seg" data-set="shake"><button type="button" data-v="true">ON</button><button type="button" data-v="false">OFF</button></div></div>
       <div class="setrow"><span>Friends can watch your games</span><div class="seg" data-set="palWatch"><button type="button" data-v="true">ON</button><button type="button" data-v="false">OFF</button></div></div>
-      <div class="setrow"><span>Your Watch Dog gets knocked over by balls</span><div class="seg" data-set="dogBonk"><button type="button" data-v="true">ON</button><button type="button" data-v="false">OFF</button></div></div>
+      <div class="setrow"><span>Your pet by the court at your matches</span><div class="seg" data-set="petCourt"><button type="button" data-v="true">ON</button><button type="button" data-v="false">OFF</button></div></div>
+      <div class="setrow"><span>Your pet gets knocked over by balls (watching)</span><div class="seg" data-set="dogBonk"><button type="button" data-v="true">ON</button><button type="button" data-v="false">OFF</button></div></div>
       <div class="setrow"><span>Your bag in a game</span><div class="seg" data-set="bagMode"><button type="button" data-v="wear">WEAR IT</button><button type="button" data-v="side">SIDELINE</button></div></div>
       <div class="setrow" id="fsRow" hidden><span>Full screen</span><button class="chip" id="btnFS" type="button">GO FULL SCREEN</button></div>
       <div class="setrow"><span id="saveWhere">Your legend is saved on this device</span><button class="chip danger" id="btnReset" type="button">RESET LEGEND</button></div>
@@ -2990,6 +3031,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
     <div class="hdflash" id="hdFlash"></div>
     <div class="hdpops" id="hdPops"></div>
     <button type="button" class="hdride" id="hdRide" hidden aria-label="Your ride"><svg viewBox="0 0 40 22" aria-hidden="true"><path d="M3 9 Q3 5 7 5 H33 Q37 5 37 9 Z" fill="currentColor"/><circle cx="11" cy="15" r="3.4" fill="currentColor"/><circle cx="29" cy="15" r="3.4" fill="currentColor"/></svg><b id="hdRideLab">RIDE</b></button>
+    <button type="button" class="hdride hdpet" id="hdPet" hidden aria-label="Your pet"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="5" ry="4.2" fill="currentColor"/><circle cx="6" cy="9.5" r="2.1" fill="currentColor"/><circle cx="10" cy="6" r="2.1" fill="currentColor"/><circle cx="14" cy="6" r="2.1" fill="currentColor"/><circle cx="18" cy="9.5" r="2.1" fill="currentColor"/></svg><b id="hdPetLab">CALL</b></button>
     <div class="hdpick" id="hdRidePick" hidden><button type="button" data-r="foot">ON FOOT</button><button type="button" data-r="board">SKATEBOARD</button><button type="button" data-r="scooter">SCOOTER</button><button type="button" data-r="bike">BIKE</button></div>
     <div class="hmfade" id="hmFade"></div>
   </div>
@@ -3080,7 +3122,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
 (() => {
 'use strict';
 // The version: shown in SETTINGS and on the cover of the guide book. Raise it with every update, then rebuild the guide.
-const VERSION = '14.0';
+const VERSION = '14.1';
 const $ = (id) => document.getElementById(id);
 const errBox = $('err');
 function showError(msg) { errBox.textContent = msg; errBox.hidden = false; }
@@ -3100,7 +3142,7 @@ function readJSON(key) { try { const raw = localStorage.getItem(key); return raw
 function loadJSON(key, def) { const v = readJSON(key); return Object.assign({}, def, v && typeof v === 'object' ? v : {}); }
 function saveJSON(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) { /* storage blocked */ } }
 const SETTINGS_V = 7;
-const settings = loadJSON('grass.settings', { camera: 'behind', blockTouch: false, autoSwitch: false, sound: true, shake: true, difficulty: 'normal', pickupMode: 3, position: 'left', dogBonk: true, palWatch: true, defaultSet: 'auto', resumeCount: 0, bagMode: 'side', gfx: 'auto' });
+const settings = loadJSON('grass.settings', { camera: 'behind', blockTouch: false, autoSwitch: false, sound: true, shake: true, difficulty: 'normal', pickupMode: 3, position: 'left', dogBonk: true, petCourt: true, palWatch: true, defaultSet: 'auto', resumeCount: 0, bagMode: 'side', gfx: 'auto' });
 // v7: auto-switch is off unless you turn it on (saves from before held the old default, so it goes off once)
 if ((settings.sv || 0) < SETTINGS_V) { settings.autoSwitch = false; settings.sv = SETTINGS_V; saveJSON('grass.settings', settings); }
 const TEAM_COLORS = [0xf2433a, 0xff8a1f, 0xf2c014, 0x2fbf71, 0x17b3a3, 0x8b5cf6, 0xec4899, 0x3a3a44];
@@ -5328,24 +5370,237 @@ const sweatSell = (id) => Math.round(tierOf(SWEAT_BY[id]).sell * (isCard(id) ? 0
 const DEFAULT_DOG ={ made: false, breed: 'beagle', fur: 'short', coat: 2, spots: 'none', spot: 5, nose: 0, paws: 0, name: 'BUDDY' };
 const DOG_LABEL = { short: 'SHORT', fluffy: 'FLUFFY', curly: 'CURLY', none: 'NONE', spots: 'SPOTS', patch: 'EYE PATCH', saddle: 'SADDLE' };
 const tagName = (v, d) => String(v || '').toUpperCase().replace(/[^A-Z0-9 .'-]/g, '').slice(0, 10).trim() || d;
+/* =====================================================================
+   v14.1: THE PET UPDATE. Your Watch Dog can be a cat too (Truss: "Allow it to be a cat too"); it's overhauled: new
+   breeds and colours, eyes, gear (collars, bandanas, hats, shades, jackets), skins; more tricks; friendship and a gift a
+   day. Bosses bring pets of their own: beat them for their pet's gear (Santa, Krampus and Sky-Kai: a skin).
+   Online, a pet is sent by position (an older phone reads the first eight: a stand-in it knows); what's new comes after.
+   ===================================================================== */
+DOG_BREEDS.forEach((b) => { b.kind = 'dog'; b.old = b.id; });
+DOG_BREEDS.push(   // (at the end: an older phone sees its stand-in, `old`)
+  { id: 'poodle', name: 'POODLE', kind: 'dog', size: 0.9, leg: 1.08, body: 0.9, head: 1.0, snout: 1.12, ears: 'long', tail: 'pom', fur: 'curly', old: 'beagle' },
+  { id: 'pug', name: 'PUG', kind: 'dog', size: 0.6, leg: 0.68, body: 1.05, head: 1.28, snout: 0.38, ears: 'rose', tail: 'curl', wide: 1.18, old: 'chihuahua' },
+  { id: 'shiba', name: 'SHIBA', kind: 'dog', size: 0.8, leg: 0.9, body: 0.95, head: 1.05, snout: 0.85, ears: 'tall', tail: 'curl', old: 'husky' },
+  { id: 'dachshund', name: 'DACHSHUND', kind: 'dog', size: 0.66, leg: 0.4, body: 1.65, head: 1.05, snout: 1.25, ears: 'flop', tail: 'thin', old: 'corgi' },
+  { id: 'golden', name: 'GOLDEN', kind: 'dog', size: 1.02, leg: 1.0, body: 1.05, head: 1.0, snout: 1.05, ears: 'flop', tail: 'plume', fur: 'fluffy', old: 'lab' },
+  { id: 'bulldog', name: 'BULLDOG', kind: 'dog', size: 0.78, leg: 0.6, body: 1.0, head: 1.32, snout: 0.42, ears: 'rose', tail: 'stub', wide: 1.32, old: 'corgi' },
+  { id: 'mutt', name: 'MUTT', kind: 'dog', size: 0.88, leg: 0.92, body: 1.0, head: 1.05, snout: 0.95, ears: 'mixed', tail: 'up', old: 'beagle' },
+);
+const CAT_BREEDS = [
+  { id: 'tabby', name: 'TABBY', kind: 'cat', size: 0.6, leg: 0.95, body: 1.0, head: 1.0, snout: 1, ears: 'cat', tail: 'long', old: 'chihuahua' },
+  { id: 'siamese', name: 'SIAMESE', kind: 'cat', size: 0.62, leg: 1.12, body: 1.05, head: 0.94, snout: 1.12, ears: 'catbig', tail: 'long', thin: 0.86, old: 'chihuahua' },
+  { id: 'persian', name: 'PERSIAN', kind: 'cat', size: 0.62, leg: 0.78, body: 1.0, head: 1.14, snout: 0.55, ears: 'small', tail: 'fluff', fur: 'fluffy', old: 'chihuahua' },
+  { id: 'mainecoon', name: 'MAINE COON', kind: 'cat', size: 0.84, leg: 1.0, body: 1.12, head: 1.0, snout: 1.05, ears: 'tuft', tail: 'fluff', fur: 'fluffy', old: 'beagle' },
+  { id: 'sphynx', name: 'SPHYNX', kind: 'cat', size: 0.58, leg: 1.05, body: 0.95, head: 0.95, snout: 1.0, ears: 'catbig', tail: 'thin', bald: true, thin: 0.88, old: 'chihuahua' },
+  { id: 'fold', name: 'SCOTTISH FOLD', kind: 'cat', size: 0.6, leg: 0.88, body: 1.0, head: 1.14, snout: 0.85, ears: 'fold', tail: 'long', old: 'chihuahua' },
+];
+// v14.1 (Truss: "santa should have a new animal genetics like a small reindeer pet, and krampus has a different pet themed
+// around him doesnt have to be an animal"; "If you are the coal as a spectator it rolls"): beat Sky-Kai, Santa, Krampus
+// and their pet's kind is yours: a goat (Sky-Kai's, on his cliffs), a reindeer, a lump of coal (it rolls)
+const GOAT_BREEDS = [
+  { id: 'goat', name: 'GOAT', kind: 'goat', size: 0.8, leg: 1.0, body: 1.0, head: 1.0, snout: 1.0, ears: 'goat', tail: 'flag', old: 'beagle' },
+  { id: 'pygmy', name: 'PYGMY GOAT', kind: 'goat', size: 0.62, leg: 0.78, body: 1.08, head: 1.08, snout: 0.9, ears: 'goat', tail: 'flag', wide: 1.12, old: 'corgi' },
+];
+const DEER_BREEDS = [{ id: 'reindeer', name: 'REINDEER', kind: 'deer', size: 0.88, leg: 1.22, body: 1.05, head: 0.96, snout: 1.15, ears: 'deer', tail: 'flag', old: 'lab' }];
+const COAL_BREEDS = [{ id: 'coal', name: 'COAL LUMP', kind: 'coal', size: 0.66, leg: 0.4, body: 1.0, head: 1.0, snout: 0, ears: 'none', tail: 'stub', old: 'chihuahua' }];
+const PET_BREED_BY = {}; for (const b of DOG_BREEDS.concat(CAT_BREEDS, GOAT_BREEDS, DEER_BREEDS, COAL_BREEDS)) PET_BREED_BY[b.id] = b;
+const PET_KIND_INFO = { dog: { name: 'DOG', l: 'd' }, cat: { name: 'CAT', l: 'c' }, goat: { name: 'GOAT', l: 'g', boss: 'cliffhangers' }, deer: { name: 'REINDEER', l: 'r', boss: 'santa' }, coal: { name: 'COAL', l: 'k', boss: 'krampus' } };
+const petBreeds = (kind) => ({ cat: CAT_BREEDS, goat: GOAT_BREEDS, deer: DEER_BREEDS, coal: COAL_BREEDS })[kind] || DOG_BREEDS;
+// coats: the eight from v9, then more (an older phone gets the nearest of the eight)
+const DOG_COATS_OLD = DOG_COATS.length;
+DOG_COATS.push(0xe0832f, 0x5d6470, 0x4a2f22, 0xd2b48c, 0x6fb7ff, 0xff8fc8, 0x7fdcb4, 0xb79cf2);   // ginger, slate, chocolate, fawn; sky, bubblegum, mint, lilac
+const COAT_NAMES = ['BLACK', 'BROWN', 'TAN', 'GOLD', 'CREAM', 'WHITE', 'GREY', 'RED', 'GINGER', 'SLATE', 'CHOCOLATE', 'FAWN', 'SKY', 'BUBBLEGUM', 'MINT', 'LILAC'];
+function coatOld(i) {   // (the nearest of the first eight)
+  if (i < DOG_COATS_OLD) return i;
+  const c = DOG_COATS[i], r = (c >> 16) & 255, g = (c >> 8) & 255, b = c & 255;
+  let best = 2, bd = 1e9;
+  for (let k = 0; k < DOG_COATS_OLD; k++) { const o = DOG_COATS[k], d = (((o >> 16) & 255) - r) ** 2 + (((o >> 8) & 255) - g) ** 2 + ((o & 255) - b) ** 2; if (d < bd) { bd = d; best = k; } }
+  return best;
+}
+// markings: stripes (tabby, brindle), points (a dark face, ears, paws and tail), tuxedo (white front and paws)
+const DOG_SPOTS_OLD = DOG_SPOTS.length;
+DOG_SPOTS.push('stripes', 'points', 'tuxedo');
+const SPOTS_OLD = { stripes: 'saddle', points: 'patch', tuxedo: 'none' };
+Object.assign(DOG_LABEL, { stripes: 'STRIPES', points: 'POINTS', tuxedo: 'TUXEDO' });
+const PET_EYES = [0x2a1a10, 0x7a4a22, 0xd99a2a, 0x3c9be0, 0x47b04f, 0x9aa1aa];   // dark, brown, amber, blue, green, grey
+const PET_KINDS = ['dog', 'cat', 'goat', 'deer', 'coal'];
+const petKindOwned = (k) => !!PET_KIND_INFO[k] && (!PET_KIND_INFO[k].boss || petBeaten(PET_KIND_INFO[k].boss));
+Object.assign(DEFAULT_DOG, { kind: 'dog', eyes: 0, skin: '' });
+const PET_DEF = { dog: { breed: 'beagle', eyes: 0, nose: 0, name: 'BUDDY' }, cat: { breed: 'tabby', eyes: 2, nose: 1, name: 'MITTENS' },
+  goat: { breed: 'goat', eyes: 2, nose: 0, name: 'BILLY', coat: 5, spots: 'saddle', spot: 6 }, deer: { breed: 'reindeer', eyes: 0, nose: 0, name: 'SPRIG', coat: 1, spots: 'none', fur: 'fluffy' },
+  coal: { breed: 'coal', eyes: 0, nose: 0, name: 'CINDER', coat: 0, spots: 'none' } };
+const PET_EMBERS = [0xff7a1a, 0xffd23f, 0xff3a1a, 0x5ab8ff, 0x7dff7a, 0xffffff];   // (a coal lump's eyes glow: these, for PET_EYES' six)
+// ---- gear: one thing in each slot. Collars are free; the rest are points, or a boss's (beat them: it's yours)
+const PET_SLOTS = ['collar', 'neck', 'head', 'eyes', 'body'];
+const PET_SLOT_NAMES = { collar: 'COLLAR', neck: 'NECK', head: 'HEAD', eyes: 'EYES', body: 'JACKET' };
+const PET_GEAR = [
+  { id: 'c_red', slot: 'collar', name: 'RED COLLAR', col: 0xd8342c, free: true },
+  { id: 'c_blue', slot: 'collar', name: 'BLUE COLLAR', col: 0x2f86e8, free: true },
+  { id: 'c_green', slot: 'collar', name: 'GREEN COLLAR', col: 0x2fbf71, free: true },
+  { id: 'c_yellow', slot: 'collar', name: 'YELLOW COLLAR', col: 0xffd23f, free: true },
+  { id: 'c_pink', slot: 'collar', name: 'PINK COLLAR', col: 0xec4899, free: true },
+  { id: 'c_purple', slot: 'collar', name: 'PURPLE COLLAR', col: 0x8b5cf6, free: true },
+  { id: 'c_black', slot: 'collar', name: 'BLACK COLLAR', col: 0x1b1b22, free: true },
+  { id: 'c_bell', slot: 'collar', name: 'BELL COLLAR', col: 0xd8342c, style: 'bell', price: 400 },
+  { id: 'c_spike', slot: 'collar', name: 'SPIKED COLLAR', col: 0x1b1b22, style: 'spike', price: 800 },
+  { id: 'n_red', slot: 'neck', name: 'RED BANDANA', col: 0xd8342c, trim: 0xf4f1ea, style: 'bandana', price: 200 },
+  { id: 'n_blue', slot: 'neck', name: 'BLUE BANDANA', col: 0x2f86e8, trim: 0xf4f1ea, style: 'bandana', price: 200 },
+  { id: 'n_team', slot: 'neck', name: 'TEAM BANDANA', col: -1, trim: 0x17110d, style: 'bandana', price: 300 },
+  { id: 'n_bow', slot: 'neck', name: 'BOW TIE', col: 0xd8342c, style: 'bow', price: 400 },
+  { id: 'n_scarf', slot: 'neck', name: 'SCARF', col: 0x17b3a3, trim: 0xf4f1ea, style: 'scarf', price: 500 },
+  { id: 'h_party', slot: 'head', name: 'PARTY HAT', col: 0x8b5cf6, trim: 0xffd23f, style: 'party', price: 500 },
+  { id: 'h_beanie', slot: 'head', name: 'BEANIE', col: 0xff8a1f, trim: 0xf4f1ea, style: 'beanie', price: 400 },
+  { id: 'h_cap', slot: 'head', name: 'TEAM CAP', col: -1, trim: 0xf4f1ea, style: 'cap', price: 400 },
+  { id: 'h_flower', slot: 'head', name: 'FLOWER CROWN', col: 0xff8fc8, trim: 0xffd23f, style: 'flowers', price: 700 },
+  { id: 'h_crown', slot: 'head', name: 'CROWN', col: 0xf2c230, trim: 0xd8342c, style: 'crown', price: 2500 },
+  { id: 'e_shades', slot: 'eyes', name: 'SHADES', col: 0x17110d, trim: 0x17110d, style: 'shades', price: 500 },
+  { id: 'b_hoodie', slot: 'body', name: 'TEAM HOODIE', col: -1, trim: 0xf4f1ea, style: 'hoodie', price: 900 },
+  { id: 'b_rain', slot: 'body', name: 'RAIN JACKET', col: 0xffd23f, trim: 0x17110d, style: 'jacket', price: 700 },
+  { id: 'b_sweater', slot: 'body', name: 'SWEATER', col: 0xc8402a, trim: 0xf4f1ea, style: 'sweater', price: 700 },
+  // the bosses' pets wear these: beat the boss and they're yours
+  { id: 'n_dre', slot: 'neck', name: "DRE'S BANDANA", col: 0x2fbf71, trim: 0x17110d, style: 'bandana', boss: 'dre' },
+  { id: 'e_vega', slot: 'eyes', name: "VEGA'S SHADES", col: 0xf2c014, trim: 0x17110d, style: 'sport', boss: 'crosstown' },
+  { id: 'h_og', slot: 'head', name: 'OLD GUARD CAP', col: 0x26262e, trim: 0xf2c230, style: 'cap', boss: 'oldguard' },
+  { id: 'c_gold', slot: 'collar', name: 'GOLD CHAIN', col: 0xf2c230, style: 'chain', boss: 'kdj' },
+  { id: 'h_bear', slot: 'head', name: 'BEAR HOOD', col: 0x7a5232, trim: 0xd9a77a, style: 'bear', boss: 'house' },
+  { id: 'h_bucket', slot: 'head', name: 'BUCKET HAT', col: 0xcdb68e, trim: 0xb8a07a, style: 'bucket', boss: 'cliffhangers' },
+  { id: 'h_santa', slot: 'head', name: 'SANTA HAT', col: 0xc8202f, trim: 0xf6f4ee, style: 'santahat', boss: 'santa' },
+  { id: 'h_horns', slot: 'head', name: 'KRAMPUS HORNS', col: 0x3a3028, trim: 0x2a221c, style: 'horns', boss: 'krampus' },
+];
+// skins: a whole look over your pet's breed, from an event's final boss or Sky-Kai
+const PET_SKINS = [];   // (v14.1: what an event's final boss and Sky-Kai drop is an animal now: see GOAT_BREEDS)
+const PET_GEAR_BY = {}; for (const g of PET_GEAR) PET_GEAR_BY[g.id] = g;
+const PET_SKIN_BY = {}; for (const s of PET_SKINS) PET_SKIN_BY[s.id] = s;
+// the bosses' pets (by the court on their side when you play them; Sky-Kai's is the goat on his cliffs)
+const BOSS_PETS = {
+  dre: { name: 'ROCKO', kind: 'dog', breed: 'bulldog', coat: 4, spots: 'patch', spot: 2, gear: { neck: 'n_dre' } },
+  crosstown: { name: 'JINX', kind: 'cat', breed: 'tabby', coat: 0, eyes: 4, gear: { eyes: 'e_vega', collar: 'c_yellow' } },
+  oldguard: { name: 'CAPTAIN', kind: 'dog', breed: 'golden', coat: 3, gear: { head: 'h_og', collar: 'c_black' } },
+  kdj: { name: 'MOCHI', kind: 'cat', breed: 'persian', coat: 5, eyes: 3, gear: { collar: 'c_gold' } },
+  house: { name: 'CHIPS', kind: 'dog', breed: 'husky', coat: 6, spots: 'tuxedo', spot: 5, eyes: 3, gear: { head: 'h_bear' } },
+  santa: { name: 'COMET', kind: 'deer', breed: 'reindeer', coat: 1, fur: 'fluffy', gear: { collar: 'c_bell', head: 'h_santa' } },
+  krampus: { name: 'SOOT', kind: 'coal', breed: 'coal', coat: 0 },   // (a lump of coal: no eyes, no horns; it rolls, leaving soot)
+};
+const petBeaten = (boss) => !!(typeof legend !== 'undefined' && legend && legend.story && legend.story.beaten.includes(boss));
+function petOwns(id) {
+  const g = PET_GEAR_BY[id] || PET_SKIN_BY[id];
+  if (!g) return false;
+  if (g.free) return true;
+  if (g.boss) return petBeaten(g.boss);
+  return Array.isArray(legend.petGear) && legend.petGear.includes(id);
+}
+function petLockText(g) { const c = g.boss ? crewById(g.boss) : null; return c ? 'BEAT ' + (c.star || c.name) : ''; }
+// ---- more tricks (cats have their own names for some)
+DOG_TRICKS[0].cat = 'MEOW';
+DOG_TRICKS.push(
+  { id: 'shake', name: 'SHAKE', cat: 'HIGH FIVE', price: 150 },
+  { id: 'dig', name: 'DIG', cat: 'SCRATCH', price: 200 },
+  { id: 'spin', name: 'SPIN', cat: 'CHASE TAIL', price: 250 },
+  { id: 'beg', name: 'BEG', cat: 'STRETCH', price: 300 },
+  { id: 'howl', name: 'HOWL', cat: 'HISS', price: 350 },
+  { id: 'dead', name: 'PLAY DEAD', cat: 'FLOP', price: 400 },
+  { id: 'zoom', name: 'ZOOMIES', price: 750 },
+  { id: 'flip', name: 'BACKFLIP', price: 1000 },
+);
+const PET_TRICK_KIND = { bark: { goat: 'BLEAT', deer: 'GRUNT', coal: 'CRACKLE' }, howl: { coal: 'FLARE UP' }, dig: { coal: 'SPARKS' }, pee: { coal: 'SMOKE' }, poop: { coal: 'ASH' }, roll: { coal: 'ROLL' } };
+const petTrickName = (t, kind) => { kind = kind || (legend.dog && legend.dog.kind) || 'dog'; const k = PET_TRICK_KIND[t.id]; return k && k[kind] ? k[kind] : kind === 'cat' && t.cat ? t.cat : t.name; };
+const petIsCat = (D) => (D || legend.dog).kind === 'cat';
+const petKind = (D) => (D || legend.dog).kind || 'dog';
+const petWord = (D) => (PET_KIND_INFO[petKind(D)] || PET_KIND_INFO.dog).name;
+// ---- a pet, checked: every field (from a save, or someone else's phone)
 function cleanDog(src) {
   const s = src && typeof src === 'object' ? src : {}, D = Object.assign({}, DEFAULT_DOG);
   const idx = (v, n, d) => (Number.isInteger(v) && v >= 0 && v < n ? v : d);
   D.made = s.made === true;
-  if (DOG_BREEDS.some((b) => b.id === s.breed)) D.breed = s.breed;
-  if (DOG_FUR.includes(s.fur)) D.fur = s.fur;
-  if (DOG_SPOTS.includes(s.spots)) D.spots = s.spots;
+  D.kind = PET_KINDS.includes(s.kind) ? s.kind : 'dog';
+  const K = PET_DEF[D.kind];
+  D.breed = PET_BREED_BY[s.breed] && PET_BREED_BY[s.breed].kind === D.kind ? s.breed : K.breed;
+  D.fur = DOG_FUR.includes(s.fur) ? s.fur : 'short';
+  if (PET_BREED_BY[D.breed].bald) D.fur = 'short';
+  D.spots = DOG_SPOTS.includes(s.spots) ? s.spots : 'none';
   D.coat = idx(s.coat, DOG_COATS.length, D.coat); D.spot = idx(s.spot, DOG_COATS.length, D.spot);
-  D.nose = idx(s.nose, DOG_NOSES.length, D.nose); D.paws = idx(s.paws, DOG_PAWS.length, D.paws);
-  D.name = tagName(s.name, D.name);
+  D.nose = idx(s.nose, DOG_NOSES.length, src && src.kind ? K.nose : D.nose); D.paws = idx(s.paws, DOG_PAWS.length, D.paws);
+  D.eyes = idx(s.eyes, PET_EYES.length, K.eyes);
+  D.gear = {};
+  const sg = s.gear && typeof s.gear === 'object' ? s.gear : {};
+  for (const k of PET_SLOTS) { const g = PET_GEAR_BY[sg[k]]; D.gear[k] = g && g.slot === k ? g.id : ''; }
+  D.skin = PET_SKIN_BY[s.skin] ? s.skin : '';
+  D.name = tagName(s.name, D.made || s.name ? D.name : K.name);
   return D;
 }
-const packDog = (D) => [DOG_BREEDS.findIndex((b) => b.id === D.breed), DOG_FUR.indexOf(D.fur), D.coat, DOG_SPOTS.indexOf(D.spots), D.spot, D.nose, D.paws, D.name];
+// online: [breed, fur, coat, markings, marking colour, nose, paws, name] as an older phone knows them (stand-ins), then
+// the pet itself: [kind, breed, coat, markings, eyes, gear, skin, marking colour]
+const packDog = (D) => {
+  const B = PET_BREED_BY[D.breed] || DOG_BREEDS[2], ob = DOG_BREEDS.findIndex((b) => b.id === B.old);
+  const os = DOG_SPOTS.indexOf(SPOTS_OLD[D.spots] || D.spots);
+  return [Math.max(0, ob), DOG_FUR.indexOf(D.fur), coatOld(D.coat), Math.max(0, Math.min(DOG_SPOTS_OLD - 1, os)), coatOld(D.spot), D.nose, D.paws, D.name,
+    (PET_KIND_INFO[D.kind] || PET_KIND_INFO.dog).l, D.breed, D.coat, D.spots, D.eyes, PET_SLOTS.map((k) => (D.gear && D.gear[k]) || '').join('.'), D.skin || '', D.spot];
+};
 function unpackDog(a) {
   a = Array.isArray(a) ? a : [];
   const n = (i) => Math.round(Number(a[i]) || 0), of = (list, i) => list[Math.min(list.length - 1, Math.max(0, n(i)))];
-  return cleanDog({ made: true, breed: of(DOG_BREEDS, 0).id, fur: of(DOG_FUR, 1), coat: n(2), spots: of(DOG_SPOTS, 3), spot: n(4), nose: n(5), paws: n(6), name: a[7] });
+  const D = { made: true, breed: of(DOG_BREEDS.slice(0, 6), 0).id, fur: of(DOG_FUR, 1), coat: n(2), spots: of(DOG_SPOTS.slice(0, DOG_SPOTS_OLD), 3), spot: n(4), nose: n(5), paws: n(6), name: a[7] };
+  const K8 = PET_KINDS.find((k) => PET_KIND_INFO[k].l === a[8]);
+  if (K8) {   // (v14.1 and up)
+    D.kind = K8; D.breed = String(a[9] || ''); D.coat = n(10); D.spots = String(a[11] || ''); D.eyes = n(12);
+    const gs = String(a[13] || '').split('.'); D.gear = {}; PET_SLOTS.forEach((k, i) => { D.gear[k] = gs[i] || ''; });
+    D.skin = String(a[14] || ''); if (a[15] != null) D.spot = n(15);
+  }
+  return cleanDog(D);
 }
+// what a boss's pet looks like
+function bossPetDog(id) {
+  const P = BOSS_PETS[id]; if (!P) return null;
+  return cleanDog(Object.assign({ made: true }, P, { gear: Object.assign({}, P.gear) }));
+}
+// ---- friendship: a level that grows with walks, pets, fetch, food, games together; joy (how happy right now: back up
+// when you spend time with it, slowly down when you don't); a gift once a day
+const PET_LV = [0, 60, 160, 320, 560, 900, 1350, 1950, 2700, 3700];
+const petLevel = (b) => { b = b == null ? legend.pet.bond : b; let l = 1; for (let i = 1; i < PET_LV.length; i++) if (b >= PET_LV[i]) l = i + 1; return l; };
+const petNow = () => (window.__petNow != null ? window.__petNow : Date.now());
+const petDay = (t) => { const d = new Date(t == null ? petNow() : t); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+function cleanPet(src) {
+  const s = src && typeof src === 'object' ? src : {}, num = (v, lo, hi, d) => (Number.isFinite(Number(v)) ? clamp(Math.round(Number(v)), lo, hi) : d);
+  return { joy: num(s.joy, 0, 100, 70), bond: num(s.bond, 0, 1e7, 0), fed: num(s.fed, 0, 1e9, 0), gift: num(s.gift, 0, 1e9, 0), t: num(s.t, 0, 1e15, 0),
+    walk: num(s.walk, 0, 1e8, 0), pets: num(s.pets, 0, 1e7, 0), fetch: num(s.fetch, 0, 1e7, 0), pt: num(s.pt, 0, 1e9, 0), pn: num(s.pn, 0, 99, 0), ft: num(s.ft, 0, 1e9, 0), fn: num(s.fn, 0, 99, 0), wt: num(s.wt, 0, 1e9, 0), wn: num(s.wn, 0, 999, 0), leashSeen: num(s.leashSeen, 0, 1, 0), tt: num(s.tt, 0, 1e9, 0), tn: num(s.tn, 0, 99, 0) };
+}
+function petJoyNow() {   // (two an hour off since you last saw it, never under 35)
+  const P = legend.pet, h = P.t ? Math.max(0, (petNow() - P.t) / 36e5) : 0;
+  return Math.round(Math.max(Math.min(P.joy, 35), P.joy - h * 2));
+}
+function petBond(n, joy) {
+  const P = legend.pet, lv = petLevel();
+  P.joy = clamp(petJoyNow() + (joy || 0), 0, 100); P.t = petNow();
+  P.bond += n;
+  const lv2 = petLevel();
+  if (lv2 > lv && typeof petLevelUp === 'function') petLevelUp(lv2);
+  saveLegend();
+}
+function petDaily(key, n, cap, joy) {   // (pets, fetches, walks: friendship, up to so much a day)
+  const P = legend.pet, d = petDay(), tk = key + 't', nk = key + 'n';
+  if (P[tk] !== d) { P[tk] = d; P[nk] = 0; }
+  const give = Math.max(0, Math.min(n, cap - P[nk]));
+  P[nk] += give;
+  petBond(give, joy || 0);
+  return give;
+}
+const petGiftReady = () => legend.dog.made && legend.pet.gift !== petDay();
+function petGiftRoll() {
+  const lv = petLevel(), pool = PET_GEAR.filter((g) => g.price && g.price <= 900 && !petOwns(g.id));
+  if (pool.length && Math.random() < 0.12 + 0.015 * lv) return { gear: pool[Math.floor(Math.random() * pool.length)].id };
+  return { pts: Math.round((110 + 30 * lv + Math.random() * 90) / 10) * 10 };
+}
+function petGiftClaim() {   // (today's: what it was)
+  if (!petGiftReady()) return null;
+  const g = window.__petGift || petGiftRoll();
+  legend.pet.gift = petDay();
+  if (g.pts) { legend.points += g.pts; legend.earned += g.pts; }
+  if (g.gear && !legend.petGear.includes(g.gear)) legend.petGear.push(g.gear);
+  petBond(10, 6);
+  syncMenus();
+  return g;
+}
+const petCourtOn = () => legend.dog.made && settings.petCourt !== false;
 // Friend codes: six letters and numbers (no I, O, 0 or 1), yours for good
 const FRIEND_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const newFriendCode = () => Array.from({ length: 6 }, () => FRIEND_CHARS[Math.floor(Math.random() * FRIEND_CHARS.length)]).join('');
@@ -5695,6 +5950,7 @@ function freshLegend() {
     tricks: [], gear: [], roster: ['start:0', 'start:1'], picks: ['start:0', 'start:1'],
     story: { beaten: [], seen: [] }, record: { w: 0, l: 0 },
     fc: '', friends: [], recent: [], dog: Object.assign({}, DEFAULT_DOG), dogTricks: [], courtDog: false,   // v9
+    pet: cleanPet({}), petGear: [],   // v14.1: friendship and the rest; pet gear you've bought
     balls: {}, ball: 'classic', boxes: 0,   // v10: how many of each ball you have, the one you play with, boxes opened
     bags: {}, bag: '',                      // v10.1: how many of each bag you have, the one you bring (none at first)
     gbs: {}, gbEquip: 'heat',               // v10.2: Gamebreaker plays you have (TEAM HEAT is always yours), the one you run
@@ -5750,6 +6006,10 @@ function cleanLegend(src) {
   L.dog = cleanDog(src.dog);
   L.dogTricks = strs(src.dogTricks, (x) => DOG_TRICKS.some((t) => t.id === x));
   L.courtDog = src.courtDog === true;
+  L.pet = cleanPet(src.pet);
+  L.petGear = strs(src.petGear, (x) => !!(PET_GEAR_BY[x] && PET_GEAR_BY[x].price));
+  L.courtBack = src.courtBack === true;
+  if (L.courtDog && !L.courtBack) { L.courtBack = true; L.points += COURT_DOG_PRICE; }   // (v14.1: free now: the 5,000 back)
   // v10: balls
   const sb = src.balls && typeof src.balls === 'object' ? src.balls : {};
   for (const b of BOX_BALLS) { const n = Math.round(Number(sb[b.id]) || 0); if (n > 0) L.balls[b.id] = Math.min(n, 999); }
@@ -11455,64 +11715,568 @@ function makeDog(color, size) {
   return { root, body, head, tail, legs, t: Math.random() * 6 };
 }
 // ---- A Watch Dog: one skinned mesh (body, head, tail, four legs) built for its breed, fur and markings ----
+/* =====================================================================
+   v14.1: the pet, overhauled: dogs and cats. One skinned mesh (and its ink): a body, a neck, a head with eyes (they
+   blink), ears (they perk up, flatten, flop), a jaw (barks, meows, pants), a tail in two (wags, curls, swishes), legs
+   in two (a walk, a trot, a gallop; sitting, lying, begging...). Gear and skins are part of it.
+   ===================================================================== */
+const PET_G = {
+  pyr: new THREE.ConeGeometry(0.5, 1, 4).rotateY(Math.PI / 4),   // ears (a pyramid: a flat face to the front)
+  tri: new THREE.ConeGeometry(0.5, 1, 3).rotateY(Math.PI),       // a bandana's point
+  ring: new THREE.TorusGeometry(0.5, 0.17, 5, 14).rotateX(Math.PI / 2),   // rings (flat, round y)
+  band: new THREE.TorusGeometry(0.5, 0.075, 5, 18).rotateX(Math.PI / 2),  // collars, hat bands
+  cone: new THREE.ConeGeometry(0.5, 1, 8),
+  ball: new THREE.SphereGeometry(0.5, 18, 13),   // (the fur: smooth)
+};
+// v14.1 (Truss: "their spots arent fur patterns... they are spheres that stick out weird"): markings are painted into the
+// fur now, by the pixel: spots, a saddle, stripes, an eye patch, points, a tuxedo, waves; a paler belly and chest; a little
+// grain. aMark says which part a bit of the mesh is (1 body, 2 head, 3 legs, 4 tail, 5/6 ears; 0 eyes, nose, gear).
+const PET_MARK_ID = { none: 0, spots: 1, saddle: 2, stripes: 3, patch: 4, points: 5, tuxedo: 6, waves: 7 };
+const PET_FUR_GLSL = `
+uniform float uMark; uniform vec3 uMarkCol; uniform vec3 uLight; uniform vec4 uBody; uniform vec4 uHead; uniform vec4 uEye; uniform vec4 uTail; uniform float uSeed;
+varying float vMark; varying vec3 vMP;
+float pHash(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float pNoise(vec3 x) { vec3 i = floor(x); vec3 f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(pHash(i), pHash(i + vec3(1.0, 0.0, 0.0)), f.x), mix(pHash(i + vec3(0.0, 1.0, 0.0)), pHash(i + vec3(1.0, 1.0, 0.0)), f.x), f.y),
+    mix(mix(pHash(i + vec3(0.0, 0.0, 1.0)), pHash(i + vec3(1.0, 0.0, 1.0)), f.x), mix(pHash(i + vec3(0.0, 1.0, 1.0)), pHash(i + vec3(1.0, 1.0, 1.0)), f.x), f.y), f.z); }
+float pSpots(vec3 p) {
+  vec3 i = floor(p); vec3 f = fract(p); float d = 9.0;
+  for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) for (int z = -1; z <= 1; z++) {
+    vec3 c = vec3(float(x), float(y), float(z)); vec3 q = i + c + uSeed;
+    if (pHash(q + 21.0) > 0.5) continue;
+    vec3 o = vec3(pHash(q), pHash(q + 7.1), pHash(q + 13.7));
+    d = min(d, length(c + o - f) - (0.24 + 0.2 * pHash(q + 3.3)));
+  }
+  return d;
+}
+vec3 petFur(vec3 col) {
+  vec3 p = vMP; float R = vMark, by = uBody.x, BL = uBody.y, L = uBody.z;
+  float n = pNoise(p * 38.0 + uSeed), n2 = pNoise(p * 11.0 - uSeed);
+  if (R < 1.5) {   // a paler belly and chest
+    float u = smoothstep(by - 0.03, by - 0.14, p.y + (n2 - 0.5) * 0.05);
+    float bib = smoothstep(0.1 * BL, 0.22 * BL, p.z) * smoothstep(by + 0.07, by - 0.03, p.y + (n2 - 0.5) * 0.04);
+    col = mix(col, uLight, max(u * 0.85, bib));
+  }
+  if (R > 1.5 && R < 2.5) col = mix(col, uLight, 0.9 * smoothstep(uHead.z + 0.04, uHead.z + 0.1, p.z) * smoothstep(uHead.y + 0.012, uHead.y - 0.04, p.y + (n2 - 0.5) * 0.02));   // (the muzzle, the chin)
+  float m = 0.0;
+  if (uMark > 0.5 && uMark < 1.5) m = 1.0 - smoothstep(-0.015, 0.015, pSpots(p * 9.0 + (n2 - 0.5) * 0.9));
+  else if (uMark > 1.5 && uMark < 2.5) { if (R < 1.5) { float e = by + 0.03 + (n2 - 0.5) * 0.07; m = smoothstep(e - 0.012, e + 0.012, p.y) * smoothstep(0.17 * BL, 0.11 * BL, p.z + (n - 0.5) * 0.03) * smoothstep(-0.33 * BL, -0.27 * BL, p.z); } }
+  else if ((uMark > 2.5 && uMark < 3.5)) {
+    if (R < 1.5) { float s = sin(p.z * 46.0 / max(BL, 0.6) + (n2 - 0.5) * 3.0 + p.y * 7.0); m = smoothstep(0.3, 0.55, s) * smoothstep(by - 0.09, by - 0.02, p.y); }
+    else if (R > 2.5 && R < 3.5) m = smoothstep(0.4, 0.65, sin(p.y * 55.0 + n2 * 2.5)) * step(0.07, p.y);
+    else if (R > 3.5 && R < 4.5) m = smoothstep(0.35, 0.6, sin(length(p - uTail.xyz) * 62.0 + n2 * 1.5));
+    else if (R > 1.5 && R < 2.5) m = smoothstep(uHead.y + 0.035, uHead.y + 0.075, p.y) * smoothstep(0.3, 0.6, sin((p.x - uHead.x) * 85.0 + n2 * 1.2)) * smoothstep(uHead.z + 0.1, uHead.z + 0.06, p.z);
+  }
+  else if (uMark > 3.5 && uMark < 4.5) { if (R > 1.5 && R < 2.5) m = 1.0 - smoothstep(uEye.w * 0.8, uEye.w * 1.05, length(p - uEye.xyz) + (n2 - 0.5) * 0.03); else if (R > 4.5 && R < 5.5) m = 1.0; }
+  else if (uMark > 4.5 && uMark < 5.5) {
+    if (R > 1.5 && R < 2.5) m = smoothstep(uHead.z - 0.01, uHead.z + 0.09, p.z + (n2 - 0.5) * 0.05);
+    else if (R > 2.5 && R < 3.5) m = smoothstep(L * 0.8, L * 0.35, p.y);
+    else if (R > 3.5) m = 1.0;
+  }
+  else if (uMark > 5.5 && uMark < 6.5) {
+    if (R < 1.5) m = max(smoothstep(by - 0.01, by - 0.06, p.y + (n2 - 0.5) * 0.05), smoothstep(0.08 * BL, 0.18 * BL, p.z) * smoothstep(by + 0.1, by + 0.03, p.y + (n2 - 0.5) * 0.04));
+    else if (R > 2.5 && R < 3.5) m = smoothstep(L * 0.45, L * 0.32, p.y + (n2 - 0.5) * 0.04);
+    else if (R > 1.5 && R < 2.5) m = smoothstep(uHead.z + 0.03, uHead.z + 0.08, p.z) * smoothstep(uHead.y + 0.03, uHead.y - 0.02, p.y);
+    else if (R > 3.5 && R < 4.5) m = smoothstep(uTail.w * 0.7, uTail.w * 0.95, length(p - uTail.xyz));
+  }
+  else if (uMark > 6.5) {
+    if (R < 1.5) { float w1 = abs(p.y - by - 0.035 - 0.035 * sin(p.z * 21.0)), w2 = abs(p.y - by + 0.04 - 0.03 * sin(p.z * 21.0 + 2.0)); m = 1.0 - smoothstep(0.012, 0.022, min(w1, w2)); }
+    else if (R > 3.5 && R < 4.5) m = smoothstep(uTail.w * 0.7, uTail.w * 0.95, length(p - uTail.xyz));
+  }
+  col = mix(col, uMarkCol, clamp(m, 0.0, 1.0));
+  return col * (0.94 + 0.1 * n);
+}
+`;
+function petMat(U) {
+  const m = toonMat({ color: 0xffffff, vertexColors: true, gradientMap: toonGrad, skinning: true }), base = m.onBeforeCompile;
+  m.onBeforeCompile = (sh) => {
+    base(sh);
+    Object.assign(sh.uniforms, U);
+    sh.vertexShader = 'attribute float aMark;\nvarying float vMark;\nvarying vec3 vMP;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vMP = position; vMark = aMark;');
+    sh.fragmentShader = PET_FUR_GLSL + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n  if (vMark > 0.5) diffuseColor.rgb = petFur(diffuseColor.rgb);');
+  };
+  m.customProgramCacheKey = () => 'grass-pet-fur1';
+  return m;
+}
+// what it looks like, a skin over it all
+function petLook(D) {
+  const sk = PET_SKIN_BY[D.skin] || null, coat = sk ? sk.coat : DOG_COATS[D.coat];
+  return {
+    coat, spot: sk ? sk.spot : DOG_COATS[D.spot], marks: sk ? sk.marks : D.spots, fur: sk && sk.fur ? sk.fur : D.fur,
+    paws: sk ? sk.paws : DOG_PAWS[D.paws] < 0 ? coat : DOG_PAWS[D.paws], eyes: sk ? sk.eyes : PET_EYES[D.eyes], wear: sk ? sk.wear : [], skin: sk,
+  };
+}
+const petTeamCol = () => (typeof profile !== 'undefined' && TEAM_COLORS[profile.color] != null ? TEAM_COLORS[profile.color] : 0x2f86e8);
+const _petV = new V3();
+// ---- v14.1: Krampus's lump of coal (Truss: "No horns or eyes on the coal leaves a black dusty trail when rolling
+// around"): a lump, faceted, that rolls where it goes (a spectator too) and leaves soot behind it
+function petCoalGeo(seed) {
+  const g = new THREE.IcosahedronGeometry(0.5, 1), P = g.attributes.position, v = new V3();
+  for (let i = 0; i < P.count; i++) {   // (lumpy: each corner pushed in or out, the same for every face it's on)
+    v.fromBufferAttribute(P, i);
+    const h = Math.sin((Math.round(v.x * 97) * 12.9898 + Math.round(v.y * 97) * 78.233 + Math.round(v.z * 97) * 37.719 + seed) * 43758.5453), k = 0.84 + 0.3 * (h - Math.floor(h));
+    P.setXYZ(i, v.x * k, v.y * k, v.z * k);
+  }
+  g.computeVertexNormals();   // (its faces flat: coal)
+  return g;
+}
+function petCoalModel(D, B) {
+  const root = new THREE.Group(), spin = new THREE.Group(), R = 0.24; root.add(spin); spin.position.y = R;
+  const bone = (parent) => { const b = new THREE.Bone(); parent.add(b); return b; };
+  const body = bone(spin), neck = bone(body), head = bone(neck), eyes = bone(head), jaw = bone(head), earL = bone(head), earR = bone(head), tail = bone(body), tail2 = bone(tail);
+  const legs = [0, 1, 2, 3].map(() => bone(body)), lows = legs.map((l) => bone(l));
+  const bones = [body, neck, head, eyes, jaw, earL, earR, tail, tail2, ...legs, ...lows];
+  root.updateMatrixWorld(true);
+  const seed = strHash(D.name || 'coal') % 1000, g1 = petCoalGeo(seed), g2 = petCoalGeo(seed + 7), col = new THREE.Color(DOG_COATS[D.coat]).lerp(new THREE.Color(0x2b2725), D.coat === 0 ? 0.5 : 0.15);
+  const parts = [{ geo: g1, color: col, bone: 0, matrix: partMatrix(body.matrixWorld, 0, 0, 0, { s: [R * 2.05, R * 1.85, R * 2.1] }) },
+    { geo: g2, color: col.clone().multiplyScalar(0.85), bone: 0, matrix: partMatrix(body.matrixWorld, 0.07, 0.06, -0.05, { s: [R * 1.2, R * 1.1, R * 1.25], r: [0.6, 0.4, 0.2] }) }];
+  const geo = mergeParts(parts, true), ig = mergeParts(parts, true), sk = new THREE.Skeleton(bones);
+  g1.dispose(); g2.dispose();
+  const mesh = new THREE.SkinnedMesh(geo, SKIN_MAT), ink = new THREE.SkinnedMesh(ig, OUTLINE_SKIN);
+  root.add(mesh, ink); mesh.bind(sk); ink.bind(sk, mesh.bindMatrix); mesh.frustumCulled = ink.frustumCulled = false; mesh.castShadow = true;
+  const blob = new THREE.Mesh(blobGeo, blobMat); blob.scale.set(0.55, 1, 0.55); blob.position.y = 0.012; root.add(blob);
+  root.scale.setScalar(B.size);
+  return { coal: true, spin, R, roll: 0, legLen: R, hipZ: 0, root, body, neck, head, eyes, jaw, ears: [earL, earR], earRest: [0, 0], tail, tail2, tailUp: 0, tail2Rest: 0, legs, lows, bodyY: R, B, D, cat: false, geos: [geo, ig], skeleton: sk, t: 0, rag: null, blink: 9, stT: 0, st0: '', joy: 0.7 };
+}
+// what a lump of coal does: rolls as far round as it goes (stopped, it settles), squashes, hops, wobbles
+function petCoalPose(d, st, sp, dt, T) {
+  if (st !== d.st0) { d.st0 = st; d.stT = 0; }
+  d.stT += dt;
+  const R = d.R * d.B.size;
+  if (sp > 0.05 && st !== 'sit' && st !== 'lie' && st !== 'dead') d.roll += (sp * dt) / R;
+  else { const tg = Math.round(d.roll / (Math.PI * 2)) * Math.PI * 2; d.roll += (tg - d.roll) * Math.min(1, dt * 2.5); }
+  let sy = 1, by = 0, bz = 0;
+  if (st === 'jump') sy = 1.1;
+  else if (st === 'cheer') { const k = Math.sin(Math.min(1, d.stT / 0.9) * Math.PI); by = k * 0.22; sy = 1 + 0.1 * k; }
+  else if (st === 'bark' || st === 'howl') sy = 1 + 0.07 * Math.sin(T * 30);
+  else if (st === 'sit' || st === 'lie') sy = 0.93;
+  if (st === 'pet' || d.happy > 0) { bz = Math.sin(T * 14) * 0.14; if (d.happy > 0) d.happy -= dt; }
+  const k = Math.min(1, dt * 12), b = d.body;
+  b.scale.y += (sy - b.scale.y) * k; b.scale.x = b.scale.z = 1 + (1 - b.scale.y) * 0.6;
+  b.position.y += (by - b.position.y) * k; b.rotation.z += (bz - b.rotation.z) * k;
+}
+// soot off it as it rolls (a puff every few centimetres, rising, spreading, gone)
+const PDUST = { list: [], tex: null, acc: 0 };
+function petDust(sc, x, y, z, mv) {
+  PDUST.acc += mv;
+  while (PDUST.acc > 0.07) {
+    PDUST.acc -= 0.07;
+    if (!PDUST.tex) PDUST.tex = canvasTex2(64, 64, (g, W) => { const gr = g.createRadialGradient(W / 2, W / 2, 2, W / 2, W / 2, W / 2); gr.addColorStop(0, 'rgba(255,255,255,0.95)'); gr.addColorStop(0.6, 'rgba(255,255,255,0.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, W); });
+    let p = PDUST.list.find((q) => q.t >= q.life);
+    if (!p) { if (PDUST.list.length >= 70) { PDUST.acc = 0; return; } p = { s: new THREE.Sprite(new THREE.SpriteMaterial({ map: PDUST.tex, transparent: true, depthWrite: false, color: 0x1e1b1a })) }; p.s.renderOrder = 2; PDUST.list.push(p); }
+    if (p.s.parent !== sc) sc.add(p.s);
+    p.t = 0; p.life = 0.8 + Math.random() * 0.6; p.vy = 0.12 + Math.random() * 0.18; p.k = 0.1 + Math.random() * 0.07;
+    p.s.position.set(x + (Math.random() - 0.5) * 0.14, y, z + (Math.random() - 0.5) * 0.14); p.s.scale.set(p.k, p.k, 1); p.s.material.opacity = 0.8; p.s.visible = true;
+  }
+}
+function petDustTick(dt) {
+  for (const p of PDUST.list) {
+    if (p.t >= p.life) continue;
+    p.t += dt; const u = Math.min(1, p.t / p.life), k = p.k * (1 + u * 2.4);
+    p.s.position.y += p.vy * dt; p.s.scale.set(k, k, 1); p.s.material.opacity = 0.8 * (1 - u);
+    if (p.t >= p.life) p.s.visible = false;
+  }
+}
+// v14.1 (Truss: "They still look a bit blobby"): bodies and heads are smooth shapes now, not balls stuck together: rings
+// along the length (an ellipse each: its height, half-width, half-height), joined, the ends rounded off.
+function petCR(A, u) {
+  const m = A.length - 1, f = clamp(u, 0, 1) * m, i = Math.min(m - 1, Math.floor(f)), t = f - i;
+  const p0 = A[Math.max(0, i - 1)], p1 = A[i], p2 = A[i + 1], p3 = A[Math.min(m, i + 2)];
+  return 0.5 * (2 * p1 + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t * t * t);
+}
+function petLoft(z0, z1, Wa, Ha, Ca, n, seg, cap0, cap1) {
+  const pos = [], idx = [];
+  for (let i = 0; i <= n; i++) {
+    const u = i / n, z = z0 + (z1 - z0) * u;
+    let k = 1;
+    if (u < cap0) k = Math.sqrt(Math.max(0.0025, 1 - ((cap0 - u) / cap0) ** 2));
+    if (u > 1 - cap1) k = Math.min(k, Math.sqrt(Math.max(0.0025, 1 - ((u - (1 - cap1)) / cap1) ** 2)));
+    const w = petCR(Wa, u) * k, h = petCR(Ha, u) * k, cy = petCR(Ca, u);
+    for (let j = 0; j < seg; j++) { const a = (j / seg) * Math.PI * 2; pos.push(Math.cos(a) * w, cy + Math.sin(a) * h, z); }
+  }
+  for (let i = 0; i < n; i++) for (let j = 0; j < seg; j++) { const a = i * seg + j, b = i * seg + ((j + 1) % seg), c = a + seg, d = b + seg; idx.push(a, b, c, b, d, c); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  return g;
+}
 function makeWatchDog(D) {
   D = cleanDog(D);
-  const B = DOG_BREEDS.find((b) => b.id === D.breed) || DOG_BREEDS[2];
+  const B = PET_BREED_BY[D.breed] || DOG_BREEDS[2], cat = B.kind === 'cat', K = petLook(D);
+  if (B.kind === 'coal') return petCoalModel(D, B);
+  const goat = B.kind === 'goat', deer = B.kind === 'deer', hoof = goat || deer;
   const root = new THREE.Group(), C = (h) => new THREE.Color(h);
-  const fur = C(DOG_COATS[D.coat]), spotC = C(DOG_COATS[D.spot]), dark = C(0x17110d), nose = C(DOG_NOSES[D.nose]);
-  const paw = DOG_PAWS[D.paws] < 0 ? fur : C(DOG_PAWS[D.paws]);
-  const light = C(DOG_COATS[D.coat]).lerp(C(0xffffff), D.coat === 5 ? 0 : 0.3), tongue = C(0xe0607a);
-  const fluffy = D.fur === 'fluffy', curly = D.fur === 'curly', fk = fluffy ? 1.16 : curly ? 1.06 : 1;
-  const L = 0.36 * B.leg, BL = B.body, hk = B.head, sn = B.snout, bodyY = L + 0.06;
+  const fur = C(K.coat), spotC = C(K.spot), dark = C(0x17110d), noseC = C(DOG_NOSES[D.nose]), pawC = C(hoof && D.paws === 0 ? 0x2b2522 : K.paws), eyeC = C(K.eyes), white = C(0xffffff);
+  const lum = fur.r * 0.3 + fur.g * 0.59 + fur.b * 0.11;
+  const light = C(K.coat).lerp(C(lum > 0.8 ? 0xd8cfc0 : 0xfffaf0), lum > 0.8 ? 0.25 : 0.42), tongueC = C(0xe0607a), pink = C(0xf0a0aa);
+  const M = K.marks, pts = M === 'points', tux = M === 'tuxedo';
+  const muzC = light;
+  const fluffy = K.fur === 'fluffy' && !B.bald, curly = K.fur === 'curly' && !B.bald, fk = fluffy ? 1.13 : curly ? 1.06 : 1;
+  const L = 0.36 * B.leg * (cat ? 0.92 : 1), BL = B.body * (cat ? 0.95 : 1), hk = B.head * (cat ? 1.02 : 1), sn = B.snout, wd = (B.wide || 1) * (B.thin || 1) * (cat ? 0.86 : 1);
+  const U = L * 0.5, W = L * 0.5 + 0.04, bodyY = L + 0.07;
+  const team = petTeamCol(), gc = (c) => C(c === -1 ? team : c);
   const bone = (parent, x, y, z) => { const b = new THREE.Bone(); b.position.set(x, y, z); parent.add(b); return b; };
-  const body = bone(root, 0, bodyY, 0), head = bone(body, 0, 0.12, 0.3 * BL), tail = bone(body, 0, 0.09, -0.3 * BL);
-  const legs = [[0.1, 0.2 * BL], [-0.1, 0.2 * BL], [0.1, -0.2 * BL], [-0.1, -0.2 * BL]].map(([x, z]) => bone(body, x, -0.04, z));
-  const bones = [body, head, tail, ...legs];
+  const body = bone(root, 0, bodyY, 0), neck = bone(body, 0, 0.07, 0.25 * BL), head = bone(neck, 0, 0.1, 0.06);
+  const eyes = bone(head, 0, 0.085 * hk, 0.1 * hk), jaw = bone(head, 0, -0.02 * hk, 0.05 * hk);
+  const ex0 = cat ? 0.072 : 0.085, earL = bone(head, ex0 * hk, (cat ? 0.125 : 0.13) * hk, -0.01 * hk), earR = bone(head, -ex0 * hk, (cat ? 0.125 : 0.13) * hk, -0.01 * hk);
+  const HZ0 = (cat ? -0.105 : -0.115) * hk, HZ1 = cat ? 0.13 * hk : (0.105 + 0.15 * sn) * hk + (sn < 0.5 ? 0.02 : 0);
+  const HW = (cat ? [0.075, 0.122, 0.12, 0.098, 0.062, 0.042] : B.kind === 'deer' ? [0.07, 0.11, 0.1, 0.075, 0.056, 0.046] : B.kind === 'goat' ? [0.07, 0.11, 0.1, 0.08, 0.066, 0.058] : [0.075, 0.118, 0.11, 0.085, 0.068, 0.056]).map((v, i) => v * hk * (B.wide && i > 2 ? 1.18 : 1));
+  const HH = (cat ? [0.075, 0.102, 0.098, 0.084, 0.056, 0.036] : [0.08, 0.112, 0.104, 0.078, 0.06, 0.05]).map((v) => v * hk);
+  const HC = (cat ? [0.052, 0.048, 0.044, 0.035, 0.022, 0.018] : [0.055, 0.05, 0.046, 0.026, 0.014, 0.012]).map((v) => v * hk);
+  const ue = cat ? 0.62 : 0.55, EX = petCR(HW, ue) * 0.6, EYv = petCR(HC, ue) + petCR(HH, ue) * 0.58;
+  eyes.position.set(0, EYv, HZ0 + (HZ1 - HZ0) * ue + (cat ? 0.012 : 0.006) * hk);
+  const tipY = HC[5], tipH = HH[5];
+  const tail = bone(body, 0, 0.06, -0.3 * BL);
+  const TT = { thin: [0.14, 0.15, 0.024], up: [0.12, 0.12, 0.034], otter: [0.13, 0.14, 0.05], stub: [0.04, 0.02, 0.05], curl: [0.08, 0.13, 0.042], plume: [0.13, 0.16, 0.04], pom: [0.1, 0.08, 0.022], long: [0.17, 0.18, 0.028], fluff: [0.15, 0.16, 0.05], flag: [0.05, 0.04, 0.055] }[B.tail] || [0.12, 0.12, 0.034];
+  const tail2 = bone(tail, 0, 0, -TT[0]);
+  const hips = [[0.085 * wd, 0.19 * BL, 1], [-0.085 * wd, 0.19 * BL, 1], [0.085 * wd, -0.19 * BL, 0], [-0.085 * wd, -0.19 * BL, 0]];
+  const legs = hips.map(([x, z]) => bone(body, x, -0.03, z)), lows = legs.map((l) => bone(l, 0, -U, 0));
+  // rest: ears tilted, the tail up
+  const earTilt = { flop: -0.25, long: -0.2, tall: 0.22, big: 0.62, rose: 0.9, cat: 0.28, catbig: 0.48, small: 0.62, tuft: 0.26, fold: 0.1, goat: 1.7, deer: 1.05 };
+  const eT = (sx, kind) => (kind === 'flop' || kind === 'long' ? 0.22 * sx : -(earTilt[kind] || 0.25) * sx);
+  const earK = (sx) => (B.ears === 'mixed' ? (sx > 0 ? 'tall' : 'flop') : B.ears);
+  earL.rotation.z = eT(1, earK(1)); earR.rotation.z = eT(-1, earK(-1));
+  const tailUp = { stub: 0.7, curl: 1.45, up: 0.75, thin: 0.35, otter: 0.25, plume: 0.45, pom: 0.9, long: 0.9, fluff: 0.7, flag: 1.25 }[B.tail] || 0.5;
+  tail.rotation.x = tailUp; tail2.rotation.x = B.tail === 'curl' ? 2.1 : cat ? -0.25 : 0.1;
+  const bones = [body, neck, head, eyes, jaw, earL, earR, tail, tail2, ...legs, ...lows];
   root.updateMatrixWorld(true);
-  const parts = [], add = (b, geo, color, x, y, z, o) => parts.push({ geo, color, bone: bones.indexOf(b), matrix: partMatrix(b.matrixWorld, x, y, z, o) });
-  // body (curly coats are a heap of curls), chest, and a ruff for fluffy ones
-  add(body, PG.ball, fur, 0, 0, 0, { s: [0.28 * fk, 0.26 * fk, 0.62 * BL * (fluffy ? 1.04 : 1)] });
-  if (curly) for (let i = 0; i < 12; i++) add(body, PG.ball, fur, ((i % 3) - 1) * 0.085, 0.05 + ((i * 5) % 3) * 0.02, lerp(-0.25, 0.25, (i % 6) / 5) * BL, { k: 0.13 });
-  add(body, PG.ball, light, 0, -0.05, 0.12 * BL, { s: [0.22 * fk, 0.19, 0.3 * BL] });
-  if (fluffy) add(body, PG.ball, light, 0, 0.05, 0.23 * BL, { s: [0.33, 0.29, 0.22] });
-  // markings
-  if (D.spots === 'spots') for (const [x, y, z, k] of [[0.12, 0.05, 0.12, 0.08], [-0.12, 0.03, -0.04, 0.09], [0.11, -0.01, -0.18, 0.07], [-0.1, 0.07, 0.16, 0.06], [0.03, 0.12, -0.1, 0.07], [-0.04, 0.12, 0.05, 0.06]]) add(body, PG.ball, spotC, x * fk, y * fk, z * BL, { s: [k * 1.1, k, k * 1.25] });
-  else if (D.spots === 'saddle') add(body, PG.ball, spotC, 0, 0.07 * fk, -0.05 * BL, { s: [0.27 * fk, 0.19 * fk, 0.44 * BL] });
-  // head: skull, snout, nose, eyes, ears (an eye patch colours one eye and its ear)
-  add(head, PG.ball, fur, 0, 0.06, 0.05, { s: [0.24 * hk, 0.24 * hk, 0.26 * hk] });
-  add(head, PG.ball, light, 0, 0.01, 0.12 + 0.06 * sn, { s: [0.13 * hk, 0.11 * hk, 0.18 * sn * hk] });
-  add(head, PG.ball, nose, 0, 0.04, 0.12 + 0.14 * sn * hk, { k: 0.052 * hk });
-  add(head, PG.ball, tongue, 0, -0.035, 0.1 + 0.11 * sn * hk, { s: [0.045, 0.02, 0.06] });
-  if (D.spots === 'patch') add(head, PG.ball, spotC, 0.06 * hk, 0.1, 0.11 * hk, { s: [0.09 * hk, 0.085 * hk, 0.07] });
+  let MK = 1;   // (which part: see PET_FUR_GLSL)
+  const parts = [], add = (b, geo, color, x, y, z, o, noInk) => parts.push({ geo, color, bone: bones.indexOf(b), matrix: partMatrix(b.matrixWorld, x, y, z, o), noInk, mk: MK });
+  const NUT = PG.nut, BALL = PET_G.ball;
+  // ---- the body: one shape, rump to chest (a deep chest, the belly tucked up); a ruff for fluffy ones, curls for curly
+  const own = [];   // (shapes made for this one: let go once they're in the mesh)
+  const BW = cat ? [0.1, 0.106, 0.098, 0.1, 0.106, 0.098] : [0.11, 0.122, 0.108, 0.114, 0.128, 0.118];
+  const BH = cat ? [0.104, 0.11, 0.098, 0.104, 0.114, 0.104] : [0.115, 0.125, 0.108, 0.118, 0.14, 0.13];
+  const BC = cat ? [0.03, 0.03, 0.036, 0.03, 0.014, 0.01] : [0.03, 0.03, 0.047, 0.03, 0.006, 0.0];
+  const bodyG = petLoft(-0.33 * BL, 0.33 * BL, BW.map((v) => v * wd * fk), BH.map((v) => v * fk), BC, 28, 18, 0.17, 0.2); own.push(bodyG);
+  add(body, bodyG, fur, 0, 0, 0);
+  if (fluffy) add(body, BALL, light, 0, 0.045, 0.235 * BL, { s: [0.26 * wd, 0.24, 0.17] });
+  if (curly) for (let i = 0; i < 10; i++) add(body, NUT, fur, ((i % 3) - 1) * 0.075 * wd, 0.1 + ((i * 5) % 3) * 0.018, lerp(-0.26, 0.26, (i % 5) / 4) * BL, { k: 0.1 });
+  // ---- the neck: tapered, shoulders up to the head (and the collar's place)
+  const neckG = new THREE.CylinderGeometry(0.068 * wd * fk, 0.088 * wd * fk, 0.21, 14, 1, true); own.push(neckG);
+  add(neck, neckG, fur, 0, 0.03, 0.012, { r: [0.6, 0, 0] });
+  if (fluffy) add(neck, BALL, light, 0, -0.012, 0.065, { s: [0.12 * wd * fk, 0.14, 0.09] });
+  // ---- the head: skull, cheeks, muzzle (and its lower half on the jaw), nose, eyes, ears
+  const hy = 0.05, top = hy + 0.11 * hk;
+  MK = 2;
+  const headG = petLoft(HZ0, HZ1, HW, HH, HC, 26, 18, 0.3, 0.16); own.push(headG);
+  add(head, headG, fur, 0, 0, 0);
+  if (fluffy && cat) for (const sx of [1, -1]) add(head, BALL, light, 0.085 * hk * sx, 0.0, 0.02, { s: [0.08 * hk, 0.08 * hk, 0.07 * hk] });
+  const mz = HZ1;
+  if (cat) {
+    for (const sx of [1, -1]) add(head, BALL, muzC, 0.021 * hk * sx, tipY - 0.004 * hk, mz - 0.014 * hk, { s: [0.048 * hk, 0.04 * hk, 0.04 * hk] });
+    MK = 0; add(head, BALL, noseC, 0, tipY + 0.02 * hk, mz - 0.004 * hk, { s: [0.028 * hk, 0.019 * hk, 0.02 * hk] });
+    for (const sx of [1, -1]) for (let i = 0; i < 3; i++) add(head, PG.box, white, 0.08 * hk * sx, tipY - 0.004 * hk + (i - 1) * 0.011, mz - 0.02 * hk, { s: [0.11 * hk, 0.0035, 0.0035], r: [0, -0.15 * sx, (i - 1) * 0.12 * sx] }, true);
+  } else {
+    if (sn < 0.5) for (const sx of [1, -1]) add(head, BALL, fur, 0.045 * hk * sx, tipY - 0.03 * hk, mz - 0.045 * hk, { s: [0.066 * hk, 0.072 * hk, 0.066 * hk] });   // (jowls)
+    MK = 0; add(head, BALL, noseC, 0, tipY + tipH * 0.45, mz - 0.008 * hk, { s: [0.058 * hk, 0.043 * hk, 0.048 * hk] }); MK = 2;
+    if (sn < 0.5) add(head, NUT, C(K.coat).lerp(dark, 0.35), 0, 0.068 * hk, mz - 0.075 * hk, { s: [0.09 * hk, 0.018, 0.03] });   // (a wrinkle)
+  }
+  // the jaw: the lower half of the muzzle and the tongue (open it and you see it)
+  MK = 2;
+  add(jaw, BALL, muzC, 0, -0.012 * hk, cat ? 0.048 * hk : (0.04 + 0.05 * sn) * hk, { s: [cat ? 0.055 * hk : 0.095 * hk, 0.045 * hk, cat ? 0.045 * hk : (0.14 * sn + 0.02) * hk] });
+  MK = 0;
+  add(jaw, BALL, tongueC, 0, -0.004, cat ? 0.055 * hk : (0.07 + 0.065 * sn) * hk, { s: [0.055 * hk, 0.016, cat ? 0.05 * hk : 0.1 * hk] }, true);
+  if (K.wear.includes('tongue')) { const tz = cat ? 0.09 * hk : (0.1 + 0.1 * sn) * hk; add(jaw, PG.box, C(0xc8202f), 0, -0.065, tz + 0.02, { s: [0.04, 0.012, 0.12], r: [1.25, 0, 0] }); }
+  // eyes: dogs dark with a shine; cats coloured, a slit, a shine (none of it inked)
+  MK = 0;
+  const er = cat ? 0.062 * hk : 0.05 * hk;
   for (const sx of [1, -1]) {
-    add(head, PG.ball, dark, 0.06 * hk * sx, 0.1, 0.15 * hk, { k: 0.034 * hk });
-    const ec = D.spots === 'patch' && sx > 0 ? spotC : D.spots === 'saddle' ? spotC : fur;
-    if (B.ears === 'flop') add(head, PG.ball, ec, 0.12 * hk * sx, 0.05, 0.02, { s: [0.05, 0.13 * hk, 0.08 * hk], r: [0, 0, 0.22 * sx] });
-    else if (B.ears === 'big') add(head, PG.cone, ec, 0.11 * hk * sx, 0.2 * hk, 0.0, { s: [0.08, 0.12, 0.035], r: [0, 0, -0.6 * sx] });
-    else add(head, PG.cone, ec, 0.08 * hk * sx, 0.2 * hk, 0.0, { s: [0.052, 0.085, 0.035], r: [0, 0, -0.3 * sx] });
+    const x = EX * sx;
+    if (cat) {
+      add(eyes, BALL, eyeC, x, 0, 0, { s: [er * 1.05, er * 1.12, er * 0.7] }, true);
+      add(eyes, PG.box, dark, x, 0, er * 0.34, { s: [0.012 * hk, er * 0.9, 0.012] }, true);
+    } else add(eyes, BALL, D.eyes === 0 && !K.skin ? dark : C(K.eyes).lerp(dark, 0.45), x, 0, 0, { s: [er, er * 1.08, er * 0.8] }, true);
+    add(eyes, NUT, white, x + 0.014 * hk, 0.014 * hk, er * 0.4, { k: er * 0.34 }, true);
   }
-  if (curly) add(head, PG.ball, fur, 0, 0.17 * hk, 0.03, { s: [0.15, 0.1, 0.15] });
-  // tail
-  if (B.tail === 'stub') add(tail, PG.ball, fur, 0, 0.02, -0.02, { k: 0.07 });
-  else if (B.tail === 'curl') add(tail, PG.ball, fluffy ? light : fur, 0, 0.11, -0.03, { s: [0.09, 0.14, 0.1], r: [-0.3, 0, 0] });
+  // ears
+  MK = 2;
+  const head2 = D.gear.head, coverEars = head2 === 'h_bear' || head2 === 'h_beanie' || K.wear.includes('santahat');
+  for (const [eb, sx] of [[earL, 1], [earR, -1]]) {
+    if (coverEars) break;
+    MK = sx > 0 ? 5 : 6;
+    const k = earK(sx), ec = M === 'saddle' && !cat ? spotC : fur;
+    if (k === 'flop' || k === 'long') {
+      const len = k === 'long' ? 0.23 : 0.15;
+      add(eb, BALL, curly ? fur : ec, 0.015 * sx, -len * 0.42 * hk, 0.01, { s: [0.05 * hk, len * hk, 0.095 * hk] });
+      if (curly) for (let i = 0; i < 3; i++) add(eb, NUT, fur, 0.02 * sx, -(0.04 + i * 0.05) * hk, 0.01, { k: 0.06 * hk });
+    } else if (k === 'rose') add(eb, BALL, ec, 0.02 * sx, -0.005, -0.02, { s: [0.06 * hk, 0.03 * hk, 0.05 * hk], r: [-0.7, 0, 0.5 * sx] });
+    else if (k === 'fold') add(eb, BALL, ec, 0, 0.012, 0.02, { s: [0.075 * hk, 0.04 * hk, 0.06 * hk], r: [0.7, 0, 0] });
+    else if (k === 'goat' || k === 'deer') { const L2 = k === 'deer' ? 0.13 : 0.11; add(eb, BALL, ec, 0, L2 * 0.45 * hk, 0.0, { s: [0.06 * hk, L2 * hk, 0.035 * hk] }); }
+    else {
+      const big = k === 'big' || k === 'catbig', sm = k === 'small', w = (big ? 0.12 : sm ? 0.075 : cat ? 0.095 : 0.08) * hk, h = (big ? 0.15 : sm ? 0.075 : cat ? 0.115 : 0.13) * hk;
+      add(eb, PET_G.pyr, ec, 0, h * 0.42, 0, { s: [w, h, 0.035 * hk] });
+      MK = 0;
+      if (cat || big) add(eb, PET_G.pyr, pink, 0, h * 0.36, 0.011, { s: [w * 0.55, h * 0.65, 0.015] }, true);
+      if (k === 'tuft') add(eb, PET_G.cone, dark, 0, h * 0.95, 0, { s: [0.02, 0.06, 0.02] }, true);
+    }
+  }
+  MK = 0;
+  if (goat) {
+    for (const sx of [1, -1]) { add(head, PET_G.cone, C(0x9a8a6a), 0.045 * hk * sx, top + 0.015, -0.035 * hk, { s: [0.042, 0.12, 0.042], r: [-0.75, 0, -0.16 * sx] }); add(head, PET_G.cone, C(0x8a7a5a), 0.056 * hk * sx, top + 0.03, -0.12 * hk, { s: [0.03, 0.08, 0.03], r: [-2.0, 0, -0.22 * sx] }); }
+    add(jaw, PET_G.cone, C(K.coat).lerp(white, 0.5), 0, -0.06 * hk, (0.05 + 0.04 * sn) * hk, { s: [0.042, 0.09, 0.042], r: [Math.PI, 0, 0] });
+  }
+  if (deer) {   // (antlers: a beam each side, up and back, tines off it)
+    const AC = C(0xc9b087), tube = (b0, b1, r0) => { const dv = new V3(b1[0] - b0[0], b1[1] - b0[1], b1[2] - b0[2]), L2 = dv.length(); parts.push({ geo: PG.cyl, color: AC, bone: bones.indexOf(head), matrix: new THREE.Matrix4().multiplyMatrices(head.matrixWorld, new THREE.Matrix4().compose(new V3((b0[0] + b1[0]) / 2, (b0[1] + b1[1]) / 2, (b0[2] + b1[2]) / 2), new THREE.Quaternion().setFromUnitVectors(new V3(0, 1, 0), dv.normalize()), new V3(r0, L2, r0))), mk: 0 }); };
+    for (const sx of [1, -1]) {
+      const a0 = [0.045 * hk * sx, top - 0.01, -0.02 * hk], a1 = [0.1 * hk * sx, top + 0.12, -0.08 * hk], a2 = [0.13 * hk * sx, top + 0.26, -0.04 * hk], a3 = [0.1 * hk * sx, top + 0.36, 0.05 * hk];
+      tube(a0, a1, 0.03); tube(a1, a2, 0.026); tube(a2, a3, 0.021);
+      tube(a1, [0.08 * hk * sx, top + 0.19, 0.05 * hk], 0.018); tube(a2, [0.19 * hk * sx, top + 0.33, -0.08 * hk], 0.017); tube(a0, [0.06 * hk * sx, top + 0.06, 0.07 * hk], 0.016);
+    }
+    MK = 1; add(neck, BALL, light, 0, -0.03, 0.07, { s: [0.15 * wd, 0.18, 0.12] });   // (its mane)
+  }
+  MK = 2;
+  if (curly && !coverEars) add(head, BALL, fur, 0, top - 0.01, 0.0, { s: [0.17 * hk, 0.1 * hk, 0.16 * hk] });   // (a top knot)
+  // ---- the tail
+  MK = 4;
+  const tc = fur, tipC = fluffy && !cat ? light : tc, tw = TT[2] * (fluffy || B.tail === 'plume' ? 1.6 : 1);
+  if (B.tail === 'stub') add(tail, BALL, tc, 0, 0, -0.03, { k: 0.075 * (fluffy ? 1.3 : 1) });
   else {
-    const w = B.tail === 'otter' ? 0.065 : B.tail === 'thin' ? 0.032 : 0.042;
-    add(tail, PG.cyl, fluffy ? light : fur, 0, 0.08, -0.06, { s: [w * (fluffy ? 1.8 : 1), 0.24, w * (fluffy ? 1.8 : 1)], r: [B.tail === 'up' ? -0.35 : -0.75, 0, 0] });
+    const t1 = new THREE.CylinderGeometry(tw * 0.5, tw * 0.4, TT[0] + 0.012, 10).rotateX(Math.PI / 2), t2 = new THREE.CylinderGeometry(tw * 0.4, tw * 0.2, TT[1], 10).rotateX(Math.PI / 2); own.push(t1, t2);
+    add(tail, t1, tc, 0, 0, -TT[0] / 2);
+    add(tail2, BALL, tc, 0, 0, 0, { k: tw * 0.8 });
+    add(tail2, t2, tc, 0, 0, -TT[1] / 2);
+    add(tail2, BALL, tipC, 0, 0, -TT[1], { k: B.tail === 'pom' ? tw * 4.2 : tw * 0.42 });
   }
-  // legs and paws
-  const lw = 0.07 * (fluffy ? 1.18 : 1) * (B.id === 'dane' ? 0.9 : 1);
-  for (const l of legs) { add(l, PG.cyl, fur, 0, -L / 2 + 0.01, 0, { s: [lw, L, lw] }); add(l, PG.ball, paw, 0, -L + 0.01, 0.02, { s: [0.08, 0.045, 0.1] }); }
-  const geo = mergeParts(parts, true), ig = mergeParts(parts, true), sk = new THREE.Skeleton(bones);
-  const mesh = new THREE.SkinnedMesh(geo, SKIN_MAT), ink = new THREE.SkinnedMesh(ig, OUTLINE_SKIN);
+  // ---- legs and paws (back legs: a thigh)
+  const lk = (cat ? 0.8 : B.kind === 'deer' ? 0.82 : 1) * (fluffy ? 1.14 : 1) * Math.min(1.2, wd / (cat ? 0.86 : 1)) * (B.id === 'dane' ? 0.92 : 1), pw = (cat ? 0.064 : 0.076) * Math.sqrt(lk);
+  const fu = new THREE.CylinderGeometry(0.047 * lk, 0.033 * lk, U + 0.03, 12), bu = new THREE.CylinderGeometry(0.068 * lk, 0.035 * lk, U + 0.05, 12), lo = new THREE.CylinderGeometry(0.033 * lk, 0.026 * lk, W, 12);
+  own.push(fu, bu, lo);
+  MK = 3;
+  legs.forEach((l, i) => {
+    const front = hips[i][2] === 1;
+    if (front) add(l, fu, fur, 0, -U / 2 + 0.005, 0); else add(l, bu, fur, 0, -U / 2 + 0.012, -0.008, { s: [1, 1, 1.22] });
+    add(l, BALL, fur, 0, 0.012, front ? 0 : -0.008, front ? { k: 0.094 * lk } : { s: [0.136 * lk, 0.13 * lk, 0.166 * lk] });   // (round at the top, into the body)
+    add(l, BALL, fur, 0, -U, 0, { k: (front ? 0.066 : 0.07) * lk });   // (the knee)
+    add(lows[i], lo, fur, 0, -W / 2, 0);
+    add(lows[i], BALL, pawC, 0, -W + 0.02, 0.014, { s: [pw, 0.042, pw * 1.28] });
+  });
+  // ---- gear: a collar (with its tag), what's round its neck, on its head, over its eyes, its jacket; a skin's own
+  MK = 0;
+  const G1 = (id) => PET_GEAR_BY[id] || null, gCol = G1(D.gear.collar), gNeck = G1(D.gear.neck), gHead = G1(D.gear.head), gEyes = G1(D.gear.eyes), gBody = G1(D.gear.body);
+  const nr = 0.1 * wd * fk;   // (round the neck)
+  if (gCol || K.wear.includes('chains')) {
+    const st = gCol ? gCol.style : 'chain', cc = gc(gCol ? gCol.col : 0x8a8f96);
+    add(neck, PET_G.band, cc, 0, 0.005, 0.035, { s: [nr * 2.3, st === 'chain' ? 0.38 : 0.3, nr * 2.25], r: [0.55, 0, 0] });
+    const ring = (a, out) => [Math.sin(a) * nr * 1.15 * out, 0.005 - Math.cos(a) * nr * 1.15 * 0.52 * out, 0.035 + Math.cos(a) * nr * 1.15 * 0.85 * out];   // (a point round it: a=0 the front)
+    if (st === 'bell') { const q = ring(0, 1.15); add(neck, BALL, C(0xf2c230), q[0], q[1] - 0.03, q[2], { k: 0.045 }); }
+    else if (st === 'spike') for (let i = 0; i < 8; i++) { const q = ring((i / 8) * Math.PI * 2, 1.12); add(neck, NUT, C(0xd8dce2), q[0], q[1], q[2], { k: 0.032 }); }
+    else if (st === 'chain') { const q = ring(0, 1.1); add(neck, BALL, cc, q[0], q[1] - 0.035, q[2], { s: [0.05, 0.06, 0.025] }); }
+    else { const q = ring(0, 1.1); add(neck, PG.disc, C(0xf2c230), q[0], q[1] - 0.03, q[2], { s: [0.05, 0.5, 0.05], r: [Math.PI / 2 - 0.5, 0, 0] }); }
+    if (K.wear.includes('chains') && !gCol) for (const sx of [1, -1]) add(neck, PET_G.ring, C(0x8a8f96), 0.07 * sx, -0.07, 0.02, { s: [0.05, 0.03, 0.05], r: [0, 0, 1.2 * sx] });
+  }
+  if (gNeck) {
+    const cc = gc(gNeck.col), tr = C(gNeck.trim || 0xffffff);
+    if (gNeck.style === 'bandana') {
+      add(neck, PET_G.band, cc, 0, 0.005, 0.035, { s: [nr * 2.3, 0.4, nr * 2.25], r: [0.55, 0, 0] });
+      add(neck, PET_G.tri, cc, 0, -0.1, 0.115, { s: [0.23 * wd * fk, 0.19, 0.03], r: [Math.PI + 0.35, 0, 0] });
+      add(neck, NUT, tr, 0.03, -0.1, 0.135, { k: 0.022 }, true); add(neck, NUT, tr, -0.035, -0.075, 0.14, { k: 0.018 }, true); add(neck, NUT, tr, 0.0, -0.15, 0.125, { k: 0.016 }, true);
+    } else if (gNeck.style === 'bow') {
+      add(neck, BALL, cc, 0, -0.06, 0.1, { k: 0.035 });
+      for (const sx of [1, -1]) add(neck, PET_G.cone, cc, 0.045 * sx, -0.06, 0.095, { s: [0.05, 0.07, 0.03], r: [0, 0, -Math.PI / 2 * sx] });
+    } else if (gNeck.style === 'scarf') {
+      add(neck, PET_G.band, cc, 0, 0.0, 0.035, { s: [nr * 2.45, 0.85, nr * 2.4], r: [0.55, 0, 0] });
+      add(neck, PG.box, cc, 0.06, -0.1, 0.07, { s: [0.05, 0.13, 0.025], r: [0.2, 0, 0.15] });
+      add(neck, PG.box, tr, 0.06, -0.15, 0.08, { s: [0.052, 0.018, 0.027], r: [0.2, 0, 0.15] });
+    }
+  }
+  if (K.wear.includes('lei')) for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; add(neck, NUT, C([0xff8fc8, 0xffd23f, 0xf4f1ea, 0xff7a1a][i % 4]), Math.sin(a) * nr * 1.1, -0.01 - Math.cos(a) * 0.045, 0.035 + Math.cos(a) * nr * 1.05, { k: 0.04 }); }
+  if (gBody) {
+    const cc = gc(gBody.col), tr = C(gBody.trim || 0xffffff);
+    add(body, BALL, cc, 0, 0.02, 0.06 * BL, { s: [0.29 * wd * fk, 0.285 * fk, 0.46 * BL] });
+    if (gBody.style === 'hoodie') add(neck, BALL, cc, 0, 0.04, -0.06, { s: [0.17 * wd, 0.1, 0.12] });
+    else if (gBody.style === 'jacket') for (let i = 0; i < 2; i++) add(body, NUT, tr, 0, -0.12, (0.16 + i * 0.07) * BL, { k: 0.025 }, true);
+    else if (gBody.style === 'sweater') add(body, BALL, tr, 0, 0.02, 0.06 * BL, { s: [0.295 * wd * fk, 0.29 * fk, 0.05] });
+  }
+  if (K.wear.includes('belt')) { add(body, BALL, dark, 0, 0.015, -0.02, { s: [0.256 * wd * fk, 0.256 * fk, 0.05] }); add(body, PG.box, C(0xf2c230), 0.0, -0.125 * fk, -0.02, { s: [0.05, 0.035, 0.055] }); }
+  // on its head
+  const hat = (style, cc, tr) => {
+    if (style === 'party') { add(head, PET_G.cone, cc, 0.02, top + 0.06, -0.01, { s: [0.12, 0.17, 0.12], r: [0, 0, -0.25] }); add(head, NUT, tr, 0.045, top + 0.15, -0.01, { k: 0.04 }); }
+    else if (style === 'beanie') { add(head, BALL, cc, 0, top - 0.05, -0.015, { s: [0.27 * hk, 0.22 * hk, 0.26 * hk] }); add(head, PET_G.band, tr, 0, top - 0.085, -0.015, { s: [0.27 * hk, 0.55, 0.26 * hk] }); add(head, NUT, tr, 0, top + 0.06, -0.015, { k: 0.06 }); }
+    else if (style === 'cap') { add(head, BALL, cc, 0, top - 0.03, -0.01, { s: [0.25 * hk, 0.15 * hk, 0.25 * hk] }); add(head, PG.box, tr, 0, top - 0.055, 0.105 * hk, { s: [0.15 * hk, 0.012, 0.11 * hk], r: [-0.15, 0, 0] }); }
+    else if (style === 'flowers') for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; add(head, BALL, i % 2 ? tr : cc, Math.sin(a) * 0.105 * hk, top - 0.03 + Math.cos(a) * 0.015, Math.cos(a) * 0.1 * hk - 0.015, { k: 0.065 }); }
+    else if (style === 'crown') { add(head, PG.cyl6, cc, 0, top + 0.01, -0.01, { s: [0.15, 0.06, 0.15] }); for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2; add(head, PET_G.cone, cc, Math.sin(a) * 0.065, top + 0.065, Math.cos(a) * 0.065 - 0.01, { s: [0.035, 0.06, 0.035] }); } add(head, NUT, tr, 0, top + 0.015, 0.068, { k: 0.03 }, true); }
+    else if (style === 'bear') { add(head, BALL, cc, 0, hy + 0.025, -0.03, { s: [0.29 * hk, 0.27 * hk, 0.27 * hk] }); for (const sx of [1, -1]) { add(head, BALL, cc, 0.1 * hk * sx, top + 0.03, -0.03, { s: [0.08, 0.08, 0.04] }); add(head, BALL, tr, 0.1 * hk * sx, top + 0.03, -0.012, { s: [0.045, 0.045, 0.02] }, true); } }
+    else if (style === 'santahat') { add(head, PET_G.cone, C(0xc8202f), 0.015, top + 0.06, -0.03, { s: [0.2 * hk, 0.2, 0.2 * hk], r: [-0.35, 0, -0.35] }); add(head, PET_G.band, C(0xf6f4ee), 0, top - 0.05, -0.01, { s: [0.27 * hk, 0.7, 0.26 * hk] }); add(head, BALL, C(0xf6f4ee), 0.07, top + 0.1, -0.1, { k: 0.06 }); }
+    else if (style === 'bucket') { add(head, PG.cyl, C(0xcdb68e), 0, top + 0.005, -0.01, { s: [0.22 * hk, 0.09, 0.22 * hk] }); add(head, PG.disc, C(0xb8a07a), 0, top - 0.04, -0.01, { s: [0.36 * hk, 0.5, 0.36 * hk] }); }
+    else if (style === 'goathorns') for (const sx of [1, -1]) { add(head, PET_G.cone, C(0x9a8a6a), 0.05 * hk * sx, top + 0.02, -0.03, { s: [0.04, 0.12, 0.04], r: [-0.75, 0, -0.18 * sx] }); add(head, PET_G.cone, C(0x8a7a5a), 0.062 * hk * sx, top + 0.035, -0.115, { s: [0.028, 0.08, 0.028], r: [-2.0, 0, -0.25 * sx] }); }
+    else if (style === 'horns') for (const sx of [1, -1]) { add(head, PET_G.cone, C(0x3a3028), 0.07 * hk * sx, top + 0.02, -0.02, { s: [0.05, 0.12, 0.05], r: [-0.3, 0, -0.5 * sx] }); add(head, PET_G.cone, C(0x2a221c), 0.12 * hk * sx, top + 0.09, -0.06, { s: [0.03, 0.08, 0.03], r: [-0.9, 0, -0.2 * sx] }); }
+  };
+  if (gHead) hat(gHead.style, gc(gHead.col), C(gHead.trim || 0xffffff));
+  for (const w of K.wear) if (['santahat', 'bucket', 'horns', 'goathorns'].includes(w) && !(gHead && w !== 'horns' && w !== 'goathorns')) hat(w);
+  if (K.wear.includes('goatee')) add(jaw, PET_G.cone, C(0xd8d2c6), 0, -0.06 * hk, cat ? 0.05 * hk : (0.05 + 0.04 * sn) * hk, { s: [0.04, 0.09, 0.04], r: [Math.PI, 0, 0] });
+  if (gEyes) {
+    const cc = gc(gEyes.col);
+    if (gEyes.style === 'sport') { add(head, BALL, cc, 0, 0.085 * hk, 0.13 * hk, { s: [0.21 * hk, 0.065 * hk, 0.08 * hk] }); add(head, BALL, dark, 0, 0.085 * hk, 0.15 * hk, { s: [0.18 * hk, 0.05 * hk, 0.06 * hk] }); }
+    else { for (const sx of [1, -1]) add(head, BALL, cc, 0.06 * hk * sx, 0.085 * hk, 0.15 * hk, { s: [0.075 * hk, 0.06 * hk, 0.025] }); add(head, PG.box, cc, 0, 0.095 * hk, 0.155 * hk, { s: [0.06 * hk, 0.012, 0.012] }); }
+  }
+  const geo = mergeParts(parts, true), ig = mergeParts(parts.filter((p) => !p.noInk), true), sk = new THREE.Skeleton(bones);
+  for (const g of own) g.dispose();
+  const am = new Float32Array(geo.attributes.position.count); let ao = 0;
+  for (const pt of parts) { const n = pt.geo.attributes.position.count; am.fill(pt.mk || 0, ao, ao + n); ao += n; }
+  geo.setAttribute('aMark', new THREE.BufferAttribute(am, 1));
+  const V4 = (v, w) => new THREE.Vector4(v.x, v.y, v.z, w);
+  head.getWorldPosition(_petV); const hc = V4(_petV.clone().add(new V3(0, 0.05, 0)), hk);
+  eyes.getWorldPosition(_petV); const ec = V4(_petV.clone().add(new V3(EX, 0, 0)), (cat ? 0.092 : 0.1) * hk);
+  tail.getWorldPosition(_petV); const tcen = V4(_petV.clone(), TT[0] + TT[1] + 0.02);
+  const FU = { uMark: { value: PET_MARK_ID[M] || 0 }, uMarkCol: { value: spotC.clone() }, uLight: { value: light.clone() }, uBody: { value: new THREE.Vector4(bodyY, BL, L, wd) },
+    uHead: { value: hc }, uEye: { value: ec }, uTail: { value: tcen }, uSeed: { value: (strHash(D.name || 'x') % 97) * 0.37 } };
+  const mat = petMat(FU);
+  const mesh = new THREE.SkinnedMesh(geo, mat), ink = new THREE.SkinnedMesh(ig, OUTLINE_SKIN);
   root.add(mesh, ink); mesh.bind(sk); ink.bind(sk, mesh.bindMatrix); mesh.frustumCulled = ink.frustumCulled = false;
-  const blob = new THREE.Mesh(blobGeo, blobMat); blob.scale.set(0.5, 1, 0.85 * BL); blob.position.y = 0.012; root.add(blob);
+  mesh.castShadow = true;
+  const blob = new THREE.Mesh(blobGeo, blobMat); blob.scale.set(0.5 * wd, 1, 0.85 * BL); blob.position.y = 0.012; root.add(blob);
   root.scale.setScalar(B.size);
-  return { root, body, head, tail, legs, bodyY, B, D, geos: [geo, ig], skeleton: sk, t: Math.random() * 6, rag: null };
+  return { mat, legLen: U + W, hipZ: 0.19 * BL, root, body, neck, head, eyes, jaw, ears: [earL, earR], earRest: [earL.rotation.z, earR.rotation.z], tail, tail2, tailUp, tail2Rest: tail2.rotation.x, legs, lows, bodyY, B, D, cat, geos: [geo, ig], skeleton: sk, t: Math.random() * 6, rag: null, blink: 2 + Math.random() * 3, stT: 0, st0: '', joy: 0.7 };
 }
+// ---- its pose for what it's doing. st: stand / walk / run / sit / jump / bark / roll / pee / poop / rag, and (v14.1)
+// lie / shake / spin / beg / dead / howl / flip / dig / sniff / cheer / eat / pet; sp its speed
+function dogPose(d, st, sp, dt, T) {
+  if (d.coal) { petCoalPose(d, st, sp, dt, T); return; }
+  if (st !== d.st0) { d.st0 = st; d.stT = 0; }
+  d.stT += dt;
+  const cat = d.cat, by = d.bodyY, sz = d.B.size, mv = sp / sz;   // (its own size: a small one's legs go faster)
+  const gaitK = st === 'run' ? 4.6 : 6.2;
+  d.t += dt * (mv * gaitK + 1.5);
+  const t = d.t, s = d.stT, moving = mv > 0.12 ? Math.min(1, mv / 1.1) : 0;
+  const P = { bx: 0, bz: 0, y: by, ny: 0, nx: 0, hx: 0, hy: 0, hz: 0, jaw: 0, eL: 0, eR: 0, ex: 0, tx: 0, ty: 0, t2x: 0, t2y: 0, blink: 1 };
+  const Lx = [0, 0, 0, 0], Lz = [0, 0, 0, 0], Kx = [0, 0, 0, 0];
+  const wagK = d.happy > 0 ? 1 : 0.35 + 0.65 * (d.joy == null ? 0.7 : d.joy);
+  // walking (a trot: diagonal pairs) or galloping
+  if (st === 'run') {
+    const a = Math.sin(t), b = Math.sin(t - 1.2);
+    Lx[0] = Lx[1] = -a * 0.95; Lx[2] = Lx[3] = b * 0.95; Kx[0] = Kx[1] = Math.max(0, a) * 1.1; Kx[2] = Kx[3] = -Math.max(0, -b) * 0.9;
+    P.bx = 0.12 * Math.sin(t + 0.6); P.y = by + Math.abs(Math.cos(t * 0.5 + 0.3)) * 0.06; P.nx = -0.15; P.hx = 0.12 - 0.12 * Math.sin(t + 0.6);
+    P.tx = cat ? 0.2 : -0.1; P.ty = Math.sin(t * 2) * 0.25; P.jaw = cat ? 0 : 0.32; P.eL = P.eR = -0.35;
+  } else if (moving > 0) {
+    const a = Math.sin(t), c = Math.cos(t);
+    Lx[0] = -a * 0.55 * moving; Lx[3] = -a * 0.55 * moving; Lx[1] = a * 0.55 * moving; Lx[2] = a * 0.55 * moving;
+    Kx[0] = Math.max(0, c) * 0.9 * moving; Kx[1] = Math.max(0, -c) * 0.9 * moving; Kx[3] = -Math.max(0, c) * 0.6 * moving; Kx[2] = -Math.max(0, -c) * 0.6 * moving;
+    P.y = by + Math.abs(Math.cos(t)) * 0.022 * moving; P.hx = 0.05 * Math.sin(t * 2); P.hy = 0.05 * Math.sin(t * 0.5);
+    P.tx = cat ? 0.55 : 0.15; P.ty = Math.sin(t * (cat ? 1 : 2.3)) * (cat ? 0.2 : 0.55 * wagK); P.t2x = cat ? -0.5 : 0; P.jaw = !cat && moving > 0.7 ? 0.18 : 0;
+  } else {   // standing: breathing, looking about, a wag
+    P.y = by + Math.sin(T * 2.2 + d.t) * 0.004; P.hy = Math.sin(T * 0.4 + d.t) * 0.25; P.hz = Math.sin(T * 0.31) * 0.08;
+    P.ty = Math.sin(T * (cat ? 1.6 : 9) + d.t) * (cat ? 0.25 : 0.45 * wagK); P.tx = cat ? 0.4 : 0.1 * wagK; P.t2x = cat ? -0.35 + 0.2 * Math.sin(T * 1.3) : 0;
+  }
+  const sitBack = () => { P.bx = cat ? -0.78 : -0.62; P.y = by * (cat ? 0.66 : 0.7); Lx[0] = Lx[1] = cat ? 0.78 : 0.62; Kx[0] = Kx[1] = 0; Lx[2] = Lx[3] = cat ? -1.6 : -1.35; Kx[2] = Kx[3] = 1.9; P.nx = cat ? 0.36 : 0.3; P.hx = cat ? 0.36 : 0.3; };
+  const upright = (a) => { P.bx = a; Lx[2] = Lx[3] = -a - 0.12; Kx[2] = Kx[3] = 0.25; P.y = d.legLen * Math.cos(0.12) + 0.03 * Math.cos(a) + d.hipZ * Math.abs(Math.sin(a)) - 0.03; };   // (on its back legs, them straight down)
+  if (st === 'sit') { sitBack(); P.hx += 0.05 * Math.sin(T * 1.7); P.ty = cat ? 1.15 : Math.sin(T * 6) * 0.35 * wagK; P.tx = cat ? -0.45 : -0.6; P.t2y = cat ? 0.9 : 0; P.t2x = cat ? 0.1 : 0; }
+  else if (st === 'lie') { P.y = by * 0.42; P.bx = 0.04; Lx[0] = Lx[1] = -1.45; Kx[0] = Kx[1] = 0.2; Lx[2] = Lx[3] = -1.5; Kx[2] = Kx[3] = 2.4; P.nx = 0.25; P.hx = cat ? -0.1 : 0.25; P.tx = -0.7; P.ty = cat ? 1.0 : 0.5; P.t2y = cat ? 0.8 : 0; P.blink = cat ? 0.25 : 1; }
+  else if (st === 'jump') { Lx[0] = Lx[1] = -0.8; Kx[0] = Kx[1] = 1.0; Lx[2] = Lx[3] = 0.8; Kx[2] = Kx[3] = -0.6; P.bx = -0.15; P.tx = 0.6; P.eL = P.eR = -0.3; }
+  else if (st === 'bark') { const k = Math.max(0, Math.sin(T * 22)); P.hx = -0.25; P.nx = -0.1; P.jaw = 0.12 + 0.45 * k; Lx[0] = Lx[1] = -0.15; P.ty = Math.sin(T * 9) * 0.6; P.eL = P.eR = 0.15; if (cat) { P.jaw = 0.35 * Math.min(1, s * 4); sitBack(); P.hx = -0.35; } }
+  else if (st === 'howl') {
+    if (cat) { P.bx = 0.05; P.y = by * 1.12; P.nx = 0.1; P.hx = 0.2; P.jaw = 0.5; P.eL = P.eR = 1.0; P.ex = 0.6; P.tx = 1.1; P.t2x = 0.2; P.ty = 0; for (let i = 0; i < 4; i++) Kx[i] = 0; Lx[0] = Lx[1] = -0.15; Lx[2] = Lx[3] = 0.15; }   // (a hiss: arched, ears flat)
+    else { sitBack(); P.nx = -0.05; P.hx = -0.35; P.jaw = 0.38 + 0.06 * Math.sin(T * 5); P.eL = P.eR = -0.4; }
+  }
+  else if (st === 'roll') { Lx[0] = Lx[1] = -1.1 + 0.4 * Math.sin(T * 10); Lx[2] = Lx[3] = 0.9 + 0.4 * Math.sin(T * 10 + 1); P.hx = -0.3; P.y = by * 0.6; P.jaw = 0.2; }
+  else if (st === 'dead') { P.y = by * 0.5; Lx[0] = Lx[1] = -0.3; Lx[2] = Lx[3] = 0.3; P.jaw = cat ? 0.1 : 0.35; P.blink = 0.08; P.tx = -0.4; P.ty = 0; }
+  else if (st === 'pee') { if (cat) { P.bx = -0.3; P.y = by * 0.72; Lx[2] = Lx[3] = -0.7; Kx[2] = Kx[3] = 1.4; } else { Lz[3] = -1.35; Lx[3] = -0.25; P.bz = 0.12; P.ty = 0.1; } }
+  else if (st === 'poop') { P.bx = -0.38; P.y = by * 0.74; Lx[2] = Lx[3] = -0.75; Kx[2] = Kx[3] = 1.5; Lx[0] = Lx[1] = 0.3; P.tx = 1.2; P.ty = 0; P.hx = 0.1; }
+  else if (st === 'shake') { sitBack(); const w = Math.sin(T * 9); Lx[0] = -1.35 + 0.25 * w; Kx[0] = 0.6; P.hz = 0.15; P.ty = Math.sin(T * 12) * 0.6; P.jaw = cat ? 0 : 0.2; }
+  else if (st === 'beg') {
+    if (cat) { P.bx = 0.35; P.y = by * 0.85; Lx[0] = Lx[1] = -1.25; Kx[0] = Kx[1] = 0; Lx[2] = Lx[3] = 0.35; P.nx = -0.3; P.hx = -0.35; P.tx = 1.3; P.blink = 0.3; P.jaw = 0.3; }   // (a stretch)
+    else { upright(-1.05); Lx[0] = Lx[1] = 0.35; Kx[0] = Kx[1] = 1.6; P.nx = 0.5; P.hx = 0.42 + 0.08 * Math.sin(T * 6); P.ty = Math.sin(T * 14) * 0.5; P.tx = -0.5; P.jaw = 0.15; }
+  }
+  else if (st === 'dig') {
+    if (cat) { upright(-1.0); const w = Math.sin(T * 16); Lx[0] = -0.75 + 0.3 * w; Lx[1] = -0.75 - 0.3 * w; Kx[0] = Kx[1] = 0.3; P.nx = 0.45; P.hx = 0.4; P.tx = -0.6; }   // (scratching, up on its back legs)
+    else { P.bx = 0.32; P.y = by * 0.86; const w = Math.sin(T * 20); Lx[0] = -0.6 + 0.7 * w; Lx[1] = -0.6 - 0.7 * w; Kx[0] = Kx[1] = 0.9; P.nx = 0.4; P.hx = 0.35; P.tx = 0.9; P.ty = Math.sin(T * 15) * 0.4; }
+  }
+  else if (st === 'sniff') { P.nx = 0.55; P.hx = 0.35 + 0.05 * Math.sin(T * 14); P.tx = 0.3; P.ty = Math.sin(T * 7) * 0.4; }
+  else if (st === 'eat') { P.nx = 0.7; P.hx = 0.55; P.jaw = 0.2 + 0.2 * Math.max(0, Math.sin(T * 12)); P.ty = Math.sin(T * 10) * 0.5 * wagK; Lx[0] = Lx[1] = 0.15; }
+  else if (st === 'cheer') { const k = Math.sin(Math.min(1, s / 0.9) * Math.PI); P.y = by + k * 0.35; Lx[0] = Lx[1] = -0.7 * k; Lx[2] = Lx[3] = 0.7 * k; P.bx = -0.25 * k; P.jaw = cat ? 0.25 : 0.35; P.ty = Math.sin(T * 22) * 0.8; P.tx = 0.9; }
+  else if (st === 'pet') { if (cat) { P.bz = 0.12 * Math.sin(T * 2); P.hz = 0.3; P.hx = -0.15; P.blink = 0.12; P.tx = 1.25; P.t2x = -0.6; P.ty = Math.sin(T * 1.5) * 0.15; } else { sitBack(); P.hx = -0.45; P.blink = 0.55; P.jaw = 0.25; P.ty = Math.sin(T * 21) * 0.85; P.eL = P.eR = -0.45; } }
+  else if (st === 'spin') { P.ty = 0.6; P.tx = 0.6; P.jaw = cat ? 0 : 0.3; const a = Math.sin(t * 2); Lx[0] = -a * 0.5; Lx[3] = -a * 0.5; Lx[1] = a * 0.5; Lx[2] = a * 0.5; }
+  else if (st === 'flip') { const k = clamp(s / 0.9, 0, 1); Lx[0] = Lx[1] = -1.1; Kx[0] = Kx[1] = 1.1; Lx[2] = Lx[3] = 1.0; Kx[2] = Kx[3] = -1.0; P.y = by + Math.sin(k * Math.PI) * 0.45; P.tx = 0.6; }
+  else if (st === 'rag') { Lx[0] = Math.sin(T * 17) * 1.2; Lx[1] = Math.cos(T * 15) * 1.2; Lx[2] = Math.sin(T * 13 + 1) * 1.2; Lx[3] = Math.cos(T * 19) * 1.2; P.hx = -0.4; P.jaw = 0.3; P.eL = P.eR = 0.6; P.blink = 0.3; }
+  if (d.happy > 0 && st !== 'rag') { d.happy -= dt; P.ty = Math.sin(T * (cat ? 3 : 21)) * (cat ? 0.3 : 0.85); P.tx = Math.max(P.tx, cat ? 1.1 : 0.5); if (st === 'sit') P.hx = -0.34; if (cat) P.blink = Math.min(P.blink, 0.3); }   // (a pat: head up into the hand, tail going)
+  // a blink now and then; the ears twitch
+  d.blink -= dt;
+  if (d.blink < 0) { d.blink = 2.5 + Math.random() * 3.5; d.blinkT = 0.14; }
+  if (d.blinkT > 0) { d.blinkT -= dt; P.blink = Math.min(P.blink, 0.1); }
+  const k = Math.min(1, dt * 14), kk = (o, prop, v) => { o[prop] += (v - o[prop]) * k; };
+  kk(d.body.rotation, 'x', P.bx); kk(d.body.rotation, 'z', P.bz); kk(d.body.position, 'y', P.y);
+  kk(d.neck.rotation, 'x', P.nx); kk(d.head.rotation, 'x', P.hx); kk(d.head.rotation, 'y', P.hy); kk(d.head.rotation, 'z', P.hz);
+  kk(d.jaw.rotation, 'x', P.jaw);
+  d.eyes.scale.y += (P.blink - d.eyes.scale.y) * Math.min(1, dt * 30);
+  const ef = { flop: 0.5, long: 0.4, tall: 1, big: 1, rose: 0.4, cat: 1, catbig: 1, small: 0.6, tuft: 1, fold: 0.3, mixed: 0.8 }[d.B.ears] || 0.8;
+  kk(d.ears[0].rotation, 'z', d.earRest[0] - P.eL * ef); kk(d.ears[1].rotation, 'z', d.earRest[1] + P.eR * ef); kk(d.ears[0].rotation, 'x', -P.ex * ef); kk(d.ears[1].rotation, 'x', -P.ex * ef);
+  kk(d.tail.rotation, 'x', d.tailUp + P.tx); d.tail.rotation.y = P.ty; kk(d.tail2.rotation, 'x', d.tail2Rest + P.t2x); d.tail2.rotation.y = P.t2y + P.ty * 0.5;
+  for (let i = 0; i < 4; i++) { kk(d.legs[i].rotation, 'x', Lx[i]); kk(d.legs[i].rotation, 'z', Lz[i]); kk(d.lows[i].rotation, 'x', Kx[i]); }
+}
+// ---- place it in the world (rolling over, playing dead, a spin, a backflip, tumbling) and its name tag over it
+function placeDog(d, x, y, z, face, st, T) {
+  d.root.position.set(x, y, z);
+  const s = d.stT || 0;
+  if (d.coal) {   // (it rolls; tricks turn it; soot behind it)
+    let yaw = face, tip = 0, pitch = 0;
+    if (st === 'spin') yaw = face + Math.PI * 2 * _sm(clamp(s / 1.1, 0, 1));
+    else if (st === 'flip') pitch = -Math.PI * 2 * _sm(clamp((s - 0.1) / 0.75, 0, 1));
+    else if (st === 'roll') tip = Math.PI * 2 * _sm(clamp(s / 1.4, 0, 1));
+    else if (st === 'dead') tip = Math.PI / 2 * Math.min(1, s * 2);
+    d.root.rotation.set(0, yaw, 0); d.spin.rotation.set(d.roll + pitch, 0, tip);
+    if (d.rag) d.spin.rotation.set(d.rag.pitch + d.roll, 0, d.rag.roll);
+    const mv = d.lx == null ? 0 : Math.hypot(x - d.lx, z - d.lz); d.lx = x; d.lz = z;
+    if (mv > 0.003 && mv < 1.5 && d.root.parent && d.root.visible) petDust(d.root.parent, x, y + 0.05, z, mv);
+    if (d.tag) d.tag.position.set(x, y + d.R * 2 * d.B.size + 0.3, z);
+    return;
+  }
+  if (d.rag) d.root.rotation.set(d.rag.pitch, face, d.rag.roll, 'YXZ');
+  else {
+    let yaw = face, pitch = 0, roll = 0;
+    if (st === 'roll') roll = Math.PI * 0.92 * Math.min(1, s * 3) * (s < 1.4 ? 1 : Math.max(0, 1 - (s - 1.4) * 3));
+    else if (st === 'dead') roll = Math.PI / 2 * Math.min(1, s * 2.5);
+    else if (st === 'lie' && d.cat) roll = 0.25;
+    else if (st === 'spin') yaw = face + Math.PI * 2 * _sm(clamp(s / 1.1, 0, 1));
+    else if (st === 'flip') pitch = -Math.PI * 2 * _sm(clamp((s - 0.1) / 0.75, 0, 1));
+    d.root.rotation.set(pitch, yaw, roll, 'YXZ');
+    if (pitch) { const h = (d.bodyY + 0.1) * d.B.size; d.root.position.y += h - h * Math.cos(pitch); d.root.position.x -= Math.sin(face) * h * Math.sin(pitch); d.root.position.z -= Math.cos(face) * h * Math.sin(pitch); }
+    if (roll) d.root.position.y += Math.sin(Math.abs(roll)) * 0.06 * d.B.size;
+  }
+  if (d.tag) d.tag.position.set(x, y + (d.bodyY + 0.46) * d.B.size + 0.25, z);
+}
+// ---- its voice (straight to the synth; never sent online): a meow, a purr, a scratch at the door, a howl, a hiss, a whine
+const PET_SND = { meow: 1, purr: 1, scratch: 1, howl: 1, hiss: 1, whine: 1, chomp: 1, yip: 1, bleat: 1, grunt: 1, crackle: 1 };
+function petSnd(kind, v) {
+  if (!actx || !settings.sound || actx.state !== 'running') return;
+  const t = actx.currentTime; v = v == null ? 1 : v;
+  try {
+    const voice = (type, pts, fpts, q, vol, dur) => {   // an oscillator through a moving band: f and the band's f over time
+      const o = actx.createOscillator(), f = actx.createBiquadFilter(), g = actx.createGain();
+      o.type = type; f.type = 'bandpass'; f.Q.value = q;
+      o.frequency.setValueAtTime(pts[0][1], t); for (const [at, hz] of pts.slice(1)) o.frequency.linearRampToValueAtTime(hz, t + at);
+      f.frequency.setValueAtTime(fpts[0][1], t); for (const [at, hz] of fpts.slice(1)) f.frequency.linearRampToValueAtTime(hz, t + at);
+      g.gain.setValueAtTime(0.0008, t); g.gain.linearRampToValueAtTime(vol, t + 0.05); g.gain.setValueAtTime(vol, t + dur * 0.7); g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+      o.connect(f).connect(g).connect(master); o.start(t); o.stop(t + dur + 0.03);
+    };
+    if (kind === 'meow') { voice('sawtooth', [[0, 430], [0.15, 800], [0.55, 380]], [[0, 900], [0.18, 1900], [0.55, 850]], 2.2, 0.32 * v, 0.6); }
+    else if (kind === 'bleat') {
+      const o = actx.createOscillator(), f = actx.createBiquadFilter(), g = actx.createGain(), lf = actx.createOscillator(), lg = actx.createGain();
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(420, t); o.frequency.linearRampToValueAtTime(380, t + 0.55); lf.frequency.value = 17; lg.gain.value = 26; lf.connect(lg).connect(o.frequency);
+      f.type = 'bandpass'; f.frequency.value = 1250; f.Q.value = 2.2; g.gain.setValueAtTime(0.0008, t); g.gain.linearRampToValueAtTime(0.25 * v, t + 0.05); g.gain.setValueAtTime(0.25 * v, t + 0.42); g.gain.exponentialRampToValueAtTime(0.0008, t + 0.6);
+      o.connect(f).connect(g).connect(master); o.start(t); o.stop(t + 0.62); lf.start(t); lf.stop(t + 0.62);
+    }
+    else if (kind === 'grunt') { voice('sawtooth', [[0, 150], [0.12, 120], [0.3, 95]], [[0, 500], [0.3, 380]], 1.4, 0.3 * v, 0.32); noise('lowpass', 400, 0.8, 0.2, 0.12 * v, t); }
+    else if (kind === 'crackle') { for (let i = 0; i < 7; i++) noise('bandpass', 1800 + Math.random() * 2600, 2.5, 0.025, (0.12 + Math.random() * 0.14) * v, t + Math.random() * 0.4); }
+    else if (kind === 'yip') { voice('sawtooth', [[0, 700], [0.06, 1100], [0.16, 620]], [[0, 1400], [0.16, 1000]], 1.6, 0.2 * v, 0.18); }
+    else if (kind === 'howl') { voice('sawtooth', [[0, 380], [0.45, 640], [1.1, 660], [1.6, 470]], [[0, 700], [0.5, 1300], [1.6, 800]], 2.5, 0.2 * v, 1.7); }
+    else if (kind === 'whine') { voice('triangle', [[0, 900], [0.25, 1350], [0.6, 760]], [[0, 1200], [0.6, 1000]], 1.2, 0.08 * v, 0.62); }
+    else if (kind === 'hiss') noise('highpass', 3400, 0.7, 0.65, 0.2 * v, t);
+    else if (kind === 'scratch') for (let i = 0; i < 4; i++) noise('bandpass', 2600 + i * 220, 1.4, 0.07, 0.3 * v, t + i * 0.1 + Math.random() * 0.02);
+    else if (kind === 'chomp') for (let i = 0; i < 3; i++) noise('lowpass', 900, 1, 0.06, 0.22 * v, t + i * 0.16);
+    else if (kind === 'purr') {
+      const s = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain(), lfo = actx.createOscillator(), lg = actx.createGain();
+      s.buffer = noiseBuf; s.loop = true; f.type = 'lowpass'; f.frequency.value = 210; f.Q.value = 1.2;
+      g.gain.setValueAtTime(0.0008, t); g.gain.linearRampToValueAtTime(0.16 * v, t + 0.2); g.gain.setValueAtTime(0.16 * v, t + 1.3); g.gain.exponentialRampToValueAtTime(0.0008, t + 1.7);
+      lfo.frequency.value = 26; lg.gain.value = 0.12 * v; lfo.connect(lg).connect(g.gain);
+      s.connect(f).connect(g).connect(master); s.start(t); s.stop(t + 1.75); lfo.start(t); lfo.stop(t + 1.75);
+    }
+  } catch (_) { /* (no sound) */ }
+}
+// what it says: a dog barks, a cat meows
+const petVoice = (D) => ({ cat: 'meow', goat: 'bleat', deer: 'grunt', coal: 'crackle' })[petKind(D)] || 'bark';
 function disposeWatchDog(d) {
   if (!d) return;
   if (d.root.parent) d.root.parent.remove(d.root);
   d.geos.forEach((g) => g.dispose());
+  if (d.mat) d.mat.dispose();   // (v14.1: its fur)
   if (d.tag) { if (d.tag.parent) d.tag.parent.remove(d.tag); d.tag.material.map.dispose(); d.tag.material.dispose(); }
 }
 // Its name: small and see-through over its head (it shouldn't pull the players' eyes off the ball)
@@ -11526,34 +12290,6 @@ function dogTag(name) {
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: 0.72, depthWrite: false }));
   s.scale.set(0.82, 0.205, 1); s.renderOrder = 4;
   return s;
-}
-// Its pose for what it's doing: st is stand / walk / run / sit / jump / bark / roll / pee / poop / rag; sp its speed
-function dogPose(d, st, sp, dt, T) {
-  d.t += dt * (sp * 3.6 + 2);
-  const moving = sp > 0.15 ? Math.min(1, sp / 1.2) : 0, sw = Math.sin(d.t), by = d.bodyY;
-  const Lx = [sw * 0.6 * moving, -sw * 0.6 * moving, -sw * 0.6 * moving, sw * 0.6 * moving], Lz = [0, 0, 0, 0];
-  let bx = 0, bz = 0, y = by + Math.abs(Math.cos(d.t)) * 0.03 * moving, hx = Math.sin(d.t * 0.5) * 0.08, tz = Math.sin(d.t * 2.2) * 0.5, tx = 0;
-  if (st === 'run') { Lx[0] = Lx[1] = sw * 0.85; Lx[2] = Lx[3] = -sw * 0.85; bx = 0.08 * Math.sin(d.t); y = by + Math.abs(Math.cos(d.t)) * 0.06; tz = Math.sin(d.t * 3) * 0.3; }   // a gallop
-  else if (st === 'sit') { bx = -0.55; y = by * 0.72; Lx[0] = Lx[1] = 0.55; Lx[2] = Lx[3] = -1.05; hx = -0.15 + 0.05 * Math.sin(T * 1.7); tz = Math.sin(T * 6) * 0.35; }
-  else if (st === 'jump') { Lx[0] = Lx[1] = -0.7; Lx[2] = Lx[3] = 0.7; bx = -0.15; }
-  else if (st === 'bark') { hx = -0.3 + 0.28 * Math.max(0, Math.sin(T * 22)); Lx[0] = Lx[1] = -0.15; tz = Math.sin(T * 9) * 0.6; }
-  else if (st === 'roll') { Lx[0] = Lx[1] = -1.1 + 0.4 * Math.sin(T * 10); Lx[2] = Lx[3] = 0.9 + 0.4 * Math.sin(T * 10 + 1); hx = -0.3; y = by * 0.55; }
-  else if (st === 'pee') { Lz[3] = -1.35; Lx[3] = -0.25; bz = 0.12; tz = 0.1; }
-  else if (st === 'poop') { bx = -0.38; y = by * 0.78; Lx[2] = Lx[3] = -0.75; Lx[0] = Lx[1] = 0.3; tx = -0.8; tz = 0; hx = 0.1; }
-  else if (st === 'rag') { Lx[0] = Math.sin(T * 17) * 1.2; Lx[1] = Math.cos(T * 15) * 1.2; Lx[2] = Math.sin(T * 13 + 1) * 1.2; Lx[3] = Math.cos(T * 19) * 1.2; hx = -0.4; }
-  if (d.happy > 0 && st !== 'rag') { d.happy -= dt; tz = Math.sin(T * 21) * 0.85; if (st === 'sit') hx = -0.34; }   // v10: a pat from Chai T: head up into his hand, tail going
-  const k = Math.min(1, dt * 14);
-  d.body.rotation.x += (bx - d.body.rotation.x) * k; d.body.rotation.z += (bz - d.body.rotation.z) * k; d.body.position.y += (y - d.body.position.y) * k;
-  d.head.rotation.x += (hx - d.head.rotation.x) * k; d.tail.rotation.z = tz; d.tail.rotation.x += (tx - d.tail.rotation.x) * k;
-  for (let i = 0; i < 4; i++) { d.legs[i].rotation.x += (Lx[i] - d.legs[i].rotation.x) * k; d.legs[i].rotation.z += (Lz[i] - d.legs[i].rotation.z) * k; }
-}
-// Place a dog in the world (roll over and ragdoll turn the whole body) and its name tag above it
-function placeDog(d, x, y, z, face, st, T) {
-  d.root.position.set(x, y, z);
-  const roll = st === 'roll' ? Math.PI * 0.92 : 0;
-  if (d.rag) d.root.rotation.set(d.rag.pitch, face, d.rag.roll, 'YXZ');
-  else { d.root.rotation.set(0, face, 0, 'YXZ'); d.root.rotation.z += (roll - d.root.rotation.z); }
-  if (d.tag) d.tag.position.set(x, y + (d.bodyY + 0.42) * d.B.size + 0.25, z);
 }
 // A little pile left behind (it goes away after a while)
 const PILE_GEO = new THREE.ConeGeometry(0.06, 0.07, 7), PILE_MAT = toon(0x5b3a1e);
@@ -20982,7 +21718,7 @@ function startMatch(n, opts) {
   if (WATCH.room || G.spectate) watchStop(true);
   buildTeams(n, true, opts.setup); G.mode = n; G.demo = false; G.autoplay = false; G.paused = false; G.countdown = null; G.scene = null;
   NET.ev = []; NET.evSeq = 0; NET.f = 0;   // (events for friends watching)
-  courtDogSet(legend.courtDog && legend.dog.made ? legend.dog : null);
+  courtDogSet(petCourtOn() ? legend.dog : null); bossPetSet(opts.crew || null);   // (v14.1: free now; a boss's pet)
   teams[0].ai = DIFF.normal; teams[1].ai = opts.crew ? diffAt(crewAiAt(opts.crew)) : DIFF[diff] || DIFF.normal;
   setCrewTeams(opts.crew || null);
   xmFoeBonus(opts.crew, opts.crew && opts.crew.event ? xmLvl() : 0);   // (v13.6)
@@ -21038,6 +21774,7 @@ function settleMatch(won, myT) {
       for (const tr of [R.trick, R.trick2]) if (tr && !legend.tricks.includes(tr)) { legend.tricks.push(tr); unlocks.push('NEW LEGEND TRAIT: ' + trickName(tr)); }   // (v12.4: traits; a boss gives two)
       for (const g of R.gear || []) if (!legend.gear.includes(g)) { legend.gear.push(g); unlocks.push('NEW GEAR: ' + gearName(g)); }
       xmCrewWin(crew, unlocks);   // (v13.4: the North Pole's ball and trail)
+      petBossUnlocks(crew, unlocks);   // (v14.1)
     }
     recruits = crew.p.map((_, i) => crew.id + ':' + i).filter((id) => !legend.roster.includes(id));
   }
@@ -21054,6 +21791,7 @@ function settleMatch(won, myT) {
   const pass = passSettle(won, xpGain, M, style);   // (v13.4: the Christmas pass: its XP, challenges, tiers)
   if (pass) unlocks.push(...pass.lines);
   if (won) legend.record.w++; else legend.record.l++;
+  if (petCourtOn() && !M.practice) petBond(won ? 12 : 8, won ? 6 : 3);   // (v14.1: your pet watched)
   saveLegend();
   return { rows, total, unlocks, recruits, crewWin, xp: { gain: xpGain, lvl: LV.lvl, into: LV.into, need: LV.need, up: LV.lvl > lv0 }, lv, rk, pass };
 }
@@ -21609,7 +22347,7 @@ const PANELS = ['menu', 'courtsPanel', 'buttonsPanel', 'creator', 'legendPanel',
   'friendsPanel', 'dogPanel', 'watchPanel', 'ballsPanel', 'practicePanel', 'shopUI', 'homeUI', 'rankPanel', 'passPanel'];
 function showPanel(id) {
   if (SHOP && SHOP.on && id !== 'shopUI' && id !== 'ballsPanel') shopOff();   // (v12.4: out of the Sweat Stop)
-  if (HOME && HOME.on && id !== 'homeUI' && id !== 'creator') homeOff();   // (v12.5: away from home)
+  if (HOME && HOME.on && id !== 'homeUI' && id !== 'creator' && id !== 'dogPanel') homeOff();   // (v14.1: your pet's look, at home)   // (v12.5: away from home)
   for (const k of PANELS) $(k).hidden = k !== id;
   G.panel = id;
   G.showcase = id === 'creator' || id === 'legendPanel' || id === 'menu';   // your player, in 3D beside the court
@@ -22060,10 +22798,11 @@ function ceilSound(v, sub, t) {
   roomTail(v, t, sub !== 'deck');
 }
 function sfx(kind, k, local, sub) {   // (v12.4.1: sub, what kind of touch it was: a guest on 12.4.1 gets it too)
-  if (!local && kind !== 'jump' && kind !== 'land' && kind !== 'bark') { if (sub) netEv('s', kind, Math.round((k || 1) * 100) / 100, sub); else netEv('s', kind, Math.round((k || 1) * 100) / 100); }   // guests hear their own steps
+  if (!local && kind !== 'jump' && kind !== 'land' && kind !== 'bark' && !PET_SND[kind]) { if (sub) netEv('s', kind, Math.round((k || 1) * 100) / 100, sub); else netEv('s', kind, Math.round((k || 1) * 100) / 100); }   // guests hear their own steps
   if (window.__grassSfxLog) window.__grassSfxLog.push([kind, Math.round((k || 1) * 100) / 100, sub || '']);   // (v12.4.1: the tests)
   if (!actx || !settings.sound || G.demo || actx.state !== 'running') return;
   const t = actx.currentTime, v = clamp(k || 1, 0.1, 1.2);
+  if (PET_SND[kind]) { petSnd(kind, v); return; }   // (v14.1)
   if (kind === 'hit') hitSound(v, sub, t);   // (v12.4.1)
   else if (kind === 'dig') digSound(v, sub, t);
   else if (kind === 'set') setSound(v, sub, t);
@@ -23240,8 +23979,7 @@ $('frAdd').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preve
 $('frAdd').addEventListener('input', () => { const v = $('frAdd').value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6); if (v !== $('frAdd').value) $('frAdd').value = v; });
 $('frDog').addEventListener('click', () => openDogPanel(null));
 $('frDone').addEventListener('click', closePanel);
-$('dgName').addEventListener('input', () => { legend.dog.name = tagName($('dgName').value, 'BUDDY'); });
-$('dgCourt').addEventListener('click', buyCourtDog);
+$('dgName').addEventListener('input', () => { legend.dog.name = tagName($('dgName').value, PET_DEF[legend.dog.kind].name); });
 $('dgDone').addEventListener('click', () => {
   legend.dog.name = tagName($('dgName').value, legend.dog.name); legend.dog.made = true; saveLegend();
   const next = dogNext; dogNext = null;
@@ -23282,7 +24020,7 @@ onTap($('btnExit'), () => exitMatch());
 // game's setup, practice, online, picking a teammate) keep their BACK and hide the tabs. In a match (the pause
 // menu's TRICKS and SETTINGS) there are no tabs, and DONE takes you back.
 var TAB_OF = { menu: 'tabPlay', courtsPanel: 'tabCourts', storyPanel: 'tabLegend', creator: 'btnPlayer', ballsPanel: 'btnPlayer', tricksPanel: 'btnPlayer', legendPanel: 'btnPlayer', friendsPanel: 'btnFriends', settingsPanel: 'btnSettings', howPanel: 'btnSettings', buttonsPanel: 'btnSettings' };
-var LOCKER_OF = { creator: 'lkLook', ballsPanel: 'lkLoot', tricksPanel: 'btnTricks', legendPanel: 'btnMyLegend' };
+var LOCKER_OF = { creator: 'lkLook', ballsPanel: 'lkLoot', tricksPanel: 'btnTricks', legendPanel: 'btnMyLegend', dogPanel: 'lkPet' };
 var SETTING_OF = { settingsPanel: 'stGame', howPanel: 'btnHow', buttonsPanel: 'stButtons' };
 function isCreating() { try { return !!creatingLegend; } catch (_) { return false; } }
 function tabsOn() { return !!(TAB_OF && G.demo && TAB_OF[G.panel] && !isCreating() && !G.scene && !(SHOP && SHOP.on) && !(HOME && HOME.on)); }
@@ -23305,6 +24043,7 @@ $('tabCourts').addEventListener('click', () => { playTap(); showTab('courtsPanel
 $('tabLegend').addEventListener('click', () => $('btnStory').click());
 $('lkLook').addEventListener('click', () => openPanel('creator'));
 $('lkLoot').addEventListener('click', () => $('btnBalls').click());
+$('lkPet').addEventListener('click', () => { PETUI.tab = 'look'; openDogPanel(null); });   // (v14.1)
 $('stGame').addEventListener('click', () => openPanel('settingsPanel'));
 $('stButtons').addEventListener('click', () => { openPanel('buttonsPanel'); renderButtons(); });
 
@@ -27571,7 +28310,7 @@ function startOnline(cfg) {
   setPark(PARKS[cfg.pk] ? cfg.pk : PARKS[cfg.park] ? cfg.park : 'hood');   // (v13.8: pk, KRAMPUSNACHT)
   courtStart(G.host ? undefined : false);   // (v11: the host rolls the weather; the guests get it from the host)
   buildTeams(n, false, setup);
-  courtDogSet(legend.courtDog && legend.dog.made ? legend.dog : null);
+  courtDogSet(petCourtOn() ? legend.dog : null); bossPetSet(crew || null);
   for (const p of netPeople()) if (!(p.isMe && p.sameTab) && p.presence) addRecent(p.presence.fc, cleanName(p.presence.n));
   saveLegend();
   if (!settings.palSeen) { settings.palSeen = true; saveSettings(); }   // people you played can find you now
@@ -28679,7 +29418,7 @@ function unpackRig(a) {
 function palConfig() {
   const me = localCtl && localCtl.p ? localCtl.p : allPlayers.find((p) => p.me) || null;
   const M = { ep: G.matchId, n: G.mode, park: G.park === 'krampus' ? 'pole' : G.park, pk: G.park === 'krampus' ? G.park : undefined, kind: G.match.kind, crew: G.match.crew ? G.match.crew.id : null, cols: [teams[0].color, teams[1].color],
-    me: pidx(me), P: G.mode > 3 ? [] : allPlayers.map((p) => [packRig(p.look), p.name || '']), Z: G.mode > 3 ? rigZip(allPlayers.map((p) => [packRig(p.look), p.name || ''])) : undefined, dog: legend.courtDog && legend.dog.made ? packDog(legend.dog) : 0,
+    me: pidx(me), P: G.mode > 3 ? [] : allPlayers.map((p) => [packRig(p.look), p.name || '']), Z: G.mode > 3 ? rigZip(allPlayers.map((p) => [packRig(p.look), p.name || ''])) : undefined, dog: petCourtOn() ? packDog(legend.dog) : 0,
     bg: BAGS3D.list.map((b) => [pidx(b.p), BAG_IDS.indexOf(b.id), b.mode === 'wear' ? 0 : 1]) };   // v10.1: the bags
   const X = palDesigns(pidx(me), 3550 - JSON.stringify(M).length);   // (v13.7: the rest of what's said beside it is about 300)
   if (X) M.X = X;
@@ -28788,7 +29527,7 @@ function watchBuild(M) {
   resetScores(); resetRec(); eventsReset(); G.replay = null; G.replayPending = false;
   Object.assign(NET, { ev: [], evSeq: 0, f: 0, snap: null, snapNew: false, lastF: -1, inF: -1, evSeen: -1, ball: null, ballPrev: null, bOff: null }); clockReset();
   setupServe();
-  courtDogSet(M.dog ? unpackDog(M.dog) : null);
+  courtDogSet(M.dog ? unpackDog(M.dog) : null, me ? me.team : null); bossPetSet(G.match.crew);
   matchBags((Array.isArray(M.bg) ? M.bg : []).map((x) => (Array.isArray(x) && Number.isInteger(x[0]) ? Object.assign({ p: allPlayers[x[0]] }, unbag([x[1], x[2]])) : null)));   // v10.1
   watchDogSpawn();
   showPanel(null); hideGameUi();
@@ -28822,7 +29561,7 @@ function watchStop(keepView) {
   WATCH.state = 'off'; WATCH.code = ''; WATCH.ep = -1; WATCH.snap = null; WATCH.snapNew = false;
   remoteDogsSync(WATCH.dogs, []);
   if (WATCH.dog) { disposeWatchDog(WATCH.dog.m); WATCH.dog = null; }
-  if (G.spectate) { G.spectate = false; G.client = false; syncDogControls(false); courtDogSet(null); if (!keepView) startDemo('hood'); }
+  if (G.spectate) { G.spectate = false; G.client = false; syncDogControls(false); courtDogSet(null); bossPetSet(null); if (!keepView) startDemo('hood'); }
 }
 function watchEnd(msg) {
   const name = WATCH.name;
@@ -28860,7 +29599,7 @@ function renderWatch() {
 // ---- Your dog while you watch: the stick runs, SPRINT (hold), SIT, FETCH, JUMP, and the tricks you've bought.
 // v10: it goes anywhere off the court (never onto it, its lines included), right up to the edge of play, where the
 // ball finds it more often. It walks round Chai T's chair and the net posts, and sits beside him for a pat.
-const DOG_STATES = ['stand', 'walk', 'run', 'sit', 'jump', 'bark', 'roll', 'pee', 'poop', 'rag'];
+const DOG_STATES = ['stand', 'walk', 'run', 'sit', 'jump', 'bark', 'roll', 'pee', 'poop', 'rag', 'lie', 'shake', 'spin', 'beg', 'dead', 'howl', 'flip', 'dig', 'sniff', 'cheer', 'eat', 'pet'];   // (v14.1: the rest)
 const DOG_TRICK_T = { bark: 0.75, roll: 1.7, pee: 2.0, poop: 2.3 };
 const DOG_IX = COURT_X + 0.3, DOG_IZ = COURT_Z + 0.3;   // the court and its lines, plus a little: no dogs
 const DOG_NEAR = 3;                                      // this close to the court, the ball hits dogs more often
@@ -28885,12 +29624,6 @@ function watchDogSpawn() {
   const spots = [[-15.8, 3.0], [-15.8, -3.0], [-5.5, 10.6], [5.5, -10.6]], s = spots[Math.floor(Math.random() * spots.length)];
   WATCH.dog = { m, x: s[0], z: s[1], y: 0, vx: 0, vz: 0, vy: 0, face: Math.atan2(-s[0], -s[1]), state: 'sit', sit: true, busy: null, busyT: 0, fetch: null, rag: null };
 }
-function dogTrick(id) {
-  const d = WATCH.dog;
-  if (!d || d.rag || d.y > 0 || !legend.dogTricks.includes(id)) return;
-  d.busy = id; d.busyT = 0; d.sit = false; d.fetch = null;
-  if (id === 'bark') sfx('bark', 1);
-}
 function dogTumble(d, vx, vz, vy) {
   if (!d || d.rag || !settings.dogBonk) return;
   d.rag = { t: 0, vx: clamp(vx, -9, 9), vz: clamp(vz, -9, 9), vy: vy || 4.4, pitch: 0, roll: 0, spin: (Math.random() < 0.5 ? -1 : 1) * rand(8, 11) };
@@ -28911,7 +29644,7 @@ function dogStep() {
   if (!d.rag) {
     if (E.digDown && !d.busy) d.sit = !d.sit;                                   // SIT (again to get up)
     if (E.setDown && !d.busy) { d.fetch = { t: 0 }; d.sit = false; }           // FETCH: off after the ball
-    if (E.jumpDown && d.y <= 0 && !d.busy) { d.vy = 4.8 * (d.zoom > G.time ? 1.45 : 1); d.sit = false; }      // JUMP (v11: higher with the zoomies)
+    if (E.jumpDown && d.y <= 0 && !d.busy) { d.vy = 4.8 * (d.zoom > G.time ? 1.45 : 1) * (petIsCat() ? 1.3 : 1); d.sit = false; }      // JUMP (v11: higher with the zoomies; v14.1: a cat, higher still)
   }
   if (d.busy) {
     d.busyT += DT;
@@ -28953,20 +29686,134 @@ function dogStep() {
   if (hs > 0.4 && !d.rag) d.face += angTo(d.face, Math.atan2(d.vx, d.vz)) * 0.25;
   d.state = d.rag ? 'rag' : d.busy || (d.y > 0.02 ? 'jump' : d.sit ? 'sit' : hs > 4.8 ? 'run' : hs > 0.3 ? 'walk' : 'stand');
 }
+/* =====================================================================
+   v14.1: watching a friend as your pet, overhauled. All its tricks on the bar (a cat's own names), CHEER for your
+   friend (a hop, hearts), cats jump higher and CHASE where dogs FETCH. Round the park: treats buried in the grass (sniff
+   them out: stand on one and it digs; points, a few a day) and pigeons to send flapping.
+   ===================================================================== */
+Object.assign(DOG_TRICK_T, { shake: 1.6, dig: 1.8, spin: 1.2, beg: 1.8, howl: 2.0, dead: 2.4, flip: 1.0, cheer: 0.9 });
+const PWX = { treats: [], birds: [], on: false, found: 0 };
+function dogTrick(id) {
+  const d = WATCH.dog, cat = petIsCat();
+  if (!d || d.rag || d.y > 0.02 || (id !== 'cheer' && !legend.dogTricks.includes(id))) return;
+  if (id === 'zoom') { if ((d.zoomCd || 0) > G.time) return; d.zoom = G.time + 4.5; d.zoomCd = G.time + 15; flash('ZOOMIES!', true, false, true); return; }
+  d.busy = id; d.busyT = 0; d.sit = false; d.fetch = null;
+  if (id === 'bark') sfx(cat ? 'meow' : 'bark', 1, true);
+  else if (id === 'howl') sfx(cat ? 'hiss' : 'howl', 0.9, true);
+  else if (id === 'flip') { d.vy = 5.6; sfx('jump', 0.6, true); }
+  else if (id === 'cheer') { d.vy = 3.4; sfx(cat ? 'meow' : 'yip', 0.7, true); pwxHearts(d); }
+}
 function syncDogControls(on) {
   $('controls').classList.toggle('dog', !!on);   // (v12.2: SPRINT, SIT, FETCH: no volleyball icons)
   $('bSwitch').hidden = on; $('dogBar').hidden = !on;
   if (on) {
-    $('bHit').textContent = 'SPRINT'; $('bDig').textContent = 'SIT'; $('bSet').textContent = 'FETCH'; $('bJump').textContent = 'JUMP';
+    const cat = petIsCat();
+    $('bHit').textContent = 'SPRINT'; $('bDig').textContent = 'SIT'; $('bSet').textContent = cat || petKind() === 'coal' ? 'CHASE' : 'FETCH'; $('bJump').textContent = 'JUMP';
     const bar = $('dogBar'); bar.textContent = '';
-    for (const t of DOG_TRICKS) {
-      if (!legend.dogTricks.includes(t.id)) continue;
-      const b = document.createElement('button'); b.type = 'button'; b.textContent = t.name;
-      b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); dogTrick(t.id); });
-      bar.append(b);
-    }
+    const btn = (label, id) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); dogTrick(id); }); bar.append(b); };
+    btn('CHEER', 'cheer');
+    for (const t of DOG_TRICKS) if (legend.dogTricks.includes(t.id)) btn(petTrickName(t), t.id);
   } else { $('bHit').textContent = 'HIT'; $('bDig').textContent = 'DIG'; $('bSet').textContent = 'SET'; $('bJump').textContent = 'JUMP'; }
   hudCache = {};
+}
+// ---- treats and pigeons round the park (only on your phone)
+function pwxSpot() {
+  for (let k = 0; k < 40; k++) {
+    const x = (Math.random() * 2 - 1) * 19, z = (Math.random() * 2 - 1) * 12.4;
+    if (Math.abs(x) < COURT_X + 1.6 && Math.abs(z) < COURT_Z + 1.6) continue;
+    if (Math.hypot(x - COACH_AT.x, z - COACH_AT.z) < 2.2 || Math.hypot(x - COURT_DOG_AT.x, z - COURT_DOG_AT.z) < 1.5 || Math.hypot(x - BOSS_PET_AT.x, z - BOSS_PET_AT.z) < 1.5) continue;
+    return { x, z };
+  }
+  return { x: -15, z: 9 };
+}
+function pwxStart() {
+  pwxClear();
+  PWX.on = true;
+  const C = (h) => new THREE.Color(h);
+  for (let i = 0; i < 3; i++) {
+    const p = pwxSpot(), g = new THREE.Group();
+    const mound = new THREE.Mesh(PG.cone, toon(0x6b4423)); mound.scale.set(0.12, 0.05, 0.12); mound.position.y = 0.04; g.add(mound);
+    const glint = new THREE.Sprite(new THREE.SpriteMaterial({ map: pwxGlint(), transparent: true, depthWrite: false })); glint.scale.set(0.35, 0.35, 1); glint.position.y = 0.3; g.add(glint);
+    g.position.set(p.x, 0, p.z); scene.add(g);
+    PWX.treats.push({ g, glint, x: p.x, z: p.z, t: Math.random() * 6 });
+  }
+  for (let i = 0; i < 3; i++) {
+    const p = pwxSpot(), parts = [];
+    parts.push({ geo: PG.ball, matrix: partMatrix(null, 0, 0.11, 0, { s: [0.13, 0.12, 0.2] }), color: C(0x8a8f96) });
+    parts.push({ geo: PG.ball, matrix: partMatrix(null, 0, 0.2, 0.09, { k: 0.09 }), color: C(0x5d6470) });
+    parts.push({ geo: PG.cone, matrix: partMatrix(null, 0, 0.2, 0.15, { s: [0.02, 0.04, 0.02], r: [Math.PI / 2, 0, 0] }), color: C(0xf2a65a) });
+    parts.push({ geo: PG.ball, matrix: partMatrix(null, 0, 0.12, -0.1, { s: [0.08, 0.03, 0.1] }), color: C(0x5d6470) });
+    const m = new THREE.Mesh(mergeParts(parts), VCOL); m.castShadow = true;
+    m.position.set(p.x, 0, p.z); m.rotation.y = Math.random() * 6; scene.add(m);
+    PWX.birds.push({ m, x: p.x, z: p.z, fly: 0, t: Math.random() * 9, back: 0 });
+  }
+}
+let pwxGlintTex = null;
+function pwxGlint() {
+  if (!pwxGlintTex) pwxGlintTex = canvasTex2(64, 64, (g, W) => { g.strokeStyle = 'rgba(255,240,180,0.95)'; g.lineWidth = 4; g.lineCap = 'round'; for (let i = 0; i < 3; i++) { const x = 16 + i * 16; g.beginPath(); g.moveTo(x, 54); g.quadraticCurveTo(x - 9, 40, x, 28); g.quadraticCurveTo(x + 9, 16, x, 6); g.stroke(); } });
+  return pwxGlintTex;
+}
+function pwxClear() {
+  for (const t of PWX.treats) scene.remove(t.g);
+  for (const b of PWX.birds) { scene.remove(b.m); b.m.geometry.dispose(); }
+  PWX.treats = []; PWX.birds = []; PWX.on = false;
+}
+function pwxHearts(d) {
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: pwxHeartTex(), transparent: true, depthWrite: false }));
+  s.scale.set(0.4, 0.4, 1); s.position.set(d.x, 1.0 * d.m.B.size + 0.3, d.z); scene.add(s);
+  PWX.hearts = PWX.hearts || []; PWX.hearts.push({ s, t: 0 });
+}
+let pwxHeartT = null;
+function pwxHeartTex() { if (!pwxHeartT) pwxHeartT = canvasTex2(64, 64, (g, W) => { g.fillStyle = '#ff5a7a'; g.beginPath(); g.moveTo(W / 2, W * 0.85); g.bezierCurveTo(W * 0.05, W * 0.5, W * 0.15, W * 0.1, W / 2, W * 0.32); g.bezierCurveTo(W * 0.85, W * 0.1, W * 0.95, W * 0.5, W / 2, W * 0.85); g.fill(); g.lineWidth = 4; g.strokeStyle = '#17110d'; g.stroke(); }); return pwxHeartT; }
+function pwxStep(dt) {
+  const d = WATCH.dog;
+  if (!d || !G.spectate) { if (PWX.on) pwxClear(); return; }
+  if (!PWX.on) pwxStart();
+  const sp = Math.hypot(d.vx, d.vz);
+  // treats: a wisp over each (closer, brighter); stand on one and it digs it up
+  for (const t of PWX.treats) {
+    t.t += dt;
+    const dd = Math.hypot(d.x - t.x, d.z - t.z);
+    t.glint.material.opacity = clamp(1.4 - dd / 9, 0.15, 1) * (0.7 + 0.3 * Math.sin(t.t * 4));
+    t.glint.position.y = 0.3 + 0.08 * Math.sin(t.t * 2);
+    if (dd < 0.55 && d.y < 0.05 && !d.rag && !d.busy) {
+      d.busy = 'dig'; d.busyT = 0; d.sit = false; d.fetch = null; sfx('dig', 0.4, true);
+      t.digT = 0.0001;
+    }
+    if (t.digT) {
+      t.digT += dt;
+      if (t.digT > 1.1) {
+        t.digT = 0;
+        const n = petDaily('t', 2, 12, 3);
+        const pts = n > 0 ? 20 : 0;
+        if (pts) { legend.points += pts; legend.earned += pts; saveLegend(); }
+        PWX.found++;
+        flash(pts ? 'TREAT! +' + pts : 'TREAT!', true, false, true); ballSfx('coin');
+        const p = pwxSpot(); t.x = p.x; t.z = p.z; t.g.position.set(p.x, 0, p.z);
+      }
+    }
+  }
+  // pigeons: peck about; run at them and they're off (back later, somewhere else)
+  for (const b of PWX.birds) {
+    b.t += dt;
+    if (b.fly > 0) {
+      b.fly += dt; b.m.position.y += dt * (2.5 + b.fly * 2); b.m.position.x += Math.sin(b.m.rotation.y) * dt * 4; b.m.position.z += Math.cos(b.m.rotation.y) * dt * 4;
+      b.m.scale.set(1 + 0.5 * Math.abs(Math.sin(b.t * 30)), 1, 1);
+      if (b.fly > 3) { b.fly = 0; b.back = 18; b.m.visible = false; }
+      continue;
+    }
+    if (b.back > 0) { b.back -= dt; if (b.back <= 0) { const p = pwxSpot(); b.x = p.x; b.z = p.z; b.m.position.set(p.x, 0, p.z); b.m.scale.set(1, 1, 1); b.m.visible = true; } continue; }
+    if (Math.hypot(d.x - b.x, d.z - b.z) < (sp > 3 ? 2.6 : 1.2)) {
+      b.fly = 0.001; b.m.rotation.y = Math.atan2(b.x - d.x, b.z - d.z); sfx('whoosh', 0.4, true);
+      if (Math.random() < 0.5) sfx(petIsCat() ? 'meow' : 'bark', 0.5, true);
+      continue;
+    }
+    if (Math.sin(b.t * 0.7) > 0.6) { b.x += Math.sin(b.m.rotation.y) * dt * 0.3; b.z += Math.cos(b.m.rotation.y) * dt * 0.3; }
+    else if (Math.random() < dt * 0.6) b.m.rotation.y += (Math.random() - 0.5) * 2;
+    b.m.position.set(b.x, Math.abs(Math.sin(b.t * 8)) * 0.01, b.z);
+    b.m.rotation.x = Math.max(0, Math.sin(b.t * 5)) * 0.35;   // (pecking)
+  }
+  if (PWX.hearts) for (let i = PWX.hearts.length - 1; i >= 0; i--) { const h = PWX.hearts[i]; h.t += dt; h.s.position.y += dt * 0.8; h.s.material.opacity = Math.max(0, 1 - h.t / 1.2); if (h.t > 1.2) { scene.remove(h.s); h.s.material.dispose(); PWX.hearts.splice(i, 1); } }
 }
 // The camera while you watch: behind your dog, looking in at the court
 function dogCamera(dt) {
@@ -29018,40 +29865,66 @@ function remoteDogsDraw(map, dt, show) {
   }
 }
 
-// ---- Your dog by the court (5,000 points): it lies in the grass behind Chai T's chair while you play, and trots
-// over to sniff any ball that ends up near it. Friends watching see it too.
-const COURT_DOG_AT = { x: 2.6, z: -(COURT_Z + 4.9) };
-const CDOG = { m: null, x: 0, z: 0, face: 0, st: 'sit', chase: null };
-function courtDogSet(D) {
-  if (CDOG.m) { disposeWatchDog(CDOG.m); CDOG.m = null; }
+// ---- your pet by the court (v14.1: free; SETTINGS turns it off), and a boss's by theirs. They lie in the grass behind
+// Chai T's chair (yours on your side), watch the game, trot over to sniff a ball that ends up near them, jump for joy when
+// their side scores (a sulk when it doesn't) and go wild when their side wins. Friends watching see yours too.
+const COURT_DOG_AT = { x: -2.6, z: -(COURT_Z + 4.9) }, BOSS_PET_AT = { x: 2.6, z: -(COURT_Z + 4.9) };
+const CDOG = { m: null, x: 0, z: 0, face: 0, st: 'sit', chase: null, at: COURT_DOG_AT, team: null };
+const BPET = { m: null, x: 0, z: 0, face: 0, st: 'sit', chase: null, at: BOSS_PET_AT, team: null, crew: '' };
+function courtPetPut(P, D, at, face) {
+  if (P.m) { disposeWatchDog(P.m); P.m = null; }
   if (!D) return;
-  CDOG.m = makeWatchDog(D); scene.add(CDOG.m.root);
-  CDOG.m.tag = dogTag(D.name); scene.add(CDOG.m.tag);
-  CDOG.x = COURT_DOG_AT.x; CDOG.z = COURT_DOG_AT.z; CDOG.face = 0.3; CDOG.st = 'sit'; CDOG.chase = null;
+  P.m = makeWatchDog(D); scene.add(P.m.root);
+  P.m.tag = dogTag(D.name); scene.add(P.m.tag);
+  Object.assign(P, { x: at.x, z: at.z, at, face, st: 'sit', chase: null, react: null, s0: -1, s1: -1, zoom: 0, D });
 }
-function courtDogDraw(dt) {
-  const m = CDOG.m;
+function courtDogSet(D, team) { courtPetPut(CDOG, D, COURT_DOG_AT, -0.3); CDOG.team = team || null; }
+function bossPetSet(crew) { courtPetPut(BPET, crew && crew.boss ? bossPetDog(crew.id) : null, BOSS_PET_AT, 0.3); BPET.team = teams[1]; BPET.crew = crew && crew.boss ? crew.id : ''; }
+function courtPetStep(P, dt) {
+  const m = P.m;
   if (!m) return;
   const show = !!G.match && !G.demo;
   m.root.visible = show; m.tag.visible = show;
   if (!show) return;
-  if (!CDOG.chase && G.phase === 'dead' && !ball.held && ball.p.y < 0.5 && Math.hypot(ball.p.x - CDOG.x, ball.p.z - CDOG.z) < 7) CDOG.chase = { t: 0 };
-  if (CDOG.chase && ((CDOG.chase.t += dt) > 3.5 || G.phase !== 'dead')) CDOG.chase = null;
-  const hd = hotdogNear(CDOG.x, CDOG.z, 20);   // (v11: a hotdog!)
-  if (hd && Math.hypot(hd.x - CDOG.x, hd.z - CDOG.z) < 0.45) { if (!G.client) hotdogEat(hd); else hotdogEat(hd, true); CDOG.zoom = G.time + ZOOM_T; }
-  const zoom = CDOG.zoom > G.time ? 1.7 : 1;
-  const t = hd ? hd : CDOG.chase ? dogClamp(ball.p) : COURT_DOG_AT, dx = t.x - CDOG.x, dz = t.z - CDOG.z, dist = Math.hypot(dx, dz);
-  const sp = dist > 0.5 ? Math.min(hd ? 6 : CDOG.chase ? 5.5 : 2.4, dist * 3) * zoom : 0;
-  if (sp > 0) { CDOG.x += (dx / dist) * sp * dt; CDOG.z += (dz / dist) * sp * dt; CDOG.face += angTo(CDOG.face, Math.atan2(dx, dz)) * Math.min(1, dt * 8); }
-  else if (!CDOG.chase) CDOG.face += angTo(CDOG.face, Math.atan2(-CDOG.x, -CDOG.z)) * Math.min(1, dt * 3);   // watching the game
-  CDOG.st = sp > 3.5 ? 'run' : sp > 0.2 ? 'walk' : CDOG.chase ? 'stand' : 'sit';
-  dogPose(m, CDOG.st, sp, dt, G.time);
-  placeDog(m, CDOG.x, zoom > 1 && sp > 0.3 ? Math.abs(Math.sin(G.time * 9)) * 0.4 : 0, CDOG.z, CDOG.face, CDOG.st, G.time);
+  const team = P === CDOG ? P.team || (G.human ? G.human.team : teams[0]) : P.team, foe = team === teams[0] ? teams[1] : teams[0];
+  // the score: a point for its side, one against
+  const a = team.score, b = foe.score;
+  if (P.s0 < 0 || a < P.s0 || b < P.s1) { P.s0 = a; P.s1 = b; }
+  if (a > P.s0) { P.react = { st: 'cheer', t: 0, dur: 0.95 }; m.happy = 2.2; if (Math.random() < 0.7) sfx(petVoice(P.D), 0.5, true); }
+  else if (b > P.s1) { P.react = { st: 'lie', t: 0, dur: 2.0 }; if (!P.D || !petIsCat(P.D)) { if (Math.random() < 0.5) sfx('whine', 0.6, true); } }
+  P.s0 = a; P.s1 = b;
+  const over = G.phase === 'over', won = over && a > b;
+  if (!P.chase && G.phase === 'dead' && !ball.held && ball.p.y < 0.5 && Math.hypot(ball.p.x - P.x, ball.p.z - P.z) < 7) P.chase = { t: 0 };
+  if (P.chase && ((P.chase.t += dt) > 3.5 || G.phase !== 'dead')) P.chase = null;
+  const hd = hotdogNear(P.x, P.z, 20);   // (v11: a hotdog!)
+  if (hd && Math.hypot(hd.x - P.x, hd.z - P.z) < 0.45) { if (!G.client) hotdogEat(hd); else hotdogEat(hd, true); P.zoom = G.time + ZOOM_T; }
+  const zoom = P.zoom > G.time ? 1.7 : 1;
+  let t = hd ? hd : P.chase ? dogClamp(ball.p) : P.at;
+  if (won) { const w = G.time * 2.4 + (P === BPET ? 3 : 0); t = { x: P.at.x + Math.cos(w) * 1.3, z: P.at.z + Math.sin(w) * 1.0 }; }   // (zoomies: round and round)
+  const dx = t.x - P.x, dz = t.z - P.z, dist = Math.hypot(dx, dz);
+  const sp = dist > 0.5 ? Math.min(hd ? 6 : won ? 5.2 : P.chase ? 5.5 : 2.4, dist * 3) * zoom : 0;
+  if (sp > 0) { P.x += (dx / dist) * sp * dt; P.z += (dz / dist) * sp * dt; P.face += angTo(P.face, Math.atan2(dx, dz)) * Math.min(1, dt * 8); }
+  else if (!P.chase) P.face += angTo(P.face, Math.atan2(-P.x, -P.z)) * Math.min(1, dt * 3);   // watching the game
+  let st = sp > 3.5 ? 'run' : sp > 0.2 ? 'walk' : P.chase ? 'stand' : 'sit';
+  if (over && !won && sp < 0.2) st = 'lie';
+  if (P.react && sp < 0.3) { P.react.t += dt; st = P.react.st; if (P.react.t > P.react.dur) P.react = null; } else if (P.react && sp >= 0.3) P.react = null;
+  P.st = st;
+  m.joy = 0.8;
+  dogPose(m, st, sp, dt, G.time);
+  placeDog(m, P.x, zoom > 1 && sp > 0.3 ? Math.abs(Math.sin(G.time * 9)) * 0.4 : 0, P.z, P.face, st, G.time);
+}
+const courtDogDraw = (dt) => { courtPetStep(CDOG, dt); courtPetStep(BPET, dt); };
+// a boss beaten: its pet's gear (or skin) is yours
+function petBossUnlocks(crew, lines) {
+  for (const g of PET_GEAR) if (g.boss === crew.id) lines.push('NEW PET GEAR: ' + g.name);
+  for (const s of PET_SKINS) if (s.boss === crew.id) lines.push('NEW PET SKIN: ' + s.name);
+  for (const k of PET_KINDS) if (PET_KIND_INFO[k].boss === crew.id) lines.push('YOUR PET CAN BE A ' + PET_KIND_INFO[k].name + ' (LOCKER, PET)');
 }
 // Every frame: all the dogs
 function updateDogs(dt) {
   const d = WATCH.dog;
-  if (d) { dogPose(d.m, d.state, Math.hypot(d.vx, d.vz), dt, G.time); placeDog(d.m, d.x, d.y, d.z, d.face, d.state, G.time); }
+  if (d) { d.m.joy = petJoyNow() / 100; dogPose(d.m, d.state, Math.hypot(d.vx, d.vz), dt, G.time); placeDog(d.m, d.x, d.y, d.z, d.face, d.state, G.time); }
+  pwxStep(dt); petDustTick(dt);   // (v14.1: treats, pigeons; a coal lump's soot)
   remoteDogsDraw(PAL.dogs, dt, palMatchOn());
   remoteDogsDraw(WATCH.dogs, dt, G.spectate);
   courtDogDraw(dt);
@@ -29234,7 +30107,8 @@ function renderFriends() {
   $('frRecentBox').hidden = !rec.length;
   const rc = $('frRecent'); rc.textContent = '';
   for (const r of rec) { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = '+ ' + r.n; b.addEventListener('click', () => addFriend(r.c, r.n)); rc.append(b); }
-  $('frDog').textContent = legend.dog.made ? 'WATCH DOG · ' + legend.dog.name : 'MAKE YOUR WATCH DOG';
+  $('frDog').textContent = legend.dog.made ? 'WATCH ' + petWord() + ' · ' + legend.dog.name + (petGiftReady() ? ' · GIFT!' : '') : 'MAKE YOUR WATCH DOG';
+  if ($('lkPet')) $('lkPet').textContent = petGiftReady() ? 'PET · GIFT!' : 'PET';
   $('frParty').hidden = !party;
   if (party) $('frParty').textContent = 'PARTY · ' + Math.max(1, netPeople().length);
 }
@@ -29313,7 +30187,6 @@ async function friendsPoll(only) {
 // ---- The WATCH DOG panel: make your dog (with a live preview beside the court), its tricks, and the court dog ----
 let dogNext = null, dogPreview = null, dogPrevKey = '';
 const DOG_AT = new V3(SHOW_AT.x + 0.2, 0, SHOW_AT.z);
-function openDogPanel(next) { dogNext = typeof next === 'function' ? next : null; openPanel('dogPanel'); }
 function dogChips(id, items, cur, pick) {
   const el = $(id); el.textContent = '';
   for (const [v, label] of items) {
@@ -29328,43 +30201,138 @@ function dogSwatches(id, colors, cur, pick) {
     b.setAttribute('aria-pressed', String(i === cur)); b.addEventListener('click', () => pick(i)); el.append(b);
   });
 }
+/* =====================================================================
+   v14.1: the pet panel, overhauled: LOOK (dog or cat, breed, fur, coat, markings, eyes, nose, paws, name), GEAR (skins,
+   collar, neck, head, eyes, jacket: free, points, or a boss's), TRICKS (buy them; tap one you know to see it), LIFE
+   (friendship, how happy, today's gift, by the court). Drag beside it to turn your pet round. In the bathroom (a new
+   legend meeting theirs) it's LOOK only.
+   ===================================================================== */
+const PETUI = { tab: 'look', meet: false, spin: 0, spinV: 0, drag: null, gift: '', trick: null };
+function openDogPanel(next, o) {
+  dogNext = typeof next === 'function' ? next : null;
+  PETUI.meet = !!(o && o.meet); PETUI.gift = ''; PETUI.spin = 0; PETUI.spinV = 0;
+  if (PETUI.meet) PETUI.tab = 'look';
+  openPanel('dogPanel');
+}
+function petSetKind(k) {
+  const D = legend.dog; if (D.kind === k || !petKindOwned(k)) return;
+  const was = PET_DEF[D.kind], now = PET_DEF[k];
+  D.kind = k; D.breed = now.breed;
+  if (D.eyes === was.eyes) D.eyes = now.eyes;
+  if (D.nose === was.nose) D.nose = now.nose;
+  if (D.name === was.name) D.name = now.name;
+  for (const f of ['coat', 'spots', 'spot', 'fur']) if (now[f] != null) D[f] = now[f]; else if (was[f] != null) D[f] = DEFAULT_DOG[f];
+  const B = PET_BREED_BY[D.breed]; if (B.fur) D.fur = B.fur;
+}
+function petSetBreed(id) {
+  const D = legend.dog, B = PET_BREED_BY[id]; if (!B || B.kind !== D.kind) return;
+  D.breed = id;
+  if (B.bald) D.fur = 'short'; else if (B.fur) D.fur = B.fur;
+}
+// gear: wear it (yours), or buy it first (points), or it's a boss's (beat them)
+async function petGearPick(slot, id) {
+  const D = legend.dog;
+  if (!id) { if (slot === 'skin') D.skin = ''; else D.gear[slot] = ''; renderDogPanel(); return; }
+  const g = PET_GEAR_BY[id] || PET_SKIN_BY[id];
+  if (!g) return;
+  if (!petOwns(id)) {
+    if (!g.price) return;
+    if (legend.points < g.price) { PETUI.gift = 'NOT ENOUGH POINTS FOR THE ' + g.name + ' (' + fmtPts(g.price) + ')'; renderDogPanel(); return; }
+    if (!(await confirmBox('BUY THE ' + g.name + '?', 'For your pet, for good. ' + fmtPts(g.price) + ' points.', 'BUY', 'CANCEL'))) return;
+    if (petOwns(id) || legend.points < g.price) return;
+    legend.points -= g.price; legend.petGear.push(id); syncMenus();
+  }
+  if (slot === 'skin') D.skin = D.skin === id ? '' : id; else D.gear[slot] = D.gear[slot] === id ? '' : id;
+  saveLegend(); renderDogPanel();
+}
+function petChip(el, label, on, pick, o) {
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.setAttribute('aria-pressed', String(!!on));
+  if (o && o.lock) { b.classList.add('lock'); b.dataset.price = o.lock; }
+  if (o && o.off) b.disabled = true;
+  b.addEventListener('click', pick); el.append(b); return b;
+}
 function renderDogPanel() {
   if (G.panel !== 'dogPanel') return;
-  const D = legend.dog, ch = (k) => (v) => { D[k] = v; renderDogPanel(); };
+  const D = legend.dog, B = PET_BREED_BY[D.breed], cat = D.kind === 'cat', ch = (k) => (v) => { D[k] = v; renderDogPanel(); };
+  $('dgTitle').textContent = PETUI.meet ? 'WHO\'S AT THE DOOR?' : 'WATCH ' + petWord();
   $('dgPts').textContent = fmtPts(legend.points);
-  if (document.activeElement !== $('dgName')) $('dgName').value = D.name;
-  dogChips('dgBreed', DOG_BREEDS.map((b) => [b.id, b.name]), D.breed, ch('breed'));
-  dogChips('dgFur', DOG_FUR.map((v) => [v, DOG_LABEL[v]]), D.fur, ch('fur'));
-  dogChips('dgSpots', DOG_SPOTS.map((v) => [v, DOG_LABEL[v]]), D.spots, ch('spots'));
-  dogSwatches('dgCoat', DOG_COATS, D.coat, ch('coat'));
-  dogSwatches('dgSpot', DOG_COATS, D.spot, ch('spot')); $('dgSpotField').hidden = D.spots === 'none';
-  dogSwatches('dgNose', DOG_NOSES, D.nose, ch('nose'));
-  dogSwatches('dgPaws', DOG_PAWS.map((c) => (c < 0 ? DOG_COATS[D.coat] : c)), D.paws, ch('paws'));
-  const tr = $('dgTricks'); tr.textContent = '';
-  for (const t of DOG_TRICKS) {
-    const own = legend.dogTricks.includes(t.id), b = document.createElement('button'); b.type = 'button';
-    b.textContent = own ? t.name : t.name + ' · ' + fmtPts(t.price); b.setAttribute('aria-pressed', String(own));
-    if (!own) { b.classList.add('lock'); b.disabled = legend.points < t.price; b.addEventListener('click', () => buyDogTrick(t)); }
-    tr.append(b);
+  $('dgTabs').hidden = PETUI.meet;
+  for (const b of $('dgTabs').children) b.setAttribute('aria-pressed', String(b.dataset.tab === PETUI.tab));
+  document.querySelectorAll('#dogPanel [data-pane]').forEach((p) => { p.hidden = p.dataset.pane !== PETUI.tab; });
+  if (PETUI.tab === 'look') {
+    if (document.activeElement !== $('dgName')) $('dgName').value = D.name;
+    const kd = $('dgKind'); kd.textContent = '';
+    for (const k of PET_KINDS) { const own = petKindOwned(k), I = PET_KIND_INFO[k], c = I.boss ? crewById(I.boss) : null; petChip(kd, I.name, D.kind === k, () => { petSetKind(k); renderDogPanel(); }, own ? null : { lock: 'BEAT ' + (c ? c.star || c.name : ''), off: true }); }
+    const coal = D.kind === 'coal';
+    for (const id of ['dgFurField', 'dgSpotsField', 'dgSpotField', 'dgEyesField', 'dgNoseField', 'dgPawsField']) if ($(id)) $(id).hidden = coal || (id === 'dgFurField' && !!B.bald) || (id === 'dgSpotField' && D.spots === 'none');
+    dogChips('dgBreed', petBreeds(D.kind).map((b) => [b.id, b.name]), D.breed, (v) => { petSetBreed(v); renderDogPanel(); });
+    dogChips('dgFur', DOG_FUR.map((v) => [v, DOG_LABEL[v]]), D.fur, ch('fur'));
+    dogChips('dgSpots', DOG_SPOTS.map((v) => [v, DOG_LABEL[v]]), D.spots, ch('spots'));
+    dogSwatches('dgCoat', DOG_COATS, D.coat, ch('coat'));
+    dogSwatches('dgSpot', DOG_COATS, D.spot, ch('spot'));
+    dogSwatches('dgEyes', PET_EYES, D.eyes, ch('eyes'));
+    dogSwatches('dgNose', DOG_NOSES, D.nose, ch('nose'));
+    dogSwatches('dgPaws', DOG_PAWS.map((c) => (c < 0 ? DOG_COATS[D.coat] : c)), D.paws, ch('paws'));
+    $('dgSkinNote').hidden = !D.skin;
+    if (D.skin) $('dgSkinNote').textContent = 'WEARING THE ' + PET_SKIN_BY[D.skin].name + ' SKIN: ITS COLOURS COVER THESE (GEAR, THEN SKIN: NONE)';
+  } else if (PETUI.tab === 'gear') {
+    const sk = $('dgSkin'); sk.textContent = ''; sk.closest('.field').hidden = !PET_SKINS.length;
+    $('dgCoalNote').hidden = D.kind !== 'coal';
+    document.querySelectorAll('#dogPanel [data-pane="gear"] .field').forEach((f) => { if (f.querySelector('[id^="dgG_"]')) f.hidden = D.kind === 'coal'; });
+    petChip(sk, 'NONE', !D.skin, () => petGearPick('skin', ''));
+    for (const s of PET_SKINS) { const own = petOwns(s.id); petChip(sk, s.name, D.skin === s.id, () => petGearPick('skin', s.id), own ? null : { lock: petLockText(s), off: true }); }
+    for (const slot of PET_SLOTS) {
+      const el = $('dgG_' + slot); el.textContent = '';
+      petChip(el, 'NONE', !D.gear[slot], () => petGearPick(slot, ''));
+      for (const g of PET_GEAR.filter((x) => x.slot === slot)) {
+        const own = petOwns(g.id), lock = own ? null : g.boss ? { lock: petLockText(g), off: true } : { lock: fmtPts(g.price), off: legend.points < g.price };
+        const b = petChip(el, g.name, D.gear[slot] === g.id, () => petGearPick(slot, g.id), lock);
+        if (g.col != null) { const c = g.col === -1 ? petTeamCol() : g.col; b.style.setProperty('--gc', hexCss(c)); b.classList.add('gcol'); }
+      }
+    }
+  } else if (PETUI.tab === 'tricks') {
+    const tr = $('dgTricks'); tr.textContent = '';
+    for (const t of DOG_TRICKS) {
+      const own = legend.dogTricks.includes(t.id), nm = petTrickName(t, D.kind);
+      const b = petChip(tr, nm, own, () => (own ? petPreviewTrick(t.id) : buyDogTrick(t)), own ? null : { lock: fmtPts(t.price), off: legend.points < t.price });
+      if (own) b.title = 'Tap to see it';
+    }
+    $('dgTrickNote').textContent = 'Tap a trick ' + D.name + ' knows to see it. You get buttons for them while you watch a friend (FRIENDS, then WATCH), and at home: walk up to ' + D.name + ' and press SET.';
+  } else {
+    const P = legend.pet, lv = petLevel(), b0 = PET_LV[lv - 1] || 0, b1 = PET_LV[lv], joy = petJoyNow();
+    $('dgLv').textContent = 'FRIENDSHIP · LEVEL ' + lv + (lv >= PET_LV.length ? ' (TOP)' : '');
+    $('dgLvBar').style.width = (b1 ? clamp((P.bond - b0) / (b1 - b0), 0, 1) * 100 : 100).toFixed(1) + '%';
+    const h = Math.round(joy / 20); $('dgJoy').textContent = '♥'.repeat(h) + '♡'.repeat(5 - h) + (joy > 80 ? '  OVER THE MOON' : joy > 55 ? '  HAPPY' : joy > 35 ? '  OKAY' : '  MISSES YOU');
+    const gb = $('dgGift'), ready = petGiftReady();
+    gb.disabled = !ready; gb.textContent = ready ? D.name + ' HAS A GIFT FOR YOU' : 'NEXT GIFT TOMORROW';
+    $('dgGiftMsg').textContent = PETUI.gift; $('dgGiftMsg').hidden = !PETUI.gift;
+    $('dgStats').textContent = 'WALKED ' + (P.walk >= 1000 ? (P.walk / 1000).toFixed(1) + ' KM' : P.walk + ' M') + ' · ' + P.pets + ' PETS · ' + P.fetch + ' FETCHES';
+    $('dgLifeNote').textContent = D.name + ' lives at your house: walk it round the neighborhood (the paw button), feed it, play fetch. It gives you something once a day, and it watches your matches from beside the court.';
   }
-  const cb = $('dgCourt');
-  cb.textContent = legend.courtDog ? D.name + ' COMES TO YOUR GAMES' : 'BUY · ' + fmtPts(COURT_DOG_PRICE) + ' PTS';
-  cb.disabled = legend.courtDog || legend.points < COURT_DOG_PRICE; cb.classList.toggle('owned', !!legend.courtDog);
-  $('dgDone').textContent = dogNext ? 'LET\'S WATCH' : 'DONE';
+  $('dgDone').textContent = PETUI.meet ? 'THAT\'S ' + D.name + '!' : dogNext ? 'LET\'S WATCH' : 'DONE';
 }
 async function buyDogTrick(t) {
   if (legend.dogTricks.includes(t.id) || legend.points < t.price) return;
-  if (!(await confirmBox('TEACH ' + t.name + '?', 'Your dog learns it for good. ' + fmtPts(t.price) + ' points.', 'TEACH IT', 'CANCEL'))) return;
+  const nm = petTrickName(t);
+  if (!(await confirmBox('TEACH ' + nm + '?', legend.dog.name + ' learns it for good. ' + fmtPts(t.price) + ' points.', 'TEACH IT', 'CANCEL'))) return;
   if (legend.dogTricks.includes(t.id) || legend.points < t.price) return;
   legend.points -= t.price; legend.dogTricks.push(t.id); saveLegend(); renderDogPanel(); syncMenus();
+  petPreviewTrick(t.id);
 }
-async function buyCourtDog() {
-  if (legend.courtDog || legend.points < COURT_DOG_PRICE) return;
-  if (!(await confirmBox('YOUR DOG BY THE COURT?', legend.dog.name + ' comes to every match you play and lies in the grass behind the coach. ' + fmtPts(COURT_DOG_PRICE) + ' points.', 'BUY', 'CANCEL'))) return;
-  if (legend.courtDog || legend.points < COURT_DOG_PRICE) return;
-  legend.points -= COURT_DOG_PRICE; legend.courtDog = true; legend.dog.made = true; saveLegend(); renderDogPanel(); syncMenus();
+function petPreviewTrick(id) {
+  PETUI.trick = { id, t: 0 };
+  const cat = petIsCat(), snd = id === 'bark' ? (cat ? 'meow' : 'bark') : id === 'howl' ? (cat ? 'hiss' : 'howl') : null;
+  if (snd) homeSnd(snd, 0.8);
 }
-// The preview beside the court: wagging, then sitting, then (if it knows how) a bark or a roll
+async function petGiftTake() {
+  const g = petGiftClaim();
+  if (!g) return;
+  ballSfx('coin');
+  PETUI.gift = legend.dog.name + ' BROUGHT YOU ' + (g.pts ? '+' + fmtPts(g.pts) + ' POINTS' : 'A NEW ' + PET_GEAR_BY[g.gear].name + ' (IN GEAR)') + '!';
+  renderDogPanel();
+}
+// the preview beside the court: what it's doing (a trick you tapped; standing, sitting, a trick it knows), turned the way
+// you dragged it
 function updateDogPreview(dt) {
   const key = packDog(legend.dog).join(',');
   if (!dogPreview || key !== dogPrevKey) {
@@ -29372,11 +30340,35 @@ function updateDogPreview(dt) {
     dogPreview = makeWatchDog(legend.dog); scene.add(dogPreview.root); dogPrevKey = key;
     dogPreview.tag = dogTag(legend.dog.name); scene.add(dogPreview.tag); dogPreview.at = 0;
   }
-  const p = dogPreview, T = (p.at += dt) % 6;
-  const st = T < 2.4 ? 'stand' : T < 4.4 ? 'sit' : legend.dogTricks.includes('bark') ? 'bark' : 'stand';
-  dogPose(p, st, 0, dt, G.time);
-  placeDog(p, DOG_AT.x, 0, DOG_AT.z, 0.55 + 0.35 * Math.sin(p.at * 0.5), st, G.time);
+  const p = dogPreview, T = (p.at += dt) % 7;
+  let st = T < 2.6 ? 'stand' : T < 4.8 ? 'sit' : 'stand';
+  if (T >= 4.8 && T < 6) { const own = legend.dogTricks.filter((id) => id !== 'poop' && id !== 'pee' && id !== 'zoom'); if (own.length) st = own[Math.floor(p.at / 7) % own.length]; }
+  if (PETUI.trick) { PETUI.trick.t += dt; st = PETUI.trick.id === 'zoom' ? 'run' : PETUI.trick.id === 'bark' ? 'bark' : PETUI.trick.id; if (PETUI.trick.t > (DOG_TRICK_T[PETUI.trick.id] || 1.5) + 0.3) PETUI.trick = null; }
+  if (!PETUI.drag && Math.abs(PETUI.spinV) > 0.01) { PETUI.spin += PETUI.spinV * dt; PETUI.spinV *= Math.exp(-dt * 4); }
+  p.joy = petJoyNow() / 100;
+  dogPose(p, st, st === 'run' ? 3 : 0, dt, G.time);
+  placeDog(p, DOG_AT.x, 0, DOG_AT.z, 0.55 + 0.35 * Math.sin(p.at * 0.5) + PETUI.spin, st, G.time);
 }
+// drag beside the panel to turn it (a double tap: back round)
+(function petPanelInit() {
+  const ov = $('dogPanel');
+  ov.addEventListener('pointerdown', (e) => {
+    if (e.target !== ov) return;
+    const now = performance.now();
+    if (now - (PETUI.tapT || 0) < 320) { PETUI.spin = 0; PETUI.spinV = 0; PETUI.tapT = 0; return; }
+    PETUI.tapT = now; PETUI.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: now, v: 0 };
+    try { ov.setPointerCapture(e.pointerId); } catch (_) { /* fine */ }
+  });
+  ov.addEventListener('pointermove', (e) => {
+    const D = PETUI.drag; if (!D || D.id !== e.pointerId) return;
+    const dx = VIEW.rot ? e.clientY - D.y : e.clientX - D.x, now = performance.now(), dt = Math.max(1, now - D.t) / 1000, a = dx * 0.011;
+    PETUI.spin += a; D.v = D.v * 0.6 + (a / dt) * 0.4; D.x = e.clientX; D.y = e.clientY; D.t = now;
+  });
+  const end = (e) => { const D = PETUI.drag; if (!D || D.id !== e.pointerId) return; PETUI.spinV = performance.now() - D.t < 90 ? clamp(D.v, -9, 9) : 0; PETUI.drag = null; };
+  ov.addEventListener('pointerup', end); ov.addEventListener('pointercancel', end);
+  $('dgTabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || !b.dataset.tab) return; PETUI.tab = b.dataset.tab; PETUI.gift = ''; renderDogPanel(); $('dgPane').scrollTop = 0; });
+  $('dgGift').addEventListener('click', petGiftTake);
+})();
 
 /* =====================================================================
    BALLS (v10): ball boxes (3,000 points: one of 19 looks, BASIC up to MYTHIC, repeats happen), your balls and the one
@@ -32183,7 +33175,7 @@ function startPractice(drill, recv) {
   buildPracticeTeams([legendEntry()], shaggerEntries(rnd), rnd);
   G.mode = 3; G.demo = false; G.autoplay = false; G.paused = false; G.countdown = null; G.scene = null;
   NET.ev = []; NET.evSeq = 0; NET.f = 0;
-  courtDogSet(legend.courtDog && legend.dog.made ? legend.dog : null);
+  courtDogSet(petCourtOn() ? legend.dog : null); bossPetSet(null);
   teams[0].ai = DIFF.normal; teams[1].ai = DIFF.normal;
   G.match = { kind: 'practice', drill, diff: 'normal', n: 1, crew: null, park: G.park };
   coachDress(G.park);   // (v13.8)
@@ -32363,7 +33355,7 @@ function startOnlinePractice(cfg) {
   const shag = Array.isArray(cfg.shag) ? cfg.shag : [];
   const away = [0, 1, 2].map((i) => (Array.isArray(shag[i]) && Array.isArray(shag[i][0]) ? { look: unpackLook(shag[i][0].slice(0, LOOK_LEN), teams[1]), stats: null, mastery: null, name: tagName(shag[i][1], '') } : null));
   buildPracticeTeams(home, away, rnd);
-  courtDogSet(legend.courtDog && legend.dog.made ? legend.dog : null);
+  courtDogSet(petCourtOn() ? legend.dog : null); bossPetSet(null);
   for (const p of netPeople()) if (!(p.isMe && p.sameTab) && p.presence) addRecent(p.presence.fc, cleanName(p.presence.n));
   saveLegend();
   if (!settings.palSeen) { settings.palSeen = true; saveSettings(); }
@@ -32848,6 +33840,556 @@ function hdSky(S) {
   m.renderOrder = -2; S.add(m);
   return m;
 }
+/* =====================================================================
+   v14.1: your pet at home (Truss: "Your watch dog will be at your house, and you can walk it, ride skate board/
+   scooter/ other. And you can do it in the block walk"). It lives in the front yard (a doghouse, or a cat tree), waits
+   on the living-room rug when you come home and follows you round the house; outdoors it's on the leash, on foot or on
+   your board, scooter or bike, the first walk to the Block too. The paw button lets it go home, or calls it back.
+   Walk up to it and SET: pet it, play fetch, tricks, food, its gift, its look.
+   ===================================================================== */
+const HP = { m: null, key: '', x: -13.85, z: 1.3, y: 0, vy: 0, face: 1.1, st: 'sit', sp: 0, mode: 'off', trail: [], out: false, act: null, ground: true, idle: 0, stuck: 0, hearts: [], prevG: true, back: null };
+const HP_HOME = { x: -13.85, z: 1.12, face: 1.15 }, HP_RUG = { x: -9.75, z: -3.55, face: -2.4 }, HP_BOWL = { x: -13.45, z: 0.55 };
+const HP_HOUSE = [-15.1, -14.12, 0.72, 1.6];   // (its house: x0, x1, z0, z1)
+const HP_LEASH = 2.4;
+const _hpA = new V3(), _hpB = new V3(), _hpC = new V3(), _hpQ = new THREE.Quaternion(), _hpM = new THREE.Matrix4(), _hpS = new V3(1, 1, 1), _hpUp = new V3(0, 1, 0);
+// ---- its model (rebuilt when its look changes), its house and bowl in the yard
+function hpModel() {
+  const D = legend.dog, key = packDog(D).join(',');
+  if (HP.m && HP.key === key) return HP.m;
+  const vis = HP.m ? HP.m.root.visible : true;
+  if (HP.m) disposeWatchDog(HP.m);
+  HP.m = makeWatchDog(D); HP.m.root.visible = vis; HOME.scene.add(HP.m.root); HP.key = key;
+  hpHouse();
+  return HP.m;
+}
+function hpHouse() {
+  const S = HOME, cat = legend.dog.kind === 'cat';
+  if (!S.petHouse) {
+    S.petHouse = {};
+    const C = hmCol, mk = (P) => { const m = new THREE.Mesh(mergeParts(P), VCOL); m.castShadow = m.receiveShadow = true; S.scene.add(m); return m; };
+    const box = (P, x, y, z, sx, sy, sz, col, r) => P.push({ geo: PG.box, matrix: partMatrix(null, x, y, z, { s: [sx, sy, sz], r }), color: C(col) });
+    const [x0, x1, z0, z1] = HP_HOUSE, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, w = x1 - x0, d = z1 - z0;
+    const dh = []; box(dh, cx, 0.36, cz, w, 0.72, d, 0xc8402a);   // the doghouse: red, a dark door to the east, a roof
+    box(dh, x1 + 0.005, 0.27, cz, 0.02, 0.46, 0.38, 0x2a1d16);
+    for (const s of [-1, 1]) box(dh, cx, 0.86, cz + s * d * 0.27, w + 0.14, 0.05, d * 0.62, 0x5a3a2a, [s * 0.62, 0, 0]);
+    box(dh, cx, 1.02, cz, w + 0.16, 0.06, 0.08, 0x4a2f22);
+    box(dh, x1 + 0.01, 0.6, cz, 0.02, 0.1, 0.46, 0xf4f1ea);   // (its name goes here)
+    S.petHouse.dog = mk(dh);
+    const ct = []; box(ct, cx, 0.03, cz, w, 0.06, d, 0xb9824f);   // the cat tree: a post, two shelves, a bed on top
+    ct.push({ geo: PG.cyl, matrix: partMatrix(null, cx, 0.5, cz, { s: [0.16, 0.96, 0.16] }), color: C(0xd9c39a) });
+    ct.push({ geo: PG.cyl, matrix: partMatrix(null, cx, 0.48, cz, { s: [0.7, 0.05, 0.6] }), color: C(0x8b5cf6) });
+    ct.push({ geo: PG.cyl, matrix: partMatrix(null, cx, 0.97, cz, { s: [0.78, 0.06, 0.7] }), color: C(0x8b5cf6) });
+    ct.push({ geo: PG.ball, matrix: partMatrix(null, cx, 1.0, cz, { s: [0.66, 0.12, 0.58] }), color: C(0xf2a65a) });
+    S.petHouse.cat = mk(ct);
+    const bw = []; bw.push({ geo: PG.cyl, matrix: partMatrix(null, HP_BOWL.x, 0.035, HP_BOWL.z, { s: [0.26, 0.07, 0.26] }), color: C(0x2f86e8) });
+    bw.push({ geo: PG.cyl, matrix: partMatrix(null, HP_BOWL.x, 0.06, HP_BOWL.z, { s: [0.2, 0.03, 0.2] }), color: C(0x1b4f8a) });
+    S.petHouse.bowl = mk(bw);
+    const fd = []; for (let i = 0; i < 9; i++) fd.push({ geo: PG.nut, matrix: partMatrix(null, HP_BOWL.x + Math.cos(i * 2.4) * 0.05 * (i % 3), 0.085, HP_BOWL.z + Math.sin(i * 2.4) * 0.05 * (i % 3), { k: 0.045 }), color: C(0x8a5a2b) });
+    S.petHouse.food = mk(fd);
+    const gb = []; box(gb, 0, 0.1, 0, 0.2, 0.2, 0.2, 0xd8342c); box(gb, 0, 0.1, 0, 0.21, 0.21, 0.05, 0xffd23f); box(gb, 0, 0.1, 0, 0.05, 0.21, 0.21, 0xffd23f); box(gb, 0, 0.215, 0, 0.12, 0.03, 0.06, 0xffd23f);
+    S.petHouse.gift = mk(gb); S.petHouse.gift.visible = false;
+    HOME.solids.push([x0, x1, z0, z1, 1.0, true, 0]);   // (you can stand on it)
+    // its name, on the doghouse
+    const tex = canvasTex2(256, 64, (g, W, H) => { g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, W, H); g.fillStyle = '#2a1d16'; g.font = '700 38px Bungee, Impact, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('', W / 2, H / 2 + 2); });
+    const sign = new THREE.Mesh(new THREE.PlaneGeometry(0.44, 0.1), new THREE.MeshBasicMaterial({ map: tex })); sign.rotation.y = Math.PI / 2; sign.position.set(x1 + 0.025, 0.6, cz); S.scene.add(sign);
+    S.petHouse.sign = sign; S.petHouse.signName = '';
+  }
+  const H = S.petHouse;
+  H.dog.visible = !cat; H.cat.visible = cat; H.sign.visible = !cat;
+  if (H.signName !== legend.dog.name) {
+    H.signName = legend.dog.name;
+    const cv = H.sign.material.map.image, g = cv.getContext('2d'), W = cv.width, Hh = cv.height;
+    g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, W, Hh); g.fillStyle = '#2a1d16'; g.font = '700 38px Bungee, Impact, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(legend.dog.name, W / 2, Hh / 2 + 2);
+    H.sign.material.map.needsUpdate = true;
+  }
+}
+const hpHomeSpot = () => (legend.dog.kind === 'cat' ? { x: (HP_HOUSE[0] + HP_HOUSE[1]) / 2, z: (HP_HOUSE[2] + HP_HOUSE[3]) / 2, y: 1.06, face: 1.2 } : Object.assign({ y: 0 }, HP_HOME));
+// ---- coming home: where it is (on the rug inside; in the yard; on the leash, if it was when you left)
+function hpStart(st) {
+  const S = HOME, P = HP;
+  if (P.leash) P.leash.visible = false;
+  if (!legend.dog.made) { P.mode = 'off'; if (P.m) P.m.root.visible = false; hpHouseSync(); return; }
+  hpModel(); P.m.root.visible = true;
+  Object.assign(P, { trail: [], act: null, vy: 0, ground: true, idle: 0, stuck: 0, menu: false, fetch: null, back: null, wait: null });
+  if (st === 'street' && P.out) { P.x = S.pos.x - Math.sin(S.face) * 1.3; P.z = S.pos.z - Math.cos(S.face) * 1.3; P.y = 0; P.face = S.face; hpMode('leash'); }
+  else if (st === 'street') hpAtHome();
+  else { P.x = HP_RUG.x; P.z = HP_RUG.z; P.y = 0; P.face = HP_RUG.face; P.mode = 'rug'; P.out = false; }
+  hpHouseSync();
+}
+function hpAtHome() { const P = HP, h = hpHomeSpot(); P.x = h.x; P.z = h.z; P.y = h.y; P.face = h.face; P.mode = 'home'; P.out = false; P.ground = true; }
+function hpMode(m) {
+  const P = HP, S = HOME;
+  P.mode = m; P.stuck = 0;
+  if (m === 'leash' || m === 'follow') { P.trail = [{ x: P.x, z: P.z, y: P.y }]; P.out = m === 'leash'; }
+  if (m === 'go' || m === 'home') P.out = false;
+}
+// the trail you leave (it follows it: round corners, through doors, up what you climbed)
+function hpTrail() {
+  const S = HOME, T = HP.trail, last = T[T.length - 1], y = S.ground ? S.y : S.floor || 0;
+  if (!last || Math.hypot(S.pos.x - last.x, S.pos.z - last.z) > 0.18) { T.push({ x: S.pos.x, z: S.pos.z, y }); if (T.length > 100) T.shift(); }
+}
+function hpTrailAt(gap) {
+  const S = HOME, T = HP.trail;
+  let px = S.pos.x, pz = S.pos.z, py = S.ground ? S.y : S.floor || 0, acc = 0;
+  for (let i = T.length - 1; i >= 0; i--) {
+    const q = T[i], d = Math.hypot(q.x - px, q.z - pz);
+    if (acc + d >= gap) { const k = (gap - acc) / (d || 1); return { x: px + (q.x - px) * k, z: pz + (q.z - pz) * k, y: q.y }; }
+    acc += d; px = q.x; pz = q.z; py = q.y;
+  }
+  return { x: px, z: pz, y: py, end: true };
+}
+// straight to somewhere (going home, coming to you, after a ball), round what's in the way (your own rules: the pet in
+// your place for a moment)
+function hpMoveTo(tx, tz, sp, dt) {
+  const S = HOME, P = HP, dx = tx - P.x, dz = tz - P.z, d = Math.hypot(dx, dz);
+  if (d < 1e-3) return 0;
+  const st = Math.min(d, sp * dt), nx = P.x + (dx / d) * st, nz = P.z + (dz / d) * st;
+  const sx = S.pos.x, sz = S.pos.z, svx = S.vel.x, svz = S.vel.z, sy = S.y;
+  S.pos.x = P.x; S.pos.z = P.z; S.y = P.y;
+  homeMove(nx, nz);
+  const gx = S.pos.x, gz = S.pos.z;
+  S.pos.x = sx; S.pos.z = sz; S.vel.x = svx; S.vel.z = svz; S.y = sy;
+  const got = Math.hypot(gx - P.x, gz - P.z);
+  P.x = gx; P.z = gz;
+  P.stuck = got < st * 0.3 ? P.stuck + dt : Math.max(0, P.stuck - dt);
+  return got;
+}
+// ---- each frame
+function hpFrame(dt) {
+  const S = HOME, P = HP;
+  hpHearts(dt); petDustTick(dt);
+  if ((!legend.dog.made && !P.scene) || P.mode === 'off' || !P.m) { hpButton(); return; }
+  hpModel();
+  const m = P.m, sz = m.B.size, x0 = P.x, z0 = P.z, mode = P.mode;
+  const pd = Math.hypot(S.pos.x - P.x, S.pos.z - P.z), psp = S.ride && !S.inside ? Math.abs(S.ride.sp) : Math.hypot(S.vel.x, S.vel.z);
+  let want = null;   // (a pose it has to have)
+  if (mode === 'leash' || mode === 'follow') {
+    hpTrail();
+    // waits while someone's in your way (Jack, the squirrel, Unknown), a game's on, or you're on the swing
+    if (S.encounterOn || S.game || S.props.swing.ride) { P.back = mode; P.mode = 'wait'; P.waitT = 0; }
+    else {
+      if (S.inside !== (mode === 'follow') && !P.scene) hpMode(S.inside ? 'follow' : 'leash');
+      if (P.mode === 'leash' && !P.hinted && !legend.pet.leashSeen) { P.hinted = true; legend.pet.leashSeen = 1; homeHint(legend.dog.name + '\'S ON THE LEASH · THE PAW BUTTON: LET GO (OR CALL)'); homeWait(5).then(() => { if (/ON THE LEASH/.test($('hmHint').textContent)) homeHint(''); }); }
+      const gap = 1.15 + 0.35 * sz, tg = hpTrailAt(gap), dx = tg.x - P.x, dz = tg.z - P.z, d = Math.hypot(dx, dz);
+      let sp = Math.min(psp + d * 3.2, 15);
+      if (pd > HP_LEASH + 0.8) sp = Math.min(17, sp + (pd - HP_LEASH - 0.8) * 5);
+      if (pd > 14 || (d > 6 && P.stuck > 0.6)) { P.x = tg.x; P.z = tg.z; P.y = tg.y; }   // (left behind: it's there)
+      else if (d > 0.02) { const st = Math.min(d, sp * dt); P.x += (dx / d) * st; P.z += (dz / d) * st; }
+      if (P.ground && tg.y > P.y + 0.3 && d < 1.1) { P.vy = Math.sqrt(2 * 18 * (tg.y - P.y + 0.35)); P.ground = false; }   // (up onto what you climbed)
+      // you jump, it hops
+      if (!S.ground && P.prevG && S.vy > 2 && pd < 4 && P.ground) { P.vy = 3.4 + Math.min(2.2, S.vy * 0.12); P.ground = false; }
+      if (P.mode === 'leash' && !S.inside) { const w = Math.hypot(P.x - x0, P.z - z0); if (w > 0) { P.walkAcc = (P.walkAcc || 0) + w; if (P.walkAcc > 30) { P.walkAcc -= 30; legend.pet.walk += 30; petDaily('w', 1, 60, 2); } } }
+    }
+  }
+  if (P.mode === 'wait') {
+    P.waitT += dt;
+    if (!(S.encounterOn || S.game || S.props.swing.ride) && P.waitT > 0.4) { hpMode('come'); P.back = null; }
+    want = P.waitT > 1 ? 'sit' : null;
+  }
+  if (P.mode === 'rug') {
+    want = 'lie';
+    if (pd < 3.6 && S.camMode !== 'mirror' && S.camMode !== 'creator') { P.act = { st: 'cheer', t: 0, dur: 0.9 }; hpVoice(0.7); hpMode('follow'); }
+  }
+  if (P.mode === 'go') {
+    const h = hpHomeSpot(), got = hpMoveTo(h.x, h.z, 4.2, dt);
+    if (Math.hypot(h.x - P.x, h.z - P.z) < 0.25 || (pd > 30 && P.stuck > 0.3) || P.stuck > 1.6) { if (h.y > 0.5 && pd < 30) { P.vy = 6; P.ground = false; } hpAtHome(); P.y = Math.max(P.y, 0); }
+    void got;
+  }
+  if (P.mode === 'come') {
+    const tx = S.pos.x - Math.sin(S.face) * 1.2, tz = S.pos.z - Math.cos(S.face) * 1.2;
+    if (pd > 28 || P.stuck > 1.0) { P.x = tx; P.z = tz; P.y = S.ground ? S.y : 0; P.stuck = 0; if (pd > 28) hdPop(legend.dog.name + '!', '#ffd23f'); }
+    else hpMoveTo(tx, tz, 8.5, dt);
+    if (Math.hypot(S.pos.x - P.x, S.pos.z - P.z) < 1.7) hpMode(S.inside ? 'follow' : 'leash');
+  }
+  if (P.mode === 'home') {
+    const h = hpHomeSpot();
+    if (Math.hypot(P.x - h.x, P.z - h.z) > 0.3) { P.mode = 'go'; }
+    else { P.face += angTo(P.face, pd < 5 ? Math.atan2(S.pos.x - P.x, S.pos.z - P.z) : h.face) * Math.min(1, dt * 3); want = pd < 5 ? (pd < 2.5 ? 'sit' : 'stand') : petJoyNow() < 40 ? 'lie' : null; }
+  }
+  if (P.mode === 'fetch') hpFetchStep(dt);
+  if (P.mode === 'scene' && P.goto) { const g = P.goto; hpMoveTo(g.x, g.z, g.sp || 4, dt); if (Math.hypot(g.x - P.x, g.z - P.z) < 0.08) { P.goto = null; if (g.face != null) P.face = g.face; } }
+  // up and down: on the ground it stays on it; off something it falls
+  const fl = hdFloorAt(P.x, P.z, P.y);
+  if (P.ground) { if (fl < P.y - 0.36) { P.ground = false; P.vy = 0; } else P.y += (fl - P.y) * Math.min(1, dt * 20); }
+  if (!P.ground) { const y0 = P.y; P.vy -= 18 * dt; P.y += P.vy * dt; const f2 = hdFloorAt(P.x, P.z, Math.max(y0, P.y)); if (P.y <= f2 && P.vy <= 0) { P.y = f2; P.vy = 0; P.ground = true; } }
+  P.prevG = S.ground;
+  // which way it faces, how fast it's going, what it's doing
+  const mv = Math.hypot(P.x - x0, P.z - z0) / Math.max(dt, 1e-3);
+  P.sp += (mv - P.sp) * Math.min(1, dt * 10);
+  if (mv > 0.3) P.face += angTo(P.face, Math.atan2(P.x - x0, P.z - z0)) * Math.min(1, dt * 12);
+  else if ((P.mode === 'leash' || P.mode === 'follow') && pd < 4) P.face += angTo(P.face, Math.atan2(S.pos.x - P.x, S.pos.z - P.z)) * Math.min(1, dt * 2);
+  if ((P.menu || P.edit) && !P.goto) { P.face += angTo(P.face, P.edit ? P.editFace + PETUI.spin : Math.atan2(S.pos.x - P.x, S.pos.z - P.z)) * Math.min(1, dt * (P.edit ? 20 : 6)); }
+  P.idle = P.sp > 0.25 ? 0 : P.idle + dt;
+  let st = !P.ground ? 'jump' : P.sp > 3.0 ? 'run' : P.sp > 0.25 ? 'walk' : P.idle > 1.4 ? (P.idle > 9 && !S.inside && P.mode !== 'leash' ? 'lie' : 'sit') : 'stand';
+  if (want && P.ground && P.sp < 0.5) st = want;
+  if (P.menu) st = 'sit';
+  if (P.edit && !P.goto) st = 'stand';
+  if (P.act) { P.act.t += dt; if (P.ground || P.act.st === 'flip') st = P.act.st; if (P.act.t > P.act.dur) P.act = null; }
+  if (P.carry) st = P.sp > 0.25 ? st : 'stand';
+  P.st = st;
+  m.joy = petJoyNow() / 100;
+  dogPose(m, st, P.sp, dt, S.t);
+  placeDog(m, P.x, P.y, P.z, P.face, st, S.t);
+  m.root.visible = !P.hide && (!S.inside || hmIn(P.x, P.z) || P.scene);
+  // the leash (on it outdoors); the gift box by it; food in the bowl
+  hpLeashDraw(P.mode === 'leash' && m.root.visible);
+  hpHouseSync();
+  hpButton();
+}
+function hpHouseSync() {
+  const H = HOME.petHouse; if (!H) return;
+  const P = HP, g = H.gift, show = legend.dog.made && petGiftReady() && P.mode === 'home' && !(P.m && !P.m.root.visible);   // (a gift: waiting by its house)
+  g.visible = show;
+  if (show) { g.position.set(P.x + Math.sin(P.face) * 0.45 * (P.m ? P.m.B.size : 1), P.y, P.z + Math.cos(P.face) * 0.45 * (P.m ? P.m.B.size : 1)); g.rotation.y = P.face + 0.5; }
+  H.food.visible = legend.pet.fed === petDay() && (P.feedT || 0) > HOME.t - 40;
+}
+// ---- the leash: a line from your hand to its collar, slack when it's close, taut when it's not
+function hpLeashDraw(on) {
+  const S = HOME, P = HP, N = 14;
+  if (!P.leash) {
+    P.leash = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.013, 0.013, 1, 5), new THREE.MeshBasicMaterial({ color: 0xc8402a }), N);
+    P.leash.frustumCulled = false; S.scene.add(P.leash);
+  }
+  if (P.leash.parent !== S.scene) S.scene.add(P.leash);
+  P.leash.visible = on; if (!on) return;
+  const r = S.me, h = profile.hand === 'left' ? r.handR : r.handL;
+  h.getWorldPosition(_hpA); if (P.m.coal) _hpB.set(P.x, P.y + P.m.R * 2 * P.m.B.size, P.z); else { P.m.neck.getWorldPosition(_hpB); _hpB.y += 0.02; }
+  const d = _hpA.distanceTo(_hpB), sag = Math.max(0, HP_LEASH - d) * 0.42 + 0.02;
+  let px = _hpA.x, py = _hpA.y, pz = _hpA.z;
+  for (let i = 1; i <= N; i++) {
+    const t = i / N, x = lerp(_hpA.x, _hpB.x, t), z = lerp(_hpA.z, _hpB.z, t), y = Math.max(lerp(_hpA.y, _hpB.y, t) - sag * 4 * t * (1 - t), Math.max(S.floor || 0, P.y) + 0.02);
+    const dx = x - px, dy = y - py, dz = z - pz, L = Math.hypot(dx, dy, dz) || 1e-4;
+    _hpQ.setFromUnitVectors(_hpUp, _hpS.set(dx / L, dy / L, dz / L)); _hpS.set(1, L, 1);
+    _hpM.compose(_hpC.set((x + px) / 2, (y + py) / 2, (z + pz) / 2), _hpQ, _hpS);
+    P.leash.setMatrixAt(i - 1, _hpM);
+    px = x; py = y; pz = z;
+  }
+  P.leash.instanceMatrix.needsUpdate = true;
+}
+// ---- the paw button: LET GO (it trots home) / CALL (it comes running, on the leash)
+function hpButton() {
+  const b = $('hdPet'); if (!b) return;
+  const S = HOME, P = HP, on = S.on && legend.dog.made && P.mode !== 'off' && !S.inside && !P.scene && S.camMode === 'street';
+  if (b.hidden === on) b.hidden = !on;
+  if (!on) return;
+  const solo = $('hdRide').hidden; if (b.classList.contains('solo') !== solo) b.classList.toggle('solo', solo);
+  const lab = P.mode === 'leash' || P.mode === 'come' ? 'LET GO' : 'CALL ' + legend.dog.name;
+  if ($('hdPetLab').textContent !== lab) $('hdPetLab').textContent = lab;
+}
+function hpPaw() {
+  const S = HOME, P = HP;
+  if (!S.on || !legend.dog.made || S.inside || P.scene || S.lock) return;
+  if (P.mode === 'fetch') hpFetchEnd();
+  if (P.mode === 'leash' || P.mode === 'come') hpGoHome(); else hpCall();
+}
+function hpGoHome() { const P = HP; hpMode('go'); hdPop(legend.dog.name + ' HEADS HOME', '#fff'); homeSnd('swish', 0.4); }
+function hpCall() { const P = HP; if (P.mode === 'off') return; hpMode('come'); hpVoice(0.6); hdPop('HERE, ' + legend.dog.name + '!', '#ffd23f'); }
+function hpVoice(v) { homeSnd(petVoice(), v); }
+// the stop: stand still by it (or by its house, when it's home) and SET
+function hpStop() {
+  const S = HOME, P = HP;
+  if (!legend.dog.made || P.mode === 'off' || P.scene || P.edit || S.inside || !P.m || !P.m.root.visible) return null;
+  if ((P.mode === 'leash' || P.mode === 'fetch') && (Math.hypot(S.vel.x, S.vel.z) > 0.3 || S.ride)) { P.stillT = 0; return null; }
+  if (P.mode === 'leash') { P.stillT = (P.stillT || 0) + 1; if (P.stillT < 20) return null; }
+  if (P.mode === 'fetch') return null;
+  return { id: 'pet', x: P.x, z: P.z, y: P.y + (P.m.bodyY + 0.62) * P.m.B.size + 0.2, r: 1.8, btn: 'set', lab: petGiftReady() ? legend.dog.name + ' · GIFT!' : legend.dog.name };
+}
+// ---- hearts over it (petting it, feeding it)
+function hpHearts(dt) {
+  const S = HOME, P = HP;
+  for (let i = P.hearts.length - 1; i >= 0; i--) {
+    const h = P.hearts[i]; h.t += dt;
+    h.s.position.y += dt * 0.7; h.s.position.x += Math.sin(h.t * 5 + i) * dt * 0.2; h.s.material.opacity = Math.max(0, 1 - h.t / 1.3);
+    if (h.t > 1.3) { S.scene.remove(h.s); h.s.material.dispose(); P.hearts.splice(i, 1); }
+  }
+}
+function hpHeartPop(n) {
+  const S = HOME, P = HP;
+  if (!HP.heartTex) HP.heartTex = canvasTex2(64, 64, (g, W) => { g.fillStyle = '#ff5a7a'; g.beginPath(); g.moveTo(W / 2, W * 0.85); g.bezierCurveTo(W * 0.05, W * 0.5, W * 0.15, W * 0.1, W / 2, W * 0.32); g.bezierCurveTo(W * 0.85, W * 0.1, W * 0.95, W * 0.5, W / 2, W * 0.85); g.fill(); g.lineWidth = 4; g.strokeStyle = '#17110d'; g.stroke(); });
+  for (let i = 0; i < (n || 3); i++) {
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: HP.heartTex, transparent: true, depthWrite: false }));
+    s.scale.set(0.22, 0.22, 1); s.position.set(P.x + (Math.random() - 0.5) * 0.4, P.y + (P.m.bodyY + 0.5) * P.m.B.size + i * 0.12, P.z + (Math.random() - 0.5) * 0.4);
+    S.scene.add(s); P.hearts.push({ s, t: -i * 0.15 });
+  }
+}
+// ---- SET by it: what you'll do together
+async function hpMenu() {
+  const S = HOME, P = HP, D = legend.dog, run = S.run;
+  if (S.lock || S.game || P.mode === 'off') return;
+  S.lock = true; S.vel.x = S.vel.z = 0; S.charge = null; if (S.ride) hdRideSet(null);
+  S.face = Math.atan2(P.x - S.pos.x, P.z - S.pos.z);
+  P.menu = true;
+  const items = [];
+  if (petGiftReady()) items.push(['gift', 'OPEN ' + D.name + '\'S GIFT']);
+  items.push(['pet', 'PET ' + D.name]);
+  items.push(['fetch', 'PLAY FETCH']);
+  items.push(['tricks', 'TRICKS ▸']);
+  if (legend.pet.fed !== petDay()) items.push(['feed', 'FEED ' + D.name]);
+  items.push(['leash', P.mode === 'leash' ? 'LET ' + D.name + ' GO HOME' : 'WALK ' + D.name]);
+  items.push(['look', D.name + '\'S LOOK ▸']);
+  items.push(['no', 'NOT NOW']);
+  $('hmChoice').classList.toggle('two', items.length > 5);
+  const c = await homeChoice(items.map((x) => x[1]));
+  $('hmChoice').classList.remove('two');
+  if (!HOME.on || S.run !== run) return;
+  P.menu = false;
+  const k = items[c][0];
+  if (k === 'gift') await hpGift();
+  else if (k === 'pet') await hpPet();
+  else if (k === 'fetch') { S.lock = false; hpFetchStart(); return; }
+  else if (k === 'tricks') await hpTricks();
+  else if (k === 'feed') await hpFeed();
+  else if (k === 'leash') { if (P.mode === 'leash') hpGoHome(); else hpMode('leash'); }
+  else if (k === 'look') await hpLook();
+  if (HOME.on && S.run === run) S.lock = false;
+}
+async function hpPet() {
+  const S = HOME, P = HP, cat = petIsCat();
+  S.act = { kind: 'dig', t: 0, dur: 1.4 };
+  P.act = { st: 'pet', t: 0, dur: 2.2 }; P.m.happy = 2.5;
+  hpHeartPop(3);
+  homeSnd(cat ? 'purr' : 'yip', cat ? 1 : 0.6);
+  legend.pet.pets++;
+  petDaily('p', 4, 40, 12);
+  await homeWait(1.6);
+}
+async function hpTricks() {
+  const S = HOME, P = HP, D = legend.dog, own = DOG_TRICKS.filter((t) => legend.dogTricks.includes(t.id));
+  if (!own.length) { await homeSay('YOU', D.name + ' doesn\'t know any tricks yet. (Teach some: LOCKER, PET, TRICKS.)', { auto: 3.2, thought: true }); return; }
+  let from = 0;
+  for (;;) {
+    const page = own.slice(from, from + 6), more = own.length > from + 6;
+    const opts = page.map((t) => petTrickName(t)).concat(more ? ['MORE ▸'] : [], ['BACK']);
+    $('hmChoice').classList.toggle('two', opts.length > 5);
+    const c = await homeChoice(opts);
+    $('hmChoice').classList.remove('two');
+    if (!HOME.on) return;
+    if (c < page.length) { hpTrick(page[c].id); petDaily('p', 2, 40, 4); await homeWait(Math.min(2.4, (DOG_TRICK_T[page[c].id] || 1.4) + 0.2)); return; }
+    if (more && c === page.length) { from += 6; continue; }
+    return;
+  }
+}
+function hpTrick(id) {
+  const P = HP, cat = petIsCat();
+  if (id === 'zoom') { P.act = { st: 'run', t: 0, dur: 0.1 }; P.zoomT = HOME.t + 3; hpZoom(); return; }
+  P.act = { st: id === 'bark' ? 'bark' : id, t: 0, dur: DOG_TRICK_T[id] || 1.4 };
+  if (id === 'bark') hpVoice(0.9);
+  else if (id === 'howl') homeSnd(cat ? 'hiss' : 'howl', 0.8);
+  else if (id === 'flip') { P.vy = 5.2; P.ground = false; homeSnd('whoosh', 0.6); }
+  else if (id === 'dig') homeSnd('rustle', 0.5);
+}
+function hpZoom() {   // (round you, fast, a few times)
+  const P = HP, S = HOME, cx = S.pos.x, cz = S.pos.z;
+  P.mode = 'scene'; P.scene = false;
+  const go = async () => { for (let i = 0; i < 10; i++) { const a = i * 1.4; P.goto = { x: cx + Math.sin(a) * 2.2, z: cz + Math.cos(a) * 2.2, sp: 11 }; await homeWait(0.22); } P.goto = null; hpMode(S.inside ? 'follow' : P.out ? 'leash' : 'come'); };
+  go();
+}
+async function hpFeed() {
+  const S = HOME, P = HP, D = legend.dog, home = Math.hypot(P.x - HP_BOWL.x, P.z - HP_BOWL.z) < 14 && !S.inside;
+  const prev = P.mode;
+  if (home) {   // its bowl: it goes to it
+    P.mode = 'scene'; P.goto = { x: HP_BOWL.x + 0.42, z: HP_BOWL.z + 0.3, sp: 4.5 };
+    P.feedT = S.t; legend.pet.fed = petDay(); hpHouseSync();
+    homeSnd('rustle', 0.4);
+    await homeUntil(() => !P.goto || !HOME.on);
+    P.face = Math.atan2(HP_BOWL.x - P.x, HP_BOWL.z - P.z);
+  } else await homeSay('YOU', 'A treat from my pocket. Here you go, ' + D.name + '.', { auto: 1.8, thought: true });
+  legend.pet.fed = petDay(); P.feedT = S.t;
+  P.act = { st: 'eat', t: 0, dur: 2.4 }; homeSnd('chomp', 0.7);
+  await homeWait(1.2); homeSnd('chomp', 0.7);
+  await homeWait(1.3);
+  hpHeartPop(2);
+  petBond(15, 22);
+  if (home) { if (prev === 'leash') hpMode('leash'); else hpAtHome(); }
+}
+async function hpGift() {
+  const S = HOME, P = HP, D = legend.dog, g = petGiftClaim();
+  if (!g) return;
+  P.act = { st: 'cheer', t: 0, dur: 0.9 }; hpVoice(0.8); hpHouseSync();
+  await homeCard('FROM ' + D.name, [g.pts ? { pts: g.pts, sub: D.name + ' dug it up somewhere. Another gift tomorrow.' } : { name: PET_GEAR_BY[g.gear].name, sub: 'New gear for ' + D.name + ': LOCKER, PET, GEAR.', icon: 'gift' }]);
+  homeSync();
+}
+// its look: the panel, the camera on it
+async function hpLook() {
+  const S = HOME, P = HP, cam0 = S.camMode;
+  P.edit = true; P.editFace = Math.atan2(S.pos.x - P.x, S.pos.z - P.z) + 0.45; PETUI.spin = 0;
+  S.camMode = 'petedit';
+  PETUI.tab = 'look';
+  openDogPanel(null, { home: true });
+  await homeUntil(() => G.panel === 'homeUI');
+  P.edit = false; S.camMode = cam0 === 'petedit' ? 'street' : cam0;
+  homeSync();
+}
+// ---- fetch: HIT throws it (the way you face), it brings it back (a cat, now and then, doesn't), SET stops
+const HPF = { toy: null, st: 'hand', p: new V3(), v: new V3(), t: 0, prev: 'leash' };
+function hpFetchStart() {
+  const S = HOME, P = HP;
+  if (!HPF.toy) { const t = new THREE.Mesh(PG.ball, toonMat({ color: petIsCat() ? 0xec4899 : 0x9be23c, gradientMap: toonGrad })); t.scale.setScalar(0.13); t.castShadow = true; HPF.toy = t; }
+  HPF.toy.material.color.setHex(petIsCat() ? 0xec4899 : 0x9be23c);
+  if (HPF.toy.parent !== S.scene) S.scene.add(HPF.toy);
+  HPF.toy.visible = true; HPF.st = 'hand'; HPF.prev = P.mode === 'leash' || P.out ? 'leash' : 'home';
+  P.mode = 'fetch'; P.fetchSt = 'wait';
+  S.onAct = hpFetchAct;
+  homeHint('HIT: THROW IT · SET: DONE PLAYING');
+}
+function hpFetchAct(kind) {
+  const S = HOME, P = HP;
+  if (P.mode !== 'fetch') { S.onAct = null; return false; }
+  if (kind === 'set') { hpFetchEnd(); return true; }
+  if (kind === 'hit' && HPF.st === 'hand') {
+    const h = homeHand(); HPF.p.copy(h);
+    HPF.v.set(Math.sin(S.face) * 8.5, 4.6, Math.cos(S.face) * 8.5); HPF.st = 'fly'; HPF.t = 0;
+    homeSnd('whoosh', 0.6); P.fetchSt = 'chase'; P.act = null;
+    return true;
+  }
+  return kind === 'hit';
+}
+function hpFetchEnd() {
+  const S = HOME, P = HP;
+  if (HPF.toy) HPF.toy.visible = false;
+  if (S.onAct === hpFetchAct) S.onAct = null;
+  P.carry = false;
+  if (/HIT: THROW IT/.test($('hmHint').textContent)) homeHint('');
+  if (P.mode === 'fetch') { if (HPF.prev === 'leash') hpMode('come'); else P.mode = 'go'; }
+}
+function hpFetchStep(dt) {
+  const S = HOME, P = HP, T = HPF, sz = P.m.B.size;
+  if (S.encounterOn || S.inside) { hpFetchEnd(); return; }
+  // the toy: in your hand, flying (it bounces), on the ground, in its mouth
+  if (T.st === 'hand') T.toy.position.copy(homeHand());
+  else if (T.st === 'fly') {
+    T.t += dt; T.v.y -= 18 * dt;
+    const nx = T.p.x + T.v.x * dt, nz = T.p.z + T.v.z * dt;
+    if (!HD_WALK.some(([x0, x1, z0, z1]) => nx > x0 && nx < x1 && nz > z0 && nz < z1) || S.solids.some((q) => q[4] > T.p.y && nx > q[0] && nx < q[1] && nz > q[2] && nz < q[3] && !(q[5] && q[4] < T.p.y + 0.1))) { T.v.x *= -0.3; T.v.z *= -0.3; }
+    else { T.p.x = nx; T.p.z = nz; }
+    T.p.y += T.v.y * dt;
+    const fl = hdFloorAt(T.p.x, T.p.z, T.p.y) + 0.065;
+    if (T.p.y < fl) { T.p.y = fl; T.v.y = Math.abs(T.v.y) * 0.38; T.v.x *= 0.7; T.v.z *= 0.7; if (T.v.y < 0.8) T.v.y = 0; if (Math.hypot(T.v.x, T.v.z) < 0.4 && T.v.y === 0) T.st = 'ground'; }
+    T.toy.position.copy(T.p); T.toy.rotation.x += dt * 9;
+    if (T.t > 7) { T.st = 'hand'; hdPop(legend.dog.name + ' CAN\'T REACH IT', '#fff'); P.fetchSt = 'wait'; }
+  } else if (T.st === 'mouth') { if (P.m.coal) T.toy.position.set(P.x, P.y + P.m.R * 2 * sz + 0.07, P.z); else { P.m.jaw.getWorldPosition(_hpA); T.toy.position.set(_hpA.x + Math.sin(P.face) * 0.08 * sz, _hpA.y - 0.02, _hpA.z + Math.cos(P.face) * 0.08 * sz); } }
+  else T.toy.position.copy(T.p);
+  // it: waiting for the throw, after it, back to you with it (or, a cat, now and then: sitting by it)
+  const pd = Math.hypot(S.pos.x - P.x, S.pos.z - P.z);
+  if (P.fetchSt === 'wait') { if (pd > 2.2) hpMoveTo(S.pos.x - Math.sin(S.face) * 1.4, S.pos.z - Math.cos(S.face) * 1.4, 5, dt); P.face += angTo(P.face, Math.atan2(S.pos.x - P.x, S.pos.z - P.z)) * Math.min(1, dt * 6); }
+  else if (P.fetchSt === 'chase') {
+    hpMoveTo(T.p.x, T.p.z, 8.5, dt);
+    const d = Math.hypot(T.p.x - P.x, T.p.z - P.z);
+    if (T.st === 'ground' && d < 0.4 * Math.max(0.7, sz) && T.p.y < P.y + 0.5) {
+      if (petIsCat() && Math.random() < 0.3) { P.fetchSt = 'keep'; P.act = { st: 'sit', t: 0, dur: 99 }; }
+      else { T.st = 'mouth'; P.carry = true; P.fetchSt = 'back'; }
+    } else if (T.st === 'ground' && P.stuck > 1.2) { T.st = 'hand'; P.fetchSt = 'wait'; hdPop(legend.dog.name + ' CAN\'T REACH IT', '#fff'); }
+  } else if (P.fetchSt === 'back') {
+    hpMoveTo(S.pos.x + Math.sin(S.face) * 0.6, S.pos.z + Math.cos(S.face) * 0.6, 7.5, dt);
+    if (pd < 1.0 || P.stuck > 1.5) { T.st = 'hand'; P.carry = false; P.fetchSt = 'wait'; legend.pet.fetch++; petDaily('f', 3, 15, 5); P.m.happy = 1.5; hpVoice(0.5); homeSnd('coin', 0.5); }
+  } else if (P.fetchSt === 'keep') {   // (the cat kept it: go and get it)
+    if (Math.hypot(S.pos.x - T.p.x, S.pos.z - T.p.z) < 0.9) { T.st = 'hand'; P.act = null; P.fetchSt = 'wait'; }
+  }
+}
+// ---- the bathroom door: shut while you're in there the first time (something's scratching at it); it swings in
+function hpDoor(dt) {
+  const D = HOME.door; if (!D) return;
+  D.open += (D.want - D.open) * Math.min(1, dt * 5);
+  D.g.rotation.y = -Math.PI / 2 * D.open; if (D.refl) D.refl.rotation.y = D.g.rotation.y;
+  D.solid[4] = D.open < 0.6 ? 99 : -1;
+}
+// ---- a new legend (or one who never made theirs): the mirror, then a scratch at the door. Open it, and who's there?
+// Dog or cat, what it looks like, its name; then Mom and Dad.
+async function homePetMeet() {
+  const S = HOME, P = HP, run = S.run, alive = () => HOME.on && HOME.run === run;
+  S.lock = true;
+  await homeWait(0.5); if (!alive()) return;
+  homeSnd('scratch', 0.9);
+  await homeWait(0.9); if (!alive()) return;
+  await homeSay('YOU', '...What\'s that? Something\'s scratching at the door.', { auto: 2.4, thought: true });
+  if (!alive()) return;
+  homeSnd('scratch', 1);
+  await homeFade(() => { S.camMode = 'house'; S.pos.set(-13.1, 0, -4.35); S.face = Math.PI / 2; S.vel.x = S.vel.z = 0; homeCamSnap(); });
+  hpModel(); Object.assign(P, { mode: 'scene', scene: true, hide: true, x: -10.75, z: -4.1, y: 0, face: -Math.PI / 2, act: null, goto: null, edit: false });
+  if (HOME.door) HOME.door.want = 0;
+  homeHint('SOMETHING\'S AT THE DOOR: OPEN IT');
+  S.lock = false;
+  let waiting = true;
+  (async () => { while (waiting && alive()) { await homeWait(1.7); if (waiting && alive()) homeSnd('scratch', 0.75); } })();
+  await homeRing(-12.45, -3.95);
+  waiting = false; if (!alive()) return;
+  homeHint(''); S.lock = true; S.vel.x = S.vel.z = 0; S.face = Math.PI / 2;
+  if (HOME.door) HOME.door.want = 1;
+  homeSnd('door');
+  await homeWait(0.35); if (!alive()) return;
+  // in it comes, and who is it? Dog or cat, its look, its name
+  P.hide = false; P.goto = { x: -12.3, z: -4.5, sp: 2.6, face: 0.4 };
+  P.edit = true; P.editFace = 0.4; PETUI.spin = 0;
+  S.face = Math.atan2(-12.3 - S.pos.x, -4.5 - S.pos.z);
+  S.camMode = 'petedit';
+  openDogPanel(null, { meet: true });
+  await homeUntil(() => G.panel === 'homeUI');
+  if (!alive()) return;
+  P.edit = false; P.goto = null; P.x = -12.3; P.z = -4.5;
+  if (!legend.dog.made) legend.dog.made = true;
+  legend.pet.t = petNow(); petBond(20, 30);
+  saveLegend(); syncMenus();
+  S.camMode = 'house';
+  P.act = { st: 'cheer', t: 0, dur: 0.9 }; hpVoice(0.9); hpHeartPop(3);
+  await homeSay('YOU', 'There you are, ' + legend.dog.name + '! Three summers, and you still waited by the door.', { auto: 2.8 });
+  P.scene = false; hpMode('follow');
+}
+// ---- its look, in the house or out: the camera in front of it, it in the space beside the panel
+function hpCamWant(outPos, outLook) {
+  const P = HP, sz = P.m ? P.m.B.size : 1, f = P.editFace || 0, d = 1.2 * sz + 0.55;
+  outPos.set(P.x + Math.sin(f) * d, P.y + 0.4 * sz + 0.3, P.z + Math.cos(f) * d);
+  outLook.set(P.x, P.y + 0.34 * sz, P.z);
+}
+function petRect() {
+  const ov = $('dogPanel'), C = ov && ov.querySelector('.card'), W = VIEW.w, H = VIEW.h;
+  if (!ov || ov.hidden || !C) return { x: 0, y: 0, w: W, h: H };
+  const cs = getComputedStyle(ov), pt = parseFloat(cs.paddingTop) || 0, pb = parseFloat(cs.paddingBottom) || 0;
+  if (C.offsetLeft > W * 0.25) return { x: 0, y: Math.min(pt, 24), w: C.offsetLeft, h: H - pb - Math.min(pt, 24) };
+  return { x: 0, y: pt, w: W, h: Math.max(80, C.offsetTop - pt) };
+}
+function hpCam(dt) {
+  const S = HOME, cam = S.cam;
+  if (S.camMode !== 'petedit' || !HP.m) return;
+  const R = petRect(), W = VIEW.w, H = VIEW.h, sz = HP.m.B.size, d = S.camPos.distanceTo(S.camLook) || 1;
+  const fh = Math.max(0.15, (0.6 * R.h) / H), fw = Math.max(0.15, (0.7 * R.w) / W);
+  const want = clamp((2 * Math.atan(Math.max((0.95 * sz) / (2 * d * fh), (1.3 * sz) / (2 * d * cam.aspect * fw))) * 180) / Math.PI, 18, 75);
+  cam.fov += (want - cam.fov) * Math.min(1, dt * 6);
+  cam.setViewOffset(W, H, W / 2 - (R.x + R.w / 2), H / 2 - (R.y + R.h / 2), W, H);
+}
+onTap($('hdPet'), (e) => { if (e) e.stopPropagation(); hpPaw(); });
+addEventListener('keydown', (e) => { if (e.code !== 'KeyP' || e.repeat || !HOME.on || G.panel !== 'homeUI') return; const a = document.activeElement; if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')) return; hpPaw(); });
+// a new friendship level: said out loud (at home)
+function petLevelUp(lv) { if (HOME.on) { hdPop(legend.dog.name + ': FRIENDSHIP ' + lv + '!', '#ff8fc8'); if (HP.m && HP.mode !== 'off') hpHeartPop(4); } }
+// ---- a legend who never made one, out in the neighborhood: a scratch at the front door; go and see, and it's there
+async function homePetMeetOut() {
+  const S = HOME, P = HP, run = S.run, alive = () => HOME.on && HOME.run === run;
+  if (window.__petNoMeet) return;   // (the tests from before pets)
+  await homeWait(1.2); if (!alive() || legend.dog.made) return;
+  await homeUntil(() => !S.lock && !S.say && !S.choice && !S.card && !S.encounterOn && !S.game && !S.inside); if (!alive() || legend.dog.made) return;
+  homeSnd('scratch', 1);   // (nothing in your way: a sound, a word up top, a ring at the door; go when you like)
+  homeHint('SOMETHING\'S SCRATCHING AT YOUR FRONT DOOR: GO SEE');
+  homeWait(6).then(() => { if (/SCRATCHING AT YOUR FRONT DOOR/.test($('hmHint').textContent)) homeHint(''); });
+  let waiting = true;
+  (async () => { while (waiting && alive()) { await homeWait(1.7); if (waiting && alive()) homeSnd('scratch', 0.7); } })();
+  await homeRing(HW.door, 0.42);
+  waiting = false; if (!alive()) return;
+  homeHint(''); S.lock = true; S.vel.x = S.vel.z = 0; if (S.ride) hdRideSet(null);
+  homeSnd('door');
+  hpModel(); Object.assign(P, { mode: 'scene', scene: true, hide: false, x: HW.door, z: -0.45, y: 0, face: 0, act: null, ground: true, vy: 0 });
+  P.m.root.visible = true; P.goto = { x: HW.door + 0.35, z: 1.8, sp: 2.4, face: 0.5 };
+  P.edit = true; P.editFace = 0.5; PETUI.spin = 0;
+  S.face = Math.atan2(HW.door + 0.35 - S.pos.x, 1.8 - S.pos.z);
+  S.camMode = 'petedit';
+  openDogPanel(null, { meet: true });
+  await homeUntil(() => G.panel === 'homeUI'); if (!alive()) return;
+  P.edit = false; P.goto = null; P.x = HW.door + 0.35; P.z = 1.8;
+  if (!legend.dog.made) legend.dog.made = true;
+  legend.pet.t = petNow(); petBond(20, 30); saveLegend(); syncMenus();
+  S.camMode = 'street';
+  P.act = { st: 'cheer', t: 0, dur: 0.9 }; hpVoice(0.9); hpHeartPop(3);
+  await homeSay('YOU', 'There you are, ' + legend.dog.name + '! Come on: a walk.', { auto: 2.4 });
+  P.scene = false; hpMode('leash'); S.lock = false;
+}
 function hmPost(P, x, z, h, col, r) { P.push({ geo: PG.cyl, matrix: partMatrix(null, x, h / 2, z, { s: [r || 0.12, h, r || 0.12] }), color: hmCol(col) }); }
 function buildHome() {
   const S = new THREE.Scene();
@@ -32894,6 +34436,14 @@ function buildHome() {
   hmWall(BATH, HW.bathX, HW.z0, HW.bathX, HW.bathDoor[0], H, bathMat2, 0, [-1, 0]);
   hmWall(BATH, HW.bathX, HW.bathDoor[1], HW.bathX, HW.bathZ, H, bathMat2, 0, [-1, 0]);
   hmWall(BATH, HW.bathX, HW.bathDoor[0], HW.bathX, HW.bathDoor[1], H - 2.15, bathMat2, 2.15, [-1, 0]);
+  {   // v14.1: its door (hinged at the back; it swings into the bathroom)
+    const door = new THREE.Group(); door.position.set(HW.bathX, 0, HW.bathDoor[0]); IN.add(door);
+    const dp = []; box(dp, 0, 1.06, 0.5, 0.045, 2.1, 0.97, 0xf4f1ea); box(dp, 0, 1.06, 0.5, 0.05, 1.7, 0.7, 0xe6dccb);
+    for (const s of [-1, 1]) box(dp, s * 0.04, 1.0, 0.86, 0.04, 0.05, 0.06, 0xc8a24a);
+    const dm = new THREE.Mesh(mergeParts(dp), VCOL); dm.castShadow = true; door.add(dm);
+    HOME.door = { g: door, open: 1, want: 1, solid: [HW.bathX - 0.08, HW.bathX + 0.08, HW.bathDoor[0], HW.bathDoor[1], -1, false, 0] };
+    HOME.solids.push(HOME.door.solid);
+  }
   const ceil = new THREE.Mesh(new THREE.PlaneGeometry(HW.bathX - HW.x0, HW.bathZ - HW.z0), toonMat({ color: 0xf4f7f7, gradientMap: toonGrad }));
   ceil.rotation.x = Math.PI / 2; ceil.position.set((HW.x0 + HW.bathX) / 2, H, (HW.z0 + HW.bathZ) / 2); BATH.add(ceil);
   const lamp = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.16), new THREE.MeshBasicMaterial({ color: 0xfff8de }));
@@ -32954,6 +34504,7 @@ function buildHome() {
   const mG = new THREE.Group(); mG.position.z = M.z; mG.scale.z = -1; S.add(mG);
   const reflRoom = BATH.clone(); reflRoom.position.z = -M.z; mG.add(reflRoom);   // (the bathroom, flipped through the glass)
   HOME.mirrorG = mG; HOME.reflRoom = reflRoom;
+  if (HOME.door) { HOME.door.refl = HOME.door.g.clone(); reflRoom.add(HOME.door.refl); }   // (v14.1)
   const frame = new THREE.Mesh(mergeParts([
     { geo: PG.box, matrix: partMatrix(null, M.x, M.y0 - 0.04, HW.z0 + 0.03, { s: [M.w + 0.16, 0.08, 0.06] }), color: C(0xdfe6ee) },
     { geo: PG.box, matrix: partMatrix(null, M.x, M.y1 + 0.04, HW.z0 + 0.03, { s: [M.w + 0.16, 0.08, 0.06] }), color: C(0xdfe6ee) },
@@ -33199,6 +34750,8 @@ function openHome(opts) {
   $('hmLeave').hidden = !(opts.mission || legend.home.walked);   // (v14.0: the neighbourhood: leave any time) $('hmSkip').hidden = true; $('hmHint').hidden = true; $('homeSay').hidden = true; $('hmChoice').hidden = true; $('hmToast').hidden = true; $('hmStyle').hidden = true; $('hmPrompt').hidden = true;
   homeSync();
   homeFadeIn();
+  if (HOME.door) HOME.door.want = HOME.door.open = st === 'mirror' && !legend.dog.made ? 0 : 1;   // (v14.1: shut only for the scratch at it)
+  hpStart(st);
   homeStory(st);
 }
 function homeOff() {   // (out of here, wherever to)
@@ -33272,7 +34825,8 @@ const _hv = new V3(), _hv2 = new V3(), _hp = new V3();
 function homeCamWant(outPos, outLook) {
   const P = HOME.pos, m = HOME.camMode, M = HW.mirror;
   if (m === 'mirror') { outPos.set(M.x, 1.48, -4.05); outLook.set(M.x, 1.25, M.z); return; }
-  if (m === 'creator') { crHomeWant(outPos, outLook); return; }   // you in the mirror, beside LOOK (v13.9: closed in on the part you're on)
+  if (m === 'creator') { crHomeWant(outPos, outLook); return; }
+  if (m === 'petedit') { hpCamWant(outPos, outLook); return; }   // (v14.1: your pet's look)   // you in the mirror, beside LOOK (v13.9: closed in on the part you're on)
   if (m === 'house') { outPos.set(clamp(P.x * 0.6 - 3.6, -11.6, -6.4), 5.4, 3.9); outLook.set(clamp(P.x * 0.75 - 2.2, -12.2, -5.8), 0.5, -3.4 + (P.z + 3.2) * 0.25); return; }
   if (m === 'fix' && HOME.camFix) { outPos.copy(HOME.camFix.pos); outLook.copy(HOME.camFix.look); return; }
   hdCamWant(outPos, outLook);   // (v14.0: behind you, round you)
@@ -33797,6 +35351,7 @@ function homeFrame(dt) {
     placeBlob(R);
   }
   homePeople(dt);
+  hpDoor(dt); hpFrame(dt);   // (v14.1)
   homeProps(dt);
   homeStops(dt);
   if (S.encounter) S.encounter(dt);
@@ -33827,6 +35382,7 @@ function homeFrame(dt) {
   Lk.target.position.set(S.pos.x + ax, 0, S.pos.z + az); Lk.target.updateMatrixWorld();
   if (Lk.shadow.mapSize.x !== sunLight.shadow.mapSize.x) { Lk.shadow.mapSize.copy(sunLight.shadow.mapSize); if (Lk.shadow.map) { Lk.shadow.map.dispose(); Lk.shadow.map = null; } }
   crHomeCam(dt);   // (v13.9)
+  hpCam(dt);   // (v14.1)
   if (!window.__grassNoDraw) renderer.render(S.scene, cam);
   homeUiFrame(dt);
 }
@@ -34023,6 +35579,8 @@ function homeSnd(kind, k) {
     else if (kind === 'reveal') ballSfx('reveal', v);
     else if (kind === 'roll') noise('lowpass', 220, 0.6, 0.5, 0.16 * v, t);
     else if (kind === 'whoosh') { noise('bandpass', 900, 0.8, 0.22, 0.2 * v, t); noise('highpass', 2600, 0.6, 0.16, 0.1 * v, t + 0.04); }
+    else if (kind === 'bark') { tone('sawtooth', 430, 210, 0.1, 0.22 * v, t); noise('bandpass', 700, 1.2, 0.08, 0.25 * v, t); tone('sawtooth', 400, 190, 0.12, 0.2 * v, t + 0.16); noise('bandpass', 650, 1.2, 0.09, 0.22 * v, t + 0.16); }   // (v14.1)
+    else if (PET_SND[kind]) petSnd(kind, v);
   } catch (_) { /* (a sound that can't play just doesn't) */ }
 }
 // ---- v12.5 (the walk, continued): who's talking, what you're near, the rewards, the story itself
@@ -34087,6 +35645,7 @@ function homeAward(key, items) {
   return true;
 }
 const HM_ICON = {
+  gift: '<svg viewBox="0 0 40 40"><rect x="6" y="15" width="28" height="20" fill="#d8342c" stroke="#17110d" stroke-width="2.6"/><rect x="4" y="10" width="32" height="7" fill="#e8473a" stroke="#17110d" stroke-width="2.6"/><path d="M20 10 V35" stroke="#ffd23f" stroke-width="5"/><path d="M20 10 C14 2 8 6 12 10 M20 10 C26 2 32 6 28 10" fill="none" stroke="#ffd23f" stroke-width="3"/></svg>',
   pts: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#ffd23f" stroke="#17110d" stroke-width="3"/><circle cx="20" cy="20" r="10" fill="none" stroke="#c89a16" stroke-width="3"/></svg>',
   shoe: '<svg viewBox="0 0 40 40"><path d="M6 28 L6 12 L16 12 L18 20 C26 21 34 23 35 28 L35 31 L6 31 Z" fill="#f1e6cc" stroke="#17110d" stroke-width="2.6" stroke-linejoin="round"/><path d="M6 31 L35 31" stroke="#c0894f" stroke-width="4"/><path d="M6 14 L16 14" stroke="#17b3a3" stroke-width="3"/></svg>',
   shirt: '<svg viewBox="0 0 40 40"><path d="M13 6 L20 9 L27 6 L36 12 L32 19 L29 17 L29 35 L11 35 L11 17 L8 19 L4 12 Z" fill="#c8402a" stroke="#17110d" stroke-width="2.6" stroke-linejoin="round"/><path d="M11 22 H29 M11 28 H29 M17 9 V35 M23 9 V35" stroke="#7a2418" stroke-width="2"/></svg>',
@@ -34210,6 +35769,7 @@ function homeStops() {
   if (S.camMode !== 'street' || S.encounterOn || S.props.swing.ride) { S.near = null; return; }
   let best = null, bd = 1e9;
   for (const P of HM_STOPS) { if ((S.ride && P.lab === 'RIDE') || (S.game && P.id.slice(0, 2) === 'g_')) continue; const d = Math.hypot(S.pos.x - P.x, S.pos.z - P.z); if (d < P.r && d < bd) { bd = d; best = P; } }
+  const pn = hpStop(); if (pn) { const d = Math.hypot(S.pos.x - pn.x, S.pos.z - pn.z); if (d < pn.r && d - 0.9 < bd) { bd = d; best = pn; } }   // (v14.1: your pet: it comes first, close up)
   S.near = best;
 }
 function homeStopAct(kind) {
@@ -34680,6 +36240,7 @@ async function homeStreet() {
     }
   });
   hdEncounters();
+  if (!legend.dog.made && legend.created) homePetMeetOut();   // (v14.1)
   if (!first) return;
   await homeUntil(() => hdInPark(S.pos.x, S.pos.z) && !S.encounterOn && !S.game);
   if (!S.on || S.run !== run) return;
@@ -34757,6 +36318,7 @@ function hdStopAct(N) {
     hdRideSet(k);
     return true;
   }
+  if (N.id === 'pet') { hpMenu(); return true; }   // (v14.1)
   if (N.id === 'store') { hdStoreGo(); return true; }
   if (N.id === 'court') { hdCourtAsk(); return true; }
   if (N.id === 'lemonade') { hdLemonade(); return true; }
@@ -35365,6 +36927,7 @@ async function homeMirror() {
     }
   }
   S.pose = null;
+  if (!legend.dog.made && HOME.on) await homePetMeet();   // (v14.1: a scratch at the door)
 }
 // the living room: Mom and Dad, the stick, a thousand points, Dad's old shoes, what kind of legend you'll be
 async function homeCrib(fromMirror) {
@@ -35384,6 +36947,7 @@ async function homeCrib(fromMirror) {
   if (fresh) {
     await homeSay('MOM', 'Look at you! Three summers, and you come home taller than your father.');
     await homeSay('DAD', 'Taller. Not better. Not yet.');
+    if (legend.dog.made) await homeSay('MOM', petIsCat() ? legend.dog.name + ' slept on your bed every night you were gone.' : legend.dog.name + ' sat by that door every night you were gone.');   // (v14.1)
     await homeSay('MOM', 'And I bet the first place you\'re going is the Block. Don\'t even try to tell me it isn\'t.');
     await homeSay('DAD', 'Course it is. That court\'s where your mom and I met.');
     await homeSay('MOM', 'He asked for my number after I blocked him four times in one game.');
@@ -35431,6 +36995,7 @@ async function homeCrib(fromMirror) {
     await homeSay(R.who[1], R.say[1]);
   } else await homeSay('DAD', 'Look at you. Already a legend. Go on: walk down to the Block, like the old days.');
   H.step = Math.max(H.step, 2); saveLegend();
+  if (legend.dog.made && !H.walked) await homeSay('MOM', 'And take ' + legend.dog.name + '! Somebody\'s waited three summers for a walk.');   // (v14.1)
   await homeSay('MOM', 'The Block\'s not going anywhere. Go! Be home before the streetlights come on.');
   P.MOM.mode = 'wave'; P.DAD.mode = 'arms';
   S.lock = false;
@@ -35665,6 +37230,7 @@ window.__grass = {
   CHIP_LISTS, SW_LISTS, gearPrice, gearId, hasGear, HAIR_STYLES, HEADWEAR, HAT_PICKS, SHIRTS, PANTS, SHORTS_COLORS, NEW_HAIRS, NEW_HATS, NEW_SHIRTS, NEW_PANTS, LOOK_OLD9, LABELS, packLook138: typeof packLook138 === 'function' ? packLook138 : null,   // (v13.9)
   CR, CR_STEPS, CR_OUTFITS, CR_FRAMES, CR_CATS, TS, tsDraw, tsLook, tsSet, tsSync, crFrameOf, crM, crMeasure, crRect, crSetCat, crStepGo, crBegin, crPick, crRandom, crUndo, crTryOne, crTryOutfit, crTryBuy, crTryClear, crSync, crLookSrc, syncCreator, beginCreation, creatorChanged, get creatingLegend() { return creatingLegend; },   // (v13.9: the creator)
   HD, HDM, HD_RIDES, HD_LOTS, HD_EXITS, HM_STOPS, HM_WALK, hdRideSet, hdRideNext, hdJump, hdTrick, hdFloorAt, hdRampH, hdBail, hdCamWant, homeCamSnap, homeStopAct, homeMove, hmIn, renderer, closeShop, openShop, SHOP, hdInPark, homeLeave, HDL, HD_CARPATH, hdPathAt, audioInit, HDG, HD_STK, HD_RACE, HM_STYLES, homeLog, homeHint,   // (v14.0)
+  ev(s) { return eval(s); },   // (v14.1)
   renderRaw() { sky.position.copy(camera.position); renderer.render(scene, camera); },
   info: () => Object.assign({}, renderer.info.render, { geometries: renderer.info.memory.geometries, programs: renderer.info.programs.length }),
 };
