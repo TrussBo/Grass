@@ -2021,6 +2021,53 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
 .srtier li { display: flex; justify-content: space-between; gap: 8px; font: 600 13px/1.35 var(--font-ui); color: #dbe4f3; }
 .srtier li b { color: #fff; font-weight: 800; }
 /* PLAY: INVENTORY above your name */
+.mdplaces { position: absolute; left: var(--plx, 150px); bottom: calc(100% + 8px); display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px 0 10px; border: 0; background: var(--md-navy); color: #fff; transform: skewX(-12deg); box-shadow: 0 6px 18px rgba(0,0,0,.35); font: italic 800 14px var(--font-ui); letter-spacing: 0.08em; cursor: pointer; }
+.mdplaces > * { transform: skewX(12deg); }
+.mdplaces svg { width: 18px; height: 18px; color: #ffd96a; }
+.mdplaces .n { font-style: normal; font: 800 11px var(--font-ui); background: #ffd96a; color: #1b1b22; border-radius: 9px; padding: 1px 6px; }
+.mdplaces .n:empty { display: none; }
+.mdplaces.new::after { content: ''; position: absolute; top: -5px; right: -5px; width: 11px; height: 11px; border-radius: 50%; background: #ff3b30; box-shadow: 0 0 0 2px #fff; }
+.plcard { width: min(560px, 100%); }
+.plhead { display: flex; align-items: center; justify-content: space-between; }
+.plhead h2 { margin: 0; font: italic 900 30px var(--font-ui); letter-spacing: 0.04em; }
+.plx2 { border: 0; background: transparent; font: 800 22px var(--font-ui); cursor: pointer; color: inherit; }
+.plsub { margin: 0; font: 600 13px var(--font-ui); opacity: 0.8; }
+.pllist { display: grid; gap: 8px; }
+.plrow { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 2px solid var(--ink); border-left: 8px solid var(--pc, #ffd23f); border-radius: 12px; background: rgba(255,255,255,0.55); }
+.plrow:not(.found) { opacity: 0.62; border-left-color: #9a9aa6; }
+.plrow.soon { opacity: 0.42; }
+.plx { display: grid; flex: 1; min-width: 0; }
+.plx b { font: italic 900 17px var(--font-ui); letter-spacing: 0.04em; }
+.plx small { font: 700 11px var(--font-ui); letter-spacing: 0.06em; opacity: 0.75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.plgo { border: 2px solid var(--ink); border-radius: 10px; background: #ffd23f; font: italic 900 15px var(--font-ui); padding: 6px 16px; cursor: pointer; box-shadow: 2px 2px 0 var(--ink); }
+.pllock { font: 900 13px var(--font-ui); opacity: 0.7; padding: 6px 10px; }
+#wdCard { position: absolute; right: max(12px, var(--sr)); bottom: calc(14px + var(--sb)); width: min(430px, calc(100% - 24px)); max-height: calc(100% - 110px - var(--st)); overflow-y: auto; display: grid; gap: 8px; padding: 12px 14px 14px; pointer-events: auto; z-index: 6;
+  background: rgba(16, 16, 24, 0.94); border: 2px solid #d9b04a; border-radius: 14px; color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+.wdc-top { display: flex; align-items: center; gap: 10px; }
+.wdc-top b { flex: 1; font: italic 900 17px var(--font-ui); letter-spacing: 0.06em; color: #ffd96a; }
+.wdc-top span { font: italic 800 13px var(--font-ui); opacity: 0.85; }
+.wdc-top button { border: 0; background: transparent; color: #fff; font: 800 20px var(--font-ui); cursor: pointer; padding: 0 2px 0 8px; }
+.wdc-list { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+.wdct { flex: none; display: grid; gap: 1px; min-width: 96px; padding: 7px 10px; border: 2px solid #3a3a48; border-radius: 10px; background: #22222e; color: #fff; text-align: left; cursor: pointer; }
+.wdct b { font: italic 800 12.5px var(--font-ui); letter-spacing: 0.04em; white-space: nowrap; }
+.wdct small { font: 700 11px var(--font-ui); color: #ffd96a; }
+.wdct.own small { color: #7dff9a; }
+.wdct.sel { border-color: #ffd96a; background: #3a3020; }
+.wdc-info { font: 600 12.5px var(--font-ui); opacity: 0.92; }
+.wdc-info b { font-weight: 900; letter-spacing: 0.04em; }
+.wdcbars { display: flex; gap: 10px; margin-top: 5px; }
+.wdcbars i { flex: 1; font: italic 800 10px var(--font-ui); letter-spacing: 0.08em; padding-top: 4px; background: linear-gradient(90deg, #ffd96a var(--v), #3a3a48 var(--v)) top / 100% 4px no-repeat; }
+.wdc-row { display: grid; gap: 4px; }
+.wdc-row .lbl { font: italic 800 11px var(--font-ui); letter-spacing: 0.1em; opacity: 0.8; }
+.wdc-row .swatches { display: flex; flex-wrap: wrap; gap: 5px; }
+.wdc-row .sw { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #ffffff55; cursor: pointer; font: 800 12px var(--font-ui); color: #fff; background: #333; }
+.wdc-row .sw[aria-pressed="true"] { border-color: #ffd96a; box-shadow: 0 0 0 2px #ffd96a; }
+.wdc-act { display: flex; gap: 8px; }
+.wdc-act button { flex: 1; padding: 10px; border: 0; border-radius: 10px; font: italic 900 15px var(--font-ui); letter-spacing: 0.06em; cursor: pointer; }
+.wdcbuy { background: #ffd23f; color: #1b1b22; }
+.wdcbuy:disabled { background: #5a5a66; color: #c8c8d0; cursor: default; }
+.wdcwear { background: #2fbf71; color: #fff; }
+@media (max-height: 460px) { #wdCard { width: min(400px, 48%); bottom: calc(8px + var(--sb)); gap: 6px; padding: 9px 11px 11px; } .wdc-row .sw { width: 22px; height: 22px; } }
 .mdinv { position: absolute; left: 0; bottom: calc(100% + 8px); display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px 0 10px; border: 0; background: var(--md-navy); color: #fff; transform: skewX(-12deg); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); cursor: pointer; font: italic 800 15px var(--font-ui); letter-spacing: 0.1em; }
 .mdinv > * { transform: skewX(12deg); }
 .mdinv svg { width: 18px; height: 18px; color: var(--md-gold); }
@@ -2475,6 +2522,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
     <div class="mdstrap">
       <button class="mdname" id="btnLegendCard" type="button" aria-label="My legend"><span class="lclogo"><canvas id="lcLogo" width="72" height="72" hidden aria-hidden="true"></canvas></span><span class="num" id="lcNum">#7</span><span class="nm"><b id="lcName">YOU</b><small id="lcMeta">LEVEL 0 · 0 PTS</small></span></button>
       <button class="mdloot" id="btnShop" type="button" aria-label="The Sweat Stop: Chai T's shop"><canvas id="bpShop" width="76" height="76" aria-hidden="true"></canvas><span class="lt"><b>SWEAT STOP</b><small id="bpMeta">CHAI T'S SHOP</small></span></button>
+      <button class="mdplaces" id="btnPlaces" type="button" aria-label="Places"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.8" r="2.4" fill="currentColor"/></svg><span>PLACES</span><i class="n"></i></button>
       <button class="mdinv" id="btnBalls" type="button" aria-label="Inventory"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h16v11H4zM9 8.5V5.5h6v3M4 13.5h16M11 12v3h2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>INVENTORY</span></button>
       <button class="mdpass" id="btnPass" type="button" hidden aria-label="The Christmas pass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-1.5-3-5-3.6-5.4-1.6C6.2 7.2 9.6 7 12 7zm0 0c1.5-3 5-3.6 5.4-1.6.4 1.8-3 1.6-5.4 1.6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span class="pt"><b>CHRISTMAS PASS</b><small id="psBtnTier">TIER 0</small></span><i></i></button>
     </div>
@@ -2499,6 +2547,13 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
     <div class="mappanel off" id="mapPanel"></div>
   </div>
   <!-- v12.2 SETTINGS > BUTTONS: the button layout (and your keys, and a controller's buttons) -->
+  <div class="overlay" id="placesPanel" hidden>
+    <div class="card plcard">
+      <div class="plhead"><h2>PLACES</h2><button type="button" class="plx2" id="plClose" aria-label="Close">✕</button></div>
+      <p class="plsub">Walk around the courts' areas to find them. Then GO takes you straight there.</p>
+      <div class="pllist" id="plList"></div>
+    </div>
+  </div>
   <div class="overlay" id="buttonsPanel" hidden>
     <div class="card settings buttons" id="btnsCard"></div>
   </div>
@@ -2768,8 +2823,20 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
           <div class="field" data-focus="legs"><span class="lbl">KNEE PADS</span><div class="seg" data-toggle="knees"><button type="button" data-v="true">ON</button><button type="button" data-v="false">OFF</button></div></div>
           <div class="field wide" data-focus="chest"><span class="lbl">CHAIN</span><div class="tiles" data-chips="chain" data-frame="chest"></div></div>
           <div class="field wide" id="chainColField" data-focus="chest"><span class="lbl">CHAIN METAL</span><div class="swatches" data-sw="chainCol"></div></div>
-          <div class="field wide" data-focus="head"><span class="lbl">EARBUDS &amp; HEADPHONES</span><div class="tiles" data-chips="ears" data-frame="ears"></div></div>
+          <div class="field wide" id="chainGemField" data-focus="chest"><span class="lbl">ITS STONES</span><div class="swatches" data-sw="chainGem"></div></div>
+          <div class="field wide" data-focus="head"><span class="lbl">EARRINGS, EARBUDS &amp; HEADPHONES</span><div class="tiles" data-chips="ears" data-frame="ears"></div></div>
           <div class="field wide" id="earColField" data-focus="head"><span class="lbl">THEIR COLOR</span><div class="swatches" data-sw="earCol"></div></div>
+          <div class="field wide" id="earMetField" data-focus="head"><span class="lbl">EARRING METAL</span><div class="swatches" data-sw="earMet"></div></div>
+          <div class="field wide" id="earGemField" data-focus="head"><span class="lbl">ITS STONES</span><div class="swatches" data-sw="earGem"></div></div>
+          <div class="field wide" data-focus="top"><span class="lbl">WATCH OR BRACELET</span><div class="tiles" data-chips="wrist" data-frame="arms"></div></div>
+          <div class="field wide" id="wristMetField" data-focus="top"><span class="lbl">ITS METAL</span><div class="swatches" data-sw="wristMet"></div></div>
+          <div class="field wide" id="wristGemField" data-focus="top"><span class="lbl">ITS STONES (A SPORT WATCH: ITS STRAP)</span><div class="swatches" data-sw="wristGem"></div></div>
+          <div class="field wide" data-focus="top"><span class="lbl">RINGS</span><div class="tiles" data-chips="ring" data-frame="arms"></div></div>
+          <div class="field wide" id="ringMetField" data-focus="top"><span class="lbl">RING METAL</span><div class="swatches" data-sw="ringMet"></div></div>
+          <div class="field wide" id="ringGemField" data-focus="top"><span class="lbl">ITS STONES</span><div class="swatches" data-sw="ringGem"></div></div>
+          <div class="field wide" data-focus="head"><span class="lbl">GRILLS</span><div class="tiles" data-chips="grill" data-frame="head"></div></div>
+          <div class="field wide" id="grillMetField" data-focus="head"><span class="lbl">GRILL METAL</span><div class="swatches" data-sw="grillMet"></div></div>
+          <div class="field wide" id="grillGemField" data-focus="head"><span class="lbl">ITS STONES</span><div class="swatches" data-sw="grillGem"></div></div>
           <div class="field wide" data-focus="top"><span class="lbl">ARM TATTOO</span><div class="chipset" data-chips="tatArm"></div></div>
           <div class="field wide" data-focus="legs"><span class="lbl">LEG TATTOO</span><div class="chipset" data-chips="tatLeg"></div></div>
         </div>
@@ -3093,6 +3160,15 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
     <div class="hdpops" id="hdPops"></div>
     <button type="button" class="hdride" id="hdRide" hidden aria-label="Your ride"><svg viewBox="0 0 40 22" aria-hidden="true"><path d="M3 9 Q3 5 7 5 H33 Q37 5 37 9 Z" fill="currentColor"/><circle cx="11" cy="15" r="3.4" fill="currentColor"/><circle cx="29" cy="15" r="3.4" fill="currentColor"/></svg><b id="hdRideLab">RIDE</b></button>
     <button type="button" class="hdride hdpet" id="hdPet" hidden aria-label="Your pet"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="5" ry="4.2" fill="currentColor"/><circle cx="6" cy="9.5" r="2.1" fill="currentColor"/><circle cx="10" cy="6" r="2.1" fill="currentColor"/><circle cx="14" cy="6" r="2.1" fill="currentColor"/><circle cx="18" cy="9.5" r="2.1" fill="currentColor"/></svg><b id="hdPetLab">CALL</b></button>
+    <div id="wdCard" hidden>
+      <div class="wdc-top"><b id="wdcT"></b><span id="wdcPts"></span><button type="button" id="wdcX" aria-label="Close">✕</button></div>
+      <div class="wdc-list" id="wdcList"></div>
+      <div class="wdc-info" id="wdcInfo"></div>
+      <div class="wdc-row" id="wdcR0"><span class="lbl" id="wdcL0"></span><div class="swatches" id="wdcS0"></div></div>
+      <div class="wdc-row" id="wdcR1"><span class="lbl" id="wdcL1"></span><div class="swatches" id="wdcS1"></div></div>
+      <div class="wdc-row" id="wdcR2"><span class="lbl" id="wdcL2"></span><div class="swatches" id="wdcS2"></div></div>
+      <div class="wdc-act"><button type="button" class="wdcbuy" id="wdcBuy">BUY</button><button type="button" class="wdcwear" id="wdcWear">WEAR</button></div>
+    </div>
     <div class="hdpick" id="hdRidePick" hidden><button type="button" data-r="foot">ON FOOT</button><button type="button" data-r="board">SKATEBOARD</button><button type="button" data-r="scooter">SCOOTER</button><button type="button" data-r="bike">BIKE</button></div>
     <div class="hmfade" id="hmFade"></div>
   </div>
@@ -3183,7 +3259,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
 (() => {
 'use strict';
 // The version: shown in SETTINGS and on the cover of the guide book. Raise it with every update, then rebuild the guide.
-const VERSION = '14.3';
+const VERSION = '15.0';
 const $ = (id) => document.getElementById(id);
 const errBox = $('err');
 function showError(msg) { errBox.textContent = msg; errBox.hidden = false; }
@@ -3254,6 +3330,124 @@ const SHIRTS = ['tank', 'tee', 'longsleeve', 'polo', 'collar', 'rash', 'hoodie',
 // blue checks, Chrome's brown bear; trim that goes with the shirt). Earbuds and headphones, and chains, always have one.
 const ITEM_COLORS = [0xf4f1ea, 0x1b1b22, 0x8a8f96, 0x8a5a2b, 0xf2433a, 0xff8a1f, 0xffd23f, 0x2fbf71, 0x2f86e8, 0x1f2a4a, 0x8b5cf6, 0xec4899];
 const METAL_COLORS = [0xf2c230, 0xdfe6ee, 0xe9a387, 0x2a2a30, 0x9fe3ff, 0xf2433a, 0x2f86e8, 0xec4899];   // gold, chrome, rose gold, black, ice, red, blue, pink
+// ---- v15.0: MIDTOWN SHINE's jewelry (Truss: "Midtown there is a jewelry store and you unlock a bunch of jewelry options
+// (new outfit items)"; quiz: chains & pendants, earrings & studs, watches & bracelets, rings & grills; each piece its own
+// metal and stone). Bought only at the store (in the creator they're locked till then); worn like the rest of your look.
+const JEWEL = {
+  chain: [{ id: 'rope', name: 'ROPE CHAIN', price: 900 }, { id: 'cuban', name: 'CUBAN LINK', price: 1800 }, { id: 'tennis', name: 'TENNIS CHAIN', price: 3500, gem: 1 },
+    { id: 'ballpend', name: 'BALL PENDANT', price: 1500 }, { id: 'starpend', name: 'STAR PENDANT', price: 1200, gem: 1 }, { id: 'locket', name: 'HEART LOCKET', price: 1000, gem: 1 }, { id: 'icedpend', name: 'ICED-OUT PIECE', price: 5000, gem: 1 }],
+  ears: [{ id: 'studs', name: 'STUDS', price: 500, gem: 1 }, { id: 'hoops', name: 'HOOPS', price: 700 }, { id: 'bighoops', name: 'BIG HOOPS', price: 900 },
+    { id: 'drops', name: 'DROPS', price: 1100, gem: 1 }, { id: 'cuffs', name: 'EAR CUFFS', price: 800 }, { id: 'icestuds', name: 'DIAMOND STUDS', price: 2500, gem: 1 }],
+  wrist: [{ id: 'sportwatch', name: 'SPORT WATCH', price: 800, gem: 1 }, { id: 'goldwatch', name: 'DRESS WATCH', price: 2000 }, { id: 'icedwatch', name: 'ICED WATCH', price: 5000, gem: 1 },
+    { id: 'bangle', name: 'BANGLE', price: 600 }, { id: 'tennisbr', name: 'TENNIS BRACELET', price: 2800, gem: 1 }, { id: 'beads', name: 'BEADS', price: 500, gem: 1 }],
+  ring: [{ id: 'band', name: 'BAND', price: 500 }, { id: 'signet', name: 'SIGNET RING', price: 900 }, { id: 'stack', name: 'STACKED RINGS', price: 1400, gem: 1 }, { id: 'champ', name: 'CHAMPIONSHIP RING', price: 4000, gem: 1 }],
+  grill: [{ id: 'top', name: 'GRILL', price: 1500 }, { id: 'full', name: 'FULL GRILL', price: 2500 }, { id: 'fangs', name: 'FANGS', price: 1200 }, { id: 'iced', name: 'ICED GRILL', price: 5000, gem: 1 }],
+};
+const JEWEL_SLOTS = ['chain', 'ears', 'wrist', 'ring', 'grill'];
+const JEWEL_CASE = { chain: 'CHAINS & PENDANTS', ears: 'EARRINGS & STUDS', wrist: 'WATCHES & BRACELETS', ring: 'RINGS', grill: 'GRILLS' };
+const JEWEL_COL = { chain: ['chainCol', 'chainGem'], ears: ['earMet', 'earGem'], wrist: ['wristMet', 'wristGem'], ring: ['ringMet', 'ringGem'], grill: ['grillMet', 'grillGem'] };
+const GEM_COLORS = [0xeaf6ff, 0xe0115f, 0x1f5fd8, 0x2fbf71, 0x9966cc, 0xff6fae, 0xffc83d, 0x1b1b22];   // diamond, ruby, sapphire, emerald, amethyst, pink, citrine, onyx
+const WRISTS = ['none', ...JEWEL.wrist.map((j) => j.id)], RINGS = ['none', ...JEWEL.ring.map((j) => j.id)], GRILLS = ['none', ...JEWEL.grill.map((j) => j.id)];
+const JEWEL_BY = {}; for (const s of JEWEL_SLOTS) for (const j of JEWEL[s]) JEWEL_BY[s + ':' + j.id] = Object.assign({ slot: s }, j);
+const jewelOf = (slot, id) => JEWEL_BY[slot + ':' + id] || null;
+// (the earrings are in the ear slot with the earbuds; the chains with the chains)
+const isEarring = (v) => !!JEWEL_BY['ears:' + v], isJewelChain = (v) => !!JEWEL_BY['chain:' + v];
+// ---- the pieces (made once, the first time someone wears one)
+var _JG = null;
+function jg() {
+  if (_JG) return _JG;
+  const shape = (pts) => { const s = new THREE.Shape(); pts.forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y))); s.closePath(); return s; };
+  const ex = (s, d) => { const g = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false, curveSegments: 6 }); g.translate(0, 0, -d / 2); return g; };
+  const star = []; for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 0.011 : 0.025; star.push([Math.cos(a) * r, Math.sin(a) * r]); }
+  const heart = new THREE.Shape(); heart.moveTo(0, -0.022); heart.bezierCurveTo(-0.03, 0.0, -0.018, 0.024, 0, 0.01); heart.bezierCurveTo(0.018, 0.024, 0.03, 0.0, 0, -0.022);
+  const bend = (g) => { const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) - 6 * p.getX(i) * p.getX(i)); g.computeVertexNormals(); return g; };   // (round the face, as the mouth is)
+  const beadRing = (R, r, n) => { const ps = []; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; ps.push({ geo: new THREE.SphereGeometry(r, 5, 4), matrix: new THREE.Matrix4().makeTranslation(Math.cos(a) * R, 0, Math.sin(a) * R), color: WHITE }); } return mergeParts(ps); };
+  _JG = {
+    stud: new THREE.SphereGeometry(0.0062, 6, 4), gem: new THREE.OctahedronGeometry(0.0075), gemBig: new THREE.OctahedronGeometry(0.011),
+    hoop: new THREE.TorusGeometry(0.016, 0.0022, 4, 14), bigHoop: new THREE.TorusGeometry(0.027, 0.0026, 4, 18), cuff: new THREE.TorusGeometry(0.019, 0.0026, 4, 10, Math.PI * 0.8),
+    drop: new THREE.CylinderGeometry(0.0014, 0.0014, 0.016, 4),
+    band: new THREE.TorusGeometry(0.052, 0.0065, 5, 18), tennisBr: new THREE.TorusGeometry(0.05, 0.0048, 4, 22), beads: beadRing(0.05, 0.0075, 14),
+    fRing: new THREE.TorusGeometry(0.0098, 0.0026, 4, 10), signet: new THREE.BoxGeometry(0.013, 0.006, 0.012), champ: new THREE.BoxGeometry(0.018, 0.011, 0.017),
+    grill: bend(new THREE.TorusGeometry(0.0262, 0.0046, 3, 12, Math.PI * 0.6).rotateZ(Math.PI * 0.2)), grill2: bend(new THREE.TorusGeometry(0.0212, 0.0042, 3, 10, Math.PI * 0.6).rotateZ(Math.PI * 0.2)),
+    fang: new THREE.ConeGeometry(0.0036, 0.011, 4),
+    rope: new THREE.TorusGeometry(0.104, 0.0115, 4, 28), cuban: new THREE.TorusGeometry(0.108, 0.017, 3, 22), tennis: new THREE.TorusGeometry(0.1, 0.0075, 4, 30), thin: new THREE.TorusGeometry(0.1, 0.005, 3, 24),
+    ball: new THREE.SphereGeometry(0.02, 10, 8), seam: new THREE.TorusGeometry(0.0202, 0.0018, 3, 16),
+    star: ex(shape(star), 0.006), heart: ex(heart, 0.007), disc: new THREE.CylinderGeometry(0.036, 0.036, 0.008, 16), discRim: new THREE.TorusGeometry(0.036, 0.004, 4, 18),
+  };
+  return _JG;
+}
+const jMetal = (look, k) => new THREE.Color(METAL_COLORS[clamp(look[k] | 0, 0, METAL_COLORS.length - 1)]);
+const jGem = (look, k) => new THREE.Color(GEM_COLORS[clamp(look[k] | 0, 0, GEM_COLORS.length - 1)]);
+// ---- the chains (on your chest, from the back of your neck: hung the way the gold and chrome ones are)
+function jewelChain(K, look) {
+  const c = look.chain; if (!isJewelChain(c)) return;
+  const { add, hips, fz, w, wn } = K, G = jg(), mc = new THREE.Color(look.chainColor != null ? look.chainColor : METAL_COLORS[0]), gc = jGem(look, 'chainGem');
+  const drape = (geo, R0, yf, gap, kx, col) => {
+    const zf = fz(yf) + gap, yb = 0.64, zb = -0.066 * wn, D = Math.hypot(yb - yf, zf - zb), tilt = Math.atan2(yb - yf, zf - zb), k = D / 2 / R0;
+    add(hips, geo, col || mc, 0, (yf + yb) / 2, (zf + zb) / 2, { r: [tilt + Math.PI / 2, 0, 0], s: [0.086 * kx * (0.75 + 0.25 * w) / R0, k, k], outline: false });
+  };
+  const hang = (geo, y, col, o) => add(hips, geo, col, 0, y, fz(y) + (o && o.gap || 0.018), Object.assign({ r: [-0.2, 0, 0], outline: false }, o));
+  if (c === 'rope') drape(G.rope, 0.104, 0.49, 0.012, 1.04);
+  else if (c === 'cuban') drape(G.cuban, 0.108, 0.5, 0.016, 1.08);
+  else if (c === 'tennis') { drape(G.tennis, 0.1, 0.5, 0.01, 1.02, gc); drape(G.thin, 0.1, 0.5, 0.006, 1.0); }
+  else {
+    drape(G.thin, 0.1, 0.44, 0.01, 1.0);
+    if (c === 'ballpend') { hang(G.ball, 0.425, C3(0xf4f1ea)); hang(G.seam, 0.425, mc, { r: [0.3, 0, 0.9] }); hang(G.seam, 0.425, mc, { r: [1.3, 0.6, 0] }); }
+    else if (c === 'starpend') { hang(G.star, 0.42, mc); hang(G.gem, 0.42, gc, { gap: 0.024, k: 0.6 }); }
+    else if (c === 'locket') { hang(G.heart, 0.425, mc); hang(G.gem, 0.428, gc, { gap: 0.023, k: 0.5 }); }
+    else if (c === 'icedpend') { hang(G.disc, 0.415, mc, { r: [Math.PI / 2 - 0.2, 0, 0] }); hang(G.discRim, 0.415, gc, { r: [-0.2, 0, 0], gap: 0.021 }); hang(G.gemBig, 0.415, gc, { gap: 0.026 }); }
+  }
+}
+// ---- earrings (head space: the lobes are just under the ears)
+function jewelEars(H, look) {
+  const e = look.ears; if (!isEarring(e)) return;
+  const G = jg(), mc = jMetal(look, 'earMet'), gc = jGem(look, 'earGem');
+  for (const sx of [1, -1]) {
+    const x = 0.1235 * sx, y = -0.036, z = -0.006;
+    if (e === 'studs') H(G.gem, gc, x, y, z, { k: 0.7, outline: false });
+    else if (e === 'icestuds') { H(G.gemBig, gc, x + 0.002 * sx, y, z, { k: 0.85, outline: false }); H(G.stud, mc, x, y, z - 0.003, { k: 0.8, outline: false }); }
+    else if (e === 'hoops') H(G.hoop, mc, x + 0.003 * sx, y - 0.015, z, { r: [0, Math.PI / 2, 0], outline: false });
+    else if (e === 'bighoops') H(G.bigHoop, mc, x + 0.003 * sx, y - 0.026, z, { r: [0, Math.PI / 2, 0], outline: false });
+    else if (e === 'drops') { H(G.stud, mc, x, y, z, { k: 0.7, outline: false }); H(G.drop, mc, x + 0.001 * sx, y - 0.01, z, { outline: false }); H(G.gem, gc, x + 0.001 * sx, y - 0.021, z, { s: [0.8, 1.2, 0.8], outline: false }); }
+    else if (e === 'cuffs') H(G.cuff, mc, x - 0.004 * sx, y + 0.026, z - 0.006, { r: [0, Math.PI / 2, sx * 1.4], outline: false });
+  }
+}
+// ---- grills (your teeth, gold, in your smile: on the mouth's own curve, just inside it)
+function jewelGrill(H, look) {
+  const g = look.grill; if (!g || g === 'none' || look.noFace || look.muzzle != null) return;
+  const G = jg(), mc = jMetal(look, 'grillMet'), gc = jGem(look, 'grillGem'), z = (look.face === 'beard' ? 0.14 : 0.13) + 0.0025;
+  if (g === 'fangs') { for (const sx of [1, -1]) H(G.fang, mc, 0.0175 * sx, -0.0705, z - 0.003, { r: [Math.PI + 0.3, 0, 0], outline: false }); return; }
+  H(G.grill, g === 'iced' ? gc : mc, 0, -0.046, z, { r: [0.3, 0, Math.PI], outline: false });
+  if (g === 'full' || g === 'iced') H(G.grill2, mc, 0, -0.046, z - 0.0008, { r: [0.3, 0, Math.PI], outline: false });
+}
+// ---- the watch or bracelet: on the wrist that doesn't hit (the left, if you hit right-handed)
+const jewelOnWrist = (look, sx) => !!look.wrist && look.wrist !== 'none' && sx === (look.hand === 'left' ? -1 : 1);   // (its wristband comes off)
+function jewelWrist(add, A, sx, look, w) {
+  const v = look.wrist; if (!v || v === 'none') return;
+  const off = look.hand === 'left' ? -1 : 1; if (sx !== off) return;
+  const G = jg(), mc = jMetal(look, 'wristMet'), gc = jGem(look, 'wristGem'), kw = [0.74 * w, 1, 0.56 * w];
+  if (v === 'sportwatch' || v === 'goldwatch' || v === 'icedwatch') {
+    add(A.wrist, G2.watch, v === 'sportwatch' ? gc : mc, 0, 0.028, 0, { s: kw, outline: false });
+    add(A.wrist, G2.watchFace, v === 'sportwatch' ? C3(0x1b1b22) : mc, 0, 0.028, 0.027 * w, { r: [Math.PI / 2, 0, 0], k: 1.05, outline: false });
+    add(A.wrist, G2.watchFace, C3(v === 'sportwatch' ? 0x9fe3ff : 0xf4f1ea), 0, 0.028, 0.0295 * w, { r: [Math.PI / 2, 0, 0], k: 0.78, outline: false });
+    if (v === 'icedwatch') add(A.wrist, G.discRim, gc, 0, 0.028, 0.03 * w, { s: [0.66, 0.66, 0.66], outline: false });
+  } else if (v === 'bangle') add(A.wrist, G.band, mc, 0, 0.03, 0, { r: [Math.PI / 2, 0, 0], s: [0.74 * w * 0.95, 0.56 * w * 1.25, 1], outline: false });
+  else if (v === 'tennisbr') { add(A.wrist, G.tennisBr, gc, 0, 0.03, 0, { r: [Math.PI / 2, 0, 0], s: [0.74 * w * 0.98, 0.56 * w * 1.27, 1], outline: false }); }
+  else if (v === 'beads') add(A.wrist, G.beads, gc, 0, 0.03, 0, { s: [0.74 * w * 0.98, 1, 0.56 * w * 1.22], outline: false });
+}
+// (the torus lies flat: round the wrist, its hole along the arm)
+// ---- rings: on the first two fingers of the hand that doesn't hit (stacked: both hands)
+function jewelRing(add, A, sx, look, hk, m, skH) {
+  const v = look.ring; if (!v || v === 'none') return;
+  const off = look.hand === 'left' ? -1 : 1; if (sx !== off && v !== 'stack') return;
+  const G = jg(), mc = jMetal(look, 'ringMet'), gc = jGem(look, 'ringGem');
+  const at = (i) => [[0.031, -0.092], [0.0105, -0.096], [-0.0105, -0.094], [-0.03, -0.087]][i];
+  const put = (i, dy, geo, col, o) => { const [x, y] = at(i); add(A.hand, geo, col, m * x * hk, (y - 0.012 - dy) * hk, 0.001, Object.assign({ r: [Math.PI / 2, 0, 0], s: [hk, hk, hk], skin: skH, outline: false }, o)); };
+  if (v === 'band') put(1, 0, G.fRing, mc);
+  else if (v === 'signet') { put(1, 0, G.fRing, mc); put(1, 0, G.signet, mc, { r: [0, 0, 0] }); }
+  else if (v === 'stack') { put(1, 0, G.fRing, mc); put(1, 0.007, G.fRing, gc); put(2, 0, G.fRing, mc); }
+  else if (v === 'champ') { put(2, 0, G.fRing, mc); put(2, 0, G.champ, mc, { r: [0, 0, 0] }); put(2, -0.004, G.gem, gc, { r: [0, 0, 0], k: 0.9 }); }
+}
 const PANTS = ['shorts', 'trunks', 'sweats', 'slacks'];
 const SHOE_TYPES = ['low', 'high', 'clogs', 'flipflops', 'slides', 'dress', 'retro'];   // (v12.5: Dad's old shoes)
 const TATS = ['none', 'left', 'right', 'both'];
@@ -3331,6 +3525,10 @@ const HAIR_GROUPS = [
   ['STATEMENT STYLES', ['afro', 'blowout', 'puffs', 'curly', 'hightop', 'mohawk', 'frohawk', 'liberty', 'frosted', 'sideshave', 'superspikes', 'splitdye']],
 ];
 SHIRTS.push('apron', 'scrubs', 'vest', 'argyle', 'hivis'); LONG_SLEEVES.push('vest'); CHAINS.push('tie', 'bowtie', 'whistle', 'lanyard', 'medal', 'dogtag', 'pendant');   // (v14.3: the crews' clothes)
+CHAINS.push(...JEWEL.chain.map((j) => j.id)); EARS.push(...JEWEL.ears.map((j) => j.id));   // (v15.0: MIDTOWN SHINE)
+for (const k in JEWEL_BY) LABELS[k.split(':')[1]] = JEWEL_BY[k].name;
+// (what a 14.3 phone shows instead)
+const LOOK_OLD150 = { rope: 'gold', cuban: 'gold', tennis: 'chrome', ballpend: 'pendant', starpend: 'pendant', locket: 'pendant', icedpend: 'pendant' };
 Object.assign(LABELS, { apron: 'STORE APRON', scrubs: 'SCRUBS', vest: 'DEALER VEST', argyle: 'ARGYLE VEST', hivis: 'HI-VIS VEST', tie: 'NECKTIE', bowtie: 'BOW TIE', whistle: 'WHISTLE', lanyard: 'LANYARD', medal: "CHAMPION'S MEDAL", dogtag: 'DOG TAG', pendant: 'BIG PENDANT' });
 const NEW_HAIRS3 = ['boxbraids', 'fulani', 'locsup', 'starterlocs', 'braidpony', 'bantu', 'stitch', 'taper', 'flattop', 'crop', 'crewcut', 'hardpart', 'quiff', 'twa',
   'sleek', 'beachwaves', 'highpony', 'messybun', 'crownbraid', 'manbun', 'flow', 'longcurls', 'liberty', 'frosted', 'sideshave', 'blowout', 'superspikes', 'splitdye'];
@@ -3956,6 +4154,7 @@ const DEFAULT_LOOK = {
   height: 0, build: 'athletic', celebrate: 'flex', hand: 'right',
   burns: 'none', eyeShape: 'round', eyeColor: 0, hetero: false, eyeColor2: 4, shirt: 'tank', shirtNum: true, pants: 'shorts', shoeType: 'low', tatArm: 'none', tatLeg: 'none',
   chain: 'none', ears: 'none', idle: 'mix',   // v11
+  chainGem: 0, earMet: 0, earGem: 0, wrist: 'none', wristMet: 0, wristGem: 0, ring: 'none', ringMet: 0, ringGem: 0, grill: 'none', grillMet: 0, grillGem: 0,   // (v15.0: jewelry: each piece its metal and stone)
   hoodUp: false, hatCol: -1, earCol: 0, chainCol: 0, trimCol: -1,   // v11.1
   shirtCol: -1,   // v11.1.1: your shirt's colour (-1: your team's)
   celAce: '', celBlock: '', celWin: '',   // v12.3: your ACE, BLOCK and MATCH WIN celebrations ('': one that fits, from yours)
@@ -4916,6 +5115,8 @@ function cleanLook(src) {
   L.trail = TRAIL_IDS.includes(L.trail) ? L.trail : '';   // (v12.4)
   L.logo = cx(L.logo, -1, STICKERS.length); L.logoA = cx(L.logoA, 0, LOGO_COLORS.length); L.logoB = cx(L.logoB, 0, LOGO_COLORS.length); L.logoOn = L.logoOn !== false;   // (v12.5)
   L.logoD = dzClean(L.logoD); L.tats = tatClean(L.tats);   // (v13.7)
+  L.wrist = pick(WRISTS, L.wrist, 'none'); L.ring = pick(RINGS, L.ring, 'none'); L.grill = pick(GRILLS, L.grill, 'none');   // (v15.0: jewelry)
+  for (const s of JEWEL_SLOTS) { const [mk, gk] = JEWEL_COL[s]; if (mk !== 'chainCol') L[mk] = cx(L[mk], 0, METAL_COLORS.length); L[gk] = cx(L[gk], 0, GEM_COLORS.length); }
   if (L.logoD && L.logo < 0) Object.assign(L, (({ s, a, b }) => ({ logo: s, logoA: a, logoB: b }))(dzFallback(L.logoD)));
   L.height = inToH(htIn(L.height));   // (v12.4: whole inches, 4'8" to 7'3"; until 12.3 three-inch steps, -2 to 2, and Sky-Kai's 3)
   L.knees = L.knees === true; L.bands = L.bands !== false;
@@ -5230,6 +5431,7 @@ Object.assign(SHOP_GEAR.head, { beanie: 150, pombeanie: 200, snapback: 250, dura
 Object.assign(SHOP_GEAR.shirt, { jersey: 200, raglan: 150, crop: 150, turtle: 200, track: 300, bomber: 350, varsity: 400, puffer: 400, aloha: 250, stripes: 150 });
 Object.assign(SHOP_GEAR.pants, { jeans: 200, cargo: 250, joggers: 150, trackpants: 200, leggings: 150, jorts: 150, cargoshorts: 200, bball: 150, bike: 100, runners: 100 });
 for (let i = OLD_SHORTS_N + 1; i < SHORTS_COLORS.length; i++) SHOP_GEAR.shorts[i] = 100;   // (denim's free)
+for (const k in JEWEL_BY) { const [s, v] = k.split(':'); (SHOP_GEAR[s] = SHOP_GEAR[s] || {})[v] = -1; }   // (v15.0: at MIDTOWN SHINE)
 const gearId = (key, v) => key + ':' + v;
 const gearPrice = (key, v) => { const t = SHOP_GEAR[key]; return t && t[String(v)] != null ? t[String(v)] : 0; };
 const GEAR_IDS = Object.entries(SHOP_GEAR).flatMap(([k, t]) => Object.keys(t).map((v) => gearId(k, v)));
@@ -6117,7 +6319,7 @@ function cleanLegend(src) {
     for (const f of Array.isArray(a) ? a : []) {
       if (!f || !isFriendCode(f.c) || f.c === L.fc || out.some((o) => o.c === f.c)) continue;
       out.push({ c: f.c, n: tagName(f.n, 'FRIEND'), w: Math.max(0, Math.round(Number(f.w) || 0)), at: Math.max(0, Number(f.at) || 0) });
-      if (Array.isArray(f.lk) && f.lk.length <= 80 && f.lk.every((v) => v === null || Number.isFinite(Number(v)))) out[out.length - 1].lk = f.lk.slice(0, 80);   // (a number: LOOK_LEN isn't set up yet when the legend's first read)   // v10: how they look (practice shaggers)
+      if (Array.isArray(f.lk) && f.lk.length <= 120 && f.lk.every((v) => v === null || Number.isFinite(Number(v)))) out[out.length - 1].lk = f.lk.slice(0, 120);   // (v15.0: looks are 87 long)   // (a number: LOOK_LEN isn't set up yet when the legend's first read)   // v10: how they look (practice shaggers)
       if (out.length >= max) break;
     }
     return out;
@@ -6210,6 +6412,7 @@ function cleanLegend(src) {
       cd: Array.isArray(ps.cd) ? [...new Set(ps.cd.filter((x) => typeof x === 'string' && PASS_CH_BY[x]))] : [] };
   }
   { const xm = obj(src.xm), yr = (v) => (Number.isInteger(v) && v >= 2000 && v <= 2200 ? v : 0); L.xm = { ride: yr(xm.ride), sack: yr(xm.sack), told: yr(xm.told) }; }   // (v14.2)
+  L.world = wdClean(src.world);   // (v15.0: THE WORLD)
   return L;
 }
 // The rest of the game holds `profile` (the legend's look), so the look object is never replaced, only refilled
@@ -6995,6 +7198,29 @@ function aiLoadouts143(diff, crew) {
   }
 }
 
+// ---- v15.0: THE WORLD's places, one in each court's area (Truss: "Each area has a new thing that unlocks when you walk
+// around, and gets added to a list of places on the menu where chai T's Sweat stop button is"). Walk near one and it's
+// found: then it's on PLACES (by the SWEAT STOP in the menu), and from there you can go straight in. Quiz: walk in like
+// the Sweat Stop; DOKJA all three spots linked; the North Pole's WORKSHOP and Krampusnacht's MASK CARVER in December.
+const WD_PLACES = {
+  jewel: { id: 'jewel', area: 'city', name: 'MIDTOWN SHINE', what: 'JEWELRY', sub: 'CHAINS · EARRINGS · WATCHES · RINGS · GRILLS', col: '#ffd23f' },
+  cars: { id: 'cars', area: 'dokja', name: 'NEON MOTORS', what: 'CARS', sub: 'THE LOT UNDER THE TRACKS', col: '#ff4fd8' },
+  marina: { id: 'marina', area: 'pier', name: 'THE MARINA', what: 'JETSKIS & BOATS', sub: 'AT THE END OF THE PIER', col: '#3fa0ff' },
+  jersey: { id: 'jersey', area: 'vegas', name: 'THE PRO SHOP', what: 'JERSEYS', sub: 'IN THE GYM', col: '#ff3b30' },
+  tiki: { id: 'tiki', area: 'isles', name: 'THE TIKI SHACK', what: 'SURF · GLIDE · FLOWERS', sub: 'SURFBOARDS, A HANG GLIDER, LEIS AND CROWNS', col: '#2fd27a' },
+  workshop: { id: 'workshop', area: 'pole', name: 'THE WORKSHOP', what: 'SLEDS & SNOWMOBILES', sub: 'THE ELVES\' OWN', col: '#e8343a', event: true },
+  carver: { id: 'carver', area: 'krampus', name: 'THE MASK CARVER', what: 'MASKS · BELLS · CAPES', sub: 'DOWN THE DARK LANE', col: '#a35bff', event: true },
+};
+const WD_PLACE_IDS = Object.keys(WD_PLACES);
+// what's kept: the places you've found, where you were last
+function wdClean(src) {
+  const o = src && typeof src === 'object' ? src : {};
+  const W = { found: Array.isArray(o.found) ? o.found.filter((k, i, a) => WD_PLACE_IDS.includes(k) && a.indexOf(k) === i) : [], at: typeof o.at === 'string' ? o.at.slice(0, 16) : 'block' };
+  W.told = Array.isArray(o.told) ? o.told.filter((k, i, a) => typeof k === 'string' && k.length < 24 && a.indexOf(k) === i).slice(0, 60) : [];
+  return W;
+}
+const wdW = () => (legend.world && typeof legend.world === 'object' ? legend.world : (legend.world = wdClean(null)));
+const wdFound = (id) => wdW().found.includes(id);
 (function loadLegend() {
   const saved = readJSON('grass.legend');
   if (saved) { adoptLegend(saved); return; }
@@ -9417,6 +9643,20 @@ function mergeTextured2(parts) {
   uv.needsUpdate = true;
   return g;
 }
+// ---- v15.0: what stands in a park, kept as boxes (x0, x1, z0, z1, top, bottom) before its parts are merged: in free
+// roam (THE WORLD) you walk round them, and stand on what's low enough to climb
+const _wdBB = new THREE.Box3();
+function wdBoxes(parts, out) {
+  for (const pt of parts) {
+    const geo = pt.geo; if (!geo || !pt.matrix || !geo.attributes || !geo.attributes.position) continue;
+    if (!geo.boundingBox) geo.computeBoundingBox();
+    const b = _wdBB.copy(geo.boundingBox).applyMatrix4(pt.matrix), w = b.max.x - b.min.x, d = b.max.z - b.min.z;
+    if (b.min.y > 9 || b.max.y < 0.22 || w > 90 || d > 90) continue;   // (high up, flat on the ground, the ground itself)
+    if (w * d < 0.02 && b.max.y < 0.75) continue;   // (a flower, a stone, a can)
+    out.push([+b.min.x.toFixed(2), +b.max.x.toFixed(2), +b.min.z.toFixed(2), +b.max.z.toFixed(2), +b.max.y.toFixed(2), +b.min.y.toFixed(2)]);
+  }
+}
+const wdBoxList = (group) => group.userData.boxes || (group.userData.boxes = []);
 // Far, flat-coloured and outline-free (finishPark2 adds a 'far' list: no ink, no shadows: things past the court's reach)
 const newLists2 = () => ({ solid: [], small: [], glow: [], blobs: [], tower: [], far: [], farGlow: [], paint: [], cut: [] });
 function finishPark2(group, L, core) {
@@ -9433,16 +9673,18 @@ function finishPark2(group, L, core) {
     }
     return out;
   };
+  { const B = wdBoxList(group); wdBoxes(L.solid, B); wdBoxes(L.small, B); wdBoxes(L.tower, B);   // (v15.0)
+    for (const c of L.cut) B.push([Math.min(c.x0, c.x1) - 0.04, Math.max(c.x0, c.x1) + 0.04, Math.min(c.z0, c.z1) - 0.04, Math.max(c.z0, c.z1) + 0.04, (c.y || 0) + c.h, c.y || 0]); }
   const add = (parts, mat, ink, far) => split(parts).forEach((ps, k) => {
     if (!ps.length) return;
-    const m = new THREE.Mesh(mergeParts(ps), mat);
+    const m = new THREE.Mesh(mergeParts(ps), mat); m.userData.merged = true;
     if (ink && !(k > 0 && ink === OUTLINE)) addOutline(m, ink);   // (small things out past the park: no ink, it would only be specks)
     if (k > 0 || far) m.userData.noShadow = true;
     group.add(m);
   });
   add(L.solid, VCOL, OUTLINE_BIG); add(L.small, VCOL, OUTLINE); add(L.glow, GLOW); add(L.blobs, blobMat); add(L.far, VCOL, null, true); add(L.farGlow, GLOW);
-  if (L.tower.length) group.add(new THREE.Mesh(mergeTextured(L.tower), new THREE.MeshBasicMaterial({ map: windowTex, vertexColors: true })));
-  if (L.paint.length) group.add(new THREE.Mesh(mergeParts(L.paint), VCOL));
+  if (L.tower.length) { const m = new THREE.Mesh(mergeTextured(L.tower), new THREE.MeshBasicMaterial({ map: windowTex, vertexColors: true })); m.userData.merged = true; group.add(m); }
+  if (L.paint.length) { const m = new THREE.Mesh(mergeParts(L.paint), VCOL); m.userData.merged = true; group.add(m); }
   if (L.cut.length) finishCuts(group, L.cut);
 }
 
@@ -9686,7 +9928,7 @@ function finishCuts(group, cuts) {
     });
     const mat = kind === 'mesh' ? new THREE.MeshBasicMaterial({ map: cutTex(kind), transparent: true, side: THREE.DoubleSide, depthWrite: false })
       : toonMat({ map: cutTex(kind), gradientMap: toonGrad, transparent: false, alphaTest: 0.5, side: THREE.DoubleSide });
-    const m = new THREE.Mesh(mergeTextured(parts), mat); m.userData.noShadow = kind !== 'picket'; group.add(m);
+    const m = new THREE.Mesh(mergeTextured(parts), mat); m.userData.noShadow = kind !== 'picket'; m.userData.merged = true; group.add(m);
   }
 }
 // A chain-link run: posts, a top rail and the mesh
@@ -9821,10 +10063,11 @@ function facadeTex(style) {
 function shopfrontTex() {
   if (FACADE.shop) return FACADE.shop;
   const rnd = K2.rnd('shopfront'), W = 1024, H = 256, names = ['DELI', 'PIZZA', 'BOOKS', 'CAFE', 'NAILS', 'DINER', 'TACOS', 'FLOWERS'], cols = ['#c8402a', '#2f6fd0', '#2f8a4a', '#e8a832', '#8a3fbf', '#d8463a', '#1f7a8a', '#c86b9a'];
+  const picks = [0, 1, 2, 3].map(() => { const c = cols[Math.floor(rnd() * cols.length)]; return [c, names[Math.floor(rnd() * names.length)]]; });
   const draw = (g, glowOnly) => {
     g.fillStyle = glowOnly ? '#000' : '#3a3438'; g.fillRect(0, 0, W, H);
     for (let k = 0; k < 4; k++) {
-      const x = k * 256, c = cols[Math.floor(rnd() * cols.length)], n = names[Math.floor(rnd() * names.length)];
+      const x = k * 256, c = picks[k][0], n = picks[k][1];
       if (glowOnly) { g.fillStyle = '#ffe2a0'; g.fillRect(x + 20, 120, 150, 120); g.fillStyle = '#fff1c8'; g.font = '400 38px Bungee, Impact, sans-serif'; g.textAlign = 'center'; g.fillText(n, x + 128, 62); continue; }
       g.fillStyle = '#ffe2a0'; g.fillRect(x + 20, 120, 150, 120);   // the lit window
       g.fillStyle = 'rgba(80,50,30,0.35)'; for (let i = 0; i < 5; i++) g.fillRect(x + 30 + i * 28, 200, 18, 40);   // things on shelves
@@ -9846,7 +10089,8 @@ function finishFacades(group, T, glowK, dim) {
     if (!T[style].length) continue;
     const F = style === 'shop' ? shopfrontTex() : facadeTex(style);
     const mat = toonMat({ map: F.map, color: style === 'shop' ? 0xffffff : (dim || 0xffffff), emissiveMap: F.em, emissive: new THREE.Color(glowK || 1, glowK || 1, glowK || 1), gradientMap: toonGrad, vertexColors: true });
-    const m = new THREE.Mesh(mergeTextured2(T[style]), mat); m.userData.noShadow = true; group.add(m);
+    wdBoxes(T[style], wdBoxList(group));   // (v15.0: the walls)
+    const m = new THREE.Mesh(mergeTextured2(T[style]), mat); m.userData.noShadow = true; m.userData.merged = true; group.add(m);
   }
 }
 // A building: four textured walls (each its own uv scale, offset so no two look alike), a flat roof with a parapet,
@@ -10267,7 +10511,8 @@ function fx2Step(dt) {
 // shelter past the near one, big trees down the sides. The walkers' path is where it always was.
 function buildHood2() {
   const group = new THREE.Group(), L = newLists2(), rnd = K2.rnd('hood'), R = (a, b) => a + (b - a) * rnd(), pick = (a) => a[Math.floor(rnd() * a.length)];
-  flat(640, 640, toon(0x3f8a37), -0.03, group);   // grass out to the haze
+  const CORE = K2.core || null;   // (v15.0: just its middle, for the neighbourhood's park)
+  if (!CORE) flat(640, 640, toon(0x3f8a37), -0.03, group);   // grass out to the haze
   const PX0 = -39.5, PX1 = 35.5, PZ = 25.5;          // the park's edge (inside the sidewalks)
   const loop = [[-21, 13], [19, 13], [19, -13], [-21, -13]];
   // where things stand (decided first: the ground's map paints shade and beds under them)
@@ -10281,7 +10526,7 @@ function buildHood2() {
   }
   for (const [x, z] of [[-30, 17], [-34, -12], [-36, 20], [30, 19], [31, -20], [-26, -21]]) if (free(x, z, 1.8)) trees.push([x, z, R(1.0, 1.3)]);
   // ---- the ground: one plane, painted through a map (red worn earth, green paths and pavement, blue bark chips)
-  const SX = 168, SZ = 128, M = groundMask(SX, SZ, 8);
+  const SX = CORE ? CORE.x1 - CORE.x0 : 168, SZ = CORE ? CORE.z1 - CORE.z0 : 128, M = groundMask(SX, SZ, 8);
   // sidewalks round the park and across the streets, and the driveways of the houses
   for (const [x0, z0, x1, z1] of [[PX0 - 2.5, -PZ - 2.5, PX1 + 2.5, -PZ], [PX0 - 2.5, PZ, PX1 + 2.5, PZ + 2.5], [PX0 - 2.5, -PZ, PX0, PZ], [PX1, -PZ, PX1 + 2.5, PZ],
     [-90, -38.5, 90, -36], [-90, 36, 90, 38.5], [-52.5, -90, -50, 90], [46, -90, 48.5, 90]]) M.rect(1, x0, z0, x1, z1);
@@ -10309,7 +10554,7 @@ function buildHood2() {
   const road = (x0, z0, x1, z1) => asph.push({ geo: PG2.plane, matrix: partMatrix(null, (x0 + x1) / 2, 0.004, (z0 + z1) / 2, { r: [-Math.PI / 2, 0, 0], s: [Math.abs(x1 - x0), Math.abs(z1 - z0), 1] }), color: WHITE, uv: [Math.abs(x1 - x0) / 6, Math.abs(z1 - z0) / 6] });
   road(-90, -36, 90, -28); road(-90, 28, 90, 36); road(-50, -90, -42, -36); road(-50, -28, -42, 28); road(-50, 36, -42, 90); road(38, -90, 46, -36); road(38, -28, 46, 28); road(38, 36, 46, 90);
   road(-50, -36, -42, -28); road(38, -36, 46, -28); road(-50, 28, -42, 36); road(38, 28, 46, 36);
-  { const t = tile2('asphalt'); const m = new THREE.Mesh(mergeTextured(asph), toonMat({ map: t, gradientMap: toonGrad, vertexColors: true })); group.add(m); }
+  if (!CORE) { const t = tile2('asphalt'); const m = new THREE.Mesh(mergeTextured(asph), toonMat({ map: t, gradientMap: toonGrad, vertexColors: true })); group.add(m); }
   for (let x = -88; x < 88; x += 4) { if (x > -52 && x < -40 || x > 36 && x < 48) continue; paint2(L.paint, x, -32, 2.2, 0.14, 0xe8c040); paint2(L.paint, x, 32, 2.2, 0.14, 0xe8c040); }
   for (let z = -88; z < 88; z += 4) { if (Math.abs(Math.abs(z) - 32) < 6) continue; paint2(L.paint, -46, z, 0.14, 2.2, 0xe8c040); paint2(L.paint, 42, z, 0.14, 2.2, 0xe8c040); }
   for (const [cx, cz] of [[-46, -32], [42, -32], [-46, 32], [42, 32]]) for (let k = -3; k <= 3; k++) {   // crosswalks on all four sides of each corner
@@ -10379,7 +10624,7 @@ function buildHood2() {
       g.strokeRect(w / 2 - 80, h - 200, 160, 190); g.beginPath(); g.arc(w / 2, h - 200, 80, Math.PI, 0); g.stroke();
       g.beginPath(); g.arc(w / 2, h - 50, 220, Math.PI * 1.08, Math.PI * 1.92); g.stroke(); g.fillStyle = 'rgba(216,70,58,0.55)'; g.fillRect(w / 2 - 77, h - 197, 154, 184);
     });
-    const hcm = new THREE.Mesh(new THREE.PlaneGeometry(11, 11), toon(0xffffff, hc)); hcm.rotation.set(-Math.PI / 2, 0, Math.PI / 2); hcm.position.set(28.5, 0.006, 9.5); group.add(hcm);
+    const hcm = new THREE.Mesh(new THREE.PlaneGeometry(11, 11), toon(0xffffff, hc)); hcm.rotation.set(-Math.PI / 2, 0, Math.PI / 2); hcm.position.set(28.5, 0.006, 9.5); if (!CORE) group.add(hcm);
     L.small.push({ geo: PG2.cyl8, matrix: partMatrix(null, 34.4, 1.7, 9.5, { s: [0.16, 3.4, 0.16] }), color: C3(0x3a3a44) });
     L.small.push({ geo: PG2.box, matrix: partMatrix(null, 33.9, 3.4, 9.5, { s: [1.1, 0.1, 0.1] }), color: C3(0x3a3a44) });
     L.small.push({ geo: PG2.box, matrix: partMatrix(null, 33.35, 3.45, 9.5, { s: [0.06, 1.05, 1.75] }), color: C3(0xf4f1ea) });
@@ -10395,7 +10640,7 @@ function buildHood2() {
       L.glow.push({ geo: PG2.ball12, matrix: partMatrix(null, X, 3.58, sz, { k: 0.42 }), color: C3(0xffe6a8) });
     }
     L.small.push({ geo: PG2.box, matrix: partMatrix(null, X, 2.62, 0, { s: [0.16, 0.12, 3.2] }), color: C3(0x2b2b30) });
-    const s = banner3d('THE BLOCK', '#2f5a46', '#ffe7a8', 3.0, 0.78); s.position.set(X - 0.1, 2.25, 0); s.rotation.y = -Math.PI / 2; group.add(s); }
+    const s = banner3d('THE BLOCK', '#2f5a46', '#ffe7a8', 3.0, 0.78); s.position.set(X - 0.1, 2.25, 0); s.rotation.y = -Math.PI / 2; if (!CORE) group.add(s); }
   // ---- along the streets: street lights, stop signs, a hydrant, power lines on the far sides, parked cars
   for (let x = -36; x <= 32; x += 17) { streetLight2(L, x, -PZ - 1.9, Math.PI); streetLight2(L, x, PZ + 1.9, 0); }
   for (const z of [-15, 15]) { streetLight2(L, PX0 - 1.9, z, -Math.PI / 2); streetLight2(L, PX1 + 1.9, z, Math.PI / 2); }
@@ -10422,11 +10667,17 @@ function buildHood2() {
   for (let x = -78; x <= 78; x += 12.5) { yard(x + R(-1, 1), 45, 0, (i % 3) === 2, i); i++; }
   for (let z = -22; z <= 22; z += 11.5) { yard(-60, z + R(-0.8, 0.8), -Math.PI / 2, (i % 2) === 0, i); i++; yard(56, z + R(-0.8, 0.8), Math.PI / 2, (i % 2) === 1, i); i++; }
   // the corner shop over the way, facing the corner
-  shop2(group, L, 54, -45.5, Math.PI, { w: 11, d: 8.5, sign: 'CORNER MARKET', upper: 3.2, awning: [0x2f6fd0, 0xf4f1ea] }, rnd);
+  if (!CORE) shop2(group, L, 54, -45.5, Math.PI, { w: 11, d: 8.5, sign: 'CORNER MARKET', upper: 3.2, awning: [0x2f6fd0, 0xf4f1ea] }, rnd);
   // further off: more roofs and trees (no ink, no shadows)
   for (let k = 0; k < 40; k++) {
     const a = (k / 40) * Math.PI * 2 + R(-0.05, 0.05), r = R(92, 120), x = Math.cos(a) * r * 1.15, z = Math.sin(a) * r * 0.9;
     if (rnd() < 0.55) house2(L, x, z, Math.atan2(x, z) + Math.PI, { far: true, two: rnd() < 0.4 }, rnd); else oak2(L, x, z, R(1.1, 1.6), rnd, TREE_PAL.dusk, true);
+  }
+  if (CORE) {   // (only what stands inside it)
+    const inC = (x, z) => x > CORE.x0 && x < CORE.x1 && z > CORE.z0 && z < CORE.z1;
+    for (const k in L) if (Array.isArray(L[k])) L[k] = L[k].filter((pt) => (pt.matrix ? inC(pt.matrix.elements[12], pt.matrix.elements[14]) : inC(pt.x0, pt.z0) && inC(pt.x1, pt.z1)));
+    finishPark2(group, L);
+    return { group, loop, walkers: 0, dogs: [] };
   }
   finishPark2(group, L, [PX0 - 3, -PZ - 3, PX1 + 3, PZ + 3]);
   // ---- far off: rooftops and trees in the haze, a line of hills; the low sun
@@ -10552,7 +10803,8 @@ function buildCity2() {
     while (p < x1) {
       const w = R(8, 14), d = R(12, 16), tall = alongX && rnd() < 0.15, h = tall ? R(20, 26) : alongX ? R(8.5, 16.5) : R(7.5, 11.5), style = pick(['brick', 'brick', 'brownstone', 'stone']), c = p + w / 2;
       const off = faceSign * (d / 2);
-      if (alongX) cityBlock2(T, L, c, zFront + off, w, d, h, faceSign > 0 ? 0 : Math.PI, style, rnd, { shops: true, tint: style === 'stone' ? 0xffffff : pick([0xffffff, 0xe8d8d0, 0xd8c8b8]) });
+      const gap = alongX && ((p < -37.5 && p + w > -50.5) || (p < 46.5 && p + w > 33.5));   // (v15.0: the avenues go on through)
+      if (alongX) { const tint = style === 'stone' ? 0xffffff : pick([0xffffff, 0xe8d8d0, 0xd8c8b8]); if (!gap) cityBlock2(T, L, c, zFront + off, w, d, h, faceSign > 0 ? 0 : Math.PI, style, rnd, { shops: true, tint }); }
       else cityBlock2(T, L, zFront + off, c, w, d, h, faceSign > 0 ? Math.PI / 2 : -Math.PI / 2, style, rnd, { shops: true });
       p += w + (rnd() < 0.15 ? R(1.5, 3) : 0.15);   // (an alley now and then)
     }
@@ -11884,7 +12136,7 @@ const PARKS = {
 function setPark(id) {
   id = PARKS[id] ? id : 'hood';
   const P = PARKS[id];
-  if (!P.g) { P.g = P.build(); scene.add(P.g.group); makeWalkers(P); warmShaders(); }
+  if (!P.g) { P.g = P.build(); scene.add(P.g.group); if (window.WD_READY) wdDress(id, P.g); makeWalkers(P); warmShaders(); }   // (v15.0: THE WORLD's additions)
   if (G.park === id) return;
   for (const k in PARKS) if (PARKS[k].g) PARKS[k].g.group.visible = k === id;
   G.park = id;
@@ -16825,6 +17077,7 @@ function makeRig(look) {
   }
   if (!look.noFace) H(G2X.nose, skin, 0, -0.008, 0.127, { r: [-0.42, 0, 0], outline: false });
   if (!look.noFace && look.muzzle == null) H(G2X.mouth, dark, 0, -0.046, look.face === 'beard' ? 0.14 : 0.13, { r: [0.3, 0, Math.PI], outline: false });
+  jewelGrill(H, look); jewelEars(H, look);   // (v15.0)
   addHead(H, look, hair, gear, skin, jersey);
   // a thin piece (a cord, a drawstring) from point p to point q on a bone
   const seg = (b, geo, col, p, q, th, o) => { const S = segOf(p, q); add(b, geo, col, S.m[0], S.m[1], S.m[2], Object.assign({ r: S.r, s: [th || 1, S.len, th || 1], outline: false }, o)); };
@@ -16884,6 +17137,7 @@ function makeRig(look) {
   shirtParts143(K9); neck143(K9, look);   // (v14.3: the crews' clothes)
   if (look.chain === 'scarf') xmScarf(add, hips, look, fz, wn, true);   // (v13.4)
   if (look.icing) xmGumdrops(add, hips, fz);
+  jewelChain(K9, look);   // (v15.0: MIDTOWN SHINE)
   if (look.chain === 'gold' || look.chain === 'chrome') {   // chains on the chest, in any metal
     const gold = look.chain === 'gold', mc = new THREE.Color(look.chainColor != null ? look.chainColor : gold ? 0xf2c230 : 0xdfe6ee);
     // a ring from the back of your neck down to a point on your chest: tilted so it lies on you
@@ -16936,7 +17190,7 @@ function makeRig(look) {
     const s9 = sleeve139(shirt, K9, U, F, ab, armC);   // (v13.9: the new shirts)
     if (s9) {
       slvEnd = s9.end; slvOff = s9.off;
-      if (!LONG_SLEEVES.includes(shirt)) { if (look.bands) ab.push([F(0.76), F(0.94), gear, 0.07]); if (armC === skin && tat(look.tatArm, sx) && shirt !== 'raglan') ab.push([U(0.5), U(0.58), tatInk, 0], [U(0.63), U(0.66), tatInk, 0], [U(0.71), U(0.8), tatInk, 0]); }
+      if (!LONG_SLEEVES.includes(shirt)) { if (look.bands && !jewelOnWrist(look, sx)) ab.push([F(0.76), F(0.94), gear, 0.07]); if (armC === skin && tat(look.tatArm, sx) && shirt !== 'raglan') ab.push([U(0.5), U(0.58), tatInk, 0], [U(0.63), U(0.66), tatInk, 0], [U(0.71), U(0.8), tatInk, 0]); }
       ab.push(...s9.bands);
     } else if (shirt === 'flannel') { slvEnd = F(0.4); slvOff = 0.1; ab.push([F(0.26), F(0.4), new THREE.Color().copy(jersey).multiplyScalar(0.78), 0.065], [9, F(0.26), jersey, 0]); }   // (v12.5: rolled to the forearm)
     else if (longS) {
@@ -16946,7 +17200,7 @@ function makeRig(look) {
       if (shirt === 'rash') ab.push([9, -0.055, rashC, 0]);
       ab.push([9, F(c0), jersey, 0]);
     } else {
-      if (look.bands) ab.push([F(0.76), F(0.94), gear, 0.07]);
+      if (look.bands && !jewelOnWrist(look, sx)) ab.push([F(0.76), F(0.94), gear, 0.07]);
       if (shirt === 'tee') { slvEnd = U(0.43); slvOff = 0.1; ab.push([U(0.37), U(0.43), hemC, 0.02], [9, U(0.37), jersey, 0]); }
       else if (shirt === 'polo') { slvEnd = U(0.43); slvOff = 0.1; ab.push([U(0.37), U(0.43), trimOr(new THREE.Color().copy(jersey).lerp(white, 0.12)), 0.02], [9, U(0.37), jersey, 0]); }
       else if (shirt === 'collar') { slvEnd = U(0.7); slvOff = 0.12; ab.push([U(0.6), U(0.7), trimOr(new THREE.Color().copy(jersey).multiplyScalar(0.88)), 0.02], [9, U(0.6), jersey, 0]); }
@@ -16965,7 +17219,8 @@ function makeRig(look) {
       add(A.hand, G2X.fingers[i], glove || skin, m * x * hk, y * hk, 0, { r: [0, 0, m * a], s: [hk, hk, hk], skin: skH, ink: 0.45 }));
     const t0 = [m * 0.03 * hk, -0.022 * hk, -0.008], td = new V3(m * 0.62, -0.74, -0.26).normalize(), TS = segOf(t0, [t0[0] + td.x, t0[1] + td.y, t0[2] + td.z]);
     add(A.hand, G2X.thumb, glove || skin, t0[0], t0[1], t0[2], { r: TS.r, s: [hk, hk, hk], ink: (x) => 0.55 * _sm((Math.abs(x) - 0.04) / 0.012) });
-    if (sx === 1 && look.idle === 'watch') {   // a watch on the left wrist (to check, while he waits)
+    jewelWrist(add, A, sx, look, w); jewelRing(add, A, sx, look, hk, m, skH);   // (v15.0)
+    if (sx === 1 && look.idle === 'watch' && (!look.wrist || look.wrist === 'none')) {   // a watch on the left wrist (to check, while he waits)
       add(A.wrist, G2.watch, new THREE.Color(0x1b1b22), 0, 0.028, 0, { s: [0.74 * w, 1, 0.56 * w], outline: false });
       add(A.wrist, G2.watchFace, new THREE.Color(0xd9e2ee), 0, 0.028, 0.027 * w, { r: [Math.PI / 2, 0, 0], k: 0.9, outline: false });
     }
@@ -17895,6 +18150,8 @@ function lookFromProfile(L, color) {
     hand: L.hand || 'right', trail: L.trail || '',   // v12.4
     logo: L.logo, logoA: L.logoA, logoB: L.logoB, logoOn: L.logoOn,   // v12.5
     logoD: L.logoD || '', tats: L.tats || '',   // v13.7
+    wrist: L.wrist || 'none', ring: L.ring || 'none', grill: L.grill || 'none', chainGem: L.chainGem | 0, earMet: L.earMet | 0, earGem: L.earGem | 0,   // (v15.0: jewelry)
+    wristMet: L.wristMet | 0, wristGem: L.wristGem | 0, ringMet: L.ringMet | 0, ringGem: L.ringGem | 0, grillMet: L.grillMet | 0, grillGem: L.grillGem | 0,
   };
 }
 // v12.3: the celebration for a moment: the one picked, or one of yours that fits it (not your kill one if there's
@@ -24563,6 +24820,7 @@ function syncPartyBits() {   // (runs on every update from the room: it only tou
   syncFriendDot();
 }
 function syncMenus() {
+  if (typeof syncPlacesBtn === 'function' && window.WD_READY) { syncPlacesBtn(); const bb = $('btnBalls'), bp = $('btnPlaces'); if (bb && bp && bb.offsetWidth) bp.style.setProperty('--plx', (bb.offsetWidth + 14) + 'px'); }   // (v15.0)
   if ($('btnHood')) { $('btnHood').hidden = !legend.created; $('hoodLab').textContent = legend.home && legend.home.walked ? 'THE NEIGHBORHOOD' : 'THE WALK TO THE BLOCK'; }   // (v14.0)
   if (settings.pickupPark === 'pole' && !xmasOn()) { settings.pickupPark = 'hood'; saveSettings(); }   // (v13.4: the North Pole's closed till next December)
   if (settings.pickupPark === 'krampus' && !parkOpen(KN_COURT)) { settings.pickupPark = 'hood'; saveSettings(); }   // (v13.8: not yours yet)
@@ -26984,11 +27242,13 @@ function crOutfit(id) { return CR_OUTFITS.find((o) => o.id === id) || CR_OUTFITS
 // ---- trying things on: a locked thing goes on the big you (not saved) till you unlock it or put it back
 function crWhy(key, v) {   // where a thing you can't buy comes from
   const id = gearId(key, v);
+  if (JEWEL_BY[id]) return 'At MIDTOWN SHINE, in MIDTOWN (' + fmtPts(JEWEL_BY[id].price) + ')';   // (v15.0)
   return HOME_GEAR[id] ? 'From ' + HOME_GEAR[id] + ', on THE WALK TO THE BLOCK' : XM_FROM[id] ? 'From ' + XM_FROM[id] : 'Comes in a DUFFLE BAG, at the SWEAT STOP';
 }
 function crLabel(key, v) {
   if (key === 'celebrate' || key === 'idle' || CHIP_LISTS[key]) return LABELS[v] || String(v).toUpperCase();
-  return { shirtCol: 'SHIRT COLOR', hatCol: 'HAT COLOR', trimCol: 'TRIM COLOR', shorts: 'PANTS COLOR', shoe: 'SHOE COLOR', gear: 'GEAR COLOR', earCol: 'EARBUD COLOR', chainCol: 'CHAIN METAL', knees: 'KNEE PADS', bands: 'WRISTBANDS', hetero: 'TWO EYE COLORS' }[key] || 'THIS';
+  return { chainGem: 'CHAIN STONES', earMet: 'EARRING METAL', earGem: 'EARRING STONES', wristMet: 'WATCH METAL', wristGem: 'WATCH STONES', ringMet: 'RING METAL', ringGem: 'RING STONES', grillMet: 'GRILL METAL', grillGem: 'GRILL STONES',   // (v15.0)
+    shirtCol: 'SHIRT COLOR', hatCol: 'HAT COLOR', trimCol: 'TRIM COLOR', shorts: 'PANTS COLOR', shoe: 'SHOE COLOR', gear: 'GEAR COLOR', earCol: 'EARBUD COLOR', chainCol: 'CHAIN METAL', knees: 'KNEE PADS', bands: 'WRISTBANDS', hetero: 'TWO EYE COLORS' }[key] || 'THIS';
 }
 function crField(key) { return key === 'celebrate' ? CELEB_FIELD[celebFor] || 'celebrate' : key; }
 function crTryOne(key, v) {
@@ -27306,12 +27566,15 @@ const SW_LISTS = { color: TEAM_COLORS, skin: SKINS, hairColor: HAIR_COLORS, gear
 const SW_AUTO = { hatCol: true, trimCol: true };   // (v11.1: these start with A, the usual colour)
 const SW_TEAM = { shirtCol: true };   // (v11.1.1: this one starts with T, your team's colour)
 SW_LISTS.shirtCol = ITEM_COLORS;
+Object.assign(SW_LISTS, { chainGem: GEM_COLORS, earMet: METAL_COLORS, earGem: GEM_COLORS, wristMet: METAL_COLORS, wristGem: GEM_COLORS, ringMet: METAL_COLORS, ringGem: GEM_COLORS, grillMet: METAL_COLORS, grillGem: GEM_COLORS });   // (v15.0)
 const CHIP_LISTS = { hair: HAIR_STYLES, face: FACE_HAIR, eyes: EYEWEAR, head: HAT_PICKS, sleeves: SLEEVES, build: BUILDS, celebrate: CELEBRATIONS, hand: HANDS,
-  burns: SIDEBURNS, eyeShape: EYE_SHAPES, shirt: SHIRTS, pants: PANTS, shoeType: SHOE_TYPES, tatArm: TATS, tatLeg: TATS, chain: CHAINS, ears: EARS, idle: IDLE_MOVES };
+  burns: SIDEBURNS, eyeShape: EYE_SHAPES, shirt: SHIRTS, pants: PANTS, shoeType: SHOE_TYPES, tatArm: TATS, tatLeg: TATS, chain: CHAINS, ears: EARS, idle: IDLE_MOVES,
+  wrist: WRISTS, ring: RINGS, grill: GRILLS };   // (v15.0)
 let creatorTab = 'look';
 function creatorChanged(rebuild) { crHist(); saveProfile(); syncCreator(); if (rebuild !== false) buildShowcase(); syncMenus(); }
 async function pickLook(key, v, apply) {
   const price = gearPrice(key, v), id = gearId(key, v);
+  if (price < 0 && !legend.gear.includes(id) && JEWEL_BY[id]) { creatorNote(gearName(id) + ' is at MIDTOWN SHINE, the jewelry store in MIDTOWN (' + fmtPts(JEWEL_BY[id].price) + '). Find it, then shop it from PLACES.'); return; }   // (v15.0)
   if (price < 0 && !legend.gear.includes(id)) { creatorNote(HOME_GEAR[id] ? gearName(id) + ' comes from ' + HOME_GEAR[id] + ', on THE WALK TO THE BLOCK (it\'s in LEGEND).' : XM_FROM[id] ? gearName(id) + ' comes from ' + XM_FROM[id] + '.' : gearName(id) + ' comes in a DUFFLE BAG, at the SWEAT STOP.'); return; }   // (v12.4; v12.5)
   if (price && !legend.gear.includes(id)) {
     if (legend.points < price) { creatorNote(gearName(id) + ' unlocks for ' + fmtPts(price) + ' points. You have ' + fmtPts(legend.points) + '.'); return; }
@@ -27424,7 +27687,7 @@ function syncCreator() {
   const lockUp = (b, key, v) => {
     const locked = !hasGear(key, v);
     b.classList.toggle('lock', locked);
-    if (locked) b.dataset.price = gearPrice(key, v) < 0 ? (CREW_GEAR3[gearId(key, v)] ? 'BEAT ' + CREW_GEAR3[gearId(key, v)] : HOME_GEAR[gearId(key, v)] ? 'THE WALK' : XM_FROM[gearId(key, v)] ? XM_TAG[gearId(key, v)] || 'NORTH POLE' : 'DUFFLE') : fmtPts(gearPrice(key, v)); else delete b.dataset.price;
+    if (locked) b.dataset.price = gearPrice(key, v) < 0 ? (JEWEL_BY[gearId(key, v)] ? 'MIDTOWN SHINE' : CREW_GEAR3[gearId(key, v)] ? 'BEAT ' + CREW_GEAR3[gearId(key, v)] : HOME_GEAR[gearId(key, v)] ? 'THE WALK' : XM_FROM[gearId(key, v)] ? XM_TAG[gearId(key, v)] || 'NORTH POLE' : 'DUFFLE') : fmtPts(gearPrice(key, v)); else delete b.dataset.price;
   };
   document.querySelectorAll('[data-sw]').forEach((el) => [...el.children].forEach((b) => { const i = Number(b.dataset.i); b.setAttribute('aria-pressed', String(i === profile[el.dataset.sw])); lockUp(b, el.dataset.sw, i); }));
   document.querySelectorAll('[data-chips]').forEach((el) => [...el.children].forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.v === (el.dataset.chips === 'celebrate' ? celebSlot(profile, celebFor) : profile[el.dataset.chips]))); lockUp(b, el.dataset.chips, b.dataset.v); }));
@@ -27433,7 +27696,10 @@ function syncCreator() {
   document.querySelectorAll('.sw.team').forEach((b) => { b.style.background = hexCss(TEAM_COLORS[profile.color]); });
   $('eye2Field').hidden = !profile.hetero;
   // v11.1: a colour row shows when you've got the thing on; the A swatch shows what the usual colour is
-  const LS = crLookSrc(); $('hatColField').hidden = LS.head === 'none'; $('chainColField').hidden = LS.chain === 'none'; $('earColField').hidden = LS.ears === 'none';   // (v13.9: or what you're trying on)
+  const LS = crLookSrc(); $('hatColField').hidden = LS.head === 'none'; $('chainColField').hidden = LS.chain === 'none'; $('earColField').hidden = LS.ears === 'none' || isEarring(LS.ears);
+  { const gemOn = (s, v) => { const j = jewelOf(s, v); return !!(j && j.gem); };   // (v15.0: a piece's metal, and its stones if it has them)
+    $('chainGemField').hidden = !gemOn('chain', LS.chain); $('earMetField').hidden = !isEarring(LS.ears); $('earGemField').hidden = !gemOn('ears', LS.ears);
+    for (const s of ['wrist', 'ring', 'grill']) { $(s + 'MetField').hidden = !LS[s] || LS[s] === 'none'; $(s + 'GemField').hidden = !gemOn(s, LS[s]); } }   // (v13.9: or what you're trying on)
   $('hoodField').hidden = profile.shirt !== 'hoodie';
   $('logoField').hidden = !(profile.logo >= 0);   // (v12.5: once Unknown's printed you one)
   const hatAuto = profile.head === 'bucket' ? 0x2f6fd0 : profile.head === 'bear' ? 0x8f5a2a : GEAR_COLORS[profile.gear];
@@ -29262,6 +29528,16 @@ function packLook138(L) {
 function packLook(L) {
   L = L || profile;
   const C = Object.assign({}, L);
+  if (LOOK_OLD150[L.chain]) C.chain = LOOK_OLD150[L.chain];
+  if (isEarring(L.ears)) C.ears = 'none';
+  const none = (v) => !v || v === 'none';
+  if (!LOOK_OLD150[L.chain] && !isEarring(L.ears) && none(L.wrist) && none(L.ring) && none(L.grill)) return packLook143(C);   // (no jewelry on: the 73 of 14.3, so a big room still fits everyone's tattoos)
+  return packLook143(C).concat([CHAINS.indexOf(L.chain), EARS.indexOf(L.ears), L.chainGem | 0, L.earMet | 0, L.earGem | 0, WRISTS.indexOf(L.wrist), L.wristMet | 0, L.wristGem | 0,
+    RINGS.indexOf(L.ring), L.ringMet | 0, L.ringGem | 0, GRILLS.indexOf(L.grill), L.grillMet | 0, L.grillGem | 0]);   // (v15.0: 87)
+}
+function packLook143(L) {
+  L = L || profile;
+  const C = Object.assign({}, L);
   if (LOOK_OLD143[L.hair]) C.hair = LOOK_OLD143[L.hair];
   if (L.hairColor >= 6) C.hairColor = HAIR_COL_OLD[L.hairColor - 6] || 0;
   if (LOOK_OLD143W[L.shirt]) C.shirt = LOOK_OLD143W[L.shirt];
@@ -29282,7 +29558,7 @@ const lookCompatShirt = (L) => (L.shirt === 'flannel' ? SHIRTS.indexOf('collar')
 const lookOldShoe = (L) => (L.shoeType === 'retro' ? SHOE_TYPES.indexOf('high') : SHOE_TYPES.indexOf(L.shoeType));
 const lookOldHead = (L) => (L.shirt === 'hoodie' && L.hoodUp ? HEADWEAR.indexOf('hood') : Math.max(0, lookCompatHead(L)) < OLD_HEADS ? Math.max(0, lookCompatHead(L)) : 0);
 const lookOldShirt = (L) => { const i = lookCompatShirt(L); return i >= 0 && i < OLD_SHIRTS ? i : SHIRTS.indexOf('longsleeve'); };
-const LOOK_LEN = 73;   // (v14.3: 73; v13.9: 64 in 13.4 to 13.8, 56 in 12.5 to 13.3, 49 in 12.4, 41 in 12.3, 38 until 12.2)
+const LOOK_LEN = 87;   // (v15.0: 87)   // (v14.3: 73; v13.9: 64 in 13.4 to 13.8, 56 in 12.5 to 13.3, 49 in 12.4, 41 in 12.3, 38 until 12.2)
 // A packed look back into the option form `profile` uses (cleaned), and into a look to build a rig from
 function unpackProfile(a) {
   a = Array.isArray(a) ? a : [];
@@ -29303,6 +29579,8 @@ function unpackProfile(a) {
     ...(a.length > 63 ? { head: of(HEADWEAR, 56), face: of(FACE_HAIR, 57), ears: of(EARS, 58), chain: of(CHAINS, 59), celebrate: of(CELEBRATIONS, 60), celAce: of(CELEBRATIONS, 61), celBlock: of(CELEBRATIONS, 62), celWin: of(CELEBRATIONS, 63) } : {}),   // (v13.4)
     ...(a.length > 68 ? { hair: of(HAIR_STYLES, 64), head: of(HEADWEAR, 65), shirt: of(SHIRTS, 66), pants: of(PANTS, 67), shorts: n(68) } : {}),   // (v13.9)
     ...(a.length > 72 ? { hair: of(HAIR_STYLES, 69), hairColor: n(70), shirt: of(SHIRTS, 71), chain: of(CHAINS, 72) } : {}),   // (v14.3)
+    ...(a.length > 86 ? { chain: of(CHAINS, 73), ears: of(EARS, 74), chainGem: n(75), earMet: n(76), earGem: n(77), wrist: of(WRISTS, 78), wristMet: n(79), wristGem: n(80),
+      ring: of(RINGS, 81), ringMet: n(82), ringGem: n(83), grill: of(GRILLS, 84), grillMet: n(85), grillGem: n(86) } : {}),   // (v15.0: jewelry)
   });
 }
 function unpackLook(a, team) { return lookFromProfile(unpackProfile(a), team.color); }
@@ -34657,7 +34935,7 @@ function hmHouse(P, x0, x1, z0, z1, wall, roof, o) {
    ===================================================================== */
 const HD = {
   maple: [5.85, 13.5], oak: [46.5, 54.15], elm: [-38, -30.35], west: [-62, -54.35], east: [104.35, 112], first: [-1.6, 2.4], second: [38, 42.4],
-  park: [60, 101.8, -27.9, 1.0], gate: 66.4, court: { x: 81, z: -12, hx: 8, hz: 4.5 },
+  park: [60, 101.8, -27.9, 1.0], gate: 66.4, court: { x: 81, z: -13.5, hx: 8, hz: 4.5 },
   store: [44.65, 58, 33, 41], door: { x: 51.3, z: 41.9 },
   skate: [44.65, 62, 15.75, 30], pocket: [4.5, 16, 15.75, 27], pit: [60.5, 73.5, 33, 44.2],
   ramps: [], rails: [], cars: [], fx: null,
@@ -34671,9 +34949,9 @@ const HD_WALK = [
 // the roads out: walk far enough down one and it asks where you're going (the COURTS map, that court picked)
 HM_WALK.splice(HM_WALK.length - 1, 1, ...HD_WALK);   // (v14.0: the whole neighbourhood)
 const HD_EXITS = [
-  { id: 'west', x: -72, z: 9.7, at: (x, z) => x < -66.5, courts: ['vegas'], sign: 'VEGAS UNITED', sub: 'THE GYM', back: [-61, 9.7, Math.PI / 2], sx: -64.6, sz: 4.9, sr: Math.PI / 2 },
-  { id: 'north', x: 0.4, z: -50, at: (x, z) => z < -43.5, courts: ['city', 'dokja'], sign: 'MIDTOWN · DOKJA', sub: 'CITY PARK · NEON CITY', back: [0.4, -38.5, 0], sx: -2.6, sz: -41.2, sr: 0 },
-  { id: 'east', x: 126, z: 50.3, at: (x, z) => x > 117.5, courts: ['pier', 'isles'], sign: 'THE PIER · THE ISLES', sub: 'BEACH PARK · ISLAND CLIFFS', back: [111, 50.3, -Math.PI / 2], sx: 114.8, sz: 45.3, sr: -Math.PI / 2 },
+  { id: 'west', to: 'vegas', x: -72, z: 9.7, at: (x, z) => x < -66.5, courts: ['vegas'], sign: 'VEGAS UNITED', sub: 'THE GYM', back: [-61, 9.7, Math.PI / 2], sx: -64.6, sz: 4.9, sr: Math.PI / 2 },
+  { id: 'north', to: 'city', x: 0.4, z: -50, at: (x, z) => z < -43.5, courts: ['city', 'dokja'], sign: 'MIDTOWN · DOKJA', sub: 'CITY PARK · NEON CITY', back: [0.4, -38.5, 0], sx: -2.6, sz: -41.2, sr: 0 },
+  { id: 'east', to: 'pier', x: 126, z: 50.3, at: (x, z) => x > 117.5, courts: ['pier', 'isles'], sign: 'THE PIER · THE ISLES', sub: 'BEACH PARK · ISLAND CLIFFS', back: [111, 50.3, -Math.PI / 2], sx: 114.8, sz: 45.3, sr: -Math.PI / 2 },
 ];
 // the houses round the neighbourhood: [x0, x1, the front's z, which way it faces (1: south, -1: north)]
 const HD_LOTS = [
@@ -34866,33 +35144,23 @@ function hdBuildWorld(S, L) {
     const arch = shopSign('THE BLOCK', 3.4, 0.85, '#1b8a3a', '#ffffff', { border: '#ffd23f', fs: 150 }); arch.position.set(HD.gate, 4.3, Pk[3] + sg * 0.2); if (sg < 0) arch.rotation.y = Math.PI; S.add(arch);
     const arch2 = shopSign('NEIGHBORHOOD PARK', 2.8, 0.32, '#ffd23f', '#1b1b22', { fs: 110 }); arch2.position.set(HD.gate, 3.68, Pk[3] + sg * 0.19); if (sg < 0) arch2.rotation.y = Math.PI; S.add(arch2);
   }
-  hdGround(S, [[HD.gate - 1.2, HD.gate + 1.2, -6, Pk[3] + 2.7], [HD.gate - 1.2, HD.court.x - 9.5, -7.2, -4.8]], hmTex(64, 64, (g, W) => { g.fillStyle = '#d6c7a3'; g.fillRect(0, 0, W, W); hmNoise(g, W, W, 300, 0.12); }), 0.03, 2);
+  // ---- v15.0: inside the fence, the park is the match's own (Truss: "the block neighborhood area around the court is the same
+  // look as when you are in a match"): the middle of THE BLOCK's park as a match has it (its grass and paths, the same
+  // trees, benches and lamps), the court in its grass with its lines and its net. Chai T's chair and board stay.
   const Ct = HD.court;
-  hdGround(S, [[Ct.x - Ct.hx - 2.5, Ct.x + Ct.hx + 2.5, Ct.z - Ct.hz - 2.2, Ct.z + Ct.hz + 2.2]], hmTex(256, 256, (g, W) => { g.fillStyle = '#e4cf98'; g.fillRect(0, 0, W, W); hmNoise(g, W, W, 2600, 0.16); }), 0.035, 6);
-  const line = (x, z, sx, sz) => box(small, x, 0.05, z, sx, 0.01, sz, 0xf4f1ea);
-  line(Ct.x, Ct.z - Ct.hz, Ct.hx * 2 + 0.1, 0.1); line(Ct.x, Ct.z + Ct.hz, Ct.hx * 2 + 0.1, 0.1); line(Ct.x - Ct.hx, Ct.z, 0.1, Ct.hz * 2); line(Ct.x + Ct.hx, Ct.z, 0.1, Ct.hz * 2);
-  for (const s of [-1, 1]) { hmPost(town, Ct.x, Ct.z + s * (Ct.hz + 0.6), 2.5, 0xd8d8d8, 0.1); round(Ct.x, Ct.z + s * (Ct.hz + 0.6), 0.14); }
-  box(town, Ct.x, 2.2, Ct.z, 0.04, 0.8, Ct.hz * 2 + 1.2, 0x2a2a30); box(town, Ct.x, 2.62, Ct.z, 0.06, 0.06, Ct.hz * 2 + 1.2, 0xf4f1ea);
-  for (let k = 0; k < 4; k++) {   // the bleachers (steps up: sit on top)
-    const zb = Ct.z - Ct.hz - 3.0 - k * 0.7, y = 0.45 * (k + 1);
-    box(town, Ct.x, y - 0.06, zb, 12, 0.12, 0.7, 0x9aa1aa); box(town, Ct.x, (y - 0.12) / 2, zb + 0.3, 12, y - 0.12, 0.08, 0x6a7078);
-    solid(Ct.x - 6, Ct.x + 6, zb - 0.35, zb + 0.35, y, true);
+  { K2.core = { x0: Pk[0] - Ct.x, x1: Pk[1] - Ct.x, z0: Pk[2] - Ct.z, z1: Pk[3] - Ct.z };
+    let core = null; try { core = buildHood2(); } finally { K2.core = null; }
+    core.group.position.set(Ct.x, 0.012, Ct.z); S.add(core.group);
+    for (const b of core.group.userData.boxes || []) { const w = b[1] - b[0], d = b[3] - b[2]; HOME.solids.push([b[0] + Ct.x, b[1] + Ct.x, b[2] + Ct.z, b[3] + Ct.z, b[4], w * d > 0.05 && w > 0.18 && d > 0.18, b[5] > 0.05 ? b[5] : 0]); }
+    const kit = wdCourtKit(); kit.position.set(Ct.x, 0.016, Ct.z); S.add(kit);
+    for (const sz of [-1, 1]) round(Ct.x, Ct.z + sz * 5.15, 0.12);
+    HOME.solids.push([Ct.x - 0.04, Ct.x + 0.04, Ct.z - NET_HALF - 0.5, Ct.z + NET_HALF + 0.5, NET_TOP, false, NET_BOTTOM]);
   }
   const chair = partMatrix(null, Ct.x - 10.4, 0, Ct.z - 3.5, { r: [0, Math.PI / 2 + 0.3, 0] });   // Chai T's lawn chair and flip board, by the court
   for (const [x, y, z, sx, sy, sz, c] of [[0, 0.42, 0, 0.62, 0.06, 0.55, 0x2fbf71], [0, 0.75, -0.3, 0.62, 0.6, 0.06, 0x2fbf71], [-0.3, 0.21, 0, 0.04, 0.42, 0.5, 0xd8d8d8], [0.3, 0.21, 0, 0.04, 0.42, 0.5, 0xd8d8d8]]) small.push({ geo: PG.box, matrix: partMatrix(chair, x, y, z, { s: [sx, sy, sz] }), color: C(c) });
   box(town, Ct.x - 10.4, 1.0, Ct.z - 5.4, 0.12, 0.9, 1.3, 0x1b1b22); box(town, Ct.x - 10.33, 1.0, Ct.z - 5.7, 0.04, 0.7, 0.5, 0xf4f1ea); box(town, Ct.x - 10.33, 1.0, Ct.z - 5.1, 0.04, 0.7, 0.5, 0xf4f1ea);
   for (const s of [-1, 1]) hmPost(town, Ct.x - 10.4, Ct.z - 5.4 + s * 0.55, 1.0, 0x6b4423, 0.05);
   solid(Ct.x - 10.5, Ct.x - 10.3, Ct.z - 6.1, Ct.z - 4.7, 1.45);
-  for (const [x, z, s, i] of [[61.3, -4.5, 1.4, 0], [70, -24, 1.6, 1], [74, -1.3, 1.2, 2], [61.2, -15, 1.8, 0], [98.6, -5.2, 1.5, 1], [96.5, -24.2, 1.4, 2], [90, -1.3, 1.1, 0], [66, -24.4, 1.3, 2]]) tree(x, z, s, i);
-  for (const [x, z, a] of [[71, -3.6, 0], [89, -3.6, 0], [94, -8, -Math.PI / 2], [94, -16, -Math.PI / 2]]) { addBench(L, x, z, a); solid(x - (a ? 0.3 : 0.9), x + (a ? 0.3 : 0.9), z - (a ? 0.9 : 0.3), z + (a ? 0.9 : 0.3), 0.5, true); }
-  // the playground: a slide off a platform (up the ladder side), a seesaw
-  const pg = [96, -21.5];
-  hdGround(S, [[pg[0] - 4, pg[0] + 3, pg[1] - 3.5, pg[1] + 3]], hmTex(64, 64, (g, W) => { g.fillStyle = '#8a5a3a'; g.fillRect(0, 0, W, W); hmNoise(g, W, W, 400, 0.2); }), 0.03, 2);
-  for (const [sx, sz] of [[-0.7, -0.7], [0.7, -0.7], [-0.7, 0.7], [0.7, 0.7]]) hmPost(town, pg[0] + sx, pg[1] + sz, 2.4, 0xff6a1a, 0.08);
-  box(town, pg[0], 1.5, pg[1], 1.6, 0.12, 1.6, 0xffd23f); box(town, pg[0], 2.45, pg[1], 1.8, 0.1, 1.8, 0x2f86e8);
-  solid(pg[0] - 0.82, pg[0] + 0.82, pg[1] - 0.82, pg[1] + 0.82, 1.56, true);
-  box(town, pg[0] - 2.15, 0.78, pg[1], 3.0, 0.08, 0.7, 0xec4899, [0, 0, 0.52]); HD.ramps.push({ x0: pg[0] - 3.5, x1: pg[0] - 0.85, z0: pg[1] - 0.35, z1: pg[1] + 0.35, h0: 0.05, h1: 1.52, ax: 'x', slide: true });
-  for (let k = 0; k < 4; k++) box(town, pg[0] + 0.85 + 0.2, 0.35 + k * 0.38, pg[1], 0.06, 0.06, 0.6, 0xd8d8d8);
   // ---- Chai T's: the Sweat Stop, on Oak (its door opens the shop)
   const St = HD.store, scx = (St[0] + St[1]) / 2;
   box(town, scx, 2.3, (St[2] + St[3]) / 2, St[1] - St[0], 4.6, St[3] - St[2], 0x1d4f5c);
@@ -35896,6 +36164,8 @@ function openHome(opts) {
   opts = opts || {};
   audioInit();
   if (!HOME.scene) buildHome();
+  if (!wdBlock()) wdEnter('block', null, [HW.door, 1.2, 0]);   // (v15.0: back in the neighbourhood to start)
+  wdSleighBlock();   // (v15.0: December: Santa's sleigh out front)
   hdYardRides();   // (v14.0: your rides by the door)
   hideGameUi(); panelStack.length = 0;
   homeMeRebuild();
@@ -35930,9 +36200,11 @@ function openHome(opts) {
   if (HOME.door) HOME.door.want = HOME.door.open = st === 'mirror' && !legend.dog.made ? 0 : 1;   // (v14.1: shut only for the scratch at it)
   hpStart(st);
   homeStory(st);
+  if (opts.area && opts.area !== 'block' && WD_AREAS[opts.area]) { wdEnter(opts.area, 'menu', opts.wat || null); wdArrive(opts.area); }   // (v15.0: PLACES)
 }
 function homeOff() {   // (out of here, wherever to)
   if (!HOME.on) return;
+  if (!wdBlock()) wdEnter('block', null, [HW.door, 1.2, 0]);   // (v15.0: the match's scene as it was; you, back home)
   HOME.on = false; HOME.run++; HOME.waits = []; HOME.untils = [];
   $('app').classList.remove('home', 'homepad'); $('controls').hidden = true;
   $('homeSay').hidden = true; $('hmTap').hidden = true; $('hmPrompt').hidden = true;
@@ -36052,7 +36324,7 @@ function hdFloorAt(x, z, y) {
     if (!s[5] || s[4] > lim || s[4] <= f) continue;
     if (x > s[0] - 0.1 && x < s[1] + 0.1 && z > s[2] - 0.1 && z < s[3] + 0.1) f = s[4];
   }
-  for (const r of HD.ramps) {
+  for (const r of (WD.ramps || HD.ramps)) {
     if (x < r.x0 || x > r.x1 || z < r.z0 || z > r.z1) continue;
     const h = hdRampH(r, x, z); if (h <= y + 0.45 && h >= f) { f = h; HDM.ramp = r; }
   }
@@ -36135,8 +36407,8 @@ function hdChargeUi(k) { const b = btnEls.jump; if (!b) return; const on = k > 0
 // forward (riding, more), never while you've just dragged it
 const _hdA = new V3(), _hdB = new V3();
 function hdCamWant(outPos, outLook) {
-  const S = HOME, P = S.pos, ride = !!S.ride, d = (ride ? 7.4 : 6.4) * (S.camZoom || 1), yaw = S.yaw, pit = S.pitch;
-  const fx = -Math.sin(yaw), fz = -Math.cos(yaw), lift = Math.max(0, S.y - (S.camY || 0)), ly = (S.camY || 0) + 1.3 + lift * 0.55;
+  const S = HOME, P = S.pos, ride = !!S.ride, big = ride && S.ride.veh ? (VEH[S.ride.veh].kind === 'car' ? 1.45 : 1.3) : 1, d = (ride ? 7.4 : 6.4) * big * (S.camZoom || 1), yaw = S.yaw, pit = S.pitch;
+  const fx = -Math.sin(yaw), fz = -Math.cos(yaw), lift = Math.max(0, S.y - (S.camY || 0)), ly = (S.camY || 0) + 1.3 + lift * 0.55 + (big - 1) * 1.2;
   const ahead = hdCamHit(P.x + fx * 1.4, ly, P.z + fz * 1.4) ? 0 : 1.4;   // (a little ahead of you: not inside a wall)
   outLook.set(P.x + fx * ahead, ly, P.z + fz * ahead);
   const cp = Math.cos(pit), sp = Math.sin(pit);
@@ -36145,13 +36417,21 @@ function hdCamWant(outPos, outLook) {
   const vx = cx - P.x, vy = cy - ly, vz = cz - P.z, L = Math.hypot(vx, vy, vz);
   let t = L;
   for (let u = 0.5; u <= L; u += 0.3) if (hdCamHit(P.x + vx / L * u, ly + vy / L * u, P.z + vz / L * u)) { t = Math.max(0.9, u - 0.45); break; }
-  outPos.set(P.x + vx / L * t, ly + vy / L * t + (1 - t / L) * 1.4, P.z + vz / L * t);
+  let up = (1 - t / L) * (WD.def && WD.def.cam && !wdBlock() ? 0.5 : 1.4);   // (indoors: not so far up, looking down on you)
+  const ox = P.x + vx / L * t, oy = ly + vy / L * t, oz = P.z + vz / L * t;
+  if (up > 0.05 && hdCamHit(ox, oy + up, oz)) up = hdCamHit(ox, oy + up * 0.5, oz) ? 0 : up * 0.5;   // (v15.0: not up into a tree)
+  outPos.set(ox, oy + up, oz);
   const fl = hdFloorAt(outPos.x, outPos.z, outPos.y) + 0.4; if (outPos.y < fl) outPos.y = fl;
+  const cb = WD.def && WD.def.cam; if (cb) { outPos.x = clamp(outPos.x, cb[0] + 0.3, cb[1] - 0.3); outPos.z = clamp(outPos.z, cb[2] + 0.3, cb[3] - 0.3); outPos.y = Math.min(outPos.y, cb[4]); }   // (v15.0: indoors, inside its walls)
 }
 const HD_CAMSOLID = [[-15.2, -2.8, -6.7, 0.2, 5.0]];   // (your house: not one of the solids, it has a door)
 function hdCamHit(x, y, z) {   // (something big and solid there: a house, a wall, a car)
-  for (const s of HOME.solids) if (s[4] > y + 0.2 && (s[6] || 0) < y && x > s[0] - 0.25 && x < s[1] + 0.25 && z > s[2] - 0.25 && z < s[3] + 0.25 && (s[1] - s[0]) * (s[3] - s[2]) > 2.5) return true;
-  for (const s of HD_CAMSOLID) if (s[4] > y && x > s[0] && x < s[1] && z > s[2] && z < s[3]) return true;
+  for (const s of HOME.solids) {
+    if (!(s[4] > y + 0.2 && (s[6] || 0) < y + 0.25 && x > s[0] - 0.25 && x < s[1] + 0.25 && z > s[2] - 0.25 && z < s[3] + 0.25)) continue;
+    const w = s[1] - s[0], d = s[3] - s[2];
+    if (w * d > 2.5 || (w > 0.9 && d > 0.9) || (Math.max(w, d) > 2.5 && s[4] > 3 && s[4] - (s[6] || 0) > 2)) return true;   // (v15.0: a crown; a wall one plank thick)
+  }
+  if (wdBlock()) for (const s of HD_CAMSOLID) if (s[4] > y && x > s[0] && x < s[1] && z > s[2] && z < s[3]) return true;
   return false;
 }
 function hdCamFollow(dt) {
@@ -36239,13 +36519,14 @@ function hdRideModel(kind, col) {
 function hdRideSet(kind) {
   const S = HOME;
   if (S.ride && S.ride.kind === kind) return;
-  if (S.ride) { S.scene.remove(S.ride.m.g); S.ride = null; }
+  if (S.ride && S.ride.veh) S.me.root.visible = true;   // (v15.0: out of a car)
+  if (S.ride) { if (S.ride.m.g.parent) S.ride.m.g.parent.remove(S.ride.m.g); S.ride = null; }
   hdChargeUi(0); S.charge = null; S.trick = null; S.grind = null;
   if (kind && HD_RIDES[kind]) {
     S.rideM = S.rideM || {};
     const m = S.rideM[kind] || (S.rideM[kind] = hdRideModel(kind, hdMyCol()));
     S.ride = { kind, R: HD_RIDES[kind], m, sp: 0, h: S.face, spin: 0, lean: 0, pedal: 0, score: 0, combo: [], bars: 0, flip: 0, yaw: 0, airYaw: 0 };
-    S.scene.add(m.g);
+    (WD.view || S.scene).add(m.g);
     S.ride.sp = Math.min(HD_RIDES[kind].max * 0.6, Math.hypot(S.vel.x, S.vel.z)); S.ride.h = S.face;
     legend.home.lastRide = kind; saveLegend();
     homeSnd('door', 0.5);
@@ -36284,7 +36565,8 @@ function hdRideStep(h, wx, wz) {
   homeMove(S.pos.x + S.vel.x * h, S.pos.z + S.vel.z * h);
   const got = Math.hypot(S.pos.x - px, S.pos.z - pz);
   if (want > 0.05 && got < want * 0.45) {   // (into something)
-    if (Rd.sp > 5.5 && S.ground) hdBail('WIPEOUT'); else Rd.sp *= 0.25;
+    if (Rd.veh) { if (Rd.sp > 4) { homeSnd('thud', Math.min(1, Rd.sp / 10)); hdFlash('BUMP', true); } Rd.sp *= 0.2; }   // (v15.0: a car or a boat just bumps)
+    else if (Rd.sp > 5.5 && S.ground) hdBail('WIPEOUT'); else Rd.sp *= 0.25;
   }
   const y0 = S.y;
   hdVertical(h);
@@ -36301,6 +36583,7 @@ function hdQpAir() {
 }
 function hdRideJump(k) {
   const S = HOME, Rd = S.ride, R = Rd.R;
+  if (Rd.veh && !R.jump[1]) { homeSnd('horn', 0.9); return; }   // (v15.0: a car's horn)
   if (S.grind) { hdGrindEnd(); S.vy = R.jump[0] * 0.8; }
   else S.vy = lerp(R.jump[0], R.jump[1], k) * (1 + 0.025 * hdHops());
   S.ground = false; S.jumpK = k; S.airT = 0;
@@ -36384,6 +36667,7 @@ function hdGrindEnd() {
 // the ride and you on it, each frame: where it is, how it's turned (into turns, up ramps), wheels, the trick it's doing
 function hdRidePose(o, dt) {
   const S = HOME, Rd = S.ride; if (!Rd) return;
+  if (Rd.veh) { wdVehPose(o, dt); return; }   // (v15.0)
   const g = Rd.m.g, T = S.trick, k = T ? clamp(T.t / T.T, 0, 1) : 0, sm = _sm(k), air = !S.ground && !S.grind;
   g.position.set(S.pos.x, S.y, S.pos.z);
   let pitch = 0; if (S.onRamp && S.ground) { const r = S.onRamp, dir = r.ax === 'x' ? Math.sin(Rd.h) : Math.cos(Rd.h), L = r.ax === 'x' ? r.x1 - r.x0 : r.z1 - r.z0; pitch = -Math.atan((r.h1 - r.h0) / L) * dir; }
@@ -36430,10 +36714,13 @@ function hdRidePose(o, dt) {
 function hdRideOwned() { const H = legend.home; return Array.isArray(H.rides) ? H.rides : []; }
 function hdRideSync() {
   const own = hdRideOwned(), b = $('hdRide'); if (!b) return;
-  b.hidden = !own.length || !HOME.on || HOME.inside;
-  b.dataset.r = HOME.ride ? HOME.ride.kind : 'foot';
-  $('hdRideLab').textContent = HOME.ride ? HD_RIDES[HOME.ride.kind].short : 'RIDE';
-  for (const el of document.querySelectorAll('#hdRidePick button')) { const k = el.dataset.r; el.hidden = k !== 'foot' && !own.includes(k); el.classList.toggle('on', (HOME.ride ? HOME.ride.kind : 'foot') === k); }
+  const cars = (wdW().own || []).filter((k) => VEH[k] && VEH[k].kind === 'car'), Rv = HOME.ride && HOME.ride.veh;   // (v15.0: your cars too)
+  b.hidden = (!own.length && !cars.length && !Rv) || !HOME.on || HOME.inside || (WD.def && WD.def.noRide && !Rv);
+  b.dataset.r = HOME.ride ? (Rv ? 'car' : HOME.ride.kind) : 'foot';
+  $('hdRideLab').textContent = HOME.ride ? (Rv ? VEH[Rv].name.split(' ')[0] : HD_RIDES[HOME.ride.kind].short) : 'RIDE';
+  const pk = $('hdRidePick'); for (const el of [...pk.querySelectorAll('button[data-r^="veh:"]')]) if (!cars.includes(el.dataset.r.slice(4))) el.remove();
+  for (const id of cars) if (!pk.querySelector('button[data-r="veh:' + id + '"]')) { const bb = document.createElement('button'); bb.type = 'button'; bb.dataset.r = 'veh:' + id; bb.textContent = VEH[id].name; onTap(bb, (e) => { if (e) e.stopPropagation(); pk.hidden = true; if (!HOME.on || HOME.inside) return; if (HOME.ride && HOME.ride.water) return; wdVehGo(id, 'car'); }); pk.appendChild(bb); }
+  for (const el of document.querySelectorAll('#hdRidePick button')) { const k = el.dataset.r; el.hidden = k !== 'foot' && !own.includes(k) && !k.startsWith('veh:'); el.classList.toggle('on', (HOME.ride ? HOME.ride.kind : 'foot') === k); }
   if (HOME.yard) for (const k of HD_RIDE_IDS) HOME.yard[k].visible = !(HOME.ride && HOME.ride.kind === k);
 }
 function hdRideNext() {
@@ -36501,7 +36788,7 @@ function homeFrame(dt) {
   }
   if (S.act) { S.act.t += dt; if (S.act.t > (S.act.dur || 0.5)) S.act = null; }
   // inside or out: the house's outside comes and goes, the camera with it (out the front door: looking down the street)
-  const ins = hmIn(S.pos.x, S.pos.z);
+  const ins = wdBlock() && hmIn(S.pos.x, S.pos.z);
   if (ins !== S.inside) {
     S.inside = ins; S.groups.OUT.visible = !ins;
     if (S.camMode === 'house' || S.camMode === 'street') { S.camMode = ins ? 'house' : 'street'; if (!ins) { S.yaw = -1.22; S.pitch = 0.3; S.camY = S.y; } }
@@ -36509,7 +36796,8 @@ function homeFrame(dt) {
     hdRideSync();
   }
   S.groups.OUT.visible = !ins;
-  const lab = ins ? 'crib' : 'walk';
+  const lab = !wdBlock() ? 'w:' + WD.area : ins ? 'crib' : 'walk';
+  if (S.lab !== lab && !wdBlock()) { S.lab = lab; $('hmLab').textContent = WD.def.name; $('hmLabS').textContent = WD.def.sub; }   // (v15.0)
   if (S.lab !== lab) { S.lab = lab; $('hmLab').textContent = ins ? 'THE CRIB' : (legend.home.walked ? 'THE NEIGHBORHOOD' : 'THE WALK'); $('hmLabS').textContent = ins ? 'MOM & DAD\'S' : (legend.home.walked ? 'MAPLE ST' : 'TO THE BLOCK'); }
   const inMirror = S.camMode === 'mirror' || S.camMode === 'creator';
   S.mirrorG.visible = inMirror; S.glass.visible = !inMirror;
@@ -36517,7 +36805,7 @@ function homeFrame(dt) {
   if (S.fog.done && S.fog.k > 0) { S.fog.k = Math.max(0, S.fog.k - dt * 1.6); S.fog.mesh.material.opacity = S.fog.k; }
   // you
   homePoseMe(dt);
-  S.me.root.visible = !inMirror;
+  S.me.root.visible = !inMirror && !(S.ride && S.ride.veh && VEH[S.ride.veh].kind === 'car');   // (v15.0: in a car, out of sight)
   // you in the mirror: the same, through the glass
   if (S.refl) {
     const R = S.refl; R.pose = R.pose || Object.assign({}, BASE_POSE);
@@ -36527,12 +36815,11 @@ function homeFrame(dt) {
     if (S.camMode === 'creator' && CR.open) R.root.rotation.y -= CR.yawS + CR.spin;   // (v13.9: turned the way you've dragged it)
     placeBlob(R);
   }
-  homePeople(dt);
-  hpDoor(dt); hpFrame(dt);   // (v14.1)
-  homeProps(dt);
+  if (wdBlock()) { homePeople(dt); hpDoor(dt); hpFrame(dt); homeProps(dt); }   // (v14.1; v15.0: the neighbourhood's own, there)
   homeStops(dt);
   if (S.encounter) S.encounter(dt);
-  if (typeof hdWorldFrame === 'function') hdWorldFrame(dt);   // (the neighbourhood's own: cars, people, games)
+  if (!wdBlock()) wdFrame(dt);
+  else if (typeof hdWorldFrame === 'function') hdWorldFrame(dt);   // (the neighbourhood's own: cars, people, games)
   // your trail, out here too
   const tr = profile.trail;
   if (S.fx) {
@@ -36551,23 +36838,23 @@ function homeFrame(dt) {
   const ck = street ? (S.camBlend < 1 ? 3.2 + 10 * S.camBlend * S.camBlend : 14) : S.camMode === 'fix' ? 2.2 : 4;
   S.camPos.lerp(_hv, Math.min(1, dt * ck)); S.camLook.lerp(_hv2, Math.min(1, dt * (ck + 1)));
   cam.position.copy(S.camPos); cam.lookAt(S.camLook); cam.updateMatrixWorld();
-  if (S.sky) S.sky.position.copy(cam.position);
+  if (!wdBlock()) sky.position.copy(cam.position); else if (S.sky) S.sky.position.copy(cam.position);   // (v15.0: a court area's sky is the match's)
   // the sun: low in the west; its shadows cover what's round you and ahead of you
-  const Lk = S.key; Lk.castShadow = sunLight.castShadow;
+  const Lk = WD.key || S.key; if (Lk !== sunLight) Lk.castShadow = sunLight.castShadow;
   const indoor = S.camMode === 'house' || S.camMode === 'mirror' || S.camMode === 'creator', ax = street ? -Math.sin(S.yaw) * 5 : 0, az = street ? -Math.cos(S.yaw) * 5 : -1;
   if (indoor) Lk.position.set(S.pos.x + 4, 12, S.pos.z + 7); else Lk.position.set(S.pos.x + ax - 11, 13, S.pos.z + az + 6);   // (in the house: the light as it was)
-  Lk.target.position.set(S.pos.x + ax, 0, S.pos.z + az); Lk.target.updateMatrixWorld();
+  if (WD.key) wdKey(Lk, ax, az); else { Lk.target.position.set(S.pos.x + ax, 0, S.pos.z + az); Lk.target.updateMatrixWorld(); }
   if (Lk.shadow.mapSize.x !== sunLight.shadow.mapSize.x) { Lk.shadow.mapSize.copy(sunLight.shadow.mapSize); if (Lk.shadow.map) { Lk.shadow.map.dispose(); Lk.shadow.map = null; } }
   crHomeCam(dt);   // (v13.9)
   hpCam(dt);   // (v14.1)
-  if (!window.__grassNoDraw) renderer.render(S.scene, cam);
+  if (!window.__grassNoDraw) renderer.render(WD.view || S.scene, cam);
   homeUiFrame(dt);
 }
 // moving: kept inside where you can walk, and out of anything solid (v14.0: what you're above, or can step up onto,
 // doesn't stop you; what's over your head doesn't either; ramps stop you from the side)
 function homeMove(nx, nz) {
-  const S = HOME, R = 0.3, foot = S.y + HDM.STEP, head = S.y + 1.7;
-  const ok = (x, z) => HM_WALK.some(([x0, x1, z0, z1]) => x > x0 + R * 0.5 && x < x1 - R * 0.5 && z > z0 + R * 0.5 && z < z1 - R * 0.5) && homeFence(x, z);
+  const S = HOME, R = (S.ride && S.ride.rad) || 0.3, foot = S.y + HDM.STEP, head = S.y + 1.7;
+  const ok = (x, z) => S.ride && S.ride.water ? wdOnWater(x, z) : (WD.walkFn ? WD.walkFn(x, z) : (WD.walk || HM_WALK).some(([x0, x1, z0, z1, y0]) => x > x0 + R * 0.5 && x < x1 - R * 0.5 && z > z0 + R * 0.5 && z < z1 - R * 0.5 && (y0 == null || S.y > y0 - 0.6))) && homeFence(x, z);   // (v15.0: the area's ground)
   for (const s of S.solids) {
     const x0 = s[0], x1 = s[1], z0 = s[2], z1 = s[3];
     if (nx <= x0 - R || nx >= x1 + R || nz <= z0 - R || nz >= z1 + R) continue;
@@ -36576,8 +36863,8 @@ function homeMove(nx, nz) {
     if (mn === dl) nx = x0 - R; else if (mn === dr) nx = x1 + R; else if (mn === db) nz = z0 - R; else nz = z1 + R;
   }
   for (const r of S.rounds) { if (r[3] != null && r[3] <= foot) continue; const dx = nx - r[0], dz = nz - r[1], d = Math.hypot(dx, dz), mn = r[2] + R; if (d < mn && d > 1e-4) { nx = r[0] + (dx / d) * mn; nz = r[1] + (dz / d) * mn; } }
-  for (const r of HD.dyn) { if (r[3] <= foot) continue; const dx = nx - r[0], dz = nz - r[1], d = Math.hypot(dx, dz), mn = r[2] + R; if (d < mn && d > 1e-4) { nx = r[0] + (dx / d) * mn; nz = r[1] + (dz / d) * mn; } }   // (the cars going round)
-  for (const r of HD.ramps) {   // (a ramp from its side, or its high end: a wall that high)
+  for (const r of (WD.walk ? WD.dyn : HD.dyn)) { if (r[3] <= foot) continue; const dx = nx - r[0], dz = nz - r[1], d = Math.hypot(dx, dz), mn = r[2] + R; if (d < mn && d > 1e-4) { nx = r[0] + (dx / d) * mn; nz = r[1] + (dz / d) * mn; } }   // (the cars going round)
+  for (const r of (WD.ramps || HD.ramps)) {   // (a ramp from its side, or its high end: a wall that high)
     if (nx <= r.x0 - R || nx >= r.x1 + R || nz <= r.z0 - R || nz >= r.z1 + R) continue;
     const cx = clamp(nx, r.x0, r.x1), cz = clamp(nz, r.z0, r.z1);
     if (hdRampH(r, cx, cz) <= foot) continue;
@@ -36600,7 +36887,7 @@ function homeMove(nx, nz) {
   if (Math.abs(dz) > L * 0.35 && ok(px, nz)) { S.pos.z = nz; S.vel.x *= 0.5; return; }
   // (nearly) straight into a wall with a doorway just to the side (within 0.7 m): you're drawn into it, so a thumb on the
   // stick finds doors (v12.5.1)
-  if (L > 1e-5 && px > HW.x0 - 1 && px < HW.x1 + 1 && pz < 2.5 && pz > HW.z0 - 1) {   // (only round your house)
+  if (wdBlock() && L > 1e-5 && px > HW.x0 - 1 && px < HW.x1 + 1 && pz < 2.5 && pz > HW.z0 - 1) {   // (only round your house)
     const qx = -dz / L, qz = dx / L;
     for (let s = 0.05; s < 0.72; s += 0.05) for (const sg of [1, -1]) {
       if (!ok(nx + qx * s * sg, nz + qz * s * sg)) continue;
@@ -36743,6 +37030,7 @@ function homeSnd(kind, k) {
     else if (kind === 'swish') { noise('highpass', 2200, 0.7, 0.32, 0.22 * v, t); noise('bandpass', 1200, 1.2, 0.2, 0.12 * v, t + 0.05); }
     else if (kind === 'rustle') { for (let i = 0; i < 6; i++) noise('bandpass', 1800 + Math.random() * 2400, 1.4, 0.08, 0.16 * v, t + i * 0.04); }
     else if (kind === 'thud') { tone('sine', 120, 50, 0.22, 0.4 * v, t); noise('lowpass', 300, 0.8, 0.18, 0.35 * v, t); }
+    else if (kind === 'horn') { tone('square', 415, 405, 0.42, 0.07 * v, t); tone('square', 523, 515, 0.42, 0.06 * v, t); }   // (v15.0: a car's)
     else if (kind === 'bonk') { tone('sine', 520, 300, 0.12, 0.25 * v, t); noise('bandpass', 900, 2, 0.06, 0.25 * v, t); tone('square', 260, 180, 0.08, 0.06 * v, t); }
     else if (kind === 'crack') { noise('bandpass', 2600, 2.2, 0.08, 0.4 * v, t); tone('sine', 180, 70, 0.25, 0.35 * v, t); noise('lowpass', 900, 0.8, 0.4, 0.2 * v, t + 0.05); }
     else if (kind === 'squeak') { tone('sine', 1800, 2600, 0.07, 0.12 * v, t); tone('sine', 2200, 1600, 0.09, 0.1 * v, t + 0.09); }
@@ -36874,7 +37162,7 @@ function homeRing(x, z, label) {
   if (!S.ringM) {
     const tex = canvasTex2(128, 128, (g, W) => { const gr = g.createRadialGradient(W / 2, W / 2, W * 0.2, W / 2, W / 2, W * 0.5); gr.addColorStop(0, 'rgba(255,210,63,0)'); gr.addColorStop(0.62, 'rgba(255,210,63,0.95)'); gr.addColorStop(0.75, 'rgba(255,255,255,0.9)'); gr.addColorStop(1, 'rgba(255,210,63,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, W); });
     S.ringM = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.2), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
-    S.ringM.rotation.x = -Math.PI / 2; S.ringM.renderOrder = 3; S.scene.add(S.ringM);
+    S.ringM.rotation.x = -Math.PI / 2; S.ringM.renderOrder = 3; (WD.view || S.scene).add(S.ringM);
   }
   S.ringM.visible = true; S.ringM.position.set(x, 0.03, z); S.ring = { x, z, label };
   return homeUntil(() => Math.hypot(S.pos.x - x, S.pos.z - z) < 0.55).then(() => { S.ringM.visible = false; S.ring = null; homeSnd('coin'); });
@@ -36935,7 +37223,7 @@ const HM_STOPS = [
   { id: 'r_scooter', x: -5.3, z: 1.05, y: 1.35, r: 0.85, btn: 'set', lab: 'RIDE' },
   { id: 'r_bike', x: -10.3, z: 1.15, y: 1.45, r: 1.0, btn: 'set', lab: 'RIDE' },
   { id: 'store', x: 51.3, z: 41.9, y: 2.6, r: 1.8, btn: 'set', lab: "CHAI T'S" },   // (the Sweat Stop's door)
-  { id: 'court', x: 81, z: -12, y: 3.2, r: 5.5, btn: 'set', lab: 'PLAY' },   // (the Block's court)
+  { id: 'court', x: 81, z: -13.5, y: 3.2, r: 5.5, btn: 'set', lab: 'PLAY' },   // (the Block's court)
   { id: 'lemonade', x: 12.2, z: 17.55, y: 2.3, r: 1.3, btn: 'set', lab: 'LEMONADE 25' },   // (the lemonade stand)
   { id: 'g_keep', x: 64.0, z: 38.6, y: 1.5, r: 1.6, btn: 'set', lab: 'KEEP-UPS' },   // (the games)
   { id: 'g_skate', x: 45.0, z: 16.2, y: 2.6, r: 1.6, btn: 'set', lab: 'SKATE SESSION' },
@@ -36945,14 +37233,15 @@ function homeStops() {
   const S = HOME;
   if (S.camMode !== 'street' || S.encounterOn || S.props.swing.ride) { S.near = null; return; }
   let best = null, bd = 1e9;
-  for (const P of HM_STOPS) { if ((S.ride && P.lab === 'RIDE') || (S.game && P.id.slice(0, 2) === 'g_')) continue; const d = Math.hypot(S.pos.x - P.x, S.pos.z - P.z); if (d < P.r && d < bd) { bd = d; best = P; } }
-  const pn = hpStop(); if (pn) { const d = Math.hypot(S.pos.x - pn.x, S.pos.z - pn.z); if (d < pn.r && d - 0.9 < bd) { bd = d; best = pn; } }   // (v14.1: your pet: it comes first, close up)
+  for (const P of (wdBlock() ? (xmasOn() ? HM_STOPS.concat(WD_SLEIGH_STOP) : HM_STOPS) : wdStops())) { if ((S.ride && P.lab === 'RIDE') || (S.game && P.id.slice(0, 2) === 'g_')) continue; const d = Math.hypot(S.pos.x - P.x, S.pos.z - P.z); if (d < P.r && d < bd) { bd = d; best = P; } }
+  const pn = wdBlock() ? hpStop() : null; if (pn) { const d = Math.hypot(S.pos.x - pn.x, S.pos.z - pn.z); if (d < pn.r && d - 0.9 < bd) { bd = d; best = pn; } }   // (v14.1: your pet: it comes first, close up)
   S.near = best;
 }
 function homeStopAct(kind) {
   const S = HOME, N = S.near;
   if (!N || N.btn !== kind) return;
   S.played = S.played || {}; S.stopUsed = { id: N.id, t: S.t };   // (its bubble steps aside for a moment, so you see what happens)
+  if (!wdBlock() && wdStopAct(N)) return;   // (v15.0: an area's own)
   if (hdStopAct(N)) return;   // (v14.0: your rides, Chai T's door, the court, the games)
   if (N.id === 'tether') {   // round it goes, wrapping up the pole
     const T = S.props.tether; T.w = clamp(T.w + (S.pos.x < N.x ? -1 : 1) * (7 + Math.random() * 2), -14, 14);
@@ -37473,6 +37762,7 @@ async function hdExitAsk(X) {
     await homeSay('YOU', 'Not yet. The Block\'s first: the end of Maple, by the big arch.', { auto: 2.6, thought: true });
     await homeFade(back); return;
   }
+  if (X.to && WD_AREAS[X.to]) { S.exitAsk = false; S.lock = false; wdTravel(X.to, 'block'); return; }   // (v15.0: THE WORLD: down the road, there)
   const opts = X.courts.map((id) => { const c = COURTS.find((q) => q.id === id); return 'GO TO ' + c.name + ' ▸'; });
   const c = await homeChoice(opts.concat(['STAY IN THE NEIGHBORHOOD']));
   if (!HOME.on) return;
@@ -38267,6 +38557,1003 @@ async function homeSkip() {
   const sure = await confirmBox('SKIP TO THE BLOCK?', 'You miss whatever\'s left on the way. You can walk it again from LEGEND.', 'SKIP', 'KEEP WALKING');
   if (sure && HOME.on) homeArrive(false);
 }
+/* =====================================================================
+   v15.0: what you ride in THE WORLD: cars (NEON MOTORS, DOKJA) and jetskis and boats (THE MARINA, THE PIER). Each a
+   model built from parts (forward is +z, the ground at y 0); its paint, trim and glow are yours to pick.
+   ===================================================================== */
+const VEH = {
+  hatch: { kind: 'car', name: 'NEON HATCH', price: 8000, L: 3.8, W: 1.74, max: 15, acc: 7, turn: 1.9, sub: 'Small, quick, parks anywhere.',
+    prof: [[0.02, 0.3], [0, 0.9], [0.32, 1.46], [2.05, 1.5], [2.8, 1.02], [3.72, 0.86], [3.8, 0.34]], glass: [[0.42, 1.0], [0.5, 1.38], [1.95, 1.42], [2.62, 1.02]] },
+  kei: { kind: 'car', name: 'KEI TRUCK', price: 6000, L: 3.4, W: 1.5, max: 12, acc: 6.5, turn: 2.2, sub: 'A tiny pickup. Hauls anything (small).', bed: true,
+    prof: [[0, 0.32], [0, 0.95], [1.45, 0.95], [1.5, 1.72], [2.95, 1.75], [3.38, 1.1], [3.4, 0.32]], glass: [[1.68, 1.12], [1.7, 1.6], [2.86, 1.62], [3.2, 1.12]] },
+  muscle: { kind: 'car', name: 'BIG BLOCK', price: 18000, L: 4.8, W: 1.9, max: 19, acc: 8.5, turn: 1.6, sub: 'All engine. Loud and proud.', scoop: true, wing: 0.2,
+    prof: [[0, 0.32], [0, 0.95], [0.6, 1.0], [1.45, 1.36], [2.55, 1.38], [3.15, 0.98], [4.75, 0.9], [4.8, 0.32]], glass: [[1.55, 1.02], [1.62, 1.28], [2.48, 1.3], [2.98, 1.0]] },
+  sport: { kind: 'car', name: 'NIGHT RUNNER', price: 30000, L: 4.4, W: 1.96, max: 22, acc: 10, turn: 1.8, sub: 'Low, wide and very, very fast.', wing: 0.5,
+    prof: [[0, 0.3], [0, 0.82], [0.5, 0.9], [1.5, 1.18], [2.4, 1.2], [3.2, 0.82], [4.35, 0.6], [4.4, 0.3]], glass: [[1.6, 0.92], [1.68, 1.12], [2.32, 1.14], [3.0, 0.84]] },
+  suv: { kind: 'car', name: 'BOULEVARD', price: 15000, L: 4.7, W: 2.0, max: 16, acc: 7, turn: 1.6, sub: 'Big, tall, room for the whole crew.', rack: true,
+    prof: [[0, 0.42], [0, 1.25], [0.15, 1.9], [3.35, 1.92], [3.85, 1.3], [4.68, 1.15], [4.7, 0.42]], glass: [[0.3, 1.32], [0.35, 1.8], [3.25, 1.82], [3.7, 1.32]] },
+  low: { kind: 'car', name: 'LOWRIDER', price: 24000, L: 5.0, W: 1.95, max: 15, acc: 6.5, turn: 1.5, sub: 'Long, low, chrome. JUMP hits the hydraulics.', hop: true,
+    prof: [[0, 0.28], [0, 0.82], [0.9, 0.86], [1.7, 1.3], [3.0, 1.32], [3.5, 0.9], [4.95, 0.82], [5.0, 0.28]], glass: [[1.82, 0.9], [1.9, 1.22], [2.9, 1.24], [3.32, 0.9]] },
+  jetski: { kind: 'water', name: 'WAVE JET', price: 9000, L: 2.9, W: 1.15, max: 17, acc: 11, turn: 2.6, sub: 'Jump the waves. Spray everyone.' },
+  speed: { kind: 'water', name: 'SPEEDBOAT', price: 20000, L: 6.2, W: 2.3, max: 20, acc: 8, turn: 1.4, sub: 'Out past the pier and over to THE ISLES.' },
+  dinghy: { kind: 'water', name: 'DINGHY', price: 4000, L: 3.2, W: 1.45, max: 8, acc: 4, turn: 2.0, sub: 'A little outboard. Slow, steady, cheap.' },
+};
+const VEH_CARS = ['hatch', 'kei', 'muscle', 'sport', 'suv', 'low'], VEH_WATER = ['jetski', 'speed', 'dinghy'];
+// the colours to pick from (paint; trim: rims, stripes, the boats' second colour; glow: under a car, round a boat)
+const VEH_PAINT = [0xd8303a, 0xff7a1a, 0xffd23f, 0x2fbf71, 0x2f86e8, 0x6b3fd8, 0xec4899, 0xf4f1ea, 0x8a8f96, 0x1b1b22, 0x7a2f3a, 0x1f5f4a];
+const VEH_TRIM = [0xd8dce2, 0x1b1b22, 0xe8b84a, 0xf4f1ea, 0xd8303a, 0x2f86e8];
+const VEH_GLOW = [null, 0xff4fd8, 0x3ff0ff, 0x7dff6a, 0xffd23f, 0xff3b30, 0x8a5cff];
+const vehCol = (id) => { const W = wdW(), c = (W.vcol && W.vcol[id]) || {}; return { paint: VEH_PAINT[c.p != null ? c.p : VEH_CARS.indexOf(id) >= 0 ? [0, 4, 1, 9, 7, 6][VEH_CARS.indexOf(id)] : [4, 0, 7][VEH_WATER.indexOf(id)]] || 0xd8303a, trim: VEH_TRIM[c.t || 0], glow: VEH_GLOW[c.g || 0] }; };
+// an extruded side view: pts [along, up] from the back, `w` wide, forward +z (centred on x)
+function vehSide(pts, w, z0) {
+  const s = new THREE.Shape(); pts.forEach(([u, v], i) => (i ? s.lineTo(u + z0, v) : s.moveTo(u + z0, v))); s.closePath();
+  const g = new THREE.ExtrudeGeometry(s, { depth: w, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 1, curveSegments: 1 });
+  g.rotateY(-Math.PI / 2); g.translate(w / 2, 0, 0); g.computeVertexNormals();
+  return g;
+}
+// a car: the body (its side view, extruded), glass, lights, bumpers; wheels of their own (they turn)
+function vehCarModel(id, col) {
+  const V = VEH[id], g = new THREE.Group(), parts = [], C = C3, z0 = -V.L / 2, put = (geo, x, y, z, s, c, r) => parts.push({ geo, matrix: partMatrix(null, x, y, z, { s, r }), color: C(c) });
+  const R = { g, kind: id, wheels: [], body: null };
+  parts.push({ geo: vehSide(V.prof, V.W - 0.1, z0), matrix: new THREE.Matrix4(), color: C(col.paint) });
+  parts.push({ geo: vehSide(V.glass, V.W + 0.02, z0), matrix: partMatrix(null, 0, 0.0, 0, { s: [1, 1, 1] }), color: C(0x1f2a3a) });
+  // bumpers, lights, mirrors
+  put(PG.box, 0, 0.42, z0 + 0.02, [V.W - 0.05, 0.18, 0.16], 0x2a2a30); put(PG.box, 0, 0.42, -z0 - 0.02, [V.W - 0.05, 0.18, 0.16], 0x2a2a30);
+  for (const sx of [-1, 1]) {
+    put(PG.box, sx * (V.W / 2 - 0.25), V.prof[1][1] - 0.12, z0 - 0.03, [0.36, 0.12, 0.06], 0xff3b30);
+    put(PG.box, sx * (V.W / 2 - 0.25), V.prof[V.prof.length - 2][1] - 0.14, -z0 + 0.02, [0.34, 0.12, 0.06], 0xfff4c8);
+    put(PG.box, sx * (V.W / 2 + 0.05), V.glass[0][1] + 0.08, z0 + V.glass[3][0] - 0.1, [0.12, 0.1, 0.16], col.paint);
+  }
+  if (V.scoop) put(PG.box, 0, V.prof[5][1] + 0.08, z0 + 3.9, [0.7, 0.16, 0.9], 0x1b1b22);
+  if (V.wing) { for (const sx of [-1, 1]) put(PG.box, sx * 0.6, V.prof[1][1] + V.wing * 0.5, z0 + 0.25, [0.08, V.wing, 0.12], 0x1b1b22); put(PG.box, 0, V.prof[1][1] + V.wing, z0 + 0.22, [V.W - 0.1, 0.06, 0.4], col.trim); }
+  if (V.rack) for (const dz of [-0.9, 0.9]) put(PG.box, 0, 1.98, dz, [V.W - 0.3, 0.06, 0.08], 0x2a2a30);
+  if (V.bed) { put(PG.box, 0, 0.95, z0 + 0.72, [V.W - 0.12, 0.04, 1.4], 0x2a2a30); }
+  // stripes down the middle (trim), on the fast ones
+  if (id === 'muscle' || id === 'sport') { const top = (u) => { let v = 0; for (let i = 1; i < V.prof.length; i++) { const a = V.prof[i - 1], b = V.prof[i]; if (u >= a[0] && u <= b[0]) v = a[1] + (b[1] - a[1]) * (u - a[0]) / Math.max(1e-4, b[0] - a[0]); } return v; };
+    for (let u = 0.2; u < V.L - 0.2; u += 0.4) put(PG.box, 0, top(u) + 0.035, z0 + u, [0.36, 0.03, 0.42], col.trim); }
+  const body = new THREE.Mesh(mergeParts(parts), VCOL); body.castShadow = true; addOutline(body, OUTLINE); g.add(body); R.body = body;
+  if (col.glow != null) {   // underglow: a soft light on the ground
+    const gm = new THREE.Mesh(new THREE.PlaneGeometry(V.W + 0.8, V.L + 0.6), new THREE.MeshBasicMaterial({ map: vehGlowTex(), color: col.glow, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+    gm.rotation.x = -Math.PI / 2; gm.position.y = 0.04; gm.renderOrder = 2; g.add(gm); R.glow = gm;
+  }
+  const wr = id === 'suv' ? 0.42 : id === 'kei' ? 0.3 : id === 'low' ? 0.33 : 0.36, wb = V.L / 2 - (id === 'kei' ? 0.45 : 0.78);
+  for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+    const w = new THREE.Group(); w.position.set(sx * (V.W / 2 - 0.12), wr, sz * wb); g.add(w);
+    const tp = []; tp.push({ geo: PG.cyl, matrix: partMatrix(null, 0, 0, 0, { s: [wr * 2, 0.26, wr * 2], r: [0, 0, Math.PI / 2] }), color: C(0x1b1b22) });
+    tp.push({ geo: PG.cyl, matrix: partMatrix(null, sx * 0.08, 0, 0, { s: [wr * 1.15, 0.14, wr * 1.15], r: [0, 0, Math.PI / 2] }), color: C(col.trim) });
+    if (id === 'low') tp.push({ geo: PG.cyl, matrix: partMatrix(null, sx * 0.1, 0, 0, { s: [wr * 1.6, 0.1, wr * 1.6], r: [0, 0, Math.PI / 2] }), color: C(0xf4f1ea) });
+    const wm = new THREE.Mesh(mergeParts(tp), VCOL); wm.castShadow = true; w.add(wm);
+    R.wheels.push(w);
+  }
+  return R;
+}
+let _vehGlowT = null;
+function vehGlowTex() { return _vehGlowT || (_vehGlowT = canvasTex2(64, 128, (g, W, H) => { const gr = g.createRadialGradient(W / 2, H / 2, 4, W / 2, H / 2, H / 2); gr.addColorStop(0, 'rgba(255,255,255,0.95)'); gr.addColorStop(0.6, 'rgba(255,255,255,0.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); })); }
+// a jetski or a boat: the hull (a top view, extruded and pinched to a keel), a seat or seats, a windscreen, a motor
+function vehHull(len, w, h, bow) {
+  const s = new THREE.Shape(), hl = len / 2, hw = w / 2;
+  s.moveTo(-hw * 0.85, -hl); s.lineTo(hw * 0.85, -hl); s.lineTo(hw, -hl + len * 0.35); s.quadraticCurveTo(hw * 0.95, hl - len * bow * 0.3, 0, hl); s.quadraticCurveTo(-hw * 0.95, hl - len * bow * 0.3, -hw, -hl + len * 0.35); s.closePath();
+  const g = new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.04, bevelSegments: 1, curveSegments: 4 });
+  g.rotateX(Math.PI / 2); g.translate(0, h, 0);
+  const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i); if (y < h * 0.5) { p.setX(i, p.getX(i) * 0.45); p.setY(i, y - 0.05); } }   // (the keel)
+  g.computeVertexNormals(); return g;
+}
+function vehBoatModel(id, col) {
+  const V = VEH[id], g = new THREE.Group(), parts = [], C = C3, put = (geo, x, y, z, s, c, r) => parts.push({ geo, matrix: partMatrix(null, x, y, z, { s, r }), color: C(c) });
+  const R = { g, kind: id, wheels: [], body: null };
+  if (id === 'jetski') {
+    parts.push({ geo: vehHull(V.L, V.W, 0.45, 0.9), matrix: new THREE.Matrix4(), color: C(col.paint) });
+    put(PG.box, 0, 0.62, -0.35, [0.5, 0.22, 1.3], 0x1b1b22);   // the seat
+    put(PG.box, 0, 0.6, 0.55, [0.7, 0.3, 0.5], col.trim);
+    put(PG.cyl, 0, 0.92, 0.62, [0.05, 0.6, 0.05], 0x2a2a30, [0.5, 0, 0]); put(PG.box, 0, 1.15, 0.72, [0.75, 0.05, 0.05], 0x2a2a30);
+    put(PG.box, 0, 0.3, -V.L / 2 + 0.05, [0.6, 0.18, 0.1], col.trim);
+  } else if (id === 'speed') {
+    parts.push({ geo: vehHull(V.L, V.W, 0.8, 0.7), matrix: new THREE.Matrix4(), color: C(col.paint) });
+    put(PG.box, 0, 0.86, -0.2, [V.W - 0.35, 0.08, V.L * 0.7], 0xf4f1ea);   // the deck
+    put(PG.box, 0, 0.84, 0, [V.W + 0.04, 0.12, V.L * 0.8], col.trim);   // a band round it
+    for (const sx of [-1, 1]) put(PG.box, sx * 0.45, 1.15, -0.5, [0.6, 0.5, 0.6], 0x1b1b22);   // seats
+    put(PG.box, 0, 1.25, 0.6, [V.W - 0.4, 0.55, 0.06], 0x9fd4ff, [-0.5, 0, 0]);   // the windscreen
+    put(PG.box, 0, 0.75, -V.L / 2 - 0.15, [0.45, 0.9, 0.35], 0x2a2a30);   // the motor
+  } else {
+    parts.push({ geo: vehHull(V.L, V.W, 0.55, 0.6), matrix: new THREE.Matrix4(), color: C(col.paint) });
+    put(PG.box, 0, 0.5, 0, [V.W - 0.25, 0.06, V.L * 0.8], 0x8a6542);
+    put(PG.box, 0, 0.62, 0.2, [V.W - 0.3, 0.08, 0.3], col.trim); put(PG.box, 0, 0.62, -0.7, [V.W - 0.3, 0.08, 0.3], col.trim);   // the benches
+    put(PG.box, 0, 0.78, -V.L / 2 - 0.12, [0.28, 0.55, 0.3], 0x2a2a30); put(PG.cyl, 0, 0.3, -V.L / 2 - 0.12, [0.06, 0.5, 0.06], 0x2a2a30);   // the outboard
+  }
+  const body = new THREE.Mesh(mergeParts(parts), VCOL); body.castShadow = true; addOutline(body, OUTLINE); g.add(body); R.body = body;
+  if (col.glow != null) {
+    const gm = new THREE.Mesh(new THREE.PlaneGeometry(V.W + 1.2, V.L + 1.2), new THREE.MeshBasicMaterial({ map: vehGlowTex(), color: col.glow, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+    gm.rotation.x = -Math.PI / 2; gm.position.y = 0.06; gm.renderOrder = 2; g.add(gm); R.glow = gm;
+  }
+  return R;
+}
+const vehModel = (id, col) => (VEH[id].kind === 'car' ? vehCarModel(id, col || vehCol(id)) : vehBoatModel(id, col || vehCol(id)));
+// ---- v15.0: what THE WORLD adds to the courts' own scenes (so a match there has it too, and the two look the same):
+// the places' fronts, the steps up onto the pier, the lift up to DOKJA's roof, the ferry, Santa's sleigh. Each park gets
+// its once, when it's built (or as soon as this part of the page has run).
+function wdDress(id, g) {
+  if (!g || g.wdDressed) return;
+  g.wdDressed = true;
+  const f = id === 'city' ? wdDressCity : id === 'beach' ? wdDressPier : id === 'neon' ? wdDressNeon : id === 'isles' ? wdDressIsles : id === 'pole' ? wdDressPole : id === 'gym' ? wdDressGym : null;
+  if (f) f(g);
+}
+// parts into a mesh (ink round it, shadows), and their boxes into the park's (you walk round them)
+function wdMesh(parent, boxOwner, parts, o) {
+  o = o || {};
+  if (!parts.length) return null;
+  const m = new THREE.Mesh(mergeParts(parts), o.mat || VCOL); m.castShadow = o.shadow !== false; m.receiveShadow = true; m.userData.merged = true;
+  if (o.ink !== false) addOutline(m, o.ink || OUTLINE);
+  parent.add(m);
+  if (boxOwner && o.solid !== false) wdBoxes(parts, wdBoxList(boxOwner));
+  return m;
+}
+const wdP = (P, geo, x, y, z, s, c, r) => P.push({ geo, matrix: partMatrix(null, x, y, z, { s, r }), color: C3(c) });
+// a lit storefront on a facade: big windows, a glass door, the name up top
+function wdFrontTex(name, o) {
+  return canvasTex2(1024, 384, (g, W, H) => {
+    g.fillStyle = o.bg; g.fillRect(0, 0, W, H);
+    g.fillStyle = o.trim; g.fillRect(0, 0, W, 10); g.fillRect(0, H * 0.27, W, 8); g.fillRect(0, H - 10, W, 10); g.fillRect(0, 0, 10, H); g.fillRect(W - 10, 0, 10, H);
+    g.font = '400 ' + Math.round(H * 0.17) + 'px Bungee, Impact, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.shadowColor = o.glow; g.shadowBlur = 18; g.fillStyle = o.fg; g.fillText(name, W / 2, H * 0.14); g.shadowBlur = 0;
+    const win = (x0, x1) => {
+      const y0 = H * 0.33, y1 = H * 0.9, gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, o.lit[0]); gr.addColorStop(1, o.lit[1]);
+      g.fillStyle = gr; g.fillRect(x0, y0, x1 - x0, y1 - y0); g.strokeStyle = o.trim; g.lineWidth = 6; g.strokeRect(x0, y0, x1 - x0, y1 - y0);
+      if (o.items) o.items(g, x0, y0, x1, y1);
+    };
+    win(24, W * 0.4); win(W * 0.6, W - 24);
+    g.fillStyle = '#16202c'; g.fillRect(W * 0.43, H * 0.33, W * 0.14, H * 0.67); g.strokeStyle = o.trim; g.lineWidth = 6; g.strokeRect(W * 0.43, H * 0.33, W * 0.14, H * 0.67);
+    g.fillStyle = 'rgba(255,255,255,0.12)'; g.beginPath(); g.moveTo(W * 0.45, H * 0.36); g.lineTo(W * 0.5, H * 0.36); g.lineTo(W * 0.46, H * 0.95); g.lineTo(W * 0.44, H * 0.95); g.fill();
+    g.fillStyle = o.trim; g.fillRect(W * 0.535, H * 0.6, 8, H * 0.12);
+  });
+}
+// ---- MIDTOWN: MIDTOWN SHINE, on the row across from the park (the building opposite its south path)
+const WD_SHINE = { x0: -9.75, x1: 2.38, z: 39.9, door: [-3.7, 38.6] };
+function wdDressCity(g) {
+  const S = WD_SHINE, w = S.x1 - S.x0, cx = (S.x0 + S.x1) / 2;
+  const tex = wdFrontTex('MIDTOWN SHINE', { bg: '#14141a', trim: '#d9b04a', fg: '#ffd96a', glow: '#ffb000', lit: ['#fff3cf', '#e9c98a'], items: (q, x0, y0, x1, y1) => {
+    const n = 5; for (let i = 0; i < n; i++) {   // chains on stands, rings on pads, a watch: gold on velvet, glinting
+      const x = x0 + (i + 0.5) * (x1 - x0) / n, y = y1 - (y1 - y0) * 0.3;
+      q.fillStyle = '#5a1a2a'; q.fillRect(x - 26, y, 52, 30);
+      q.strokeStyle = '#c99a2e'; q.lineWidth = 5; q.beginPath();
+      if (i % 3 === 0) { q.ellipse(x, y - 34, 22, 34, 0, 0, Math.PI * 2); }
+      else if (i % 3 === 1) { q.arc(x - 9, y - 8, 9, 0, 7); q.moveTo(x + 18, y - 8); q.arc(x + 9, y - 8, 9, 0, 7); }
+      else { q.rect(x - 11, y - 30, 22, 26); q.moveTo(x - 6, y - 30); q.lineTo(x - 6, y - 50); q.moveTo(x + 6, y - 30); q.lineTo(x + 6, y - 50); }
+      q.stroke();
+      q.fillStyle = '#ffffff'; for (let k = 0; k < 3; k++) { const sx = x + (k - 1) * 18, sy = y - 44 - k * 9; q.fillRect(sx - 1, sy - 7, 2, 14); q.fillRect(sx - 7, sy - 1, 14, 2); }
+    }
+  } });
+  const front = new THREE.Mesh(new THREE.PlaneGeometry(w, 4.35), new THREE.MeshBasicMaterial({ map: tex }));
+  front.position.set(cx, 2.18, S.z); front.rotation.y = Math.PI; g.group.add(front);
+  // a gold-edged sign up over the awning, a canopy over the door, two little trees in planters
+  const sg = shopSign('MIDTOWN SHINE', 7.2, 1.15, '#14141a', '#ffd96a', { border: '#d9b04a', fs: 150, glow: '#ffb000' }); sg.position.set(cx, 5.6, S.z - 0.18); sg.rotation.y = Math.PI; g.group.add(sg);
+  const P = [];
+  wdP(P, PG.box, S.door[0], 3.05, S.z - 0.8, [2.6, 0.12, 1.6], 0x1b1b22); wdP(P, PG.box, S.door[0], 2.98, S.z - 1.58, [2.6, 0.2, 0.06], 0xd9b04a);
+  for (const sx of [-1, 1]) { wdP(P, PG.cyl, S.door[0] + sx * 1.2, 1.5, S.z - 1.5, [0.06, 3.0, 0.06], 0xd9b04a); wdP(P, PG.box, cx + sx * 4.6, 0.4, S.z - 0.75, [0.7, 0.8, 0.7], 0x2a2a30); wdP(P, PG.ball, cx + sx * 4.6, 1.35, S.z - 0.75, [0.95, 1.1, 0.95], 0x2f7a3e); }
+  wdP(P, PG.box, S.door[0], 0.03, S.z - 1.2, [2.4, 0.06, 1.4], 0x5a1a2a);   // a red carpet at the door
+  wdMesh(g.group, g.group, P);
+}
+// ---- THE PIER: steps up onto the pier (from the sand, just past the promenade); at the far end THE MARINA's shack,
+// its jetski on a stand, boats tied up below; the ferry over to THE ISLES at the very end
+const WD_PIER = { steps: [-31, -29, 20.8, 27.25], shack: [138.5, 145.5, 33.2, 36.6], door: [142, 32.6], ferry: [150, 32] };
+function wdDressPier(g) {
+  const P = [], PY = 4.2, St = WD_PIER.steps, n = 14;
+  for (let k = 0; k < n; k++) { const z0 = St[2] + (St[3] - St[2]) * k / n, z1 = St[2] + (St[3] - St[2]) * (k + 1) / n, h = PY * (k + 1) / n; wdP(P, PG.box, (St[0] + St[1]) / 2, h / 2, (z0 + z1) / 2, [St[1] - St[0], h, z1 - z0], k % 2 ? 0x8a6542 : 0x7a5a3a); }
+  for (const x of [St[0] - 0.05, St[1] + 0.05]) { wdP(P, PG.box, x, PY / 2 + 0.55, (St[2] + St[3]) / 2, [0.08, 0.08, 7.6], 0xf4f1ea, [Math.atan2(PY, St[3] - St[2]), 0, 0]); wdP(P, PG.cyl, x, 0.55, St[2] + 0.1, [0.08, 1.1, 0.08], 0xf4f1ea); }
+  // the marina's shack: blue boards, a white trim, a window with a counter; a rack with a jetski on it; life rings
+  const Sh = WD_PIER.shack, scx = (Sh[0] + Sh[1]) / 2, scz = (Sh[2] + Sh[3]) / 2;
+  wdP(P, PG.box, scx, PY + 1.4, scz, [Sh[1] - Sh[0], 2.8, Sh[3] - Sh[2]], 0x2f6fd0);
+  wdP(P, PG.box, scx, PY + 2.95, scz, [Sh[1] - Sh[0] + 0.5, 0.3, Sh[3] - Sh[2] + 0.5], 0xf4f1ea);
+  wdP(P, PG.box, scx, PY + 1.6, Sh[2] - 0.02, [3.2, 1.1, 0.06], 0x9fd4ff); wdP(P, PG.box, scx, PY + 1.0, Sh[2] - 0.25, [3.4, 0.1, 0.5], 0xf4f1ea);
+  for (const x of [Sh[0] + 0.5, Sh[1] - 0.5]) { wdP(P, PG.cyl, x, PY + 2.2, Sh[2] - 0.08, [0.7, 0.14, 0.7], 0xff3b30, [Math.PI / 2, 0, 0]); }
+  wdMesh(g.group, g.group, P);
+  const sg = shopSign('THE MARINA', 5.6, 1.1, '#2f6fd0', '#ffffff', { border: '#ffffff', fs: 150 }); sg.position.set(scx, PY + 3.65, Sh[2] - 0.05); sg.rotation.y = Math.PI; g.group.add(sg);
+  // what's for sale, on show: the jetski on a stand by the shack; the speedboat and the dinghy tied up below, by the pier
+  const js = vehBoatModel('jetski', vehCol('jetski')); js.g.position.set(133, PY + 0.55, 34.8); js.g.rotation.y = Math.PI / 2; g.group.add(js.g); WD_DISPLAY.jetski = { parent: g.group, pos: [133, PY + 0.55, 34.8], ry: Math.PI / 2, m: js, k: JSON.stringify(vehCol('jetski')) };
+  const P2 = []; wdP(P2, PG.box, 133, PY + 0.25, 34.8, [2.6, 0.5, 1.0], 0x5a4030); wdMesh(g.group, g.group, P2);
+  const sb = vehBoatModel('speed', vehCol('speed')); sb.g.position.set(140, 0.05, 23.2); sb.g.rotation.y = Math.PI / 2; g.group.add(sb.g); g.wdBob = [sb.g];
+  const dg = vehBoatModel('dinghy', vehCol('dinghy')); dg.g.position.set(130.5, 0.05, 23.6); dg.g.rotation.y = -Math.PI / 2; g.group.add(dg.g); g.wdBob.push(dg.g);
+  WD_DISPLAY.speed = { parent: g.group, pos: [140, 0.05, 23.2], ry: Math.PI / 2, m: sb, k: JSON.stringify(vehCol('speed')), bob: 0 }; WD_DISPLAY.dinghy = { parent: g.group, pos: [130.5, 0.05, 23.6], ry: -Math.PI / 2, m: dg, k: JSON.stringify(vehCol('dinghy')), bob: 1 };
+  // the ferry, tied up past the end
+  const F = []; const fx = 157, fz = 32;
+  F.push({ geo: vehHull(13, 4.4, 1.6, 0.5), matrix: partMatrix(null, fx, 0, fz, { r: [0, Math.PI / 2, 0] }), color: C3(0xf4f1ea) });
+  wdP(F, PG.box, fx, 2.6, fz, [8, 1.9, 3.4], 0xf4f1ea); wdP(F, PG.box, fx, 2.7, fz, [8.05, 0.6, 3.45], 0x2a3a52); wdP(F, PG.box, fx + 1.5, 4.0, fz, [3, 1.1, 2.6], 0xf4f1ea);
+  wdP(F, PG.box, fx, 1.65, fz, [13, 0.18, 4.45], 0xd8303a); wdP(F, PG.cyl, fx - 1.2, 5.0, fz, [0.5, 1.6, 0.5], 0xd8303a);
+  wdMesh(g.group, null, F);
+  const fs = shopSign('FERRY · THE ISLES', 4.6, 0.7, '#d8303a', '#ffffff', { fs: 120 }); fs.position.set(150.3, PY + 2.4, 32); fs.rotation.y = -Math.PI / 2; g.group.add(fs);
+  const P3 = []; for (const z of [30, 34]) wdP(P3, PG.cyl, 150.2, PY + 1.2, z, [0.12, 2.4, 0.12], 0x5a4030); wdMesh(g.group, g.group, P3);
+}
+// ---- DOKJA: under the tracks, NEON MOTORS' lot (six cars under the lights, its name in neon over the showroom); the
+// lift up to the roof in the row across the street. On the roof, the lift's hut in the corner.
+const WD_DOKJA = { lot: [6, 44, -29.4, -17], cars: [[10, -23.5], [16.4, -23.5], [22.8, -23.5], [29.2, -23.5], [35.6, -23.5], [42, -23.5]], door: [25, -18.6], lift: [-24, 29.4], hut: [-24.5, -19.4] };
+function wdDressNeon(g) {
+  const st = g.stages, s1 = st[1], s0 = st[0], D = WD_DOKJA, P = [];
+  // the lot: a raised kerb round it, stripes of light on the ground, posts with lamps, the showroom's glass front
+  const [x0, x1, z0, z1] = D.lot;
+  wdP(P, PG.box, (x0 + x1) / 2, 0.02, (z0 + z1) / 2, [x1 - x0, 0.04, z1 - z0], 0x22202c);
+  for (const [cx] of D.cars) { wdP(P, PG.box, cx - 2.6, 0.045, -23.5, [0.12, 0.02, 5.4], 0xf4f1ea); }
+  wdP(P, PG.box, 46.6, 0.045, -23.5, [0.12, 0.02, 5.4], 0xf4f1ea);
+  wdMesh(s1, null, P, { ink: false });
+  const gl = []; for (const [cx] of D.cars) wdP(gl, PG.box, cx, 0.05, -20.6, [4.2, 0.02, 0.12], 0xff4fd8);
+  s1.add(new THREE.Mesh(mergeParts(gl), GLOW));
+  const ns = glowSign('NEON MOTORS', 0xff4fd8, 12, 2.4); ns.position.set(25, 7.2, -29.6); s1.add(ns);
+  const ns2 = glowSign('SHOWROOM', 0x3ff0ff, 4.2, 0.8); ns2.position.set(25, 4.2, -29.6); s1.add(ns2);
+  D.cars.forEach(([cx, cz], i) => { const id = VEH_CARS[i], m = vehCarModel(id, vehCol(id)); m.g.position.set(cx, 0, cz); m.g.rotation.y = 0; s1.add(m.g); WD_DISPLAY[id] = { parent: s1, pos: [cx, 0, cz], ry: 0, m, k: JSON.stringify(vehCol(id)) }; wdBoxes([{ geo: PG.box, matrix: partMatrix(null, cx, 0.7, cz, { s: [VEH[id].W, 1.4, VEH[id].L] }) }], wdBoxList(s1)); });
+  // the lift: a lit door in the row across the street, ROOFTOP over it in neon
+  const L1 = []; wdP(L1, PG.box, D.lift[0], 1.3, D.lift[1] + 0.12, [2.2, 2.6, 0.2], 0x2a2838); wdP(L1, PG.box, D.lift[0], 1.2, D.lift[1] + 0.02, [1.6, 2.3, 0.06], 0xb9bdc4); wdMesh(s1, null, L1);
+  const ls = glowSign('ROOFTOP', 0x3ff0ff, 3.0, 0.7); ls.position.set(D.lift[0], 3.1, D.lift[1] - 0.05); ls.rotation.y = Math.PI; s1.add(ls);
+  // on the roof: the lift's hut in the corner, its door this way
+  const H = []; wdP(H, PG.box, D.hut[0], 1.4, D.hut[1] - 0.6, [3.0, 2.8, 2.0], 0x3a3650); wdP(H, PG.box, D.hut[0], 2.9, D.hut[1] - 0.6, [3.3, 0.2, 2.3], 0x2a2838);
+  wdP(H, PG.box, D.hut[0], 1.2, D.hut[1] + 0.42, [1.5, 2.3, 0.06], 0xb9bdc4); wdMesh(s0, s0, H);
+  const hs = glowSign('STREET', 0x3ff0ff, 2.2, 0.55); hs.position.set(D.hut[0], 2.55, D.hut[1] + 0.46); s0.add(hs);
+}
+// ---- THE ISLES: where the ferry comes in (the lift down the cliff to the landing)
+function wdDressIsles(g) {
+  const P = [], x = -40.6, z = 6;
+  wdP(P, PG.box, x, 1.5, z, [1.6, 3.0, 2.6], 0x5a4030); wdP(P, PG.box, x, 3.1, z, [2.0, 0.22, 3.0], 0x3a2a1e);
+  wdP(P, PG.box, x + 0.82, 1.2, z, [0.06, 2.2, 1.4], 0xb9bdc4);
+  wdMesh(g.group, g.group, P);
+  const s = shopSign('FERRY · THE PIER', 3.2, 0.55, '#d8303a', '#ffffff', { fs: 110 }); s.position.set(x + 0.86, 2.6, z); s.rotation.y = Math.PI / 2; g.group.add(s);
+}
+// ---- VEGAS UNITED: the door by the west stands is open (it's how you came in): the street outside, the door back against the wall
+function wdDressGym(g) {
+  const tex = canvasTex2(256, 296, (q, W, H) => {
+    const sky = q.createLinearGradient(0, 0, 0, H * 0.62); sky.addColorStop(0, '#5f8fd8'); sky.addColorStop(1, '#f2c48a');
+    q.fillStyle = sky; q.fillRect(0, 0, W, H * 0.62);
+    q.fillStyle = '#7a4a36'; q.fillRect(0, H * 0.18, W * 0.34, H * 0.46); q.fillRect(W * 0.72, H * 0.1, W * 0.28, H * 0.54);   // the houses over the road
+    q.fillStyle = '#ffe9a8'; for (const [x, y] of [[0.08, 0.3], [0.2, 0.3], [0.8, 0.22], [0.9, 0.36]]) q.fillRect(W * x, H * y, W * 0.07, H * 0.07);
+    q.fillStyle = '#3a3d44'; q.fillRect(0, H * 0.62, W, H * 0.16);   // the road
+    q.fillStyle = '#f4d23c'; for (let x = 8; x < W; x += 52) q.fillRect(x, H * 0.69, 28, 4);
+    q.fillStyle = '#b9b4aa'; q.fillRect(0, H * 0.78, W, H * 0.22);   // the sidewalk, sunlit
+    q.fillStyle = 'rgba(255,240,200,0.35)'; q.fillRect(0, H * 0.78, W, 6);
+  });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 2.2), new THREE.MeshBasicMaterial({ map: tex }));
+  m.position.set(-43.86, 1.1, 12); m.rotation.y = Math.PI / 2; g.group.add(m);
+  const P = []; wdP(P, PG.box, -43.84, 1.1, 10.05, [0.06, 2.2, 1.9], 0x5a6070); wdP(P, PG.box, -43.78, 1.0, 9.55, [0.06, 0.06, 0.5], 0xb8bcc4);
+  wdMesh(g.group, null, P);
+}
+// ---- NORTH POLE: Santa's sleigh, parked by the court to take you home (in December he flies you both ways)
+function wdDressPole(g) {
+  const sl = xmSleighRig(); sl.position.set(47, 0, 20); sl.rotation.y = Math.PI; g.group.add(sl);
+  wdBoxes([{ geo: PG.box, matrix: partMatrix(null, 47, 0.8, 21, { s: [2.4, 1.6, 4.2] }) }], wdBoxList(g.group));
+}
+// ---- a court of its own (for the neighbourhood's park, which is the match's: Truss), as the match draws it: the grass
+// court with its lines, the posts, the net and its bands, the antennas
+function wdCourtKit() {
+  const g = new THREE.Group();
+  flat(16, 9, toon(0xffffff, surfTexCache.grass || (surfTexCache.grass = surfTex('grass'))), 0, g);
+  const P = [], box = (w, d) => new THREE.BoxGeometry(w, 0.02, d);
+  for (const [w, d, x, z] of [[2 * COURT_X + LW, LW, 0, -COURT_Z], [2 * COURT_X + LW, LW, 0, COURT_Z], [LW, 2 * COURT_Z, -COURT_X, 0], [LW, 2 * COURT_Z, COURT_X, 0]]) P.push({ geo: box(w, d), matrix: partMatrix(null, x, 0.006, z), color: WHITE });
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) P.push({ geo: box(0.5, LW), matrix: partMatrix(null, sx * (COURT_X + 0.42), 0.006, sz * COURT_Z), color: WHITE });
+  g.add(new THREE.Mesh(mergeParts(P), new THREE.MeshBasicMaterial({ color: 0xfaf7ee })));
+  const postGeo = new THREE.CylinderGeometry(0.07, 0.08, NET_TOP, 10), grey = C3(0x55555e), mh = NET_TOP - NET_BOTTOM, dark = C3(0x26262e);
+  const posts = []; for (const z of [-5.15, 5.15]) posts.push({ geo: postGeo, matrix: partMatrix(null, 0, NET_TOP / 2, z), color: grey });
+  const pm = new THREE.Mesh(mergeParts(posts), VCOL); pm.castShadow = true; addOutline(pm); g.add(pm);
+  const cable = (z0, z1, y) => ({ geo: new THREE.BoxGeometry(0.018, 0.018, Math.abs(z1 - z0)), matrix: partMatrix(null, 0, y, (z0 + z1) / 2), color: dark });
+  g.add(new THREE.Mesh(mergeParts([
+    { geo: new THREE.BoxGeometry(0.05, 0.1, 9.3), matrix: partMatrix(null, 0, NET_TOP - 0.05, 0), color: WHITE },
+    { geo: new THREE.BoxGeometry(0.04, 0.05, 9.3), matrix: partMatrix(null, 0, NET_BOTTOM + 0.025, 0), color: WHITE },
+    ...[-COURT_Z, COURT_Z].map((z) => ({ geo: new THREE.BoxGeometry(0.035, mh, 0.05), matrix: partMatrix(null, 0, NET_BOTTOM + mh / 2, z), color: WHITE })),
+    cable(-5.15, -4.65, NET_TOP - 0.05), cable(4.65, 5.15, NET_TOP - 0.05), cable(-5.15, -4.65, NET_BOTTOM + 0.025), cable(4.65, 5.15, NET_BOTTOM + 0.025),
+  ]), VCOL));
+  const nt = canvasTex(32, 32, (q) => { q.strokeStyle = 'rgba(25,22,20,0.95)'; q.lineWidth = 2; q.strokeRect(1, 1, 30, 30); });
+  nt.wrapS = nt.wrapT = THREE.RepeatWrapping; nt.repeat.set(9.3 / 0.2, mh / 0.2);
+  const net = new THREE.Mesh(new THREE.PlaneGeometry(9.3, mh), new THREE.MeshBasicMaterial({ map: nt, transparent: true, side: THREE.DoubleSide, depthWrite: false }));
+  net.rotation.y = Math.PI / 2; net.position.y = NET_BOTTOM + mh / 2; g.add(net);
+  const at = canvasTex(8, 64, (q) => { for (let i = 0; i < 8; i++) { q.fillStyle = i % 2 ? '#ffffff' : '#e53935'; q.fillRect(0, i * 8, 8, 8); } }), am = new THREE.MeshBasicMaterial({ map: at });
+  for (const z of [-NET_HALF, NET_HALF]) { const a = new THREE.Mesh(new THREE.CylinderGeometry(ANT_R, ANT_R, ANT_TOP - NET_BOTTOM, 6), am); a.position.set(0, (NET_BOTTOM + ANT_TOP) / 2, z); g.add(a); }
+  return g;
+}
+/* =====================================================================
+   v15.0: THE WORLD (Truss, Dec 16: "Make every court a new free roam area (court areas should look the same as when
+   in a match)"; quiz: one connected world). The neighbourhood's the middle of it. Down its roads are the courts, each
+   an area of its own drawn from the match's own scene (it looks just as it does when you play there): MIDTOWN up the
+   north road (DOKJA past it), THE PIER down the east road (THE ISLES over the water), VEGAS UNITED down the west road.
+   Walk (ride, drive) to the end of a road and you're there. Every court area has a place to find (PLACES, in the menu).
+   A court that isn't open yet (its crews still ahead of you) turns you back at its road.
+   ===================================================================== */
+const WD = { area: 'block', def: null, view: null, walk: null, walkFn: null, ramps: null, dyn: [], key: null, main: null, block: null, maps: {}, busy: false, near: null, hintT: 0, t: 0 };
+// ---- the areas: where you can be (walk: x0, x1, z0, z1), where you come in from each other area (from: x, z, facing),
+// the roads out (exits), the stops (PLAY at the court, the place's door), what's yours to find
+const WD_AREAS = {
+  block: { id: 'block', name: 'THE NEIGHBORHOOD', sub: 'MAPLE ST', court: 0 },
+  city: {
+    id: 'city', name: 'MIDTOWN', sub: 'CITY PARK', park: 'city', court: 1, place: 'jewel',
+    walk: [[-52, 48, -40, 40], [-50.5, -37.5, -70, -38], [33.5, 46.5, -70, -38], [-50.5, -37.5, 38, 70], [33.5, 46.5, 38, 70]],
+    from: { block: [40, 64, Math.PI], dokja: [-44, -64, 0], menu: [-7, 30, 0] },
+    exits: [
+      { to: 'block', at: (x, z) => z > 67.5, x: 40, z: 67, sign: 'THE NEIGHBORHOOD' }, { to: 'block', at: (x, z) => z > 67.5, x: -44, z: 67, sign: 'THE NEIGHBORHOOD' },
+      { to: 'dokja', at: (x, z) => z < -67.5, x: -44, z: -67, sign: 'DOKJA' }, { to: 'dokja', at: (x, z) => z < -67.5, x: 40, z: -67, sign: 'DOKJA' },
+    ],
+  },
+  // DOKJA (quiz: all three, linked): the street under the tracks (NEON MOTORS' lot), the lift up to the rooftop court,
+  // the old lot at the end of the street
+  dokja: {
+    id: 'dokja', name: 'DOKJA', sub: 'UNDER THE TRACKS', park: 'neon', stage: 1, court: 3, place: 'cars',
+    walk: [[-68, 68, -29.4, 29.4]],
+    from: { city: [-64, -6, Math.PI / 2], dokjaLot: [64, -6, -Math.PI / 2], dokjaRoof: [-24, 26.2, Math.PI], menu: [24, 14, Math.PI] },
+    exits: [{ to: 'city', at: (x) => x < -66.5, x: -66, z: -6, sign: 'MIDTOWN' }, { to: 'dokjaLot', at: (x) => x > 66.5, x: 66, z: -6, sign: 'THE OLD LOT' }],
+    stops: [{ id: 'w_up', x: -24, z: 28.4, y: 2.6, r: 1.6, btn: 'set', lab: 'ROOFTOP ▲' }].concat(VEH_CARS.map((id, i) => ({ id: 'w_car', vid: id, x: 10 + 6.4 * i, z: -19.9, y: 2.4, r: 1.5, btn: 'set', lab: VEH[id].name }))),
+  },
+  dokjaRoof: {
+    id: 'dokjaRoof', name: 'DOKJA', sub: 'THE ROOFTOP', park: 'neon', stage: 0, court: 3,
+    walk: [[-27.2, 27.2, -20.2, 20.2]],
+    from: { dokja: [-24.5, -12.5, 0], menu: [-24.5, -12.5, 0] },
+    stops: [{ id: 'w_down', x: -24.5, z: -17.6, y: 2.6, r: 1.5, btn: 'set', lab: 'STREET ▼' }],
+  },
+  dokjaLot: {
+    id: 'dokjaLot', name: 'DOKJA', sub: 'THE OLD LOT', park: 'neon', stage: 2, court: 3,
+    walk: [[-42, 34, -26, 26]],
+    from: { dokja: [-38, 0, Math.PI / 2], menu: [-38, 0, Math.PI / 2] },
+    exits: [{ to: 'dokja', at: (x) => x < -41, x: -40, z: 0, sign: 'UNDER THE TRACKS' }],
+  },
+  // THE PIER: up the steps from the promenade onto the pier (it's four metres up), THE MARINA at its far end; the ferry
+  // over to THE ISLES leaves from there too
+  pier: {
+    id: 'pier', name: 'THE PIER', sub: 'BEACH PARK', park: 'beach', court: 2, place: 'marina',
+    walk: [[-46, 48.6, -62, 62], [48, 150.6, 27.25, 36.75, 4.2], [57.8, 96, 36.5, 47.75, 4.2]],   // (out over the water: on the deck only)
+    extra: [[-46, 150, 26.95, 37.05, 4.2, true, 3.7], [58, 96, 36.9, 48.1, 4.2, true, 3.7],
+      [-46, -31.1, 26.95, 27.15, 5.3, false, 4.25], [-28.9, 48.6, 26.95, 27.15, 5.3, false, 4.25], [-46, 48.6, 36.85, 37.05, 5.3, false, 4.25]],
+    from: { block: [-41, -58, 0], isles: [146, 34, -Math.PI / 2], menu: [138, 32, Math.PI / 2] },
+    exits: [{ to: 'block', at: (x, z) => z < -61 && x < -30, x: -41, z: -60, sign: 'THE NEIGHBORHOOD' }],
+    stops: [{ id: 'w_ferry', x: 149, z: 32, y: 6.4, r: 1.8, btn: 'set', lab: 'FERRY: THE ISLES' }, { id: 'w_marina', x: 142, z: 31.6, y: 7.0, r: 1.6, btn: 'set', lab: 'THE MARINA' }],
+    water: [[50.6, 420, -180, 180]], sea: 0, launch: [138, 15.5, Math.PI / 2], dock: [136, 32, Math.PI / 2],
+  },
+  isles: {
+    id: 'isles', name: 'THE ISLES', sub: 'ISLAND CLIFFS', park: 'isles', court: 5, place: 'tiki',
+    walkFn: (x, z) => islesIn(x, z, 1.3), mapB: [-46, 44, -32, 30],
+    from: { pier: [-33, 11, Math.PI / 2], menu: [-33, 11, Math.PI / 2] },
+    stops: [{ id: 'w_ferry', x: -39.5, z: 6, y: 2.4, r: 1.8, btn: 'set', lab: 'FERRY: THE PIER' }],
+  },
+  vegas: {
+    id: 'vegas', name: 'VEGAS UNITED', sub: 'THE GYM', park: 'gym', court: 4, place: 'jersey', noRide: true,
+    walk: [[-43.4, 43.4, -19.4, 19.4], [-46, -43, 11.05, 12.95]],
+    from: { block: [-38.5, 12, Math.PI / 2], menu: [30, -12, Math.PI] }, cam: [-43.5, 43.5, -19.5, 19.5, 8.5],
+    exits: [{ to: 'block', at: (x) => x < -45, x: -44, z: 12, sign: 'THE NEIGHBORHOOD' }],
+    skip: (b) => b[0] < -43.5 && b[1] > -44.3 && b[2] > 10.9 && b[3] < 13.1 && (b[5] || 0) < 1.5,   // (its door's open: wdDressGym)
+  },
+  // December: Santa's sleigh to his village, and (once you've beaten Santa) the dark lane on to Krampus
+  pole: {
+    id: 'pole', name: 'NORTH POLE', sub: 'SANTA\'S VILLAGE', park: 'pole', court: XM_COURT, place: 'workshop', event: true,
+    walk: [[-50, 52, -38, 40]],
+    from: { block: [45, 26, Math.PI * 0.85], krampus: [-46, 2, Math.PI / 2], menu: [45, 26, Math.PI * 0.85] },
+    exits: [{ to: 'krampus', at: (x) => x < -49, x: -48, z: 2, sign: 'THE DARK LANE' }],
+    stops: [{ id: 'w_sleigh', x: 45.4, z: 21, y: 2.6, r: 2.0, btn: 'set', lab: 'SLEIGH: HOME' }],
+  },
+  krampus: {
+    id: 'krampus', name: 'KRAMPUSNACHT', sub: 'THE ALPS', park: 'krampus', court: KN_COURT, place: 'carver', event: true,
+    walk: [[-48, 36, -26, 28], [-62, -48, -3, 3]],
+    from: { pole: [-58, 0, Math.PI / 2], menu: [-44, 0, Math.PI / 2] },
+    exits: [{ to: 'pole', at: (x) => x < -61, x: -60, z: 0, sign: 'NORTH POLE' }],
+  },
+};
+const WD_IDS = Object.keys(WD_AREAS);
+// the Isles' plateau: inside its ragged edge (m metres in from it)
+let _islesE = null;
+function islesIn(x, z, m) {
+  const E = _islesE || (_islesE = islesEdge()), n = E.length, t = Math.atan2(z, x), f = ((t / (Math.PI * 2)) % 1 + 1) % 1 * n, i = Math.floor(f), a = E[i % n], b = E[(i + 1) % n], k = f - i;
+  return Math.hypot(x, z) < Math.hypot(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k) - (m || 0);
+}
+const wdDef = (id) => WD_AREAS[id] || null;
+const wdHere = () => WD.area;
+const wdBlock = () => WD.area === 'block';
+// is that area's court open (its crews within reach)? The neighbourhood always is
+const wdOpen = (id) => { const D = wdDef(id); return !!D && (D.court === 0 || D.court == null || parkOpen(D.court)); };
+// ---- what stands there: the park's boxes (kept when it was built), and its own meshes; low ones you can stand on
+function wdSolids(D) {
+  const P = PARKS[D.park], g = P.g, out = [], bb = new THREE.Box3();
+  const keep = (b) => {
+    const w = b[1] - b[0], d = b[3] - b[2];
+    if (D.skip && D.skip(b)) return;
+    out.push([b[0], b[1], b[2], b[3], b[4], w * d > 0.05 && w > 0.18 && d > 0.18, b[5] > 0.05 ? b[5] : 0]);   // (stand on whatever's wide enough)
+  };
+  for (const b of g.group.userData.boxes || []) keep(b);
+  if (g.stages) for (const b of g.stages[D.stage || 0].userData.boxes || []) keep(b);
+  g.group.updateMatrixWorld(true);
+  g.group.traverse((o) => {   // (what was put up on its own: not merged into the park's lists)
+    if (!o.isMesh || o.userData.merged || o.isSkinnedMesh) return;
+    for (let q = o; q && q !== g.group; q = q.parent) if (!q.visible && !(g.stages && g.stages.includes(q))) return;
+    if (g.stages) { const st = g.stages.findIndex((s) => { for (let q = o; q; q = q.parent) if (q === s) return true; return false; }); if (st >= 0 && st !== (D.stage || 0)) return; }
+    if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+    bb.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);
+    const w = bb.max.x - bb.min.x, d = bb.max.z - bb.min.z;
+    if (bb.min.y > 9 || bb.max.y < 0.22 || w > 30 || d > 30) return;
+    keep([bb.min.x, bb.max.x, bb.min.z, bb.max.z, bb.max.y, bb.min.y]);
+  });
+  for (const s of D.extra || []) out.push(s.slice());
+  // the court: the net (you go round its posts) and its posts
+  for (const sz of [-1, 1]) out.push([-0.09, 0.09, sz * (NET_HALF + 0.55) - 0.09, sz * (NET_HALF + 0.55) + 0.09, NET_TOP + 0.3, false, 0]);
+  out.push([-0.04, 0.04, -NET_HALF - 0.5, NET_HALF + 0.5, NET_TOP, false, NET_BOTTOM]);
+  return out;
+}
+// ---- in and out of an area
+function wdSetView(v) {   // what's yours goes along into the scene now drawn: you, your ride, the ring, your trail
+  const S = HOME;
+  WD.view = v;
+  if (S.me) v.add(S.me.root);
+  if (S.ride) v.add(S.ride.m.g);
+  if (S.ringM) v.add(S.ringM);
+  if (S.fx) { v.add(S.fx.soft.pts); v.add(S.fx.glow.pts); }
+}
+// the court areas are the match's own scene: its players and ball put away while you're there (and back after)
+function wdMainOn(D) {
+  if (!WD.main) {
+    const M = WD.main = { park: G.park, stage: COURT.stage, rain: COURT.rain, hid: [] };
+    const hide = (o) => { if (o && o.visible) { o.visible = false; M.hid.push(o); } };
+    for (const p of allPlayers) if (p && p.rig) hide(p.rig.root);
+    for (const o of [ballMesh, youRing, youRingEdge, youArrow, netMarker, landRing]) hide(o);
+    for (const tg of tags) hide(tg.s);
+    if (typeof ballShadow !== 'undefined') hide(ballShadow);
+  }
+  const P = PARKS[D.park];
+  setPark(D.park);
+  wdDress(D.park, P.g);
+  COURT.stage = P.stages ? clamp(D.stage || 0, 0, P.stages.length - 1) : 0; COURT.rain = false;
+  parkLook(P, COURT.stage);
+  WD.key = sunLight;
+  wdSetView(scene);
+}
+function wdMainOff() {
+  const M = WD.main; if (!M) return;
+  WD.main = null;
+  for (const o of M.hid) o.visible = true;
+  sunLight.position.set(-14, 16, 10); sunLight.target.position.set(0, 0, 0); sunLight.target.updateMatrixWorld();
+  if (M.park && PARKS[M.park]) { setPark(M.park); COURT.stage = M.stage; COURT.rain = M.rain; parkLook(PARKS[M.park], M.stage); }
+}
+// into an area (in the dark of a fade): its scene, its ground, where you stand
+function wdEnter(id, from, at) {
+  const S = HOME, D = wdDef(id);
+  if (!D || !S.scene) return;
+  const was = WD.area;
+  if (!WD.block) WD.block = { solids: S.solids, rounds: S.rounds };
+  if (S.ride && D.noRide) hdRideSet(null);
+  WD.area = id; WD.def = D; WD.near = null; WD.hintT = 0;
+  if (id === 'block') {
+    wdMainOff();
+    S.solids = WD.block.solids; S.rounds = WD.block.rounds; WD.walk = null; WD.walkFn = null; WD.ramps = null; WD.dyn = []; WD.key = null;
+    wdSetView(S.scene);
+    const X = HD_EXITS.find((e) => e.to === from) || null, b = at || (X ? X.back : [HW.door, 1.2, 0]);
+    wdPlace(b[0], b[1], b[2]);
+  } else {
+    WD.room = null;
+    if (D.park) wdMainOn(D); else if (D.room) wdRoomOn(D);
+    D.solidsC = D.solidsC || wdSolids(D);
+    S.solids = D.solidsC; S.rounds = D.rounds || []; WD.walk = D.walk || [[-1e3, 1e3, -1e3, 1e3]]; WD.walkFn = D.walkFn || null; WD.ramps = D.ramps || []; WD.dyn = [];
+    const b = at || (D.from && (D.from[from] || D.from.menu)) || [0, 8, Math.PI];
+    wdPlace(b[0], b[1], b[2]);
+  }
+  S.inside = false; S.camMode = 'street'; S.groups.OUT.visible = true;
+  S.lab = ''; S.near = null; S.goto = null;
+  if (was !== id) {   // (the last area's hint, and the neighbours' words over their heads: not here)
+    $('hdMap').hidden = true; HD.mapArea = null; homeHint('');
+    if (typeof HDL !== 'undefined' && HDL.bubbles) { for (const q of HDL.bubbles) q.el.remove(); HDL.bubbles = []; }
+  }
+  homeCamSnap();
+  wdW().at = id; saveLegend();
+}
+function wdPlace(x, z, face, probe) {
+  const S = HOME;
+  S.pos.set(x, 0, z); S.face = face; S.yaw = face + Math.PI; S.pitch = 0.3;
+  if (probe == null) { const r = (WD.walk || []).find((r) => r[4] != null && x > r[0] && x < r[1] && z > r[2] && z < r[3]); probe = r ? r[4] + 1 : 0.6; }   // (a deck's height where there's one: not onto a roof)
+  S.y = hdFloorAt(x, z, probe); S.vy = 0;   // (onto a deck, if that's where you're put) S.ground = true; S.floor = S.y; S.camY = S.y; S.camBlend = 0; S.vel.x = S.vel.z = 0;
+  if (S.ride) { S.ride.h = face; S.ride.sp = 0; }
+}
+// down a road: to the next area (or turned back, if its court's not open yet)
+async function wdTravel(to, from, at) {
+  const S = HOME;
+  if (WD.busy || !S.on) return;
+  WD.busy = true; S.lock = true; S.vel.x = S.vel.z = 0; S.goto = null; if (S.ride) S.ride.sp = 0;
+  if (!wdOpen(to)) {
+    const D = wdDef(to), C = COURTS[D.court];
+    await homeSay('YOU', D.name + '? Not yet. ' + (C ? 'Its crews come after the ones I\'m on.' : ''), { auto: 2.6, thought: true });
+    const back = wdDef(WD.area), b = (back && back.from && back.from[to]) || null;
+    await homeFade(() => { if (WD.area === 'block') { const X = HD_EXITS.find((e) => e.to === to); if (X) wdPlace(X.back[0], X.back[1], X.back[2]); } else if (b) wdPlace(b[0], b[1], b[2] + Math.PI); homeCamSnap(); });
+    S.lock = false; WD.busy = false; return;
+  }
+  await homeFade(() => wdEnter(to, from, at));
+  if (!HOME.on) { WD.busy = false; return; }
+  S.lock = false; WD.busy = false;
+  wdArrive(to);
+}
+function wdArrive(id) {
+  const D = wdDef(id); if (!D) return;
+  hdFlash(D.name);
+  homeSnd('whoosh', 0.5);
+  if (D.room === 'shine' && !wdW().told.includes('goldie')) { wdW().told.push('goldie'); saveLegend(); setTimeout(() => { if (HOME.on && WD.area === id) homeSay('GOLDIE', 'Welcome to MIDTOWN SHINE, legend. Everything in these cases is real, and all of it can be yours. Walk up to one.', { auto: 4.5 }); }, 600); }
+}
+// the people who run the places
+async function wdKeeperTalk() {
+  const S = HOME; if (S.lock) return;
+  const L = ['Gold, silver, rose, black, ice: any piece, any metal. Pick your stones too.', 'A champion\'s ring for a champion. Or just because. I won\'t ask.', 'Grills? Smile for me. Oh, that\'s nice.', 'Diamonds are forever. Points aren\'t. Spend them here.'];
+  S.lock = true; await homeSay('GOLDIE', L[Math.floor(Math.random() * L.length)], { auto: 3.4 }); S.lock = false;
+}
+// ---- each frame, in a court area: the park's own life, the roads out, the map
+function wdFrame(dt) {
+  const S = HOME, D = WD.def;
+  WD.t += dt;
+  if ((S.layT = (S.layT || 0) - dt) <= 0) { S.layT = 0.7; hdLayout(); }
+  wdFindCheck(); wdVehFrame(dt);
+  if (WD.hintT > 0 && (WD.hintT -= dt) <= 0) homeHint('');
+  if (WD.room && WD.room.keeper) { const K = WD.room.keeper, o = K.pose; WD.room.kt += dt; crStand(o, WD.room.kt); homeLookAt(K, HOME.pos.x, HOME.pos.z, dt, 2.5); applyRig(K, o); }
+  if (D.park) { updateWalkers(dt); for (const k of ['speed', 'dinghy']) { const M = WD_DISPLAY[k]; if (M && M.m && D.park === 'beach') { const i = M.bob; M.m.g.position.y = 0.05 + Math.sin(WD.t * 1.6 + i * 1.7) * 0.07; M.m.g.rotation.z = Math.sin(WD.t * 1.2 + i) * 0.04; } } }
+  const mapOn = S.camMode === 'street' && !D.noMap;
+  if ($('hdMap').hidden === mapOn) $('hdMap').hidden = !mapOn;
+  if ((S.mapN = (S.mapN || 0) + 1) % 2 === 0) wdMapDraw();
+  $('hdGoal').hidden = true;
+  if (!S.lock && !S.say && !S.choice && !S.card && !WD.busy) {
+    const X = (D.exits || []).find((e) => e.at(S.pos.x, S.pos.z));
+    if (X) wdTravel(X.to, WD.area);
+    else {   // (near a road out: where it goes)
+      let near = null;
+      for (const e of D.exits || []) if (e.sign && Math.hypot(S.pos.x - e.x, S.pos.z - e.z) < 12) near = e;
+      if (near !== WD.near) { WD.near = near; homeHint(near ? (wdOpen(near.to) ? '▲ ' + near.sign + ': KEEP GOING' : '▲ ' + near.sign + ': NOT OPEN YET') : ''); }
+    }
+  }
+}
+// the light: the park's own sun, over you and ahead of you (its shadows go where you go)
+function wdKey(Lk, ax, az) {
+  const S = HOME;
+  Lk.position.set(S.pos.x + ax - 14, 16, S.pos.z + az + 10);
+  Lk.target.position.set(S.pos.x + ax, 0, S.pos.z + az); Lk.target.updateMatrixWorld();
+}
+// ---- the map in the corner, for a court area: the area drawn from above, once, the first time you're there
+function wdMapBuild(D) {
+  const W = D.walk || [D.mapB], X0 = Math.min(...W.map((r) => r[0])) - 14, X1 = Math.max(...W.map((r) => r[1])) + 14, Z0 = Math.min(...W.map((r) => r[2])) - 14, Z1 = Math.max(...W.map((r) => r[3])) + 14;
+  const K = 2, w = Math.round((X1 - X0) * K), h = Math.round((Z1 - Z0) * K);
+  const cam = new THREE.OrthographicCamera(-(X1 - X0) / 2, (X1 - X0) / 2, (Z1 - Z0) / 2, -(Z1 - Z0) / 2, 1, 400);
+  cam.position.set((X0 + X1) / 2, 200, (Z0 + Z1) / 2); cam.up.set(0, 0, -1); cam.lookAt((X0 + X1) / 2, 0, (Z0 + Z1) / 2); cam.updateMatrixWorld();
+  const rt = new THREE.WebGLRenderTarget(w, h), px = new Uint8Array(w * h * 4), f = scene.fog, fn = f.near, ff = f.far, me = HOME.me && HOME.me.root.visible;
+  if (HOME.me) HOME.me.root.visible = false;
+  f.near = 1e4; f.far = 2e4;
+  const sh = renderer.shadowMap.enabled; renderer.shadowMap.enabled = false;
+  renderer.setRenderTarget(rt); renderer.render(scene, cam); renderer.readRenderTargetPixels(rt, 0, 0, w, h, px); renderer.setRenderTarget(null);
+  renderer.shadowMap.enabled = sh; f.near = fn; f.far = ff; if (HOME.me) HOME.me.root.visible = me; rt.dispose();
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'), img = g.createImageData(w, h);
+  for (let y = 0; y < h; y++) img.data.set(px.subarray((h - 1 - y) * w * 4, (h - y) * w * 4), y * w * 4);
+  g.putImageData(img, 0, 0);
+  return { c, K, X0, Z0 };
+}
+function wdMapDraw() {
+  const cv = $('hdMap'); if (!cv || cv.hidden) return;
+  const S = HOME, D = WD.def, M = WD.maps[D.id] || (WD.maps[D.id] = wdMapBuild(D)), g = cv.getContext('2d'), w = cv.width, r = w / 2, s = w / 70;
+  g.clearRect(0, 0, w, w);
+  g.save(); g.beginPath(); g.arc(r, r, r - 1, 0, 7); g.clip();
+  g.fillStyle = '#2a2a30'; g.fillRect(0, 0, w, w);
+  g.translate(r, r); g.rotate(S.yaw);
+  const k = s / M.K;
+  g.drawImage(M.c, -(S.pos.x - M.X0) * M.K * k, -(S.pos.z - M.Z0) * M.K * k, M.c.width * k, M.c.height * k);
+  g.restore();
+  const at = (x, z) => { const dx = (x - S.pos.x) * s, dz = (z - S.pos.z) * s, c = Math.cos(S.yaw), sn = Math.sin(S.yaw); let px = dx * c - dz * sn, py = dx * sn + dz * c; const d = Math.hypot(px, py), lim = r - 9; const out = d > lim; if (out) { px *= lim / d; py *= lim / d; } return [r + px, r + py, out]; };
+  const dot = (x, z, col, txt, edge) => { const [px, py, out] = at(x, z); if (out && !edge) return; g.fillStyle = col; g.beginPath(); g.arc(px, py, txt ? 7 : 4.5, 0, 7); g.fill(); g.strokeStyle = '#17110d'; g.lineWidth = 2; g.stroke(); if (txt) { g.fillStyle = '#17110d'; g.font = '900 9px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, px, py + 0.5); } };
+  dot(0, 0, '#ffffff', '★');
+  const pl = D.place && WD_PLACES[D.place];
+  if (pl && pl.door) dot(pl.door[0], pl.door[1], wdFound(D.place) ? '#ff7a1a' : '#ffd23f', wdFound(D.place) ? '$' : '?', !wdFound(D.place));
+  for (const e of D.exits || []) if (e.sign) dot(e.x, e.z, '#8fd0ff', '▲', true);
+  const hd = S.ride ? S.ride.h : S.face, fx = Math.sin(hd), fz = Math.cos(hd), c = Math.cos(S.yaw), sn = Math.sin(S.yaw), ax = fx * c - fz * sn, ay = fx * sn + fz * c;
+  g.fillStyle = '#ffffff'; g.strokeStyle = '#17110d'; g.lineWidth = 2; g.beginPath();
+  g.moveTo(r + ax * 8, r + ay * 8); g.lineTo(r - ax * 5 - ay * 5, r - ay * 5 + ax * 5); g.lineTo(r - ax * 2, r - ay * 2); g.lineTo(r - ax * 5 + ay * 5, r - ay * 5 - ax * 5); g.closePath(); g.fill(); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,0.85)'; g.lineWidth = 2.5; g.beginPath(); g.arc(r, r, r - 1.5, 0, 7); g.stroke();
+}
+// ---- the stops in a court area: PLAY at the court, the place's door (and whatever else the area has)
+function wdStops() {
+  const D = WD.def, out = [{ id: 'w_court', x: 0, z: 0, y: 3.2, r: 6.2, btn: 'set', lab: 'PLAY' }];
+  const pl = D.place && WD_PLACES[D.place];
+  if (pl && pl.door) out.push({ id: 'w_place', x: pl.door[0], z: pl.door[1], y: 2.6, r: 1.9, btn: 'set', lab: pl.name });
+  for (const s of D.stops || []) out.push(s);
+  return out;
+}
+// December: Santa's sleigh, parked on Maple St in front of your house (Truss: "Santa has to pick you up to get to the
+// north pole"): get in and he flies you there; his sleigh at the Pole brings you home
+const WD_SLEIGH_AT = [5.5, 12.9];   // (against the far kerb, clear of the cars going by)
+const WD_SLEIGH_STOP = [{ id: 'w_sleighGo', x: WD_SLEIGH_AT[0] - 1.5, z: WD_SLEIGH_AT[1] + 2.2, y: 2.6, r: 2.0, btn: 'set', lab: 'SANTA\'S SLEIGH: NORTH POLE' }];
+function wdSleighBlock() {   // (in December: there, in the far lane, the reindeer ready)
+  const S = HOME; if (!S.scene) return;
+  const on = xmasOn();
+  if (on && !S.wdSleigh) { S.wdSleigh = xmSleighRig(); S.wdSleigh.position.set(WD_SLEIGH_AT[0], 0, WD_SLEIGH_AT[1]); S.wdSleigh.rotation.y = -Math.PI / 2; S.scene.add(S.wdSleigh); (WD.block ? WD.block.solids : S.solids).push([WD_SLEIGH_AT[0] - 2.2, WD_SLEIGH_AT[0] + 2.2, WD_SLEIGH_AT[1] - 1.1, WD_SLEIGH_AT[1] + 1.1, 1.6, true, 0]); }
+  if (S.wdSleigh) S.wdSleigh.visible = on;
+}
+function wdStopAct(N) {
+  if (N.id === 'w_court') { wdCourtAsk(); return true; }
+  if (N.id === 'w_place') { wdPlaceGo(WD.def.place); return true; }
+  if (N.id === 'w_shine') { homeSnd('door'); wdTravel('shineIn', 'city'); return true; }
+  if (N.id === 'w_case') { const C = SHINE_CASES[N.ci]; wdShopOpen({ kind: 'jewel', slots: C.slot, title: C.slot.map((s) => JEWEL_CASE[s]).join(' & ').replace('RINGS & GRILLS', 'RINGS & GRILLS') }); return true; }
+  if (N.id === 'w_keeper') { wdKeeperTalk(); return true; }
+  if (N.id === 'w_car') { wdShopOpen({ kind: 'veh', ids: [N.vid], title: 'NEON MOTORS' }); return true; }
+  if (N.id === 'w_marina') { wdShopOpen({ kind: 'veh', ids: VEH_WATER.slice(), title: 'THE MARINA' }); return true; }
+  if (N.id === 'w_up') { homeSnd('door'); wdTravel('dokjaRoof', 'dokja'); return true; }   // (the lift)
+  if (N.id === 'w_down') { homeSnd('door'); wdTravel('dokja', 'dokjaRoof'); return true; }
+  if (N.id === 'w_ferry') { homeSnd('whoosh', 0.6); wdTravel(WD.area === 'pier' ? 'isles' : 'pier', WD.area); return true; }
+  if (N.id === 'w_sleigh') { sfx('jingle', 0.8, true); wdTravel('block', 'pole', [WD_SLEIGH_AT[0] - 1.5, WD_SLEIGH_AT[1] + 3.2, Math.PI]); return true; }
+  if (N.id === 'w_sleighGo') { sfx('jingle', 0.8, true); wdTravel('pole', 'block'); return true; }
+  return false;
+}
+// the court: a game here, or this court's crews
+async function wdCourtAsk() {
+  const S = HOME, D = WD.def;
+  if (S.lock || S.game) return;
+  S.lock = true; S.vel.x = S.vel.z = 0;
+  const C = COURTS[D.court], c = await homeChoice(['QUICK GAME HERE ▸', 'BE A LEGEND: THE CREWS ▸', 'NOT NOW']);
+  if (!HOME.on) return;
+  if (c === 2) { S.lock = false; return; }
+  await homeFade(null);
+  homeOff();
+  if (c === 0) { settings.pickupPark = C.park; saveSettings(); syncMenus(); showTab('menu'); $('qkPlay').click(); }
+  else openStory();
+}
+
+// (this part of the page has run: parks built from now on are dressed as they're built, and any built already now)
+var WD_READY = true;
+for (const k in PARKS) if (PARKS[k].g) wdDress(k, PARKS[k].g);
+/* =====================================================================
+   v15.0: THE WORLD's places: found by walking near them, then on PLACES (by the SWEAT STOP in the menu), from where
+   you can go straight there. Shopping (quiz: walk in like the Sweat Stop): walk up to what's on show and the store's
+   card opens: pick a piece and you try it on there and then (its metal and stones yours to pick), or pick a car or
+   a boat and its paint (and trim, and glow). BUY, then WEAR it (or DRIVE / RIDE it).
+   ===================================================================== */
+// ---- where each place is: the spot that finds it (x, z, how near), where PLACES puts you
+Object.assign(WD_PLACES.jewel, { see: [-3.7, 37.5, 13], go: ['shineIn', 'menu'] });
+Object.assign(WD_PLACES.cars, { see: [25, -21, 16], go: ['dokja', 'menu', [25, -14.5, Math.PI]] });
+Object.assign(WD_PLACES.marina, { see: [138, 32, 14], go: ['pier', 'menu', [136, 32, Math.PI / 2]] });
+const WD_PLACES_ON = ['jewel', 'cars', 'marina'];   // (15.0's; the others come with the next update)
+// MIDTOWN SHINE's door, in MIDTOWN; the area inside it
+WD_AREAS.city.stops = [{ id: 'w_shine', x: WD_SHINE.door[0], z: WD_SHINE.door[1], y: 2.8, r: 1.7, btn: 'set', lab: 'MIDTOWN SHINE' }];
+WD_AREAS.city.from.shineIn = [WD_SHINE.door[0], WD_SHINE.door[1] - 1.6, Math.PI];
+WD_AREAS.shineIn = {
+  id: 'shineIn', name: 'MIDTOWN SHINE', sub: 'JEWELERS · MIDTOWN', room: 'shine', place: 'jewel', noRide: true, court: 1,
+  walk: [[-5.55, 5.55, -3.0, 4.0], [-0.95, 0.95, 3.9, 4.9]],
+  from: { city: [0, 3.0, Math.PI], menu: [0, 3.0, Math.PI] },
+  exits: [{ to: 'city', at: (x, z) => z > 4.6, x: 0, z: 4.5 }],
+  cam: [-5.8, 5.8, -4.2, 4.4, 3.2], mapB: [-6, 6, -4.5, 4.5], noMap: true,
+};
+// the cases (rings & grills share one)
+const SHINE_CASES = [{ slot: ['chain'], x: -3.6, z: 0.8, lab: 'CHAINS' }, { slot: ['ears'], x: -3.6, z: -1.7, lab: 'EARRINGS' }, { slot: ['wrist'], x: 3.6, z: -1.7, lab: 'WATCHES' }, { slot: ['ring', 'grill'], x: 3.6, z: 0.8, lab: 'RINGS & GRILLS' }];
+WD_AREAS.shineIn.stops = SHINE_CASES.map((c, i) => ({ id: 'w_case', ci: i, x: c.x + (c.x < 0 ? 1.25 : -1.25), z: c.z, y: 1.9, r: 1.15, btn: 'set', lab: c.lab }))
+  .concat([{ id: 'w_keeper', x: 0, z: -1.7, y: 2.4, r: 1.3, btn: 'set', lab: 'GOLDIE' }]);
+// ---- the rooms (a place you walk into): built the first time you go in
+const WD_ROOMS = {};
+function wdRoom(id) {
+  if (WD_ROOMS[id]) return WD_ROOMS[id];
+  const R = WD_ROOMS[id] = id === 'shine' ? wdRoomShine() : null;
+  return R;
+}
+function wdRoomShine() {
+  const sc = new THREE.Scene(), P = [], W = 6, D = 4.5, H = 3.4;
+  sc.background = new THREE.Color(0x14141a);
+  const hemi = new THREE.HemisphereLight(0xfff1d6, 0x3a2a22, 0.95); sc.add(hemi);
+  const key = new THREE.DirectionalLight(0xfff4e0, 0.75); key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
+  Object.assign(key.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 50 }); key.shadow.bias = -0.0006; sc.add(key); sc.add(key.target);
+  // floor: black and white marble in diamonds; a red runner from the door to the counter
+  const fl = canvasTex2(512, 512, (g, w, h) => { const n = 8, s = w / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { g.fillStyle = (i + j) % 2 ? '#1b1b22' : '#efe9dc'; g.fillRect(i * s, j * s, s, s); } g.strokeStyle = 'rgba(217,176,74,0.8)'; g.lineWidth = 3; for (let i = 0; i <= n; i++) { g.beginPath(); g.moveTo(i * s, 0); g.lineTo(i * s, h); g.stroke(); g.beginPath(); g.moveTo(0, i * s); g.lineTo(w, i * s); g.stroke(); } });
+  fl.wrapS = fl.wrapT = THREE.RepeatWrapping; fl.repeat.set(3, 2.25); fl.rotation = Math.PI / 4;
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(2 * W, 2 * D), toonMat({ map: fl, gradientMap: toonGrad })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; sc.add(floor);
+  wdP(P, PG.box, 0, 0.012, 0.9, [1.4, 0.024, 6.6], 0x7a1a2a);
+  // walls: dark panels, a gold rail, the ceiling with its lights
+  const wall = (x, z, w, ry) => { wdP(P, PG.box, x, H / 2, z, [w, H, 0.16], 0x24222c, [0, ry, 0]); wdP(P, PG.box, x, 1.05, z, [w, 0.07, 0.2], 0xd9b04a, [0, ry, 0]); wdP(P, PG.box, x, H - 0.25, z, [w, 0.1, 0.2], 0xd9b04a, [0, ry, 0]); };
+  wall(0, -D, 2 * W, 0); wall(-W, 0, 2 * D, Math.PI / 2); wall(W, 0, 2 * D, Math.PI / 2);
+  wall(-(W + 1.0) / 2 - 0.5, D, W - 1.0, 0); wall((W + 1.0) / 2 + 0.5, D, W - 1.0, 0);
+  wdP(P, PG.box, 0, H - 0.4, D, [2.0, 0.8, 0.16], 0x24222c);
+  for (const sx of [-1, 1]) wdP(P, PG.box, sx * 1.0, (H - 0.8) / 2, D, [0.12, H - 0.8, 0.22], 0xd9b04a);
+  const ceil = new THREE.Mesh(new THREE.PlaneGeometry(2 * W, 2 * D), toonMat({ color: 0x1b1a22, gradientMap: toonGrad })); ceil.rotation.x = Math.PI / 2; ceil.position.y = H; sc.add(ceil);
+  const lights = []; for (const x of [-3.6, 0, 3.6]) for (const z of [-1.6, 1.4]) wdP(lights, PG.cyl, x, H - 0.03, z, [0.7, 0.04, 0.7], 0xfff3cf);
+  sc.add(new THREE.Mesh(mergeParts(lights), new THREE.MeshBasicMaterial({ vertexColors: true })));
+  // the cases: dark wood, a glass top with gold edges, velvet inside with the pieces on show
+  const show = [];
+  SHINE_CASES.forEach((c, ci) => {
+    wdP(P, PG.box, c.x, 0.45, c.z, [1.0, 0.9, 1.9], 0x2a1a14); wdP(P, PG.box, c.x, 0.92, c.z, [1.04, 0.05, 1.94], 0xd9b04a); wdP(P, PG.box, c.x, 0.96, c.z, [0.9, 0.03, 1.8], 0x5a1a2a);
+    for (const [dx, dz] of [[-0.5, -0.95], [0.5, -0.95], [-0.5, 0.95], [0.5, 0.95]]) wdP(P, PG.box, c.x + dx, 1.13, c.z + dz, [0.03, 0.38, 0.03], 0xd9b04a);
+    const G = jg(), gold = 0xf2c230, list = c.slot.flatMap((s) => JEWEL[s].map((j) => [s, j]));
+    list.forEach(([s, j], k) => {
+      const zz = c.z - 0.7 + 1.4 * (k + 0.5) / list.length, xx = c.x, gem = GEM_COLORS[k % GEM_COLORS.length], y = 1.0;
+      const put = (geo, col, dx, dy, sc2, r) => wdP(show, geo, xx + dx, y + dy, zz, [sc2, sc2, sc2], col, r);
+      if (s === 'chain') put(G.tennis, j.gem ? 0xdfe6ee : gold, 0, 0.012, 1.2, [Math.PI / 2, 0, 0]);
+      else if (s === 'ears') { put(j.id.includes('hoop') ? G.bigHoop : G.gemBig, j.gem ? gem : gold, -0.08, 0.04, 2.2, [0, Math.PI / 2, 0]); put(j.id.includes('hoop') ? G.bigHoop : G.gemBig, j.gem ? gem : gold, 0.08, 0.04, 2.2, [0, Math.PI / 2, 0]); }
+      else if (s === 'wrist') { put(G.band, j.id === 'beads' || j.id === 'tennisbr' ? gem : gold, 0, 0.02, 1.4, [Math.PI / 2, 0, 0]); if (j.id.includes('watch')) put(PG.cyl, 0xf4f1ea, 0, 0.03, 0.08, [0, 0, 0]); }
+      else if (s === 'ring') put(G.fRing, gold, 0, 0.015, 4, [Math.PI / 2, 0, 0]);
+      else put(G.grill, gold, 0, 0.03, 2.4, [-1.2, 0, Math.PI]);
+    });
+    const glass = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.36, 1.88), new THREE.MeshBasicMaterial({ color: 0xcfeaff, transparent: true, opacity: 0.18, depthWrite: false }));
+    glass.position.set(c.x, 1.13, c.z); sc.add(glass);
+  });
+  const sm = new THREE.Mesh(mergeParts(show), new THREE.MeshBasicMaterial({ vertexColors: true })); sc.add(sm);
+  // the counter at the back (GOLDIE's), the register; a mirror on the left wall; plants by the door
+  wdP(P, PG.box, 0, 0.5, -2.95, [3.6, 1.0, 0.8], 0x2a1a14); wdP(P, PG.box, 0, 1.02, -2.95, [3.7, 0.05, 0.86], 0xd9b04a);
+  wdP(P, PG.box, 1.2, 1.2, -3.0, [0.4, 0.3, 0.35], 0x1b1b22);
+  wdP(P, PG.box, -W + 0.1, 1.8, 2.6, [0.06, 2.0, 1.2], 0xd9b04a); wdP(P, PG.box, -W + 0.13, 1.8, 2.6, [0.04, 1.85, 1.05], 0xbfd8e8);
+  for (const sx of [-1, 1]) { wdP(P, PG.cyl, sx * 4.8, 0.35, 3.6, [0.6, 0.7, 0.6], 0xd9b04a); wdP(P, PG.ball, sx * 4.8, 1.2, 3.6, [0.9, 1.3, 0.9], 0x2f7a3e); }
+  const room = wdMesh(sc, null, P, { shadow: false }); room.receiveShadow = true;
+  const sg = shopSign('MIDTOWN SHINE', 3.6, 0.6, '#14141a', '#ffd96a', { border: '#d9b04a', fs: 140, glow: '#ffb000' }); sg.position.set(0, 2.5, -D + 0.1); sc.add(sg);
+  // out the door: the street, at dusk
+  const st = canvasTex2(256, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#d98a7a'); gr.addColorStop(0.6, '#8a6a8a'); gr.addColorStop(0.62, '#4a4a52'); gr.addColorStop(1, '#3a3a40'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = '#2f6a3a'; for (let i = 0; i < 5; i++) { g.beginPath(); g.arc(30 + i * 52, 140, 26, 0, 7); g.fill(); } });
+  const out = new THREE.Mesh(new THREE.PlaneGeometry(6, 4), new THREE.MeshBasicMaterial({ map: st })); out.position.set(0, 1.6, D + 2.2); out.rotation.y = Math.PI; sc.add(out);
+  // GOLDIE, behind the counter (wearing the goods)
+  const look = lookFromProfile(cleanLook({ skin: 3, hair: 'sleek', hairColor: 7, shirt: 'collar', shirtCol: 1, pants: 'slacks', shorts: 1, chain: 'cuban', chainCol: 0, ears: 'bighoops', earMet: 0,
+    wrist: 'icedwatch', wristMet: 0, wristGem: 0, ring: 'stack', ringMet: 0, ringGem: 1, eyes: 'none', shoeType: 'dress', name: 'GOLDIE' }), 0x1b1b22);
+  const keeper = makeRig(look); keeper.root.position.set(0, 0, -3.75); keeper.pose = Object.assign({}, BASE_POSE); sc.add(keeper.root);
+  const solids = [[-W, W, -D - 0.2, -D + 0.1, H, false, 0], [-W - 0.2, -W + 0.1, -D, D, H, false, 0], [W - 0.1, W + 0.2, -D, D, H, false, 0], [-0.4 - 1.8, 0.4 + 1.8, -3.4, -2.5, 1.05, false, 0]];
+  for (const c of SHINE_CASES) solids.push([c.x - 0.52, c.x + 0.52, c.z - 0.97, c.z + 0.97, 1.32, false, 0]);
+  for (const sx of [-1, 1]) solids.push([sx * 4.8 - 0.35, sx * 4.8 + 0.35, 3.25, 3.95, 1.8, false, 0]);
+  return { scene: sc, key, solids, keeper, kt: 0 };
+}
+// ---- into a room, out of one (wdEnter calls these for an area with a `room`)
+function wdRoomOn(D) {
+  const R = wdRoom(D.room); if (!R) return;
+  wdMainOff();
+  WD.key = R.key; WD.room = R;
+  wdSetView(R.scene);
+  D.solidsC = R.solids;
+}
+// ---- what you find: walk near a place and it's yours to come back to (PLACES)
+function wdFindCheck() {
+  const S = HOME, D = WD.def, id = D.place; if (!id || wdFound(id) || !WD_PLACES_ON.includes(id)) return;
+  const P = WD_PLACES[id], s = P.see; if (!s) return;
+  if (D.room || Math.hypot(S.pos.x - s[0], S.pos.z - s[1]) < s[2]) wdFind(id);
+}
+function wdFind(id) {
+  const W = wdW(); if (W.found.includes(id)) return;
+  W.found.push(id); saveLegend();
+  const P = WD_PLACES[id];
+  hdFlash('NEW PLACE: ' + P.name);
+  homeSnd('coin', 0.9);
+  homeHint(P.name + ' (' + P.what + ') IS ON PLACES NOW, BY THE SWEAT STOP IN THE MENU');
+  WD.hintT = 4.5;
+  syncPlacesBtn();
+}
+// ---- the place's door (or its lot, or its dock): in
+async function wdPlaceGo(id) {
+  const P = WD_PLACES[id]; if (!P || !P.go) return;
+  if (WD.area === P.go[0]) return;
+  wdTravel(P.go[0], WD.area, P.go[2] || null);
+}
+// ---- PLACES (in the menu, by the SWEAT STOP): the places you've found, and where they are; GO takes you there
+function syncPlacesBtn() {
+  const b = $('btnPlaces'); if (!b) return;
+  const n = wdW().found.filter((k) => WD_PLACES_ON.includes(k)).length;
+  b.querySelector('.n').textContent = n ? String(n) : '';
+  b.classList.toggle('new', wdW().found.some((k) => !wdW().told.includes('pl:' + k)));
+}
+function openPlaces() {
+  const W = wdW(), list = $('plList'); list.innerHTML = '';
+  const sweat = document.createElement('div'); sweat.className = 'plrow found';
+  sweat.innerHTML = '<div class="plx"><b>CHAI T\'S SWEAT STOP</b><small>THE NEIGHBORHOOD · DUFFLE BAGS, TRICK CARDS, GAMEBREAKERS</small></div><button type="button" class="plgo">GO</button>';
+  sweat.querySelector('button').addEventListener('click', () => { hidePlaces(); $('btnShop').click(); });
+  list.appendChild(sweat);
+  for (const id of WD_PLACE_IDS) {
+    const P = WD_PLACES[id], on = WD_PLACES_ON.includes(id), f = on && W.found.includes(id), A = WD_AREAS[P.area];
+    const r = document.createElement('div'); r.className = 'plrow' + (f ? ' found' : '') + (on ? '' : ' soon'); r.style.setProperty('--pc', P.col);
+    r.innerHTML = '<div class="plx"><b>' + (f ? P.name : '???') + '</b><small>' + (A ? A.name : '') + ' · ' + (f ? P.what : on ? 'FIND IT: WALK AROUND ' + (A ? A.name : '') : 'COMING IN THE NEXT UPDATE') + '</small></div>' +
+      (f ? '<button type="button" class="plgo">GO</button>' : '<span class="pllock">' + (on ? '?' : 'SOON') + '</span>');
+    if (f) r.querySelector('button').addEventListener('click', () => { hidePlaces(); wdGoFromMenu(id); });
+    list.appendChild(r);
+  }
+  for (const k of W.found) if (!W.told.includes('pl:' + k)) W.told.push('pl:' + k);
+  saveLegend(); syncPlacesBtn();
+  $('placesPanel').hidden = false;
+}
+function hidePlaces() { $('placesPanel').hidden = true; }
+function wdGoFromMenu(id) {
+  const P = WD_PLACES[id]; if (!P || !P.go) return;
+  if (!wdOpen(P.go[0])) { confirmBox(WD_AREAS[P.go[0]].name + ' ISN\'T OPEN YET', 'Its court comes later in BE A LEGEND.', 'OK', null); return; }
+  openHome({ resume: 'street', area: P.go[0], wat: P.go[2] || null });
+}
+// ---- v15.0: the store's card (what's in the case you're at, or the car or boat you're by): pick one, see it on you (or
+// in the colours you pick), BUY it, WEAR it / DRIVE it. Everything you buy here is yours to recolour any time.
+const WDC = { on: false, o: null, sel: null, c: [0, 0, 0] };
+function wdShopOpen(o) {
+  const S = HOME;
+  if (S.lock || WDC.on) return;
+  WDC.on = true; WDC.o = o; S.lock = true; S.vel.x = S.vel.z = 0; S.goto = null;
+  if (o.kind === 'jewel') {   // what you have on from this case, or its first piece
+    const worn = o.slots.map((s) => [s, profile[s]]).find(([s, v]) => jewelOf(s, v));
+    wdcPick(worn ? worn[0] + ':' + worn[1] : o.slots[0] + ':' + JEWEL[o.slots[0]][0].id, true);
+  } else wdcPick(o.ids[0], true);
+  $('wdCard').hidden = false; $('hmLeave').hidden = true;
+  wdcCam();
+}
+function wdShopClose() {
+  if (!WDC.on) return;
+  const S = HOME, o = WDC.o;
+  WDC.on = false; $('wdCard').hidden = true; $('hmLeave').hidden = false;
+  if (o.kind === 'jewel') wdMeLook(null); else wdVehShow(WDC.sel, null);
+  S.camMode = 'street'; S.camFix = null; S.lock = false; S.pose = null;
+}
+// you, in what you're trying on (or as you are): rebuilt where you stand
+function wdMeLook(over) {
+  const S = HOME, look = over ? Object.assign(customLook(), over) : customLook(), key = lookHash(look);
+  if (S.me && S.meKey === key) return;
+  const old = S.me; S.me = makeRig(look); S.me.pose = Object.assign({}, old ? old.pose : BASE_POSE); (WD.view || S.scene).add(S.me.root); S.meKey = key;
+  if (old) { if (old.root.parent) old.root.parent.remove(old.root); disposeRig(old); }
+}
+function wdcSlotOf(id) { return id.split(':')[0]; }
+function wdcPick(id, first) {
+  const o = WDC.o; WDC.sel = id;
+  if (o.kind === 'jewel') {
+    const s = wdcSlotOf(id), [mk, gk] = JEWEL_COL[s];
+    const moved = WDC.slot !== s;
+    if (first || moved) WDC.c = [profile[mk] | 0, profile[gk] | 0, 0];
+    WDC.slot = s;
+    if (moved && !first && WDC.on) wdcCam();
+  } else {
+    const c = (wdW().vcol || {})[id] || {}, d = vehCol(id);
+    WDC.c = [c.p != null ? c.p : VEH_PAINT.indexOf(d.paint), c.t | 0, c.g | 0];
+  }
+  wdcRender(); wdcPreview();
+}
+// what you're trying: on you (jewelry), or the car or boat in the colours picked
+function wdcPreview() {
+  const o = WDC.o, id = WDC.sel;
+  if (o.kind === 'jewel') {
+    const s = wdcSlotOf(id), v = id.split(':')[1], [mk, gk] = JEWEL_COL[s], over = { [s]: v, [gk]: WDC.c[1] };
+    if (mk === 'chainCol') over.chainColor = METAL_COLORS[WDC.c[0]]; else over[mk] = WDC.c[0];
+    wdMeLook(over);
+  } else wdVehShow(id, { paint: VEH_PAINT[WDC.c[0]], trim: VEH_TRIM[WDC.c[1]], glow: VEH_GLOW[WDC.c[2]] });
+}
+function wdcOwned(id) { return WDC.o.kind === 'jewel' ? legend.gear.includes(id) : (wdW().own || []).includes(id); }
+function wdcRender() {
+  const o = WDC.o, id = WDC.sel, list = $('wdcList');
+  $('wdcT').textContent = o.title; $('wdcPts').textContent = fmtPts(legend.points) + ' PTS';
+  list.innerHTML = '';
+  const items = o.kind === 'jewel' ? o.slots.flatMap((s) => JEWEL[s].map((j) => ({ id: s + ':' + j.id, name: j.name, price: j.price, on: profile[s] === j.id }))) : o.ids.map((v) => ({ id: v, name: VEH[v].name, price: VEH[v].price, on: false }));
+  for (const it of items) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'wdct' + (it.id === id ? ' sel' : '') + (wdcOwned(it.id) ? ' own' : '');
+    b.innerHTML = '<b>' + it.name + '</b><small>' + (it.on ? 'WEARING' : wdcOwned(it.id) ? 'YOURS' : fmtPts(it.price)) + '</small>';
+    b.addEventListener('click', () => { homeSnd('set', 0.5); wdcPick(it.id); });
+    list.appendChild(b);
+  }
+  const rows = o.kind === 'jewel' ? [['METAL', METAL_COLORS], [(jewelOf(wdcSlotOf(id), id.split(':')[1]) || {}).gem ? (wdcSlotOf(id) === 'wrist' && id.endsWith('sportwatch') ? 'STRAP' : 'STONES') : null, GEM_COLORS]] : [['PAINT', VEH_PAINT], [VEH[id].kind === 'car' ? 'RIMS & STRIPES' : 'TRIM', VEH_TRIM], [VEH[id].kind === 'car' ? 'UNDERGLOW' : 'GLOW', VEH_GLOW]];
+  [0, 1, 2].forEach((k) => {
+    const row = $('wdcR' + k), r = rows[k], sw = $('wdcS' + k);
+    row.hidden = !r || !r[0]; if (row.hidden) return;
+    $('wdcL' + k).textContent = r[0]; sw.innerHTML = '';
+    r[1].forEach((c, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'sw' + (c == null ? ' auto' : '');
+      if (c == null) b.textContent = '✕'; else b.style.background = hexCss(c);
+      b.setAttribute('aria-pressed', String(i === WDC.c[k])); b.setAttribute('aria-label', r[0] + ' ' + (i + 1));
+      b.addEventListener('click', () => { WDC.c[k] = i; homeSnd('set', 0.4); wdcRender(); wdcPreview(); });
+      sw.appendChild(b);
+    });
+  });
+  const own = wdcOwned(id), J = o.kind === 'jewel' ? jewelOf(wdcSlotOf(id), id.split(':')[1]) : null, V = o.kind === 'veh' ? VEH[id] : null, price = J ? J.price : V.price;
+  $('wdcInfo').innerHTML = J ? '<b>' + J.name + '</b> · ' + JEWEL_CASE[J.slot] : '<b>' + V.name + '</b> · ' + V.sub + '<span class="wdcbars"><i style="--v:' + Math.round(V.max / 22 * 100) + '%">TOP SPEED</i><i style="--v:' + Math.round(V.turn / 2.6 * 100) + '%">HANDLING</i></span>';
+  const buy = $('wdcBuy'), wear = $('wdcWear');
+  buy.hidden = own; buy.textContent = 'BUY · ' + fmtPts(price); buy.disabled = legend.points < price;
+  wear.hidden = !own;
+  if (J) { const on = profile[J.slot] === J.id && wdcSameCols(J.slot); wear.textContent = on ? 'TAKE OFF' : 'WEAR'; }
+  else wear.textContent = V.kind === 'car' ? 'DRIVE' : 'RIDE';
+}
+function wdcSameCols(s) { const [mk, gk] = JEWEL_COL[s]; return (profile[mk] | 0) === WDC.c[0] && (profile[gk] | 0) === WDC.c[1]; }
+async function wdcBuy() {
+  const o = WDC.o, id = WDC.sel, J = o.kind === 'jewel' ? jewelOf(wdcSlotOf(id), id.split(':')[1]) : null, V = o.kind === 'veh' ? VEH[id] : null, price = J ? J.price : V.price, name = J ? J.name : V.name;
+  if (wdcOwned(id) || legend.points < price) return;
+  if (!(await confirmBox('BUY ' + name + '?', fmtPts(price) + ' points. It\'s yours for good, in any colours you like.', 'BUY', 'CANCEL'))) return;
+  if (!WDC.on || wdcOwned(id) || legend.points < price) return;
+  legend.points -= price;
+  if (J) legend.gear.push(id); else { const W = wdW(); W.own = W.own || []; W.own.push(id); }
+  saveLegend(); syncMenus();
+  homeSnd('coin', 1); hdFlash(name + ': YOURS');
+  if (J) wdcWear(true); else { wdcSaveVeh(); wdcRender(); }
+}
+function wdcSaveVeh() { const W = wdW(); W.vcol = W.vcol || {}; W.vcol[WDC.sel] = { p: WDC.c[0], t: WDC.c[1], g: WDC.c[2] }; saveLegend(); }
+// put it on (in the colours picked), or take it off; or get in and go
+function wdcWear(justBought) {
+  const o = WDC.o, id = WDC.sel;
+  if (o.kind === 'jewel') {
+    const s = wdcSlotOf(id), v = id.split(':')[1], [mk, gk] = JEWEL_COL[s];
+    if (!justBought && profile[s] === v && wdcSameCols(s)) profile[s] = 'none';
+    else { profile[s] = v; profile[mk] = WDC.c[0]; profile[gk] = WDC.c[1]; }
+    saveProfile(); syncMenus(); HOME.meKey = null; wdcPreview(); wdcRender();
+    return;
+  }
+  wdcSaveVeh();
+  const kind = VEH[id].kind;
+  wdShopClose();
+  wdVehGo(id, kind);
+}
+// the hand that doesn't hit, up in front of you (as if to check the time): the watch, the bracelet, the rings on it
+function wdShowHand(o, lefty) {
+  const r = [o.shRx, o.shRz, o.elR];
+  idleMove(o, 'watch', 0.62, 0, 0.5);   // (part way: up in front of your chest, not your face)
+  o.shRx = r[0]; o.shRz = r[1]; o.elR = r[2];   // (the other arm stays down)
+  if (lefty) { const sx = o.shLx, sz = o.shLz, el = o.elL; o.shLx = o.shRx; o.shLz = -o.shRz; o.elL = o.elR; o.shRx = sx; o.shRz = -sz; o.elR = el; o.twist = -o.twist; }
+}
+function wdcCam() {
+  const S = HOME, o = WDC.o, f = S.face;
+  if (o.kind === 'jewel') {   // (you turn round from the case to the room, and the camera's on you: your chest, your ears, your hands)
+    const s = o.slots.includes(WDC.slot) ? WDC.slot : o.slots[0], R = (WD.def && WD.def.walk && WD.def.walk[0]) || [-1, 1, -1, 1];   // (what you're trying: rings, your hand; a grill, your face)
+    let dx = (R[0] + R[1]) / 2 - S.pos.x, dz = (R[2] + R[3]) / 2 - S.pos.z; const L = Math.hypot(dx, dz) || 1; dx /= L; dz /= L;
+    const fa = Math.atan2(dx, dz); S.face = fa; S.yaw = fa + Math.PI;
+    const face = s === 'ears' || s === 'grill', hands = s === 'wrist' || s === 'ring', h = face ? 1.6 : hands ? 1.36 : 1.34, d = face ? 1.0 : hands ? 1.2 : 1.55;
+    const tx = S.pos.x, ty = S.y + h, tz = S.pos.z, lefty = customLook().hand === 'left';
+    S.pose = hands ? (q) => wdShowHand(q, lefty) : null;   // (a watch, a bracelet, rings: that hand up, to look at)
+    const k = 0.3, rx = Math.cos(fa) * k * d, rz = -Math.sin(fa) * k * d;   // (the card's on the right: you a little left of the middle)
+    S.camFix = { pos: new V3(tx + dx * d + rx, ty + 0.08, tz + dz * d + rz), look: new V3(tx + rx, ty - 0.04, tz + rz) };
+  } else {
+    const M = WD_DISPLAY[o.ids[0]], p = M ? M.pos : [S.pos.x, 0, S.pos.z];
+    S.camFix = { pos: new V3(p[0] + 4.6, (p[1] || 0) + 2.4, p[2] + 4.0), look: new V3(p[0], (p[1] || 0) + 0.7, p[2]) };
+  }
+  S.camMode = 'fix';
+}
+// ---- the cars and boats on show (built into the parks): rebuilt in the colours you try
+const WD_DISPLAY = {};
+function wdVehShow(id, col) {
+  const M = WD_DISPLAY[id]; if (!M) return;
+  const c = col || vehCol(id), k = JSON.stringify(c); if (M.k === k) return;
+  const m = vehModel(id, c); m.g.position.fromArray(M.pos); m.g.rotation.y = M.ry;
+  M.parent.add(m.g); if (M.m) { M.parent.remove(M.m.g); }
+  M.m = m; M.k = k;
+}
+// ---- v15.0: driving and riding what you bought: a car anywhere there's ground outside (down the roads between the
+// areas too), a jetski or a boat on the water at THE PIER (from THE MARINA). They go through the rides' own steps
+// (steer toward the stick, push, coast, pull back to brake); they're bigger, so they bump what you'd walk round.
+const VEH_R = (id) => { const V = VEH[id], car = V.kind === 'car'; return { max: V.max, acc: V.acc, fric: car ? 2.6 : 1.6, turn: V.turn, deck: car ? 0.42 : V.L > 4 ? 0.85 : 0.62, jump: car ? (V.hop ? [3.4, 6.2] : [0, 0]) : [3.6, 6.4], tricks: {}, grind: false, short: V.name.split(' ')[0] }; };
+// into it (where you stand; a boat: in the water by the marina)
+function wdVehGo(id, kind) {
+  const S = HOME, V = VEH[id];
+  if (!V || !(wdW().own || []).includes(id)) return;
+  if (kind === 'water') {
+    const w = WD.def && WD.def.water; if (!w) return;
+    const at = WD.def.launch || [w[0][0] + 4, (w[0][2] + w[0][3]) / 2, Math.PI / 2];
+    hdRideSet(null); wdPlace(at[0], at[1], at[2]); S.y = WD.def.sea || 0; S.floor = S.y;
+  }
+  if (V.kind === 'car') { wdW().car = id; saveLegend(); }
+  S.rideM = S.rideM || {};
+  const k = 'veh:' + id, c = vehCol(id), ck = JSON.stringify(c);
+  let m = S.rideM[k]; if (!m || m.ck !== ck) { if (m && m.g.parent) m.g.parent.remove(m.g); const M = vehModel(id, c); m = { g: M.g, wheels: M.wheels.map((w) => ({ m: w, r: 0.36 })), ck, veh: id }; S.rideM[k] = m; }
+  if (S.ride) { if (S.ride.m.g.parent) S.ride.m.g.parent.remove(S.ride.m.g); S.ride = null; }
+  hdChargeUi(0); S.charge = null; S.trick = null; S.grind = null;
+  S.ride = { kind: k, veh: id, water: V.kind === 'water', R: VEH_R(id), m, sp: 0, h: S.face, spin: 0, lean: 0, pedal: 0, score: 0, combo: [], bars: 0, flip: 0, yaw: 0, airYaw: 0, rad: V.kind === 'car' ? V.W * 0.62 : V.W * 0.55 };
+  (WD.view || S.scene).add(m.g);
+  homeSnd(V.kind === 'car' ? 'roll' : 'whoosh', 0.8);
+  hdFlash(V.name);
+  homeHint(V.kind === 'car' ? 'DRIVE: THE STICK STEERS AND GOES · PULL BACK TO BRAKE · RIDE BUTTON: OUT' + (V.hop ? ' · JUMP: HYDRAULICS' : ' · JUMP: HORN') : 'THE STICK STEERS · JUMP OFF THE WAVES · RIDE BUTTON: BACK TO THE DOCK');
+  WD.hintT = 5;
+  hdRideSync();
+}
+// out of it: a car where it stands (you step out beside it); a boat back at the dock
+function wdVehOut() {
+  const S = HOME, Rd = S.ride; if (!Rd || !Rd.veh) return false;
+  const water = Rd.water, h = Rd.h;
+  if (Rd.m.g.parent) Rd.m.g.parent.remove(Rd.m.g);
+  S.ride = null; S.me.root.visible = true; hdRideSync();
+  if (water) { const D = WD.def, b = D.dock || D.from.menu; homeFade(() => { wdPlace(b[0], b[1], b[2]); homeCamSnap(); }); }
+  else { const sx = Math.cos(h) * 1.6, sz = -Math.sin(h) * 1.6; homeMove(S.pos.x + sx, S.pos.z + sz); S.face = h; }
+  homeSnd('door', 0.6);
+  return true;
+}
+// the water: where a boat can go (an area's `water` rects), and how high the sea is
+function wdOnWater(x, z) { const w = WD.def && WD.def.water; return !!w && w.some((r) => x > r[0] && x < r[1] && z > r[2] && z < r[3]) && (!WD.def.waterNot || !WD.def.waterNot(x, z)); }
+// each frame on a boat: bob on the swell, spray when you're moving; at the edge of THE PIER's water, on to THE ISLES
+function wdVehFrame(dt) {
+  const S = HOME, Rd = S.ride; if (!Rd || !Rd.veh) return;
+  if (Rd.water) {
+    const sea = WD.def.sea || 0, t = WD.t;
+    if (S.ground) { S.y = sea + Math.sin(t * 1.7 + S.pos.x * 0.3) * 0.08; S.floor = S.y; }
+    if (Rd.sp > 3 && (S.fxW = (S.fxW || 0) + dt) > 0.05) { S.fxW = 0; homeFx('spray', S.pos.x - Math.sin(Rd.h) * VEH[Rd.veh].L * 0.5, S.y + 0.2, S.pos.z - Math.cos(Rd.h) * VEH[Rd.veh].L * 0.5, 'chalkdust', 30, 0.05, 0.25); }
+  }
+}
+// in it, each frame: the car (or boat) where you are, turned your way, tipped up a ramp or in the air, wheels rolling;
+// you in the driver's seat (out of sight in a car), astride a jetski, at the wheel of a boat
+function wdVehPose(o, dt) {
+  const S = HOME, Rd = S.ride, V = VEH[Rd.veh], g = Rd.m.g, air = !S.ground, car = V.kind === 'car';
+  g.position.set(S.pos.x, S.y, S.pos.z);
+  let pitch = 0;
+  if (S.onRamp && S.ground) { const r = S.onRamp, dir = r.ax === 'x' ? Math.sin(Rd.h) : Math.cos(Rd.h), L = r.ax === 'x' ? r.x1 - r.x0 : r.z1 - r.z0; pitch = -Math.atan((r.h1 - r.h0) / L) * dir; }
+  if (air) pitch = clamp(-S.vy * 0.03, -0.3, 0.3);
+  if (!car) pitch -= Math.min(0.12, Rd.sp * 0.008);   // (a boat's nose up when it's going)
+  Rd.pitch = lerp(Rd.pitch || 0, pitch, Math.min(1, dt * 8));
+  g.rotation.set(0, 0, 0); g.rotateY(Rd.h); g.rotateX(Rd.pitch); g.rotateZ(-Rd.lean * (car ? 0.1 : 0.45));
+  if (car && V.hop && S.charge) g.position.y -= 0.12 * S.charge.k;   // (the lowrider squats before it jumps)
+  for (const w of Rd.m.wheels) w.m.rotation.x = (Rd.roll || 0) / w.r;
+  const rr = S.me.root;
+  Object.assign(o, BASE_POSE);
+  if (car) { rr.visible = false; rr.position.set(S.pos.x, S.y, S.pos.z); return; }
+  rr.visible = true;
+  const seat = Rd.veh === 'jetski' ? [0, 0.62, -0.3] : Rd.veh === 'speed' ? [0.45, 0.86, -0.4] : [0, 0.52, -0.95];
+  const v = new V3(seat[0], seat[1], seat[2]).applyEuler(g.rotation);
+  rr.position.set(S.pos.x + v.x, S.y + v.y, S.pos.z + v.z);
+  rr.rotation.set(0, 0, 0); rr.rotateY(Rd.h); rr.rotateX(Rd.pitch * 0.6); rr.rotateZ(-Rd.lean * 0.4);
+  if (Rd.veh === 'jetski') { crouch(o, 0.2, 0); o.thL = o.thR = -1.1; o.knL = o.knR = 1.3; o.abL = 0.35; o.abR = -0.35; o.lean = 0.35; o.shLx = o.shRx = -1.2; o.shLz = 0.35; o.shRz = -0.35; o.elL = o.elR = -0.4; o.roll = Rd.lean * 0.5; o.hipY = -0.42; }
+  else if (Rd.veh === 'speed') { o.shLx = o.shRx = -1.1; o.elL = o.elR = -0.6; o.lean = 0.12; o.shLz = 0.2; o.shRz = -0.2; }
+  else { o.hipY = -0.42; o.thL = o.thR = -1.35; o.knL = o.knR = 1.2; o.shRx = -0.6; o.elR = -0.5; o.lean = -0.1; }
+}
 async function homeLeave() {
   if (!HOME.on) return;
   if (legend.home.walked) {   // (v14.0: the neighbourhood: back to the menu)
@@ -38278,8 +39565,13 @@ async function homeLeave() {
   if (sure && HOME.on) { homeOff(); showStoryPanel(); }
 }
 onTap($('hmSkip'), (e) => { if (e) e.stopPropagation(); homeSkip(); });
+onTap($('wdcX'), (e) => { if (e) e.stopPropagation(); wdShopClose(); });   // (v15.0: the store's card)
+onTap($('wdcBuy'), (e) => { if (e) e.stopPropagation(); wdcBuy(); });
+onTap($('wdcWear'), (e) => { if (e) e.stopPropagation(); wdcWear(false); });
+onTap($('btnPlaces'), () => { audioInit(); openPlaces(); });
+onTap($('plClose'), () => hidePlaces());
 onTap($('hdRide'), (e) => { if (e) e.stopPropagation(); audioInit(); const p = $('hdRidePick'); p.hidden = !p.hidden; hdRideSync(); });   // (v14.0)
-for (const b of document.querySelectorAll('#hdRidePick button')) onTap(b, (e) => { if (e) e.stopPropagation(); $('hdRidePick').hidden = true; const k = b.dataset.r; if (!HOME.on || HOME.inside) return; hdRideSet(k === 'foot' ? null : k); });
+for (const b of document.querySelectorAll('#hdRidePick button')) onTap(b, (e) => { if (e) e.stopPropagation(); $('hdRidePick').hidden = true; const k = b.dataset.r; if (!HOME.on || HOME.inside) return; if (HOME.ride && HOME.ride.veh) { const w = HOME.ride.water; wdVehOut(); if (w || k === 'foot') return; } hdRideSet(k === 'foot' ? null : k); });
 onTap($('hmLeave'), (e) => { if (e) e.stopPropagation(); homeLeave(); });
 // ---- input: a tap goes on with whoever's talking; a drag wipes the mirror; a tap on the ground walks you there
 $('hmTap').addEventListener('pointerdown', (e) => { e.preventDefault(); audioInit(); homePress('ok'); });
@@ -38644,6 +39936,7 @@ function rideHome(q) {
     if (S.groups && S.groups.OUT) S.groups.OUT.visible = true;   // (the front of your house)
     // the street held still and empty while he lands: the cars and the neighbours out of the way
     RIDE.hidden = [];
+    if (S.wdSleigh && S.wdSleigh.visible) { S.wdSleigh.visible = false; RIDE.hidden.push(S.wdSleigh); }   // (v15.0: the parked one's the one landing)
     const L = typeof HDL !== 'undefined' ? HDL : null;
     for (const c of (L && L.cars) || []) if (c.m && c.m.visible) { c.m.visible = false; RIDE.hidden.push(c.m); }
     for (const w of (L && L.walkers) || []) { const r = w.rig && w.rig.root; if (r && r.visible) { r.visible = false; RIDE.hidden.push(r); } }
