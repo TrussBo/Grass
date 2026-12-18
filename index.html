@@ -2040,7 +2040,9 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
 .plhead h2 { margin: 0; font: italic 900 30px var(--font-ui); letter-spacing: 0.04em; }
 .plx2 { border: 0; background: transparent; font: 800 22px var(--font-ui); cursor: pointer; color: inherit; }
 .plsub { margin: 0; font: 600 13px var(--font-ui); opacity: 0.8; }
-.pllist { display: grid; gap: 8px; }
+.pllist { display: grid; gap: 8px; align-content: start; overflow-y: auto; min-height: 0; overscroll-behavior: contain; touch-action: pan-y; padding-right: 2px; }
+.plcard { max-height: 100%; min-height: 0; grid-template-rows: auto auto minmax(0, 1fr); }
+@media (max-height: 360px) { .plsub { display: none; } .plcard { grid-template-rows: auto minmax(0, 1fr); } .plhead h2 { font-size: 24px; } }
 .plrow { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 2px solid var(--ink); border-left: 8px solid var(--pc, #ffd23f); border-radius: 12px; background: rgba(255,255,255,0.55); }
 .plrow:not(.found) { opacity: 0.62; border-left-color: #9a9aa6; }
 .plrow.soon { opacity: 0.42; }
@@ -3285,7 +3287,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
 (() => {
 'use strict';
 // The version: shown in SETTINGS and on the cover of the guide book. Raise it with every update, then rebuild the guide.
-const VERSION = '15.3';
+const VERSION = '15.3.1';
 const $ = (id) => document.getElementById(id);
 const errBox = $('err');
 function showError(msg) { errBox.textContent = msg; errBox.hidden = false; }
@@ -39366,7 +39368,7 @@ const WD_AREAS = {
   // over to THE ISLES leaves from there too
   pier: {
     id: 'pier', name: 'THE PIER', sub: 'BEACH PARK', park: 'beach', court: 2, place: 'marina',
-    walk: [[-46, 48.6, -62, 62], [48, 150.6, 27.25, 36.75, 4.2], [57.8, 96, 36.5, 47.75, 4.2]],   // (out over the water: on the deck only)
+    walk: [[-46, 48.6, -62, 62], [48, 150.6, 27.25, 36.75, 4.2], [57.8, 96, 36.1, 47.75, 4.2]],   // (out over the water: on the deck only)
     extra: [[-46, 150, 26.95, 37.05, 4.2, true, 3.7], [58, 96, 36.9, 48.1, 4.2, true, 3.7],
       [-46, -31.1, 26.95, 27.15, 5.3, false, 4.25], [-28.9, 48.6, 26.95, 27.15, 5.3, false, 4.25], [-46, 48.6, 36.85, 37.05, 5.3, false, 4.25]],
     from: { block: [-41, -58, 0], isles: [146, 34, -Math.PI / 2], menu: [138, 32, Math.PI / 2] },
@@ -39397,7 +39399,7 @@ const WD_AREAS = {
   },
   krampus: {
     id: 'krampus', name: 'KRAMPUSNACHT', sub: 'THE ALPS', park: 'krampus', court: KN_COURT, place: 'carver', event: true,
-    walk: [[-48, 36, -26, 28], [-62, -48, -3, 3]],
+    walk: [[-48, 36, -26, 28], [-62, -46, -3, 3]],   // (15.3.1: they overlap; they only touched, a wall at x -48)
     from: { pole: [-58, 0, Math.PI / 2], menu: [-30, 4, Math.PI / 2] },
     exits: [{ to: 'pole', at: (x) => x < -61, x: -60, z: 0, sign: 'NORTH POLE' }],
   },
