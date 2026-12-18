@@ -1583,11 +1583,15 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
 .mappanel .pr .t b { font: italic 800 17px/1.1 var(--font-ui); color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mappanel .pr button { flex: none; width: 86px; border: 0; cursor: pointer; background: var(--md-go); color: #fff; font: 800 17px var(--font-ui); letter-spacing: 0.06em; }
 .mappanel .pr button.wh { background: #fff; color: var(--md-navy2); }
+.mappanel .pr button.tv { background: var(--md-teal); color: var(--md-navy2); }
 .mappanel .pr button:disabled { background: rgba(255, 255, 255, 0.07); color: var(--md-slate); cursor: default; }
 @media (max-width: 640px) { .mappanel { width: 46%; } }
 @media (max-height: 420px) { .mappanel { top: calc(58px + var(--st)); } .mappanel .ph { padding: 5px 8px 6px 12px; } .mappanel .ph b { font-size: 24px; } .mappanel .crews { margin-top: 3px; } .mappanel .pr { min-height: 40px; } .mappanel .pr .t { padding-top: 3px; padding-bottom: 3px; } .mapzoom { grid-auto-flow: column; bottom: calc(52px + var(--sb)); } .mapzoom button { width: 34px; height: 34px; } }
 @media (max-height: 343px) { .mdmap .mh small { display: none; } .mappanel { top: calc(48px + var(--st)); } .mappanel .ph b { font-size: 21px; } .mappanel .crews { display: none; } .mappanel .pr { min-height: 36px; } }
 .mappanel { max-height: calc(100% - 44px - var(--sb) - 6px - 48px - var(--st)); overflow-y: auto; }
+@media (max-height: 420px) { .mappanel .pr { min-height: 38px; } }
+@media (max-height: 343px) { .mappanel .ph small { display: none; } .mappanel .pr { min-height: 35px; } .mappanel .pr .t { padding-top: 2px; padding-bottom: 2px; } }
+@media (max-height: 310px) { .mappanel .pr { min-height: 31px; } .mappanel .pr .t span { font-size: 10px; } .mappanel .pr .t b { font-size: 15px; } .mappanel .pr button { font-size: 15px; } }
 .maptag.compact.lock b::after { content: none; }
 .maptag.compact .ev { display: none; }
 
@@ -3281,7 +3285,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
 (() => {
 'use strict';
 // The version: shown in SETTINGS and on the cover of the guide book. Raise it with every update, then rebuild the guide.
-const VERSION = '15.2';
+const VERSION = '15.3';
 const $ = (id) => document.getElementById(id);
 const errBox = $('err');
 function showError(msg) { errBox.textContent = msg; errBox.hidden = false; }
@@ -10924,7 +10928,10 @@ function buildCity2() {
     const a = (k / 34) * Math.PI * 2 + R(-0.04, 0.04), r = R(78, 110), x = Math.cos(a) * r * 1.25, z = Math.sin(a) * r;
     if (Math.abs(Math.cos(a)) > 0.72) continue;
     const w = R(14, 22), h = R(32, 78) * (0.55 + 0.45 * Math.abs(Math.sin(a)));
-    cityBlock2(T, L, x, z, w, w * R(0.8, 1.1), h, Math.atan2(-x, -z) + (rnd() < 0.5 ? 0 : Math.PI / 2), pick(['glass', 'glass', 'stone', 'brick']), rnd, { towerP: 0.25 });
+    const d = w * R(0.8, 1.1), ry = Math.atan2(-x, -z) + (rnd() < 0.5 ? 0 : Math.PI / 2), st = pick(['glass', 'glass', 'stone', 'brick']);
+    const hx = (Math.abs(Math.cos(ry)) * w + Math.abs(Math.sin(ry)) * d) / 2 + 1, hz = (Math.abs(Math.sin(ry)) * w + Math.abs(Math.cos(ry)) * d) / 2 + 1;
+    const onAve = z - hz < 72 && z + hz > -72 && ((x - hx < -37.5 && x + hx > -50.5) || (x - hx < 46.5 && x + hx > 33.5));   // (v15.3: not out in the avenues)
+    cityBlock2(onAve ? newFacades() : T, onAve ? newLists2() : L, x, z, w, d, h, ry, st, rnd, { towerP: 0.25 });
   }
   billboard2(group, L, 14, 26.4, -46, 0, 12, 5, (g, w, h) => {   // our own billboard, facing the square
     const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#ffd23f'); gr.addColorStop(1, '#ff7a3d'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
@@ -11952,7 +11959,7 @@ function buildPole2() {
   for (let k = 0; k < 120; k++) {
     const x = R(-60, 62), z = R(-46, 46);
     if (busy(x, z)) continue;
-    snowPine2(L, x, z, R(0.9, 1.6), rnd, Math.abs(x) > 50 || Math.abs(z) > 38);
+    snowPine2(x < -30 && Math.abs(z - 2) < 5.5 ? newLists2() : L, x, z, R(0.9, 1.6), rnd, Math.abs(x) > 50 || Math.abs(z) > 38);   // (v15.3: none in the lane in from KRAMPUSNACHT)
   }
   for (const [x, z] of [[-24, 20], [17, 20], [-24, -20], [17, -21]]) { snowPine2(L, x, z, 1.15, rnd); for (let i = 0; i < 16; i++) { const u = i / 16, a = u * Math.PI * 7, r = (1.9 - u * 1.4) * 1.1; L.glow.push({ geo: PG2.blob0, matrix: partMatrix(null, x + Math.cos(a) * r, 1.8 + u * 4.5, z + Math.sin(a) * r, { k: 0.09 }), color: C3(XM_LIGHTS[i % 5]) }); } }
   finishPark2(group, L, [-40, -40, 50, 40]);
@@ -12187,6 +12194,7 @@ function buildKrampus2() {
   const SX = 172, SZ = 132, M = groundMask(SX, SZ, 7);
   M.rect(0, -27, -19, 25, 19);
   for (const [a, b] of [[[25, 0], [48, 0]], [[-27, 0], [-50, 0]], [[-1, 19], [-1, 44]], [[-1, -19], [-1, -44]]]) M.line(0, [a, b], 6);
+  M.line(1, [[-50, 0], [-86, 0.6]], 3.4);   // (v15.3: on out of the village, the dark lane's path)
   M.loop(1, loop, 2.2, 0.6);
   for (let k = 0; k < 10; k++) { const a = (k / 10) * Math.PI * 2; M.blob(2, Math.cos(a) * R(9.5, 11), Math.sin(a) * R(5.5, 6.5), R(0.8, 1.3), rnd, 0.5); }
   M.shade(25.5, 11.5, 3, 0.3);
@@ -12209,7 +12217,8 @@ function buildKrampus2() {
   knStall(L, 11, 19.5, 0, rnd);
   // ---- pines all round, thicker past the edges
   const busy = (x, z) => (Math.abs(x) < 31 && Math.abs(z) < 31) || (x > 30 && x < 58 && Math.abs(z) < 30) || (x < -34 && x > -48 && Math.abs(z) < 24);
-  for (let k = 0; k < 140; k++) { const x = R(-66, 70), z = R(-50, 50); if (busy(x, z)) continue; snowPine2(L, x, z, R(1.0, 1.8), rnd, Math.abs(x) > 52 || Math.abs(z) > 40); }
+  const lane = (x, z) => x < -44 && (Math.abs(z) < 5.5 || (x > -61 && x < -49 && z < 13));   // (v15.3: the dark lane, the carver's hut: no pines in them; the same draws)
+  for (let k = 0; k < 140; k++) { const x = R(-66, 70), z = R(-50, 50); if (busy(x, z)) continue; snowPine2(lane(x, z) ? newLists2() : L, x, z, R(1.0, 1.8), rnd, Math.abs(x) > 52 || Math.abs(z) > 40); }
   finishPark2(group, L, [-44, -40, 58, 40]);
   // ---- far off: the Alps, white under the moon, then dark pines
   backdrop(group, [
@@ -23416,7 +23425,7 @@ function startMatch(n, opts) {
   audioInit();
   const diff = DIFF[opts.diff] ? opts.diff : settings.difficulty;
   setPark(parkFor(opts.park || settings.pickupPark));
-  courtStart();   // (v11: DOKJA's stage and weather)
+  courtStart(opts.dry ? false : undefined);   // (v11: DOKJA's stage and weather)
   if (WATCH.room || G.spectate) watchStop(true);
   buildTeams(n, true, opts.setup); G.mode = n; G.demo = false; G.autoplay = false; G.paused = false; G.countdown = null; G.scene = null;
   NET.ev = []; NET.evSeq = 0; NET.f = 0;   // (events for friends watching)
@@ -26595,6 +26604,7 @@ function cmCard() {   // the picked court's card: what's there, how to get there
   P.style.setProperty('--c', at[2]);
   P.classList.toggle('off', !MV.card);
   P.innerHTML = `<div class="ph"><div class="pn"><span class="pw"></span><button type="button" id="mpPrev" aria-label="Court before">&lsaquo;</button><button type="button" id="mpNext" aria-label="Next court">&rsaquo;</button><button type="button" id="mpClose" aria-label="Put the card away">&times;</button></div><b></b><small></small><i class="crews"></i></div>
+    <div class="pr"><div class="t"><span>FAST TRAVEL</span><b id="mpGoT"></b></div><button type="button" class="tv" id="mpGo">GO</button></div>
     <div class="pr"><div class="t"><span>QUICK GAME</span><b id="mpQk"></b></div><button type="button" id="mpPlay">PLAY</button></div>
     <div class="pr"><div class="t"><span>BE A LEGEND</span><b id="mpCrew"></b></div><button type="button" id="mpLegend">PLAY</button></div>
     <div class="pr"><div class="t"><span>ONLINE</span><b>HOST A GAME HERE</b></div><button type="button" class="wh" id="mpHost">HOST</button></div>`;
@@ -26608,6 +26618,8 @@ function cmCard() {   // the picked court's card: what's there, how to get there
   $('mpCrew').textContent = crew ? crew.name : open ? 'ALL BEATEN' : 'LOCKED';
   $('mpPlay').disabled = $('mpHost').disabled = !open;
   $('mpLegend').disabled = !crew;
+  { const why = cmTravelWhy(i); $('mpGoT').textContent = why || 'FREE ROAM'; $('mpGo').disabled = !!why; }   // (v15.3)
+  $('mpGo').addEventListener('click', partyGuard(() => { playTap(); cmTravel(i); }));
   $('mpPlay').addEventListener('click', partyGuard(() => { playTap(); settings.pickupPark = c.park; saveSettings(); startMatch(settings.pickupMode, { kind: 'pickup', diff: settings.difficulty, park: c.park }); }));
   $('mpLegend').addEventListener('click', partyGuard(() => { playTap(); if (storyDue()) { openStory(); return; } storyCrew = crew; storyCourt = crew.court; startStory(crew); }));
   $('mpHost').addEventListener('click', () => { playTap(); settings.pickupPark = c.park; saveSettings(); syncMenus(); $('olHost').click(); });
@@ -35431,9 +35443,9 @@ function hdBuildWorld(S, L) {
   const round = (x, z, r, top) => HOME.rounds.push([x, z, r, top == null ? 99 : top]);
   const tree = (x, z, s, i) => { addTree(L, x, z, s, i); round(x, z, 0.3 * s); };
   // ---- the ground: grass everywhere, the streets, the sidewalks (and their curbs), driveways and paths
-  hdGround(S, [[-140, 190, -120, 140]], hmTex(256, 256, (g, W) => { g.fillStyle = '#5cb84a'; g.fillRect(0, 0, W, W); for (let k = 0; k < 1500; k++) { g.fillStyle = ['#4fa83f', '#6cc457', '#57b046', '#78cc5f'][k % 4]; g.fillRect(Math.random() * W, Math.random() * W, 2, 4); } }), 0, 4);
+  hdGround(S, [[-330, 380, -300, 320]], hmTex(256, 256, (g, W) => { g.fillStyle = '#5cb84a'; g.fillRect(0, 0, W, W); for (let k = 0; k < 1500; k++) { g.fillStyle = ['#4fa83f', '#6cc457', '#57b046', '#78cc5f'][k % 4]; g.fillRect(Math.random() * W, Math.random() * W, 2, 4); } }), 0, 4);
   const M = HD.maple, O = HD.oak, E = HD.elm, Wr = HD.west, Er = HD.east, F = HD.first, Sd = HD.second;
-  hdGround(S, [[-92, 114.2, M[0], M[1]], [-64, 140, O[0], O[1]], [-64, 114.2, E[0], E[1]], [Wr[0], Wr[1], -40.1, 56.4], [Er[0], Er[1], -40.1, 56.4], [F[0], F[1], -62, O[0]], [Sd[0], Sd[1], M[1], O[0]]],
+  hdGround(S, [[-275, 114.2, M[0], M[1]], [-64, 315, O[0], O[1]], [-64, 114.2, E[0], E[1]], [Wr[0], Wr[1], -40.1, 56.4], [Er[0], Er[1], -40.1, 56.4], [F[0], F[1], -245, O[0]], [Sd[0], Sd[1], M[1], O[0]]],
     hmTex(256, 256, (g, W) => { g.fillStyle = '#4a4d55'; g.fillRect(0, 0, W, W); hmNoise(g, W, W, 1800, 0.14); g.globalAlpha = 0.12; g.fillStyle = '#000'; for (let k = 0; k < 6; k++) g.fillRect(Math.random() * W, Math.random() * W, 30 + Math.random() * 60, 3); g.globalAlpha = 1; }), 0.02, 8);
   const walks = [
     [-54.1, -1.6, 3.6, 5.6], [2.4, 104.1, 3.6, 5.6],   // Maple's north side (the old walk's sidewalk)
@@ -35443,6 +35455,7 @@ function hdBuildWorld(S, L) {
     [-54.1, -52.1, -30.1, 5.6], [-54.1, -52.1, 13.74, 46.26], [-64.1, -62.1, -40.1, 56.4],   // West Rd
     [102.1, 104.1, -30.1, 5.6], [102.1, 104.1, 13.74, 46.26], [112.25, 114.25, -40.1, 56.4],   // East Rd
     [-3.6, -1.6, 13.74, 46.26], [2.4, 4.4, 13.74, 46.26], [36, 38, 13.74, 46.26], [42.4, 44.4, 13.74, 46.26],   // 1st and 2nd Ave, south of Maple
+    [-275, -76, 3.6, 5.6], [-275, -76, 13.74, 15.74], [126, 315, 44.26, 46.26], [126, 315, 54.4, 56.4], [-3.6, -1.6, -245, -52], [2.4, 4.4, -245, -52],   // (v15.3: the roads out, on past the edge)
   ];
   hdGround(S, walks, hmTex(128, 128, (g, W) => { g.fillStyle = '#c9c5bb'; g.fillRect(0, 0, W, W); g.strokeStyle = 'rgba(0,0,0,0.2)'; g.lineWidth = 3; g.strokeRect(0, 0, W, W); hmNoise(g, W, W, 500, 0.12); }), 0.04, 2);
   // the curbs: along each sidewalk's street side
@@ -35490,7 +35503,7 @@ function hdBuildWorld(S, L) {
   }
   for (let z = -34; z < 56; z += 13) {
     if (Math.abs(z - 9.7) > 6) hdHouse(town, -70, z, Math.PI / 2, 9, 7, { deco: true, wall: HD_WALLS[(z / 13 + 30) % HD_WALLS.length | 0], roof: HD_ROOFS[(z / 13 + 31) % HD_ROOFS.length | 0] });
-    if (Math.abs(z - 50.3) > 6) hdHouse(town, 120, z, -Math.PI / 2, 9, 7, { deco: true, wall: HD_WALLS[(z / 13 + 34) % HD_WALLS.length | 0], roof: HD_ROOFS[(z / 13 + 35) % HD_ROOFS.length | 0] });
+    if (Math.abs(z - 50.3) > 8.5) hdHouse(town, 120, z, -Math.PI / 2, 9, 7, { deco: true, wall: HD_WALLS[(z / 13 + 34) % HD_WALLS.length | 0], roof: HD_ROOFS[(z / 13 + 35) % HD_ROOFS.length | 0] });
   }
   // ---- the backyards: fences along the lot lines (hop them: they're low), sheds, a clothesline, a pool
   const pickets = [], picket = (x0, z0, x1, z1) => { pickets.push([x0, z0, x1, z1, 1.1]); solid(Math.min(x0, x1) - 0.05, Math.max(x0, x1) + 0.05, Math.min(z0, z1) - 0.05, Math.max(z0, z1) + 0.05, 1.12); };
@@ -35638,6 +35651,50 @@ function hdBuildWorld(S, L) {
   // a bus stop on Oak (its roof: a MAX JUMP), a bench in it
   box(town, -16, 2.24, 44.9, 3.4, 0.12, 1.5, 0x2a2f3a); for (const s of [-1, 1]) hmPost(town, -16 + s * 1.6, 44.3, 2.22, 0x8a8f96, 0.06);
   box(town, -16, 1.25, 44.25, 3.2, 1.7, 0.05, 0x8fc0dc); addBench(L, -16, 44.9, 0); solid(-17.75, -14.25, 44.15, 45.65, 2.3, true, 2.18); solid(-17.7, -14.3, 44.15, 44.4, 2.18); solid(-16.9, -15.1, 44.6, 45.2, 0.5, true);
+  hdOutskirts(S);   // (v15.3)
+}
+// ---- v15.3: past the edges: the roads out going on, houses and trees along them, trees off between, the skyline
+function hdOutskirts(S) {
+  const OUT = [], OL = { solid: OUT, blobs: [] }, C = hmCol, r = seededRandom(1530), pk = (a) => a[Math.floor(r() * a.length)];
+  const M = HD.maple, O = HD.oak, F = HD.first, mz = (M[0] + M[1]) / 2, oz = (O[0] + O[1]) / 2, fx = (F[0] + F[1]) / 2;
+  const bx = (x, y, z, sx, sy, sz, col) => OUT.push({ geo: PG.box, matrix: partMatrix(null, x, y, z, { s: [sx, sy, sz] }), color: C(col) });
+  const house = (x, z, rot) => hdHouse(OUT, x, z, rot, 8 + r() * 2.5, 7, { deco: true, rnd: r, wall: pk(HD_WALLS), roof: pk(HD_ROOFS), gable: r() < 0.5 });
+  const tree = (x, z) => addTree(OL, x, z, 0.9 + r() * 0.6, Math.floor(r() * 3));
+  // the lines down them, the curbs
+  for (let x = -272; x < -64; x += 4) bx(x, 0.03, mz, 1.6, 0.01, 0.14, 0xf2d24a);
+  for (let x = 118; x < 312; x += 4) bx(x, 0.03, oz, 1.6, 0.01, 0.14, 0xf2d24a);
+  for (let z = -242; z < -44; z += 4) bx(fx, 0.03, z, 0.14, 0.01, 1.6, 0xf2d24a);
+  for (const [x0, x1, z] of [[-275, -76, 5.72], [-275, -76, 13.62], [126, 315, 46.38], [126, 315, 54.28]]) bx((x0 + x1) / 2, 0.07, z, x1 - x0, 0.14, 0.24, 0xb0aca2);
+  for (const x of [-1.72, 2.52]) bx(x, 0.07, (-245 - 52) / 2, 0.24, 0.14, 245 - 52, 0xb0aca2);
+  // houses facing each road, a tree in front of most, trees behind
+  for (let x = -88; x > -215; x -= 15) {
+    house(x, M[0] - 2.25 - 4 - 3.5, 0); house(x - 7, M[1] + 2.25 + 4 + 3.5, Math.PI);
+    if (r() < 0.8) tree(x - 7.5, M[0] - 2.25 - 1.6); if (r() < 0.8) tree(x + 0.5, M[1] + 2.25 + 1.6);
+    tree(x + r() * 6, M[0] - 22 - r() * 8); tree(x - 4 + r() * 6, M[1] + 22 + r() * 8);
+  }
+  for (let x = 136; x < 265; x += 15) {
+    house(x, O[0] - 2.25 - 4 - 3.5, 0); house(x + 7, O[1] + 2.25 + 4 + 3.5, Math.PI);
+    if (r() < 0.8) tree(x + 7.5, O[0] - 2.25 - 1.6); if (r() < 0.8) tree(x - 0.5, O[1] + 2.25 + 1.6);
+    tree(x + r() * 6, O[0] - 22 - r() * 8); tree(x + 4 + r() * 6, O[1] + 22 + r() * 8);
+  }
+  for (let z = -64; z > -195; z -= 15) {
+    house(F[0] - 2 - 4 - 3.5, z, Math.PI / 2); house(F[1] + 2 + 4 + 3.5, z - 7, -Math.PI / 2);
+    if (r() < 0.8) tree(F[0] - 2 - 1.6, z - 7.5); if (r() < 0.8) tree(F[1] + 2 + 1.6, z + 0.5);
+    tree(F[0] - 22 - r() * 8, z + r() * 6); tree(F[1] + 22 + r() * 8, z - 4 + r() * 6);
+  }
+  // trees off between the roads, thinning out into the haze (none on the roads, none on the town)
+  const clear = (x, z) => (x > -80 && x < 128 && z > -54 && z < 72) || (Math.abs(z - mz) < 26 && x < -60) || (Math.abs(z - oz) < 26 && x > 110) || (Math.abs(x - fx) < 26 && z < -40);
+  for (let k = 0; k < 170; k++) {
+    const a = r() * Math.PI * 2, d = 95 + Math.pow(r(), 0.7) * 120, x = 25 + Math.cos(a) * d * 1.15, z = 8 + Math.sin(a) * d;
+    if (!clear(x, z)) tree(x, z);
+  }
+  const m = new THREE.Mesh(mergeParts(OUT), VCOL); m.receiveShadow = true; m.userData.noShadow = true; S.add(m);
+  // the skyline: hills, then rooftops and trees in the haze
+  backdrop(S, [
+    { r: 292, h: 66, y: -16, color: 0xc7c0a0, res: 1024, resH: 128, draw: (g, w, h, rnd) => SKYLINE.hills(g, w, h, rnd, 0.62, 0.36, 4) },
+    { r: 266, h: 40, y: -10, color: 0xaeb08e, res: 1024, resH: 128, draw: (g, w, h, rnd) => { SKYLINE.roofs(g, w, h, rnd, 0.66, 13); SKYLINE.trees(g, w, h, rnd, 0.7, 15, 0.3); } },
+    { r: 240, h: 32, y: -8, color: 0x97a37f, res: 1024, resH: 128, draw: (g, w, h, rnd) => { SKYLINE.trees(g, w, h, rnd, 0.64, 16, 0.15); SKYLINE.roofs(g, w, h, rnd, 0.74, 10); } },
+  ], 'hoodWorld').forEach((b) => { b.position.x = 25; b.position.z = 8; });
 }
 // merge what's been built into chunks (about 40 m square): each its own mesh, so the camera skips the ones off screen
 function hdMergeChunks(S, parts, cast) {
@@ -36786,30 +36843,60 @@ function hdCamWant(outPos, outLook) {
   const cp = Math.cos(pit), sp = Math.sin(pit);
   const cx = outLook.x + Math.sin(yaw) * cp * d, cy = ly + sp * d, cz = outLook.z + Math.cos(yaw) * cp * d;
   // then pulled in toward you off anything solid between (and up a bit, to see over your shoulder)
-  const vx = cx - P.x, vy = cy - ly, vz = cz - P.z, L = Math.hypot(vx, vy, vz);
+  const vx = cx - P.x, vy = cy - ly, vz = cz - P.z, L = Math.hypot(vx, vy, vz), inR = !!(WD.def && WD.def.cam && !wdBlock());
   let t = L;
-  for (let u = 0.5; u <= L; u += 0.3) if (hdCamHit(P.x + vx / L * u, ly + vy / L * u, P.z + vz / L * u)) { t = Math.max(0.9, u - 0.45); break; }
-  let up = (1 - t / L) * (WD.def && WD.def.cam && !wdBlock() ? 0.5 : 1.4);   // (indoors: not so far up, looking down on you)
+  for (let u = 0.3; ; u += 0.3) { const w = Math.min(u, L); if (hdCamHit(P.x + vx / L * w, ly + vy / L * w, P.z + vz / L * w)) { t = Math.max(0.2, w - 0.45); break; } if (w >= L) break; }   // (v15.3: right up to it, never into it; to its very end)
+  S.camT = inR || ride ? 9 : t;
+  const k = inR ? 0 : clamp((1.6 - t) / 1.4, 0, 1);   // (v15.3: a wall right at your back: up over you, looking down at you instead of past you)
+  let up = (1 - t / L) * (inR ? 0.5 : 1.4) * (1 - k) + 1.05 * k;   // (indoors: not so far up, looking down on you)
+  if (k > 0) outLook.set(P.x + fx * ahead * (1 - k), ly - 0.15 * k, P.z + fz * ahead * (1 - k));
   const ox = P.x + vx / L * t, oy = ly + vy / L * t, oz = P.z + vz / L * t;
-  if (up > 0.05 && hdCamHit(ox, oy + up, oz)) up = hdCamHit(ox, oy + up * 0.5, oz) ? 0 : up * 0.5;   // (v15.0: not up into a tree)
+  if (up > 0.05 && hdCamHit(ox, oy + up, oz)) up = !hdCamHit(ox, oy + up * 0.66, oz) ? up * 0.66 : !hdCamHit(ox, oy + up * 0.33, oz) ? up * 0.33 : 0;   // (v15.0: not up into a tree; v15.3: as high as there's room)
+  if (up > 0.05 && hdCamRoofed(P.x, ly + 0.35, P.z, ox, oy + up, oz, S.y || 0)) up = !hdCamRoofed(P.x, ly + 0.35, P.z, ox, oy + up * 0.5, oz, S.y || 0) ? up * 0.5 : 0;   // (v15.3: not looking at you through a porch roof)
   outPos.set(ox, oy + up, oz);
   const fl = hdFloorAt(outPos.x, outPos.z, outPos.y) + 0.4; if (outPos.y < fl) outPos.y = fl;
   const cb = WD.def && WD.def.cam; if (cb) { outPos.x = clamp(outPos.x, cb[0] + 0.3, cb[1] - 0.3); outPos.z = clamp(outPos.z, cb[2] + 0.3, cb[3] - 0.3); outPos.y = Math.min(outPos.y, cb[4]); }   // (v15.0: indoors, inside its walls)
 }
-const HD_CAMSOLID = [[-15.2, -2.8, -6.7, 0.2, 5.0]];   // (your house: not one of the solids, it has a door)
+const HD_CAMSOLID = [[-15.2, -2.8, -6.7, 0.2, 5.0], [HW.door - 1.35, HW.door + 1.35, -0.1, 1.3, 2.55, 2.25]];   // (your house: not one of the solids, it has a door; v15.3: the porch roof)
+// (v15.3) does the line from a (your head) up to b (the camera) go up through something hanging over you: a porch roof,
+// an awning, a bus stop's roof, a tree's crown (anything with its underside more than 1.5 m over where you stand)
+function hdCamRoofed(ax, ay, az, bx, by, bz, fl) {
+  const thru = (x0, x1, z0, z1, bot) => { if (bot <= fl + 1.5 || !(by > bot && ay < bot)) return false; const k = (bot - ay) / (by - ay), x = ax + (bx - ax) * k, z = az + (bz - az) * k; return x > x0 && x < x1 && z > z0 && z < z1; };
+  for (const s of HOME.solids) if (thru(s[0], s[1], s[2], s[3], s[6] || 0)) return true;
+  if (wdBlock()) for (const s of HD_CAMSOLID) if (thru(s[0], s[1], s[2], s[3], s[5] || 0)) return true;
+  return false;
+}
+// (v15.3) how far back the camera could go, that way, before it meets something
+function hdCamRoom(yaw) {
+  const S = HOME, P = S.pos, ly = (S.camY || S.y || 0) + 1.3, fx = Math.sin(yaw), fz = Math.cos(yaw);
+  for (let u = 0.3; u < 6.2; u += 0.3) if (hdCamHit(P.x + fx * u, ly + u * 0.3, P.z + fz * u)) return u;
+  return 6.2;
+}
 function hdCamHit(x, y, z) {   // (something big and solid there: a house, a wall, a car)
   for (const s of HOME.solids) {
     if (!(s[4] > y + 0.2 && (s[6] || 0) < y + 0.25 && x > s[0] - 0.25 && x < s[1] + 0.25 && z > s[2] - 0.25 && z < s[3] + 0.25)) continue;
     const w = s[1] - s[0], d = s[3] - s[2];
     if (w * d > 2.5 || (w > 0.9 && d > 0.9) || (Math.max(w, d) > 2.5 && s[4] > 3 && s[4] - (s[6] || 0) > 2)) return true;   // (v15.0: a crown; a wall one plank thick)
   }
-  if (wdBlock()) for (const s of HD_CAMSOLID) if (s[4] > y && x > s[0] && x < s[1] && z > s[2] && z < s[3]) return true;
+  if (wdBlock()) for (const s of HD_CAMSOLID) if (s[4] > y && (s[5] || 0) < y && x > s[0] && x < s[1] && z > s[2] && z < s[3]) return true;
   return false;
 }
 function hdCamFollow(dt) {
   const S = HOME, sp = Math.hypot(S.vel.x, S.vel.z);
   S.yaw -= (S.camStick || 0) * 2.4 * dt;
   if (S.camKeys) S.yaw -= S.camKeys * 2.0 * dt;
+  // v15.3: jammed against something right behind you (and you're not turning it yourself): it swings round to where
+  // there's room (the side with more of it), and stops when there is
+  if ((S.camT == null ? 9 : S.camT) < 1.9 && sp < 1.0 && S.t - (S.dragT || -9) > 1.0 && !S.camKeys && Math.abs(S.camStick || 0) < 0.1) {
+    if (!S.camSwing || S.t - S.camSwing.t > 0.6) {   // (which way round is the room nearest)
+      let d = 0;
+      for (const k of [0.6, 1.2, 1.8, 2.4, 3.0]) { const a = hdCamRoom(S.yaw + k), b = hdCamRoom(S.yaw - k); if (Math.max(a, b) >= 2.6) { d = a >= b ? 1 : -1; break; } }
+      S.camSwing = { t: S.t, d };
+    }
+    S.yaw += S.camSwing.d * 1.5 * dt;
+    return;
+  }
+  S.camSwing = null;
   if (S.t - (S.dragT || -9) < 1.6 || sp < 1.2 || S.camKeys || Math.abs(S.camStick || 0) > 0.1) return;
   const fx = -Math.sin(S.yaw), fz = -Math.cos(S.yaw), mx = S.vel.x / sp, mz = S.vel.z / sp, dot = mx * fx + mz * fz;
   if (dot < (S.ride ? -0.2 : 0.2)) return;   // (coming at the camera, or sideways on foot: leave it be)
@@ -39150,16 +39237,30 @@ function wdDressNeon(g) {
   wdMesh(s1, null, P, { ink: false });
   const gl = []; for (const [cx] of D.cars) wdP(gl, PG.box, cx, 0.05, -20.6, [4.2, 0.02, 0.12], 0xff4fd8);
   s1.add(new THREE.Mesh(mergeParts(gl), GLOW));
-  const ns = glowSign('NEON MOTORS', 0xff4fd8, 12, 2.4); ns.position.set(25, 7.2, -29.6); s1.add(ns);
-  const ns2 = glowSign('SHOWROOM', 0x3ff0ff, 4.2, 0.8); ns2.position.set(25, 4.2, -29.6); s1.add(ns2);
+  const ns = glowSign('NEON MOTORS', 0xff4fd8, 12, 2.4); ns.position.set(25, 7.2, -29.6); ns.material.side = THREE.FrontSide; s1.add(ns);
+  const ns2 = glowSign('SHOWROOM', 0x3ff0ff, 4.2, 0.8); ns2.position.set(25, 4.2, -29.6); ns2.material.side = THREE.FrontSide; s1.add(ns2);
   D.cars.forEach(([cx, cz], i) => { const id = VEH_CARS[i], m = vehCarModel(id, vehCol(id)); m.g.position.set(cx, 0, cz); m.g.rotation.y = 0; s1.add(m.g); WD_DISPLAY[id] = { parent: s1, pos: [cx, 0, cz], ry: 0, m, k: JSON.stringify(vehCol(id)) }; wdBoxes([{ geo: PG.box, matrix: partMatrix(null, cx, 0.7, cz, { s: [VEH[id].W, 1.4, VEH[id].L] }) }], wdBoxList(s1)); });
   // the lift: a lit door in the row across the street, ROOFTOP over it in neon
   const L1 = []; wdP(L1, PG.box, D.lift[0], 1.3, D.lift[1] + 0.12, [2.2, 2.6, 0.2], 0x2a2838); wdP(L1, PG.box, D.lift[0], 1.2, D.lift[1] + 0.02, [1.6, 2.3, 0.06], 0xb9bdc4); wdMesh(s1, null, L1);
-  const ls = glowSign('ROOFTOP', 0x3ff0ff, 3.0, 0.7); ls.position.set(D.lift[0], 3.1, D.lift[1] - 0.05); ls.rotation.y = Math.PI; s1.add(ls);
+  const ls = glowSign('ROOFTOP', 0x3ff0ff, 3.0, 0.7); ls.position.set(D.lift[0], 3.1, D.lift[1] - 0.05); ls.rotation.y = Math.PI; ls.material.side = THREE.FrontSide; s1.add(ls);
   // on the roof: the lift's hut in the corner, its door this way
   const H = []; wdP(H, PG.box, D.hut[0], 1.4, D.hut[1] - 0.6, [3.0, 2.8, 2.0], 0x3a3650); wdP(H, PG.box, D.hut[0], 2.9, D.hut[1] - 0.6, [3.3, 0.2, 2.3], 0x2a2838);
   wdP(H, PG.box, D.hut[0], 1.2, D.hut[1] + 0.42, [1.5, 2.3, 0.06], 0xb9bdc4); wdMesh(s0, s0, H);
-  const hs = glowSign('STREET', 0x3ff0ff, 2.2, 0.55); hs.position.set(D.hut[0], 2.55, D.hut[1] + 0.46); s0.add(hs);
+  const hs = glowSign('STREET', 0x3ff0ff, 2.2, 0.55); hs.position.set(D.hut[0], 2.55, D.hut[1] + 0.46); hs.material.side = THREE.FrontSide; s0.add(hs);
+  // (v15.3) the old lot's side the street's on: a fence, its gap, the sign over it, the street on past it under the tracks
+  const s2 = st[2], F2 = [], X = -43.4;
+  for (let z = -26; z <= 26; z += 2.6) if (Math.abs(z) > 4.2) wdP(F2, PG.cyl, X, 1.1, z, [0.09, 2.2, 0.09], 0x3a3c48);
+  for (const [a, b] of [[-26, -4.2], [4.2, 26]]) for (const y of [0.35, 1.2, 2.15]) wdP(F2, PG.box, X, y, (a + b) / 2, [0.05, 0.05, b - a], 0x4a4c5a);
+  for (const s of [-1, 1]) { wdP(F2, PG.box, X, 2.0, s * 4.3, [0.3, 4.0, 0.3], 0x2a2838); wdP(F2, PG.box, X + 0.35, 4.05, s * 4.3, [0.7, 0.12, 0.2], 0x2a2838); }
+  wdP(F2, PG.box, X, 4.1, 0, [0.22, 0.3, 8.9], 0x2a2838);
+  wdP(F2, PG.box, X - 22, 0.015, 0, [44, 0.03, 9.2], 0x24222e);   // the street on out
+  for (let x = X - 4; x > X - 44; x -= 4) wdP(F2, PG.box, x, 0.035, 0, [1.6, 0.01, 0.14], 0xd8c25a);
+  for (let x = X - 7; x > X - 44; x -= 9) for (const s of [-1, 1]) wdP(F2, PG.box, x, 3.6, s * 6.4, [0.9, 7.2, 0.9], 0x34324a);   // the tracks' legs
+  wdP(F2, PG.box, X - 25, 7.6, 0, [38, 0.8, 14.4], 0x2c2a3e);   // and the tracks over the street
+  wdMesh(s2, null, F2);
+  const lg = []; for (const s of [-1, 1]) wdP(lg, PG.ball, X + 0.62, 3.92, s * 4.3, [0.3, 0.18, 0.3], 0xfff0c0);
+  s2.add(new THREE.Mesh(mergeParts(lg), GLOW));
+  const us = glowSign('UNDER THE TRACKS', 0x3ff0ff, 6.4, 0.9); us.position.set(X + 0.16, 4.75, 0); us.rotation.y = Math.PI / 2; us.material.side = THREE.FrontSide; s2.add(us);
 }
 // ---- THE ISLES: where the ferry comes in (the lift down the cliff to the landing)
 function wdDressIsles(g) {
@@ -39297,7 +39398,7 @@ const WD_AREAS = {
   krampus: {
     id: 'krampus', name: 'KRAMPUSNACHT', sub: 'THE ALPS', park: 'krampus', court: KN_COURT, place: 'carver', event: true,
     walk: [[-48, 36, -26, 28], [-62, -48, -3, 3]],
-    from: { pole: [-58, 0, Math.PI / 2], menu: [-44, 0, Math.PI / 2] },
+    from: { pole: [-58, 0, Math.PI / 2], menu: [-30, 4, Math.PI / 2] },
     exits: [{ to: 'pole', at: (x) => x < -61, x: -60, z: 0, sign: 'NORTH POLE' }],
   },
 };
@@ -39409,8 +39510,19 @@ function wdPlace(x, z, face, probe) {
   const S = HOME;
   S.pos.set(x, 0, z); S.face = face; S.yaw = face + Math.PI; S.pitch = 0.3;
   if (probe == null) { const r = (WD.walk || []).find((r) => r[4] != null && x > r[0] && x < r[1] && z > r[2] && z < r[3]); probe = r ? r[4] + 1 : 0.6; }   // (a deck's height where there's one: not onto a roof)
-  S.y = hdFloorAt(x, z, probe); S.vy = 0;   // (onto a deck, if that's where you're put) S.ground = true; S.floor = S.y; S.camY = S.y; S.camBlend = 0; S.vel.x = S.vel.z = 0;
+  S.y = hdFloorAt(x, z, probe); S.vy = 0; S.ground = true; S.floor = S.y; S.camY = S.y; S.vel.x = S.vel.z = 0;   // (onto a deck, if that's where you're put)
+  S.yaw = wdCamYaw(face); S.camSwing = null;   // (v15.3)
   if (S.ride) { S.ride.h = face; S.ride.sp = 0; }
+}
+function wdCamYaw(face) {
+  const base = face + Math.PI;
+  let best = base, bestD = -1;
+  for (const k of [0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2]) {
+    const d = hdCamRoom(base + k);
+    if (d >= 4.4) return base + k;   // (the nearest to straight behind you that's clear)
+    if (d > bestD + 0.2) { bestD = d; best = base + k; }
+  }
+  return best;
 }
 // down a road: to the next area (or turned back, if its court's not open yet)
 async function wdTravel(to, from, at) {
@@ -39575,11 +39687,11 @@ Object.assign(WD_PLACES.marina, { see: [138, 32, 14], go: ['pier', 'menu', [136,
 const WD_PLACES_ON = ['jewel', 'cars', 'marina'];   // (15.0's; the others come with the next update)
 // MIDTOWN SHINE's door, in MIDTOWN; the area inside it
 WD_AREAS.city.stops = [{ id: 'w_shine', x: WD_SHINE.door[0], z: WD_SHINE.door[1], y: 2.8, r: 1.7, btn: 'set', lab: 'MIDTOWN SHINE' }];
-WD_AREAS.city.from.shineIn = [WD_SHINE.door[0], WD_SHINE.door[1] - 1.6, Math.PI];
+WD_AREAS.city.from.shineIn = [WD_SHINE.door[0], WD_SHINE.door[1] - 3.4, Math.PI];
 WD_AREAS.shineIn = {
   id: 'shineIn', name: 'MIDTOWN SHINE', sub: 'JEWELERS · MIDTOWN', room: 'shine', place: 'jewel', noRide: true, court: 1,
-  walk: [[-5.55, 5.55, -3.0, 4.0], [-0.95, 0.95, 3.9, 4.9]],
-  from: { city: [0, 3.0, Math.PI], menu: [0, 3.0, Math.PI] },
+  walk: [[-5.55, 5.55, -3.0, 4.0], [-0.95, 0.95, 3.5, 4.9]],
+  from: { city: [0, 1.4, Math.PI], menu: [0, 1.4, Math.PI] },
   exits: [{ to: 'city', at: (x, z) => z > 4.6, x: 0, z: 4.5 }],
   cam: [-5.8, 5.8, -4.2, 4.4, 3.2], mapB: [-6, 6, -4.5, 4.5], noMap: true,
 };
@@ -40038,7 +40150,7 @@ function room152Base(o) {
   if (o.props) o.props(P, sc, solids, show, { W, D, H });
   const room = wdMesh(sc, null, P, { shadow: false }); room.receiveShadow = true;
   if (show.length) sc.add(new THREE.Mesh(mergeParts(show), new THREE.MeshBasicMaterial({ vertexColors: true })));
-  const sg = shopSign(o.title, 3.6, 0.6, o.signBg, o.signFg, { border: o.signBorder, fs: 130, glow: o.signGlow }); sg.position.set(0, 2.5, -D + 0.1); sc.add(sg);
+  const sg = shopSign(o.title, 3.6, 0.6, o.signBg, o.signFg, { border: o.signBorder, fs: 130, glow: o.signGlow }); sg.position.set(0, 2.5, o.signZ != null ? o.signZ : -D + 0.1); sc.add(sg);
   const st = canvasTex2(256, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, o.out[0]); gr.addColorStop(0.6, o.out[1]); gr.addColorStop(0.62, o.out[2]); gr.addColorStop(1, o.out[3]); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
   const out = new THREE.Mesh(new THREE.PlaneGeometry(6, 4), new THREE.MeshBasicMaterial({ map: st })); out.position.set(0, 1.6, D + 2.2); out.rotation.y = Math.PI; sc.add(out);
   const keeper = makeRig(lookFromProfile(cleanLook(o.keeper), o.keeperCol || 0x1b1b22)); keeper.root.position.set(0, 0, -3.75); keeper.pose = Object.assign({}, BASE_POSE); sc.add(keeper.root);
@@ -40084,7 +40196,7 @@ const ROOM152 = {
       { x: 3.6, z: -1.3, lab: 'SURFBOARDS', kind: 'veh', ids: ['surf'] },
       { x: 3.2, z: 2.0, lab: 'THE HANG GLIDER', kind: 'veh', ids: ['glider'] }],
     build: () => room152Base({
-      title: 'THE TIKI SHACK', bg: 0x2a1c12, wall: 0xc9a46a, band: [1.0, 0.1, 0x7a5a30], top: 0x8a6a3a, ceil: 0xb08a4a, counter: 0x7a5a30, counterTop: 0x5a3e22, lamp: 0xffd08a, sky: 0xffe2b0,
+      title: 'THE TIKI SHACK', signZ: -4.22, bg: 0x2a1c12, wall: 0xc9a46a, band: [1.0, 0.1, 0x7a5a30], top: 0x8a6a3a, ceil: 0xb08a4a, counter: 0x7a5a30, counterTop: 0x5a3e22, lamp: 0xffd08a, sky: 0xffe2b0,
       floor: (g, w, h) => { g.fillStyle = '#d9b98a'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(120,85,45,0.45)'; g.lineWidth = 6; for (let i = 0; i < 16; i++) { g.beginPath(); g.moveTo(0, i * 32); g.lineTo(w, i * 32); g.stroke(); g.beginPath(); g.moveTo(i * 32, 0); g.lineTo(i * 32, h); g.stroke(); } },
       signBg: '#2f8a3e', signFg: '#fff3c4', signBorder: '#7a5a30', signGlow: '#ffd08a', out: ['#ffb36a', '#ff8a5a', '#d8b47a', '#c8a066'],
       keeper: { name: 'PUA', skin: 4, hair: 'beachwaves', hairColor: 0, head: 'flowercrown', hatCol: 11, shirt: 'aloha', shirtCol: 7, pants: 'shorts', shorts: 1, chain: 'lei', chainGem: 5, shoeType: 'flipflops' },
@@ -40100,8 +40212,8 @@ const ROOM152 = {
         const sf = vehModel152('surf', vehCol('surf')); sf.g.position.set(5.35, 1.15, -1.3); sf.g.rotation.set(Math.PI / 2 - 0.12, 0, 0); sf.g.rotation.order = 'YXZ'; sf.g.rotation.y = -Math.PI / 2; sc.add(sf.g);
         WD_DISPLAY.surf = { parent: sc, pos: [5.35, 1.15, -1.3], ry: -Math.PI / 2, rx: Math.PI / 2 - 0.12, m: sf, k: JSON.stringify(vehCol('surf')), cam: [1.4, 1.9, 0.6] };
         solids.push([5.0, 6, -2.2, -0.4, 2.3, false, 0]);
-        const gl = vehModel152('glider', vehCol('glider')); gl.g.position.set(2.6, 0.95, 2.0); gl.g.rotation.y = -0.4; gl.g.scale.setScalar(0.62); sc.add(gl.g);
-        WD_DISPLAY.glider = { parent: sc, pos: [2.6, 0.95, 2.0], ry: -0.4, sc: 0.62, m: gl, k: JSON.stringify(vehCol('glider')), cam: [-2.2, 1.7, 3.6] };
+        const gl = vehModel152('glider', vehCol('glider')); gl.g.position.set(2.3, 1.49, 1.6); gl.g.rotation.y = -0.4; gl.g.scale.setScalar(0.56); sc.add(gl.g);
+        WD_DISPLAY.glider = { parent: sc, pos: [2.3, 1.49, 1.6], ry: -0.4, sc: 0.56, m: gl, k: JSON.stringify(vehCol('glider')), cam: [-2.6, 1.85, 3.9] };
       },
     }),
   },
@@ -40135,7 +40247,7 @@ const ROOM152 = {
     lines: ['Stone pine. Soft enough to carve, hard enough to last a hundred runs.', 'The bells keep the winter away. Or they wake it up. Depends who\'s wearing them.', 'A good mask fits like it grew there.', 'Fur from the high pastures. Warm as a hearth.'],
     racks: [{ x: -3.9, z: -0.4, lab: 'MASKS', kind: 'wear', ids: ['head:kmask', 'head:gmask', 'head:omask'] }, { x: 3.9, z: 0.2, lab: 'BELLS & CAPES', kind: 'wear', ids: ['chain:cowbell', 'cape:furcape'] }],
     build: () => room152Base({
-      title: 'THE MASK CARVER', bg: 0x0c0806, wall: 0x4a2f1f, top: 0x2a1a10, ceil: 0x2a1a10, counter: 0x3a2414, counterTop: 0x5a3a26, lamp: 0xffb060, sky: 0xffc890, gnd: 0x2a1408, hemi: 0.8, keyC: 0xffc890,
+      title: 'THE MASK CARVER', signZ: -4.05, bg: 0x0c0806, wall: 0x4a2f1f, top: 0x2a1a10, ceil: 0x2a1a10, counter: 0x3a2414, counterTop: 0x5a3a26, lamp: 0xffb060, sky: 0xffc890, gnd: 0x2a1408, hemi: 0.8, keyC: 0xffc890,
       floor: plank('#4a3326', '#2a1a10', 8), signBg: '#2a1a10', signFg: '#ffcf7a', signBorder: '#8a5a32', signGlow: '#ff8a2a', out: ['#0e1430', '#2a3060', '#cdd6e8', '#aab4c8'],
       keeper: { name: 'OLD SEPP', skin: 1, hair: 'bald', face: 'beard', hairColor: 9, shirt: 'apron', shirtCol: 3, pants: 'slacks', shorts: 5, shoeType: 'dress', build: 'big' },
       props: (P, sc, solids) => {
@@ -40164,18 +40276,18 @@ function maskModel152(type) {
 for (const [rid, aid, P] of [['pro', 'proIn', 'jersey'], ['tiki', 'tikiIn', 'tiki'], ['work', 'workIn', 'workshop'], ['carve', 'carveIn', 'carver']]) {
   const R = ROOM152[rid], A = WD_AREAS[R.parent];
   WD_AREAS[aid] = { id: aid, name: R.title, sub: A.name, room: rid, place: P, noRide: true, court: A.court, event: A.event,
-    walk: [[-5.55, 5.55, -3.0, 4.0], [-0.95, 0.95, 3.9, 4.9]], from: { [R.parent]: [0, 3.0, Math.PI], menu: [0, 3.0, Math.PI] },
+    walk: [[-5.55, 5.55, -3.0, 4.0], [-0.95, 0.95, 3.5, 4.9]], from: { [R.parent]: [0, 1.4, Math.PI], menu: [0, 1.4, Math.PI] },
     exits: [{ to: R.parent, at: (x, z) => z > 4.6, x: 0, z: 4.5 }], cam: [-5.8, 5.8, -4.2, 4.4, 3.2], mapB: [-6, 6, -4.5, 4.5], noMap: true,
     stops: R.racks.map((k, i) => ({ id: 'w_rack', rk: i, x: k.x, z: k.z, y: 2.1, r: 1.45, btn: 'set', lab: k.lab })).concat([{ id: 'w_keeper', x: 0, z: -1.7, y: 2.4, r: 1.3, btn: 'set', lab: R.who }]) };
   WD_IDS.push(aid);
 }
-WD_AREAS.vegas.from.proIn = [WD_PRO.door[0] - 0.8, WD_PRO.door[1], -Math.PI / 2];
+WD_AREAS.vegas.from.proIn = [WD_PRO.door[0] - 3.4, WD_PRO.door[1], -Math.PI / 2];
 WD_AREAS.vegas.stops = (WD_AREAS.vegas.stops || []).concat([{ id: 'w_door', to: 'proIn', x: WD_PRO.door[0], z: WD_PRO.door[1], y: 2.8, r: 1.7, btn: 'set', lab: 'THE PRO SHOP' }]);
-WD_AREAS.isles.from.tikiIn = [WD_TIKI.door[0], WD_TIKI.door[1] + 0.9, 0];
+WD_AREAS.isles.from.tikiIn = [WD_TIKI.door[0], WD_TIKI.door[1] + 3.3, 0];
 WD_AREAS.isles.stops = (WD_AREAS.isles.stops || []).concat([{ id: 'w_door', to: 'tikiIn', x: WD_TIKI.door[0], z: WD_TIKI.door[1], y: 2.8, r: 1.6, btn: 'set', lab: 'THE TIKI SHACK' }]);
-WD_AREAS.pole.from.workIn = [WD_WORK.door[0] - 0.9, WD_WORK.door[1], -Math.PI / 2];
+WD_AREAS.pole.from.workIn = [WD_WORK.door[0] - 3.4, WD_WORK.door[1], -Math.PI / 2];
 WD_AREAS.pole.stops = (WD_AREAS.pole.stops || []).concat([{ id: 'w_door', to: 'workIn', x: WD_WORK.door[0], z: WD_WORK.door[1], y: 2.8, r: 1.7, btn: 'set', lab: 'THE WORKSHOP' }]);
-WD_AREAS.krampus.from.carveIn = [WD_CARVE.door[0], WD_CARVE.door[1] - 0.8, Math.PI];
+WD_AREAS.krampus.from.carveIn = [WD_CARVE.door[0] + 0.8, WD_CARVE.door[1] - 2.7, Math.PI / 2];
 WD_AREAS.krampus.stops = (WD_AREAS.krampus.stops || []).concat([{ id: 'w_door', to: 'carveIn', x: WD_CARVE.door[0], z: WD_CARVE.door[1], y: 2.8, r: 1.5, btn: 'set', lab: 'THE MASK CARVER' }]);
 // ---- outside: the PRO SHOP's front in the gym, the shack on the plateau, the workshop's sign, the carver's hut
 function wdDress152(id, g) {
@@ -40200,7 +40312,7 @@ function wdDress152(id, g) {
     const { x, z } = WD_CARVE, logC = 0x4a2f1f;
     wdP(P, PG.box, x, 1.35, z, [5.0, 2.7, 4.2], logC);
     for (let y = 0.25; y < 2.7; y += 0.45) wdP(P, PG.cyl, x, y, z - 2.12, [0.36, 5.1, 0.36], 0x5a3a26, [0, 0, Math.PI / 2]);
-    P.push({ geo: PG.roof, matrix: partMatrix(null, x, 3.55, z, { s: [8.6, 1.9, 7.4] }), color: C3(0xe8eef4) });   // snow on the roof
+    P.push({ geo: PG.roof, matrix: partMatrix(null, x, 3.45, z, { s: [6.6, 1.7, 5.9] }), color: C3(0xe8eef4) });   // snow on the roof
     wdP(P, PG.box, x, 1.1, z - 2.36, [1.1, 2.2, 0.1], 0x1a0e08);
     wdP(P, PG.cyl, x + 0.95, 2.3, z - 2.55, [0.2, 0.32, 0.2], 0xffb04a);   // the lantern
     const s = shopSign('MASK CARVER', 2.6, 0.5, '#2a1a10', '#ffcf7a', { fs: 110, border: '#8a5a32' }); s.position.set(x, 2.62, z - 2.44); s.rotation.y = Math.PI; g.group.add(s);
@@ -41039,9 +41151,52 @@ function entPreview(id) {
 }
 function entPreviewEnd() {
   const P = ENTQ.preview; ENTQ.preview = null;
+  if (P.travel) { cmTravelEnd(P); return; }   // (v15.3: fast travel: on into the world)
   startDemo(P.park);
   panelStack.length = 0; panelStack.push(...P.stack);
   showPanel(P.panel); onPanelShown(P.panel);
+}
+// ---- v15.3: FAST TRAVEL. Each court's area in the world (DOKJA's: the rooftop, where its matches start)
+const CM_AREA = { hood: 'block', city: 'city', pier: 'pier', dokja: 'dokjaRoof', vegas: 'vegas', isles: 'isles', pole: 'pole', krampus: 'krampus' };
+function cmTravelWhy(i) {   // why you can't go there yet ('' when you can)
+  const c = COURTS[i], a = c && CM_AREA[c.id], D = a && wdDef(a);
+  if (!D) return 'NOT YET';
+  if (!legend.created || !legend.home.walked) return 'WALK TO THE BLOCK FIRST';
+  if (D.event && !xmasOn()) return 'OPENS IN DECEMBER';
+  return wdOpen(a) ? '' : 'LOCKED';
+}
+function cmTravel(i) {
+  const c = COURTS[i], area = c && CM_AREA[c.id];
+  if (!area || cmTravelWhy(i) || ENTQ.on || G.match || (HOME && HOME.on)) return;
+  settings.pickupPark = c.park; saveSettings();
+  if (!settings.entrances) { cmTravelOpen(area, null); return; }   // (entrances off: straight there)
+  const P = ENTQ.preview = { panel: G.panel, stack: panelStack.slice(), park: G.park, travel: area, at: null };
+  startMatch(2, { kind: 'preview', park: c.park, diff: 'easy', noRide: true, entOnly: entMine(), dry: true });
+  const me = localCtl && localCtl.p;
+  if (me) P.at = [me.pos.x, me.pos.z];   // (your spot on the court: where every entrance ends)
+  if (!ENTQ.on) { ENTQ.preview = null; startDemo(P.park); cmTravelOpen(area, P.at); return; }   // (no entrance came: straight there)
+  for (const p of allPlayers) if (p !== me) entShow(p, false);   // (the court's yours: just you coming out)
+}
+// the entrance done (or skipped): dark, and you're there, on the court, facing the net
+function cmTravelEnd(P) {
+  const F = $('rideFade');
+  if (!G.scene) G.scene = { cine: true, lines: [], i: 0, t: 0, speaker: null, snap: false };   // (the match waits: no serve)
+  hideGameUi();
+  for (const p of allPlayers) if (!(localCtl && p === localCtl.p)) entShow(p, false);
+  ballMesh.visible = ballShadow.visible = false;
+  F.classList.add('black'); F.style.transition = 'opacity 0.35s'; F.style.opacity = '1';
+  setTimeout(() => {
+    startDemo(P.park);
+    cmTravelOpen(P.travel, P.at);
+    requestAnimationFrame(() => requestAnimationFrame(() => { F.style.transition = 'opacity 0.6s ease-out'; F.style.opacity = '0'; setTimeout(() => { if (F.style.opacity === '0') F.classList.remove('black'); }, 650); }));
+  }, 400);
+}
+function cmTravelOpen(area, at) {
+  if (HOME && HOME.on) return;
+  const x = at ? at[0] : 6.2, z = at ? at[1] : 1.6, face = x > 0 ? -Math.PI / 2 : Math.PI / 2;
+  panelStack.length = 0;
+  if (area === 'block') openHome({ resume: 'street', at: [HD.court.x + x, HD.court.z + z, face] });
+  else openHome({ resume: 'street', area, wat: [x, z, face] });
 }
 // ---- v15.1: entrances' pictures (for a tile, the Sweat Stop's show, what you have): drawn, a 100 x 100 box
 if (typeof settings.entrances !== 'boolean') settings.entrances = true;
