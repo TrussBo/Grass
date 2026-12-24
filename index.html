@@ -522,6 +522,9 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--sun); outli
 .ndot[hidden] { display: none; }
 /* v10.1: the party screen */
 #onKindRow .seg button { padding: 6px 10px; font-size: 14px; }
+@media (max-width: 960px) { #onKindRow .seg button { padding: 6px 5px; font-size: 12.5px; letter-spacing: 0.01em; } }   /* (v16.4: four of them) */
+#onKindRow .seg button { white-space: nowrap; } @media (max-width: 780px) { .xw { display: none; } }
+#onLobby.world .side.away, #onLobby.world .onopts, #onLobby.world #onPickHome { display: none; } #onLobby.world .sides { grid-template-columns: minmax(0, 1fr); } #onLobby.world #onHome { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0 14px; }
 .onhead #onKindRow { margin-left: auto; justify-content: flex-end; }   /* the party's game, in the title row */
 #onCrew { padding: 5px 12px; font-size: 14px; }
 .recent { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
@@ -2294,6 +2297,23 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
 .hmc { padding: 10px 16px; border: 0; border-left: 5px solid var(--md-gold); background: var(--md-navy); color: #fff; font: italic 800 clamp(15px, 4vmin, 19px)/1.15 var(--font-ui); text-align: left; cursor: pointer; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45); }
 .hmc.lit, .hmc:hover { background: #24304a; box-shadow: inset 0 0 0 2px var(--md-gold), 0 8px 22px rgba(0, 0, 0, 0.45); }
 .hmtoast { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(420px, 88vw); display: grid; gap: 8px; padding: 14px 18px 12px; background: var(--md-navy); border-top: 5px solid var(--md-gold); box-shadow: 0 16px 44px rgba(0, 0, 0, 0.55); pointer-events: auto; z-index: 4; }
+/* v16.4: friends in the world */
+.wfbtn { position: absolute; z-index: 3; left: calc(max(12px, var(--sl)) + clamp(84px, 25vmin, 132px) - 50px); top: calc(var(--hdTop, calc(52px + var(--st))) + clamp(84px, 25vmin, 132px) - 24px); min-width: 48px; height: 38px; padding: 0 9px 0 7px; display: flex; align-items: center; justify-content: center; gap: 4px; border: 2px solid #0a1530; border-radius: 19px; background: #22335a; color: #cfe0ff; font: italic 900 16px/1 var(--font-ui); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4); pointer-events: auto; cursor: pointer; touch-action: manipulation; }
+.wfbtn.solo { left: max(12px, var(--sl)); top: var(--hdTop, calc(52px + var(--st))); } .wfbtn::before { content: ''; position: absolute; inset: -7px; } .wfbtn[hidden] { display: none; } .wfbtn svg { width: 22px; height: 22px; } .wfbtn.live { background: #4fd2ff; color: #0a1530; } .wfbtn.inv { background: #ffd23f; color: #17110d; animation: wfpulse 1s ease-in-out infinite; } .wfbtn.new { animation: wfpulse 1s ease-in-out infinite; } @keyframes wfpulse { 50% { box-shadow: 0 0 0 7px rgba(255, 210, 63, 0.4), 0 3px 10px rgba(0, 0, 0, 0.4); } }
+.wfask { position: absolute; z-index: 6; left: 50%; top: var(--hdTop, calc(52px + var(--st))); transform: translateX(-50%); display: flex; align-items: center; gap: 8px; box-sizing: border-box; width: max-content; max-width: min(460px, var(--hdMid, 60%)); padding: 7px 7px 9px 14px; background: rgba(9, 20, 40, 0.94); border-left: 6px solid var(--c, #ffd23f); color: #fff; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); pointer-events: auto; overflow: hidden; }
+.wfask[hidden] { display: none; } .wfask.in { animation: wfin 0.24s ease-out; } @keyframes wfin { from { opacity: 0; transform: translateX(-50%) translateY(-14px); } }
+.wfask span { display: grid; gap: 1px; min-width: 0; } .wfask b { font: italic 800 clamp(14px, 3.9vmin, 18px)/1.1 var(--font-ui); letter-spacing: 0.03em; } .wfask small { font: 700 clamp(11px, 3vmin, 13px)/1.2 var(--font-ui); letter-spacing: 0.04em; color: #b9c8e6; }
+.wfask button { flex: none; min-height: 40px; min-width: 52px; padding: 6px 12px; border: 0; background: #ffd23f; color: #17110d; font: italic 900 15px/1 var(--font-ui); letter-spacing: 0.04em; cursor: pointer; touch-action: manipulation; } .wfask button.no { min-width: 40px; padding: 6px; background: rgba(255, 255, 255, 0.14); color: #fff; } .wfask i { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--c, #ffd23f); transform-origin: 0 50%; }
+.wfcard { position: absolute; z-index: 7; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; gap: 8px; box-sizing: border-box; width: min(760px, calc(100% - 24px - var(--sl) - var(--sr))); max-height: calc(100% - 20px - var(--st) - var(--sb)); padding: 10px 12px 12px; background: rgba(9, 18, 38, 0.965); border-top: 5px solid #4fd2ff; color: #fff; box-shadow: 0 16px 44px rgba(0, 0, 0, 0.55); pointer-events: auto; }
+.wfcard[hidden] { display: none; } .wfh { display: flex; align-items: center; gap: 8px; flex: none; } .wfh b { flex: 1; min-width: 0; font: 400 clamp(15px, 4.4vmin, 21px)/1.1 "Bungee", Impact, sans-serif; } .wfh button { min-height: 40px; padding: 6px 14px; border: 0; background: rgba(255, 255, 255, 0.12); color: #fff; font: italic 800 14px/1 var(--font-ui); letter-spacing: 0.04em; cursor: pointer; } .wfh button[hidden] { display: none; } .wfh .x { background: #ffd23f; color: #17110d; }
+.wfb { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 12px; min-height: 0; flex: 1; } .wfl { display: grid; gap: 5px; align-content: start; overflow-y: auto; min-height: 0; touch-action: pan-y; }
+.wfrow { display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 3px 5px 3px 8px; background: rgba(255, 255, 255, 0.07); border-left: 5px solid var(--c); } .wfrow i { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #0a1530; font: 900 15px/1 var(--font-ui); } .wfrow span { flex: 1; min-width: 0; display: grid; } .wfrow span b { font: italic 800 16px/1.1 var(--font-ui); letter-spacing: 0.03em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .wfrow small { font: 700 12px/1.2 var(--font-ui); letter-spacing: 0.03em; color: #b9c8e6; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wfrow button { flex: none; min-width: 58px; min-height: 40px; padding: 5px 10px; border: 0; background: #ffd23f; color: #17110d; font: italic 900 14px/1 var(--font-ui); letter-spacing: 0.03em; cursor: pointer; } .wfrow button:disabled { opacity: 0.4; } .wfnone { margin: 4px 2px; font: 700 13px/1.35 var(--font-ui); color: #b9c8e6; }
+.wfr { display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow-y: auto; touch-action: pan-y; } .wfs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; } .wfm { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; } .wfr button { min-height: 40px; padding: 4px 3px; border: 0; background: rgba(255, 255, 255, 0.92); color: #0b1730; font: italic 800 clamp(12px, 3.3vmin, 15px)/1.05 var(--font-ui); letter-spacing: 0.01em; cursor: pointer; touch-action: manipulation; } .wfm button { background: #2b4f8f; color: #fff; } .wfm button:disabled { opacity: 0.4; } .wfcard button.foc { outline: 3px solid #ffd23f; outline-offset: 1px; }
+@media (max-height: 340px) { .wfcard { padding: 7px 9px 8px; gap: 6px; } .wfh button { min-height: 34px; } .wfr { gap: 5px; } .wfr button { min-height: 36px; } .wfrow { min-height: 40px; } .wfrow button { min-height: 36px; } }
+@media (orientation: portrait) { .wfcard { width: min(560px, calc(100% - 20px)); max-height: calc(100% - 40px - var(--st) - var(--sb)); } .wfb { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(70px, auto) auto; } .wfl { max-height: 34vh; } .wfask { max-width: calc(100% - 28px); top: calc(var(--hdTop, calc(52px + var(--st))) + clamp(84px, 25vmin, 132px) + 24px); } }
+#app.wfopen #controls { visibility: hidden; } #app.scoped .wfbtn { visibility: hidden; }
+#pad .btn.wfcue { animation: wfcue 0.45s ease-in-out 2; } @keyframes wfcue { 50% { box-shadow: 0 0 0 9px rgba(255, 210, 63, 0.75); } }
 /* v16.3: a landmark's plate */
 .hmtoast.plate { width: min(600px, 90vw); max-height: calc(100% - 16px); overflow: auto; gap: 3px; padding: 14px 22px 10px; background: linear-gradient(#24463c, #17322a); border-top-color: #c8a24a; }
 .plate .pk { font: italic 800 12px var(--font-ui); letter-spacing: 0.2em; color: #c8a24a; } .plate .pt { font: 400 clamp(20px, 5.4vmin, 28px)/1.05 "Bungee", Impact, sans-serif; color: #fff; } .plate .ps { font: italic 800 13px var(--font-ui); letter-spacing: 0.12em; color: #ffd98a; } .plate .pp { margin: 5px 0 2px; font: 600 clamp(15px, 4.1vmin, 18px)/1.36 var(--font-ui); color: #f4f1e4; }
@@ -3041,7 +3061,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
 
   <div class="overlay" id="onlinePanel" hidden>
     <div class="card online">
-      <div class="onhead"><h2 class="h2" id="onTitle">PLAY ONLINE</h2><div class="onopts" id="onKindRow" hidden><div class="seg" id="onKind" role="group" aria-label="What the party plays"><button type="button" data-v="pickup">PICKUP</button><button type="button" data-v="story">BE A LEGEND</button><button type="button" data-v="prac">PRACTICE</button></div><button class="chip" id="onCrew" type="button" hidden>VS</button></div><div class="codebox" id="onCodeBox" hidden><span>GAME CODE</span><b id="onCodeShow">----</b></div></div>
+      <div class="onhead"><h2 class="h2" id="onTitle">PLAY ONLINE</h2><div class="onopts" id="onKindRow" hidden><div class="seg" id="onKind" role="group" aria-label="What the party plays"><button type="button" data-v="pickup">PICKUP</button><button type="button" data-v="story">BE A LEGEND</button><button type="button" data-v="prac">PRACTICE</button><button type="button" data-v="world">THE WORLD</button></div><button class="chip" id="onCrew" type="button" hidden>VS</button></div><div class="codebox" id="onCodeBox" hidden><span>GAME CODE</span><b id="onCodeShow">----</b></div></div>
       <div class="stack" id="onStart">
         <p class="sub left">Everyone plays on their own phone. Create a game and share the code, or type in a friend's code.</p>
         <div class="row"><button class="big" id="onCreate" type="button">CREATE GAME</button></div>
@@ -3062,7 +3082,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
         <div class="onopts" id="onPosRow"><span class="lbl">YOUR SPOT</span><div class="seg" id="onPos" role="group" aria-label="Your spot on the court"><button type="button" data-pos="left">LEFT</button><button type="button" data-pos="setter">SETTER</button><button type="button" data-pos="right">RIGHT</button><button type="button" data-pos="middle">MIDDLE</button><button type="button" data-pos="libero">LIBERO</button></div><span id="onAiRow" hidden><button class="chip" id="onAiPick" type="button">AI TEAMMATE <small id="onAiName">MILO</small></button></span></div>
       </div>
       <p class="sub left" id="onMsg" aria-live="polite"></p>
-      <div class="row"><button class="big" id="onGo" type="button" hidden>START</button><button class="big alt" id="onInvite" type="button" hidden>INVITE</button><button class="big alt" id="onBack" type="button">BACK</button><button class="big alt" id="onLeave" type="button" hidden>LEAVE</button><button class="chip" id="onHelp" type="button">HOW IT WORKS</button><button class="chip" id="onTest" type="button">TEST CONNECTION</button></div>
+      <div class="row"><button class="big" id="onGo" type="button" hidden>START</button><button class="big alt" id="onWorld" type="button" hidden>GO OUT</button><button class="big alt" id="onInvite" type="button" hidden>INVITE</button><button class="big alt" id="onBack" type="button">BACK</button><button class="big alt" id="onLeave" type="button" hidden>LEAVE</button><button class="chip" id="onHelp" type="button">HOW IT WORKS</button><button class="chip" id="onTest" type="button">TEST CONNECTION</button></div>
     </div>
   </div>
 
@@ -3336,6 +3356,9 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
     <div class="hdgoal" id="hdGoal" hidden><svg id="hdGoalA" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l7.5 16-7.5-4.2-7.5 4.2z"/></svg><b id="hdGoalT">THE BLOCK</b></div>
     <div class="hdbubs" id="hdBubs"></div>
     <button class="owquit" id="owQuit" type="button" hidden>QUIT ✕</button>
+    <button class="wfbtn" id="wfBtn" type="button" hidden aria-label="Your friends out here"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.4" cy="8" r="3.6" fill="currentColor"/><path d="M1.8 19.5c0-4 3-6.4 6.6-6.4s6.6 2.4 6.6 6.4z" fill="currentColor"/><circle cx="16.8" cy="9" r="2.9" fill="currentColor"/><path d="M16.2 13.4c3.4-.4 6 1.900 6 5.300h-5c0-2.200-.4-3.800-1-5.300z" fill="currentColor"/></svg><b id="wfN">+</b></button>
+    <div class="wfask" id="wfAsk" hidden role="status"><span><b id="wfaT"></b><small id="wfaS"></small></span><button type="button" id="wfaY">YES</button><button type="button" class="no" id="wfaN" aria-label="Not now">✕</button><i id="wfaB"></i></div>
+    <div class="wfcard" id="wfCard" hidden role="dialog" aria-label="Your friends out here"><div class="wfh"><b id="wfT">YOUR PARTY</b><button type="button" id="wfLv">LEAVE PARTY</button><button type="button" class="x" id="wfX">DONE ✕</button></div><div class="wfb"><div class="wfl" id="wfL"></div><div class="wfr"><div class="wfs" id="wfS"></div><div class="wfm" id="wfM"></div></div></div></div>
     <div class="owscope" id="owScope" hidden aria-hidden="true"><i></i><p><b id="owScN"></b><small id="owScD"></small></p></div>
     <div class="owsky" id="owSky" hidden><canvas id="owSkyC" width="960" height="540"></canvas><p><b id="owSkyN"></b><small id="owSkyD"></small><span id="owSkyT"></span></p></div>
     <div class="oworgan" id="owOrgan" hidden><div class="oohead"><b>THE ORGAN</b><button type="button" id="ooX">DONE ✕</button></div><div class="okeys"></div></div>
@@ -3443,7 +3466,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
 (() => {
 'use strict';
 // The version: shown in SETTINGS and on the cover of the guide book. Raise it with every update, then rebuild the guide.
-const VERSION = '16.3';
+const VERSION = '16.4';
 const $ = (id) => document.getElementById(id);
 const errBox = $('err');
 function showError(msg) { errBox.textContent = msg; errBox.hidden = false; }
@@ -7659,6 +7682,7 @@ function wdClean(src) {
   W.vcol = {};
   if (o.vcol && typeof o.vcol === 'object') for (const k of W.own) { const c = o.vcol[k]; if (c && typeof c === 'object') W.vcol[k] = { p: clamp(Math.round(Number(c.p)) || 0, 0, 11), t: clamp(Math.round(Number(c.t)) || 0, 0, 5), g: clamp(Math.round(Number(c.g)) || 0, 0, 6) }; }
   if (typeof o.car === 'string' && W.own.includes(o.car)) W.car = o.car;
+  if (o.wf && typeof o.wf === 'object') W.wf = wfClean(o.wf);   // (v16.4)
   if (o.ow && typeof o.ow === 'object') W.ow = typeof owClean === 'function' && OWT_READY() ? owClean(o.ow) : o.ow;   // (v16.0: what you've done out in the world)
   return W;
 }
@@ -23930,7 +23954,7 @@ const crewParkOf = (c) => (c.park && PARKS[c.park] ? c.park : COURTS[c.court].pa
 function startMatch(n, opts) {
   opts = opts || {};
   practiceStop();
-  if (NET.room) netLeave();
+  if (NET.room && !(opts.kind === 'preview' && NET.party && NET.state === 'lobby')) netLeave();   // (v16.4: just an entrance: the party's still yours)
   G.online = G.host = G.client = false;
   audioInit();
   const diff = DIFF[opts.diff] ? opts.diff : settings.difficulty;
@@ -26571,6 +26595,7 @@ const GD_DO = [
     ['FIND THE OTHER SHOPS', [['tabPlay', 'TAP PLAY'], ['btnPlaces', 'TAP PLACES']]],
     ['ADD A FRIEND', [['btnFriends', 'TAP FRIENDS'], ['frAdd', 'THEIR CODE GOES HERE', true]]],
     ['PLAY ONLINE', [['tabPlay', 'TAP PLAY'], ['btnMenuOnline', 'TAP ONLINE']]],
+    ['MEET FRIENDS IN THE WORLD', [['tabPlay', 'TAP PLAY'], ['btnHood', 'OUT THE DOOR, THEN THE FRIENDS BUTTON BY THE MAP']]],   // (v16.4)
     ['LEARN THE BUTTONS', [['btnSettings', 'TAP SETTINGS'], ['btnHow', 'TAP HOW TO PLAY']]],
     ['MOVE THE BUTTONS', [['btnSettings', 'TAP SETTINGS'], ['stButtons', 'TAP BUTTONS']]],
   ]],
@@ -27500,7 +27525,7 @@ function cmCard() {   // the picked court's card: what's there, how to get there
     for (const b of ['mpPlay', 'mpLegend', 'mpHost']) $(b).closest('.pr').remove();
     P.insertAdjacentHTML('beforeend', '<div class="pr"><div class="t"><span>SHOW THE WAY</span><b id="mpWayT"></b></div><button type="button" class="wh" id="mpWay">MARK</button></div>');
     const why = OWP2.run ? 'NOT RIGHT NOW' : '', go = $('mpGo'), A = OWA[CM_AREA[c.id]], v = c.id === 'vegas', x = v ? 262 : A.at[0] + (A.park ? 0 : HD.court.x), z = v ? 512 : A.at[2] + (A.park ? 0 : HD.court.z); $('mpGoT').textContent = why || 'FREE ROAM'; go.disabled = !!why; owWayRow(x, z, c.name);
-    go.addEventListener('click', partyGuard(() => { playTap(); owBigClose(); homeOff(); G.panel = 'courtsPanel'; cmTravel(i); }));
+    go.addEventListener('click', () => { playTap(); owBigClose(); homeOff(); G.panel = 'courtsPanel'; cmTravel(i); });
     $('mpPrev').addEventListener('click', () => { playTap(); cmStep(-1); }); $('mpNext').addEventListener('click', () => { playTap(); cmStep(1); });
     $('mpClose').addEventListener('click', () => { playTap(); MV.card = false; P.classList.add('off'); P.setAttribute('aria-hidden', 'true'); MV.placed = ''; });
     return;
@@ -27510,7 +27535,7 @@ function cmCard() {   // the picked court's card: what's there, how to get there
   $('mpPlay').disabled = $('mpHost').disabled = !open;
   $('mpLegend').disabled = !crew;
   { const why = cmTravelWhy(i); $('mpGoT').textContent = why || 'FREE ROAM'; $('mpGo').disabled = !!why; }   // (v15.3)
-  $('mpGo').addEventListener('click', partyGuard(() => { playTap(); cmTravel(i); }));
+  $('mpGo').addEventListener('click', () => { playTap(); cmTravel(i); });
   $('mpPlay').addEventListener('click', partyGuard(() => { playTap(); settings.pickupPark = c.park; saveSettings(); startMatch(settings.pickupMode, { kind: 'pickup', diff: settings.difficulty, park: c.park }); }));
   $('mpLegend').addEventListener('click', partyGuard(() => { playTap(); if (storyDue()) { openStory(); return; } storyCrew = crew; storyCourt = crew.court; startStory(crew); }));
   $('mpHost').addEventListener('click', () => { playTap(); settings.pickupPark = c.park; saveSettings(); syncMenus(); $('olHost').click(); });
@@ -29878,6 +29903,7 @@ function frame(now) {
     if (camKey !== lastCam) { lastCam = camKey; layout(); }
     if (G.showcase !== !!showcase) { if (!G.showcase) hideShowcase(); }
     if (NET.room) netPump(dt);
+    if (NET.party || WF.out || WF.mates.size) wfPump(dt);   // (v16.4)
     palPump(dt);
     if (WATCH.room || G.spectate) watchPump(dt);
     if (G.countdown) updateCountdown();
@@ -30184,7 +30210,7 @@ const peerRooms = {
 const RELAY_URL = '';   // your relay's address ('https://grass-relay.YOU.workers.dev'), or leave it empty and put the address in a relay.txt file next to this page
 const RELAY = { urlP: null, url: '', downUntil: 0, ice: null, iceAt: 0, iceP: null, turn: false, rooms: new Set() };
 const RELAY_STUN = [{ urls: ['stun:stun.cloudflare.com:3478', 'stun:stun.l.google.com:19302'] }];
-const RELAY_RATE = { S: 20, I: 15, D: 6 };         // live messages a second through the relay (a direct line carries every one)
+const RELAY_RATE = { S: 20, I: 15, D: 9 };         // live messages a second through the relay (a direct line carries every one)
 const RELAY_HEALTHY = 450, RELAY_BACKLOG = 4000;   // ms of silence before a direct line counts as not working; bytes still waiting to go before a live send is skipped
 const NETSIM = window.__grassNet || (window.__grassNet = {});   // tests: { rtcOff: no direct lines, rtcMute: direct lines go deaf and dumb }
 const RID_CHARS = 'abcdefghjkmnpqrstuvwxyz23456789';
@@ -30399,6 +30425,7 @@ const relayRooms = {
       try {
         if (k === 'S') { const g = v.G || [], E = v.E || []; return g[0] + ':' + g[8] + ':' + (E.length ? E[E.length - 1][0] : 0); }
         if (k === 'I') return v.h + ':' + (v.c ? v.c.join('.') : '') + ':' + (v.cl ? v.cl[0] : '');
+        if (k === 'D') return v.e && v.e.length ? v.e[v.e.length - 1][0] : 0;   // (v16.4)
       } catch (_) { /* an odd shape: no hurry */ }
       return '';
     };
@@ -30907,7 +30934,7 @@ function netHello() {
   if (NET.role === 'host') patch.L = netLobbyInfo();
   netPresence(patch);
 }
-function onNetError() { const party = NET.party; netLeave(); if (party) { showMenu(); flash('LOST THE CONNECTION TO THE PARTY', true); return; } NET.msg = 'Lost the connection to the game.'; showMenu(); openOnline(); }
+function onNetError() { const party = NET.party; netLeave(); if (party && wfPartyOver('LOST THE CONNECTION TO THE PARTY')) return; if (party) { showMenu(); flash('LOST THE CONNECTION TO THE PARTY', true); return; } NET.msg = 'Lost the connection to the game.'; showMenu(); openOnline(); }
 function netLeave() {
   for (const u of NET.unsubs) { try { u(); } catch (_) { /* gone */ } }
   NET.unsubs = [];
@@ -30921,7 +30948,8 @@ function netLeave() {
   Object.assign(NET, { room: null, code: '', role: null, state: 'off', peers: [], cfg: null, snap: null, snapNew: false, ball: null, ev: [], party: false, hostSt: '' });
   setHostWait(null);
   G.online = G.host = G.client = false;
-  if (wasParty) { PAL.key = ''; syncMenus(); }   // (friends see you're out of it)
+  if (wasParty) { PAL.key = ''; syncMenus(); wfReset(); }   // (friends see you're out of it)
+  NET.wdSeen = null; NET.wdN = 0; NET.wdAt = null; NET.wdJoin = false; NET.wdBack = false;   // (v16.4)
 }
 // Everyone in the room who has said hello: the host first, then in the order they arrived
 function netPeople() {
@@ -30942,7 +30970,8 @@ function onNetPeers(ch) {
     const key = netAiPlan(netPeople().length).join(',');
     if (key !== NET.aiKey) { NET.aiKey = key; netPresence({ L: netLobbyInfo() }); }
   }
-  if (G.panel === 'onlinePanel') renderOnline();
+  if (NET.party) wfPeers(ch.peers);   // (v16.4: friends in the world)
+  { const same = wfSame(ch.peers); if (G.panel === 'onlinePanel' && !same) renderOnline(); }   // (where they are changes eight times a second: the party's screen needn't)
   if (NET.party) syncPartyBits();
 }
 // A guest reads the host's lobby (mode, who sits where, when it starts) and its latest snapshot
@@ -30951,12 +30980,13 @@ function netFromHost(hp) {
     if (NET.ranked && rkBye()) return;   // (v13.2)
     const was = NET.state, party = NET.party, who = partyLeaderName();
     netLeave();
+    if (party && wfPartyOver((who || 'THE LEADER') + ' ENDED THE PARTY')) return;   // (v16.4)
     if (party) { showMenu(); flash((who || 'THE LEADER') + ' ENDED THE PARTY', true); return; }
     NET.msg = was === 'play' || was === 'over' ? 'The host ended the game.' : 'The host left the game.'; showMenu(); openOnline(); return;
   }
   const L = hp.L;
   if (L && typeof L === 'object') {
-    NET.party = !!L.party || NET.party; NET.kind = L.kind === 'story' || L.kind === 'prac' ? L.kind : 'pickup'; NET.hostSt = String(L.st || ''); NET.pLeader = cleanName(hp.n);
+    NET.party = !!L.party || NET.party; NET.kind = L.kind === 'story' || L.kind === 'prac' || L.kind === 'world' ? L.kind : 'pickup'; if (NET.party) wfFromHost(L); NET.hostSt = String(L.st || ''); NET.pLeader = cleanName(hp.n);
     NET.mode = [3, 4, 6].includes(L.mode) ? L.mode : 2; NET.diff = DIFF[L.diff] ? L.diff : 'normal'; NET.prac = DRILLS[L.prac] ? L.prac : null; NET.recv = RECV[L.recv] ? L.recv : 'mix';
     NET.story = crewById(L.story) ? L.story : null; NET.park = !L.story && L.pk === 'krampus' && PARKS.krampus ? 'krampus' : PARKS[L.park] ? L.park : 'hood';   // (v13.8: a game hosted at KRAMPUSNACHT)
     NET.ranked = Number.isInteger(L.rk); NET.rkAvg = NET.ranked ? rkClamp(L.rk) : 0;   // (v13.2)
@@ -30982,7 +31012,7 @@ function bigGate() {
 }
 function netLobbyInfo() {
   const live = NET.state === 'play' || NET.state === 'over';
-  return { st: live ? NET.state : 'lobby', party: NET.party ? 1 : 0, kind: NET.kind || 'pickup', mode: NET.story ? 3 : NET.mode, diff: NET.diff, ep: NET.ep, seed: NET.cfg ? NET.cfg.seed : 0, seat: live && NET.cfg ? NET.cfg.seat : null,
+  return { st: live ? NET.state : 'lobby', party: NET.party ? 1 : 0, wd: NET.wdN | 0, wa: NET.wdAt || null, kind: NET.kind || 'pickup', mode: NET.story ? 3 : NET.mode, diff: NET.diff, ep: NET.ep, seed: NET.cfg ? NET.cfg.seed : 0, seat: live && NET.cfg ? NET.cfg.seat : null,
     prac: NET.story ? null : NET.prac || null, recv: NET.prac === 'pass' ? NET.recv || 'mix' : null, shag: live && NET.cfg ? NET.cfg.shag || null : null,
     story: NET.story, park: NET.park === 'krampus' ? 'pole' : NET.park, ai: live && NET.cfg ? NET.cfg.ai : null, aiPlan: NET.story && !live ? netAiPlan(netPeople().length) : null, rk: NET.ranked ? NET.rkAvg : null, xl: live && NET.cfg && NET.cfg.xl ? NET.cfg.xl : undefined, pk: live && NET.cfg && NET.cfg.pk ? NET.cfg.pk : NET.park === 'krampus' ? 'krampus' : undefined };   // (v13.8: pk: his match, or a game hosted at KRAMPUSNACHT)
 }
@@ -30990,6 +31020,7 @@ function netLobbyInfo() {
 // Story co-op: everyone plays HOME against the host's crew, and the host's roster fills the open spots.
 function netStart() {
   if (NET.role !== 'host' || NET.state !== 'lobby') return;
+  if (NET.party && NET.kind === 'world') { audioInit(); wfAllOut(); return; }   // (v16.4: out together)
   if (bigGate()) { renderOnline(); return; }   // (v13.5: someone on an older Grass came in: it's 3V3 now, and the host sees why)
   audioInit();
   if (NET.prac && !NET.story) { netStartPractice(); return; }   // v10
@@ -31016,7 +31047,7 @@ function netStart() {
 // Both ends: build the same teams (people take the first spots on their side; story crews and the host's recruits
 // come from the shared story; any other AI looks from the shared seed)
 function startOnline(cfg) {
-  audioInit();
+  audioInit(); if (HOME && HOME.on) { wfCardOff(); wfAskOff(); if (OWB.on) owBigClose(); homeOff(); }   // (v16.4: straight in from the world)
   NET.cfg = cfg; NET.state = 'play'; NET.msg = ''; NET.snapAt = performance.now(); NET.gone = new Map();
   panelStack.length = 0;   // a guest reading HOW IT WORKS goes straight into the match
   G.online = true; G.host = NET.role === 'host'; G.client = !G.host;
@@ -31074,7 +31105,7 @@ function startOnline(cfg) {
   entStart(null, true);   // (v15.1: everyone's entrance, and the boss's)
 }
 function netBackToLobby() {
-  NET.state = 'lobby'; NET.cfg = null; NET.msg = '';
+  NET.state = 'lobby'; NET.cfg = null; NET.msg = ''; if (NET.wdBack && NET.party && NET.role === 'host') { NET.wdBack = false; NET.kind = 'world'; }   // (v16.4)
   practiceStop();
   G.online = G.host = G.client = false;
   $('hud').hidden = true; $('controls').hidden = true; $('prompt').hidden = true; $('tossMeter').hidden = true;
@@ -31123,10 +31154,10 @@ function netPump(dt) {
     if (Date.now() - NET.joinedAt > 15000) { netLeave(); RKUI.msg = 'The other player didn\'t make it to the match. Try FIND A MATCH again.'; showMenu(); openRank(); return; }
   }
   // v10.1: a party that isn't there any more (the invite was old)
-  if (NET.party && NET.role === 'guest' && !NET.hostSeen && Date.now() - NET.joinedAt > 12000) { netLeave(); showMenu(); flash('THAT PARTY HAS ENDED', true); return; }
+  if (NET.party && NET.role === 'guest' && !NET.hostSeen && Date.now() - NET.joinedAt > 12000) { netLeave(); if (wfPartyOver('THAT PARTY HAS ENDED')) return; showMenu(); flash('THAT PARTY HAS ENDED', true); return; }
   // Outside a match, a guest waits up to 30 s for a host who's gone quiet (texting the code, say)
   if (NET.role === 'guest' && NET.state !== 'play' && NET.hostSeen && now - NET.hostSeenT > 30000 && !netPeople().some((p) => p.presence.r === 'h')) {
-    const party = NET.party; netLeave(); if (party) { showMenu(); flash('THE PARTY ENDED', true); return; }
+    const party = NET.party; netLeave(); if (party && wfPartyOver('THE PARTY ENDED')) return; if (party) { showMenu(); flash('THE PARTY ENDED', true); return; }
     NET.msg = 'The host left the game.'; showMenu(); openOnline(); return;
   }
   // In a match, a guest waits up to 20 s for a host who's gone quiet (asleep, lost signal) before giving up
@@ -31654,6 +31685,8 @@ function renderOnline() {
   $('onCreate').hidden = fromStory;   // a story game is hosted from the crew you pick on the ladder
   let msg = NET.msg;
   $('onGo').hidden = !(inRoom && host);
+  const wld = party && NET.kind === 'world' && !crew; $('onLobby').classList.toggle('world', wld); $('onGo').textContent = wld ? 'GO OUT TOGETHER' : 'START';   // (v16.4)
+  const outN = party && inRoom ? wfOut().length : 0; $('onWorld').hidden = !(party && inRoom) || !(outN || (wld && !host)) || !(legend.home && legend.home.walked); { const h = outN ? 'JOIN THEM<span class="xw"> OUT THERE</span>' : 'GO OUT<span class="xw"> IN THE WORLD</span>', b = $('onWorld'); if (b.dataset.h !== h) { b.dataset.h = h; b.innerHTML = h; } }
   $('onBack').textContent = party ? 'MENU' : inRoom ? 'LEAVE' : 'BACK';
   // v10.1: a party: the leader picks the game (PICKUP, BE A LEGEND, PRACTICE); anyone can INVITE; LEAVE leaves it
   $('onKindRow').hidden = !(party && inRoom); $('onInvite').hidden = !(party && inRoom); $('onLeave').hidden = !(party && inRoom); $('onHelp').hidden = party;
@@ -31669,7 +31702,8 @@ function renderOnline() {
     $('onCodeShow').textContent = NET.code;
     const people = netPeople(), lists = [[], []], prac = !crew && DRILLS[NET.prac] ? NET.prac : null;
     for (const p of people) lists[crew || prac || p.presence.side !== 1 ? 0 : 1].push(p);
-    const cap = crew ? 3 : prac ? 6 : NET.mode;
+    if (wld) { lists[0] = people.slice(); lists[1] = []; }   // (v16.4)
+    const cap = wld ? people.length : crew ? 3 : prac ? 6 : NET.mode;
     // in a story game the open spots are the host's recruits, and AWAY is the crew
     const aiNames = crew ? (host ? netAiPlan(lists[0].length) : NET.aiPlan || []).map((id) => { const d = recruitDef(id); return d ? d.name : 'AI'; }) : [];
     [['onHome', 0], ['onAway', 1]].forEach(([id, side]) => {
@@ -31680,7 +31714,7 @@ function renderOnline() {
         if (p) {
           li.textContent = cleanName(p.presence.n);
           const y = document.createElement('small');
-          y.textContent = [p.isMe && p.sameTab ? 'YOU' : p.presence.r === 'h' ? 'HOST' : '', prac ? '' : ROLE_NAME[cap][POS_ROLE[cap][posOf(p.presence.pos)]], netPathLabel(p)].filter(Boolean).join(' · ');
+          y.textContent = [p.isMe && p.sameTab ? 'YOU' : p.presence.r === 'h' ? 'HOST' : '', prac ? '' : wld ? (p.isMe && p.sameTab ? '' : wfLobbyWhere(p.peer)) : ROLE_NAME[cap][POS_ROLE[cap][posOf(p.presence.pos)]], netPathLabel(p)].filter(Boolean).join(' · ');
           li.append(y);
         } else {
           li.className = 'ai';
@@ -31692,13 +31726,13 @@ function renderOnline() {
       for (const p of lists[side].slice(cap)) { const li = document.createElement('li'); li.textContent = cleanName(p.presence.n) + ' (waiting)'; li.className = 'ai'; ul.append(li); }
     });
     document.querySelector('#onlinePanel .side.away .sidehead').textContent = crew ? crew.name : prac ? 'SHAGGERS' : 'AWAY';
-    document.querySelector('#onlinePanel .side.home .sidehead').textContent = prac ? 'THE LINE' : 'HOME';
+    document.querySelector('#onlinePanel .side.home .sidehead').textContent = wld ? 'WHO\'S HERE' : prac ? 'THE LINE' : 'HOME';
     const mine = people.find((p) => p.isMe && p.sameTab), mySide = mine ? (mine.presence.side === 1 ? 1 : 0) : NET.side;
     $('onPickHome').hidden = $('onPickAway').hidden = !!crew || !!prac;
     $('onPickHome').disabled = mySide === 0 || lists[0].length >= cap;
     $('onPickAway').disabled = mySide === 1 || lists[1].length >= cap;
     $('onOpts').hidden = !!crew;
-    syncPosSeg($('onPos'), crew || prac ? 3 : cap);
+    syncPosSeg($('onPos'), crew || prac || wld ? 3 : cap);
     $('onPosRow').hidden = !!prac; $('onDiff').hidden = !!prac; $('onDrill').hidden = !prac; $('onRecv').hidden = prac !== 'pass';
     $('onMode').hidden = party && !!prac;   // (a party's PRACTICE comes from its tabs: no 2V2 / 3V3 there)
     document.querySelectorAll('#onDrill button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === prac)));
@@ -31718,7 +31752,8 @@ function renderOnline() {
     }
     if (!msg && party) {
       const who = partyLeaderName() || 'The leader', hs = NET.hostSt;
-      if (!host && hs === 'play' && NET.state === 'lobby') msg = 'The game\'s still going. You\'ll all be back here when it ends.';
+      if (wld) msg = host ? (people.length < 2 ? 'Tap INVITE to bring friends in, or go out on your own: they can come and find you.' : 'Everyone goes out together, to where you were last. Walk, ride, fly, race, explore.') : who + ' picked THE WORLD: you all go out together when ' + who + ' says go' + (outN ? '. Or JOIN THEM OUT THERE now.' : '.');   // (v16.4)
+      else if (!host && hs === 'play' && NET.state === 'lobby') msg = 'The game\'s still going. You\'ll all be back here when it ends.';
       else if (!host && hs === 'over' && NET.state === 'lobby') msg = 'Waiting for ' + who + ' to come back to the party…';
       else if (host) msg = people.length < 2 ? 'Tap INVITE to bring friends in. Or start now: the AI fills the open spots.'
         : crew ? 'Everyone plays together against ' + crew.name + '. Start when you\'re ready.' : prac ? 'Everyone takes turns in the line. Start when you\'re ready.' : 'Everyone picks a side. Start when you\'re ready.';
@@ -31975,6 +32010,7 @@ function partyInviteIn(pr) {
 async function partyAsk(c) {
   const iv = PARTY.invites.get(c);
   if (!iv) return;
+  if (HOME && HOME.on && legend.home.walked) { wfAsk({ key: 'inv:' + c, col: '#ffd23f', title: iv.n + ' INVITES YOU', sub: 'TO THEIR PARTY', yes: 'JOIN', ttl: 25, fn: () => { if (PARTY.invites.has(c)) partyJoin(iv.pc, c); } }); return; }   // (v16.4)
   const inMenus = G.demo && !G.scene && !G.spectate && $('confirm').hidden && $('boxOpen').hidden;
   if (!inMenus) { flash(iv.n + ' INVITES YOU TO A PARTY', true); return; }
   ballSfx('pop');
@@ -31989,11 +32025,13 @@ async function partyJoin(pc, fc) {
   if (!(await leaveParty(true))) return;
   if (NET.room) netLeave();
   if (WATCH.room || G.spectate) watchStop(true);
-  if (!G.demo) showMenu();
+  const inW = !!(HOME && HOME.on);   // (v16.4: out in the world: you stay there)
+  if (!inW && !G.demo) showMenu();
   Object.assign(NET, { party: true, from: 'party', msg: 'Joining the party…', pLeader: '' });
-  panelStack.length = 0; openOnline('party');
+  if (!inW) { panelStack.length = 0; openOnline('party'); }
   await netOpen(pc, 'guest');
   if (NET.state !== 'lobby') NET.party = false;
+  if (inW && HOME.on) hdPop(NET.party ? 'YOU\'RE IN THE PARTY' : 'COULDN\'T JOIN THAT PARTY', NET.party ? '#9dff6b' : '#ffffff');
   syncMenus();
 }
 // Out of the party (the leader leaving ends it for everyone)
@@ -32007,7 +32045,7 @@ function partyGuard(fn) { return async (...a) => { if (await leaveParty(true)) f
 // The leader picks the game
 function partyKind(k) {
   if (NET.role !== 'host' || !NET.party || NET.state !== 'lobby') return;
-  NET.kind = k === 'story' || k === 'prac' ? k : 'pickup';
+  NET.kind = k === 'story' || k === 'prac' || k === 'world' ? k : 'pickup';
   if (NET.kind === 'story') {
     const open = CREWS.filter((c) => crewOpen(c)), c = crewById(NET.pCrew) && crewOpen(crewById(NET.pCrew)) ? crewById(NET.pCrew) : nextCrew() || open[open.length - 1] || CREWS[0];
     Object.assign(NET, { pCrew: c.id, story: c.id, prac: null, diff: c.ai, park: COURTS[c.court].park, aiPick: legend.roster.includes(NET.aiPick) ? NET.aiPick : legend.picks[0], side: 0 });
@@ -32027,6 +32065,8 @@ function partyCrewNext() {   // BE A LEGEND: which crew (any you've beaten, or t
 document.querySelectorAll('#onKind button').forEach((b) => b.addEventListener('click', () => partyKind(b.dataset.v)));
 $('onCrew').addEventListener('click', partyCrewNext);
 $('onInvite').addEventListener('click', () => { openPanel('friendsPanel'); });
+$('onWorld').addEventListener('click', () => { audioInit(); playTap(); wfGoOut(null); });   // (v16.4)
+function wfLobbyWhere(id) { const M = WF.mates.get(id); return M && M.st ? 'OUT IN THE WORLD' : ''; }
 $('onLeave').addEventListener('click', async () => { if (await leaveParty(true)) showMenu(); });
 $('frParty').addEventListener('click', () => { panelStack.length = 0; openOnline('party'); });
 
@@ -37792,7 +37832,7 @@ function openHome(opts) {
   if (opts.area && opts.area !== 'block' && WD_AREAS[opts.area]) { wdEnter(opts.area, 'menu', opts.wat || null); wdArrive(opts.area); }   // (v15.0: PLACES)
 }
 function homeOff() {   // (out of here, wherever to)
-  if (!HOME.on) return;
+  if (!HOME.on) return; if (HOME.pass) wfHopOut(''); wfCardOff(); if (WF.ask) wfAskOff(); if (WF.pep) wfPepEnd(true); HOME.em = null;   // (v16.4)
   OW.out = true; if (OW.on) { owOff(); wdMainOff(); wdSetView(HOME.scene); }   // (v16.0)
   if (!wdBlock()) wdEnter('block', null, [HW.door, 1.2, 0]);   // (v15.0: the match's scene as it was; you, back home)
   OW.out = false;
@@ -37887,6 +37927,7 @@ function homePadTick() {   // (a controller: walking, its buttons as you've set 
   HOME.camStick = free && Math.abs(ax[2] || 0) > 0.2 ? ax[2] : 0;   // (v14.0: the right stick looks round)
   if (free && Math.abs(ax[3] || 0) > 0.2) HOME.pitch = clamp((HOME.pitch || 0.3) + ax[3] * 0.02, 0.04, 0.95);
   const was = HOME.pad || [];
+  if (free && wfPad(now, was)) { HOME.pad = now; if (WF.card) input.pjx = input.pjy = 0; return; }   // (v16.4)
   for (let i = 0; i < n; i++) {
     if (now[i] && !was[i]) {
       if (!$('logoPick').hidden) { if (i === 0) lpDone(true); else if (i === 1) lpDone(false); continue; }
@@ -37974,7 +38015,7 @@ function hdFootStep(h, jx, jz) {
 // JUMP: tap for a hop, hold to crouch and charge it, let go to go (full: MAX JUMP). Right away by the trampoline and
 // the swing (they're JUMP's stops). Inside the house, only a hop (the ceiling).
 function hdJumpInput(dt, E, busy) {
-  const S = HOME;
+  const S = HOME; if (S.pass) { if (E.jumpDown && !busy && !S.pass.going) wfHopOut('jump'); return; }   // (v16.4)
   if (busy || S.camMode === 'mirror' || S.camMode === 'creator') { S.charge = null; hdChargeUi(0); return; }
   if (E.jumpDown) {
     if (OW.on) {   // (v16.0: off a ladder, out of a glider, or one open over you)
@@ -38012,7 +38053,7 @@ function hdChargeUi(k) { const b = btnEls.jump; if (!b) return; const on = k > 0
 // forward (riding, more), never while you've just dragged it
 const _hdA = new V3(), _hdB = new V3();
 function hdCamWant(outPos, outLook) {
-  const S = HOME, P = S.pos, ride = !!S.ride, big = ride && S.ride.veh ? (VEH[S.ride.veh].kind === 'car' ? 1.45 : 1.3) : 1, d = (ride ? 7.4 : 6.4) * big * (S.camZoom || 1), yaw = S.yaw, pit = S.pitch;
+  const S = HOME, P = S.pos, ride = !!S.ride || !!S.pass, big = S.pass ? (S.pass.k === 'car' ? 1.45 : 1.3) : ride && S.ride.veh ? (VEH[S.ride.veh].kind === 'car' ? 1.45 : 1.3) : 1, d = (ride ? 7.4 : 6.4) * big * (S.camZoom || 1), yaw = S.yaw, pit = S.pitch;
   const fx = -Math.sin(yaw), fz = -Math.cos(yaw), lift = Math.max(0, S.y - (S.camY || 0)), ly = (S.camY || 0) + 1.3 + lift * 0.55 + (big - 1) * 1.2;
   const ahead = hdCamHit(P.x + fx * 1.4, ly, P.z + fz * 1.4) ? 0 : 1.4;   // (a little ahead of you: not inside a wall)
   outLook.set(P.x + fx * ahead, ly, P.z + fz * ahead);
@@ -38159,7 +38200,7 @@ function hdRideModel(kind, col) {
 }
 // on (or off): your last one when you just want to go
 function hdRideSet(kind) {
-  const S = HOME;
+  const S = HOME; if (S.pass) { wfHopOut('jump'); if (!kind) return; }   // (v16.4)
   if (S.ride && S.ride.kind === kind) return;
   if (S.ride && S.ride.veh) S.me.root.visible = true;   // (v15.0: out of a car)
   if (S.ride && S.ride.veh && !kind && /^(THE STICK|DRIVE)/.test($('hmHint').textContent)) homeHint('');   // (v16.0)
@@ -38228,7 +38269,7 @@ function hdQpAir() {
 }
 function hdRideJump(k) {
   const S = HOME, Rd = S.ride, R = Rd.R;
-  if (Rd.veh && !R.jump[1]) { homeSnd('horn', 0.9); return; }   // (v15.0: a car's horn)
+  if (Rd.veh && !R.jump[1]) { homeSnd('horn', 0.9); if (NET.party) wfHorn(); return; }   // (v15.0: a car's horn)
   if (S.grind) { hdGrindEnd(); S.vy = R.jump[0] * 0.8; }
   else S.vy = lerp(R.jump[0], R.jump[1], k) * (1 + 0.025 * hdHops());
   S.ground = false; S.jumpK = k; S.airT = 0;
@@ -38392,7 +38433,7 @@ function hdPop(text, col) {
 // ---- each frame: you walk (or don't, while someone's talking), jump and do things; everyone else does theirs
 // (v14.0: outdoors the stick goes the way the camera looks; JUMP charges; rides; the camera round you)
 function homeFrame(dt) {
-  const S = HOME; if (OWB.on) { owBigPad(dt); return; }   // (v16.0: the map's up)
+  const S = HOME; if (OWB.on) { owBigPad(dt); wfFrame(dt); return; }   // (v16.0: the map's up; v16.4: your friends go on)
   S.t += dt;
   homeTick();
   if (!S.on) return;
@@ -38400,7 +38441,7 @@ function homeFrame(dt) {
   homePadTick();
   readStick();
   const E = input.edge; input.edge = {};
-  const busy = S.lock || !!S.say || !!S.choice || G.panel !== 'homeUI' || !$('hmStyle').hidden || !$('logoPick').hidden || S.down > 0;
+  const busy = S.lock || !!S.say || !!S.choice || G.panel !== 'homeUI' || !$('hmStyle').hidden || !$('logoPick').hidden || S.down > 0 || !!WF.card;   // (v16.4)
   // the mirror: wiping it (the stick moves the cloth; a drag does too, below)
   if (S.camMode === 'mirror' && !S.fog.done && S.wiping) {
     const F = S.fog; F.cur.u = clamp(F.cur.u + input.jx * dt * 0.9, 0, 1); F.cur.v = clamp(F.cur.v - input.jy * dt * 0.9, 0, 1);
@@ -38423,11 +38464,12 @@ function homeFrame(dt) {
   // moving, in small steps (a slow phone takes bigger frames)
   const nSub = Math.max(1, Math.ceil(dt / 0.034)), h = dt / nSub;
   for (let i = 0; i < nSub; i++) {
+    if (S.pass) continue;   // (v16.4: along for the ride)
     if (S.ride && !S.inside) hdRideStep(h, jx, jz); else hdFootStep(h, jx, jz);
     homeLogs(h); homeCocoStep(h);
     if (OW.on && !busy) owPads();
   }
-  if (OW.on) { owUnder(dt); owFree(dt, !busy && !!(jx || jz)); }
+  if (OW.on) { owUnder(dt); if (!S.pass) owFree(dt, !busy && !!(jx || jz)); }
   S.down = Math.max(0, S.down - dt);
   S.sliding = Math.max(0, (S.sliding || 0) - dt);
   // what you pressed (on a ride, in the air: tricks)
@@ -38457,6 +38499,7 @@ function homeFrame(dt) {
   if (OW.on && !S.ride) { if (S.climb) owClimbPose(); else if (S.swim) owSwimPose(); }   // (v16.0)
   if (S.mirW && CR.open) S.me.root.rotation.y -= CR.yawS + CR.spin;   // (v16.1: turned the way you've dragged it)
   S.me.root.visible = !inMirror && !OWX.scope && !(S.ride && S.ride.veh && VEH[S.ride.veh].kind === 'car') && !(WDC.on && isGiftCard(WDC.o));   // (v15.0: in a car, out of sight; v15.4: at a present or a charm)
+  wfFrame(dt); if (S.pass) wfPassPose(); if (S.em) wfEmStep(dt); wfPepStep(dt); wfSideStep(dt); wfWay(); wfUiFrame(dt);   // (v16.4: friends in the world)
   // you in the mirror: the same, through the glass
   if (S.refl) {
     const R = S.refl; R.pose = R.pose || Object.assign({}, BASE_POSE);
@@ -38475,7 +38518,7 @@ function homeFrame(dt) {
   // your trail, out here too
   const tr = profile.trail;
   if (S.fx) {
-    if (tr && !inMirror && S.ground && !S.ride) trailEmit(S.fx, 'me', S.pos.x, S.pos.z, S.y, S.vel.x * 1.6, S.vel.z * 1.6, tr, dt);
+    if (tr && !inMirror && S.ground && !S.ride && !S.pass) trailEmit(S.fx, 'me', S.pos.x, S.pos.z, S.y, S.vel.x * 1.6, S.vel.z * 1.6, tr, dt);
     S.fx.soft.m.uniforms.scale.value = S.fx.glow.m.uniforms.scale.value = renderer.domElement.height * 0.5 / Math.tan((S.cam.fov * Math.PI) / 360);
     trailStep(S.fx, dt);
   }
@@ -38571,6 +38614,7 @@ function homeAct(kind) {
   if (kind === 'jump') { S.vy = JUMP_V[0] * (1 + 0.03 * hdHops()); S.ground = false; S.act = { kind: 'jump', t: 0, dur: 0.3 }; homeSnd('jump'); hopOut(0); }   // (v16.2)
   else S.act = { kind, t: 0, dur: kind === 'dig' ? 0.62 : kind === 'set' ? 0.5 : 0.46, air: !S.ground };
   if (S.onAct && S.onAct(kind)) return;   // (an encounter takes it first)
+  if (WF.pep && wfPepTouch(kind)) return;   // (v16.4)
   homeStopAct(kind);
 }
 function homeLand() { homeSnd('land'); if (HOME.onLand) HOME.onLand(); }
@@ -38588,7 +38632,7 @@ function homePoseMe(dt) {
   o.thL = sw * aw * w; o.thR = -sw * aw * w; o.knL = 0.12 + Math.max(0, -sw) * (0.8 + 0.6 * run) * w; o.knR = 0.12 + Math.max(0, sw) * (0.8 + 0.6 * run) * w;
   o.shLx = -sw * (0.5 + 0.45 * run) * w - 0.12; o.shRx = sw * (0.5 + 0.45 * run) * w - 0.12; o.elL = o.elR = -0.35 - 0.25 * w - 0.95 * run; o.lean = 0.04 + 0.08 * w + 0.17 * run;
   o.hipY = -0.02 - Math.abs(Math.cos(S.stride)) * (0.03 + 0.04 * run) * w + Math.sin(S.t * 2) * 0.008 * (1 - w);
-  const hitR = profile.hand !== 'left';
+  const hitR = (S.hand || profile.hand) !== 'left';   // (v16.4: a friend's)
   const A = S.act;
   if (!S.ground) { o.thL = -0.6; o.thR = -0.35; o.knL = 1.0; o.knR = 0.7; o.shLx = o.shRx = -2.3; o.shLz = 0.3; o.shRz = -0.3; o.elL = o.elR = -0.5; o.lean = -0.05; }
   if (S.charge && S.ground) { const k = S.charge.k; crouch(o, 0.1 + 0.24 * k, 0.12); o.shLx = o.shRx = 0.3 + 0.5 * k; o.shLz = 0.2; o.shRz = -0.2; o.elL = o.elR = -0.25; o.lean = 0.22 + 0.18 * k; }   // (v14.0: loading a jump)
@@ -38615,6 +38659,7 @@ function homePoseMe(dt) {
   }
   if (S.down > 0) { const k = Math.min(1, S.down / 0.3); crouch(o, 0.42 * k, 0.4 * k); o.lean = 0.7 * k; o.shLx = o.shRx = -0.6 * k; o.elL = o.elR = -1.2 * k; o.headX = 0.3 * k; }
   if (S.flip) { S.flip.t += dt; const k = clamp(S.flip.t / S.flip.T, 0, 1); if (k > 0.15 && k < 0.85) { crouch(o, 0.32, 0.2); o.thL = o.thR = -1.6; o.knL = o.knR = 2.1; o.shLx = o.shRx = -1.2; o.elL = o.elR = -1.8; o.lean = 0.5; } if (S.ground && S.flip.t > 0.2) S.flip = null; }
+  if (S.em) wfEmPose(o, dt);   // (v16.4: waving, dancing)
   if (S.pose) S.pose(o, dt);   // (an encounter's: on the tire swing, at the mirror)
   applyRig(me, o);
   const sw2 = S.props.swing.ride;
@@ -38884,7 +38929,7 @@ const HM_STOPS = [
 ];
 function homeStops() {
   const S = HOME;
-  if (S.camMode !== 'street' || S.encounterOn || S.props.swing.ride) { S.near = null; return; }
+  if (S.camMode !== 'street' || S.encounterOn || S.props.swing.ride || S.pass) { S.near = null; return; }
   let best = null, bd = 1e9;
   for (const P of (wdBlock() ? (xmasOn() ? HM_STOPS.concat(WD_SLEIGH_STOP) : HM_STOPS) : wdStops())) { if ((S.ride && P.lab === 'RIDE') || (S.game && P.id.slice(0, 2) === 'g_')) continue; const d = Math.hypot(S.pos.x - P.x, S.pos.z - P.z); if (d < P.r && d < bd) { bd = d; best = P; } }
   if (OW.on) for (const P of owStops()) { const d = Math.hypot(S.pos.x - P.x, S.pos.z - P.z); if (d < P.r && d < bd) { bd = d; best = P; } }   // (v16.0)
@@ -39466,8 +39511,9 @@ async function hdCourtAsk() {
   const S = HOME;
   if (S.lock || S.game || !legend.home.walked) return;
   S.lock = true; S.vel.x = S.vel.z = 0;
-  const c = await homeChoice(['QUICK GAME HERE ▸', 'BE A LEGEND: THE CREWS ▸', 'NOT NOW']);
+  const pl = wfCourtLine(), c = (await homeChoice((pl ? [pl] : []).concat(['QUICK GAME HERE ▸', 'BE A LEGEND: THE CREWS ▸', 'NOT NOW']))) - (pl ? 1 : 0);   // (v16.4: your party, first)
   if (!HOME.on) return;
+  if (c < 0) { wfCourtPick('hood'); return; }
   if (c === 2) { S.lock = false; return; }
   await homeFade(null);
   homeOff();
@@ -39759,14 +39805,14 @@ function hdBubble(rig, text) {
   const box = $('hdBubs'); if (!box) return;
   const el = document.createElement('div'); el.className = 'hdbub'; el.textContent = text; box.append(el);
   HDL.bubbles.push({ el, rig, t: 0 });
-  while (HDL.bubbles.length > 3) { const b = HDL.bubbles.shift(); b.el.remove(); }
+  while (HDL.bubbles.length > 5) { const b = HDL.bubbles.shift(); b.el.remove(); }
 }
 function hdBubbles(dt) {
   const keep = [];
   for (const b of HDL.bubbles) {
     b.t += dt;
     if (b.t > 2.6 || !HOME.on) { b.el.remove(); continue; }
-    b.rig.head.getWorldPosition(_hdA); _hdA.y += 0.45;
+    b.rig.head.getWorldPosition(_hdA); _hdA.y += b.rig.sayUp || 0.45;   // (v16.4: over a friend's name)
     const q = homeScreen(_hdA);
     if (q && q.x > 0 && q.x < VIEW.w && q.y > 0) { b.el.style.display = ''; b.el.style.left = Math.round(q.x) + 'px'; b.el.style.top = Math.round(q.y) + 'px'; b.el.style.opacity = b.t > 2.2 ? (2.6 - b.t) / 0.4 : 1; } else b.el.style.display = 'none';
     keep.push(b);
@@ -40721,7 +40767,7 @@ function wdCamYaw(face) {
 // down a road: to the next area (or turned back, if its court's not open yet)
 async function wdTravel(to, from, at) {
   const S = HOME;
-  if (WD.busy || !S.on) return;
+  if (WD.busy || !S.on) return; if (S.pass) wfHopOut('');   // (v16.4)
   if (WD.area === 'vegas' && to === 'block' && legend.home.walked) { to = 'open'; at = [262, 512.4, 0]; }   // (v16.0: out of the arena's door)
   WD.busy = true; S.lock = true; S.vel.x = S.vel.z = 0; S.goto = null; if (S.ride) S.ride.sp = 0;
   if (!wdOpen(to)) {
@@ -40782,6 +40828,7 @@ function wdKey(Lk, ax, az) {
 }
 // ---- the map in the corner, for a court area: the area drawn from above, once, the first time you're there
 function wdMapBuild(D) {
+  if (D.open) return { c: document.createElement('canvas'), K: 2, X0: 0, Z0: 0 };
   const W = D.walk || [D.mapB], X0 = Math.min(...W.map((r) => r[0])) - 14, X1 = Math.max(...W.map((r) => r[1])) + 14, Z0 = Math.min(...W.map((r) => r[2])) - 14, Z1 = Math.max(...W.map((r) => r[3])) + 14;
   const K = 2, w = Math.round((X1 - X0) * K), h = Math.round((Z1 - Z0) * K);
   const cam = new THREE.OrthographicCamera(-(X1 - X0) / 2, (X1 - X0) / 2, (Z1 - Z0) / 2, -(Z1 - Z0) / 2, 1, 400);
@@ -40860,8 +40907,9 @@ async function wdCourtAsk() {
   const S = HOME, D = WD.def;
   if (S.lock || S.game) return;
   S.lock = true; S.vel.x = S.vel.z = 0;
-  const C = COURTS[D.court], c = await homeChoice(['QUICK GAME HERE ▸', 'BE A LEGEND: THE CREWS ▸', 'NOT NOW']);
+  const C = COURTS[D.court], pl = D.event || C.park === 'gym' ? null : wfCourtLine(), c = (await homeChoice((pl ? [pl] : []).concat(['QUICK GAME HERE ▸', 'BE A LEGEND: THE CREWS ▸', 'NOT NOW']))) - (pl ? 1 : 0);   // (v16.4)
   if (!HOME.on) return;
+  if (c < 0) { wfCourtPick(C.park); return; }
   if (c === 2) { S.lock = false; return; }
   await homeFade(null);
   homeOff();
@@ -41202,7 +41250,7 @@ const VEH_R0 = (id) => { const V = VEH[id], car = V.kind === 'car'; return { max
 // into it (where you stand; a boat: in the water by the marina)
 function wdVehGo(id, kind) {
   const S = HOME, V = VEH[id];
-  if (!V || !(wdW().own || []).includes(id)) return;
+  if (!V || !(wdW().own || []).includes(id)) return; if (S.pass) wfHopOut('jump');   // (v16.4)
   if (kind === 'water' && OW.on) { if (S.ride) owRideOff(); if (!owBoat(id)) return; } else if (kind === 'water') {
     const w = WD.def && WD.def.water; if (!w) return;
     const at = WD.def.launch || [w[0][0] + 4, (w[0][2] + w[0][3]) / 2, Math.PI / 2];
@@ -42035,6 +42083,7 @@ window.addEventListener('keydown', (e) => {
   if (!HOME.on || (e.target && e.target.tagName === 'INPUT') || !$('confirm').hidden || (typeof KEYWAIT !== 'undefined' && KEYWAIT)) return;
   if (!$('logoPick').hidden || G.panel === 'creator') return;   // (they have their own keys)
   if (owBookKey(e)) return;   // (v16.3)
+  if (wfKey(e)) return;   // (v16.4)
   if (owBigKey(e)) return;   // (v16.0)
   e.stopImmediatePropagation();
   audioInit();
@@ -45761,7 +45810,7 @@ function owFrame(dt) {
   if (S.swim && S.ride) owSplash();
   if ((OW.plT = (OW.plT || 0) - dt) <= 0) { OW.plT = 0.35; owPlace(); owFlipSigns(x); if (OW.zone === 'open') { const n = owRegion(x, z, y); if (n !== OW.region) { OW.region = n; $('hmLab').textContent = n; $('hmLabS').textContent = ''; } } else OW.region = null; }
   if (OW.told !== 1 && (OW.toldT = (OW.toldT || 0) + dt) > 3.5 && !S.lock && !S.say && !S.choice && !S.card && !(S.opts && S.opts.mission)) {   // (the first time out here: a word about it)
-    OW.told = 1; const W = wdW(); if (legend.home.walked && !W.told.includes('openworld')) { W.told.push('openworld'); saveLegend(); homeHint('EVERY ROAD GOES SOMEWHERE NOW · TAP THE MAP TO SEE THE WHOLE WORLD'); WD.hintT = 11; const M = $('hdMap'); M.classList.add('new'); setTimeout(() => M.classList.remove('new'), 11000); } else if (legend.home.walked && !W.told.includes('lands')) { W.told.push('lands'); saveLegend(); homeHint('NEW OUT HERE: TEN LANDMARKS TO WALK INTO, SEVEN TRAILS, 24 ANIMALS. YOUR FIELD GUIDE IS ON THE MAP'); WD.hintT = 12; const M = $('hdMap'); M.classList.add('new'); setTimeout(() => M.classList.remove('new'), 11000); }
+    OW.told = 1; const W = wdW(); if (legend.home.walked && !W.told.includes('openworld')) { W.told.push('openworld'); saveLegend(); homeHint('EVERY ROAD GOES SOMEWHERE NOW · TAP THE MAP TO SEE THE WHOLE WORLD'); WD.hintT = 11; const M = $('hdMap'); M.classList.add('new'); setTimeout(() => M.classList.remove('new'), 11000); } else if (legend.home.walked && !W.told.includes('lands')) { W.told.push('lands'); saveLegend(); homeHint('NEW OUT HERE: TEN LANDMARKS TO WALK INTO, SEVEN TRAILS, 24 ANIMALS. YOUR FIELD GUIDE IS ON THE MAP'); WD.hintT = 12; const M = $('hdMap'); M.classList.add('new'); setTimeout(() => M.classList.remove('new'), 11000); } else if (legend.home.walked && !W.told.includes('pals164')) { W.told.push('pals164'); saveLegend(); homeHint('NEW: YOUR FRIENDS CAN COME OUT HERE WITH YOU · THE BLUE BUTTON BY THE MAP'); WD.hintT = 10; const M = $('wfBtn'); M.classList.add('new'); setTimeout(() => M.classList.remove('new'), 10000); }   // (v16.4)
   }
   // (standing about: the next area over gets built now, a bit at a time, not while you're driving up to it)
   OW.stillT = Math.hypot(S.vel.x, S.vel.z) + (S.ride ? Math.abs(S.ride.sp || 0) : 0) < 0.3 ? (OW.stillT || 0) + dt : 0;
@@ -45805,7 +45854,7 @@ function owReady(x, z) {   // (put down in or by an area that isn't up yet: buil
   for (const id in OWA) { const A = OWA[id]; if (!A.park || (PARKS[A.park].g && PARKS[A.park].g.owWalk === 2)) continue; const r = A.f || A.r, lx = x - A.at[0], lz = z - A.at[2]; if (Math.hypot(Math.max(r[0] - lx, 0, lx - r[1]), Math.max(r[2] - lz, 0, lz - r[3])) < 30) { OW.pend = id; OW.calm = false; for (let i = 0; i < 8 && OW.pend; i++) owPrep(); } }
 }
 function owTo(x, y, z, face) {   // (to a spot in the world, whichever area that is)
-  const S = HOME; S.inside = false; if (S.camMode !== 'street') { S.camMode = 'street'; S.camFix = null; } if (!OW.on) owSync();
+  const S = HOME; if (S.pass) wfHopOut(''); S.inside = false; if (S.camMode !== 'street') { S.camMode = 'street'; S.camFix = null; } if (!OW.on) owSync();
   owReady(x, z); const id = owZoneAt(x, y + 0.5, z); if (S.ride && S.ride.water) owRideOff();
   OW.said = id; if (id !== OW.zone) owZone(id);
   OW.near.x = 1e9; OW.wantT = 0; owWork(x, z, OW.fast ? 1e4 : 420); wdPlace(x - OW.o[0], z - OW.o[2], face || 0, y + 1.2 - OW.o[1]); homeCamSnap(); owPlace(); owLight(0, true);
@@ -45837,7 +45886,7 @@ function owTop(Rd) {   // (how fast a ride goes on what's under it, out here)
 function owRideSlope(h) {
   const S = HOME, Rd = S.ride, g = owSlope(), up = Math.sin(Rd.h) * g.gx + Math.cos(Rd.h) * g.gz, V = Rd.veh ? VEH[Rd.veh] : null, car = V && V.kind === 'car', sled = V && V.kind === 'snow';
   const G = car ? 3.6 : sled ? 11 : 8.5, cap = Rd.R.max * (car ? 1.9 : 2.3);
-  if (Rd.sp >= 0) Rd.sp = up > 0 ? Math.max(car ? 2.5 : 0.8, Rd.sp - up * G * h) : Math.min(cap, Rd.sp - up * G * h);
+  if (Rd.sp >= 0) Rd.sp = up > 0 ? Math.max(Rd.push > 0 ? (car ? 2.5 : 0.8) : 0, Rd.sp - up * G * h) : Math.min(cap, Rd.sp - up * G * h);
   if (up < -0.02 && Rd.sp < 0.6 && !car) Rd.sp += -up * G * h;
 }
 function owTilt(Rd, dt) {   // (how it sits on the slope: nose up or down, over to a side)
@@ -46031,6 +46080,7 @@ function owMapMarks() {
   out.push([262, 486, '#2f86e8', '★', false], [OWA.block.at[0] + HW.door, OWA.block.at[2] + 1, '#ffd23f', '⌂', false]);
   for (const k of wdW().found || []) { const P = WD_PLACES[k], A = P && OWA[P.area]; if (A && P.see) out.push([A.at[0] + P.see[0], A.at[2] + P.see[1], P.col || '#fff', '', false]); }
   for (const m of OW.marks || []) out.push(m);
+  wfMarks(out);   // (v16.4)
   return out;
 }
 /* =====================================================================
@@ -46588,6 +46638,7 @@ function owStopList() {
 function owStops() {
   const S = HOME, x = S.pos.x + OW.o[0], y = S.y + OW.o[1], z = S.pos.z + OW.o[2], out = [];
   for (const s of owStopList().concat(OWP2.run && OWP2.run.stops || [])) if (Math.abs(s.x - x) < 14 && Math.abs(s.z - z) < 14 && Math.abs(s.y - y) < 3 && !(s.hide && s.hide())) out.push({ id: 'ow_' + s.id, x: s.x - OW.o[0], z: s.z - OW.o[2], y: s.y - OW.o[1] + 2.5, r: s.r, btn: s.btn || 'set', lab: s.lab, act: s.go });
+  wfStops(out);   // (v16.4)
   return out;
 }
 // ---- a ride lent to you (yours if you have one like it)
@@ -46609,15 +46660,15 @@ const owMedal = (r, t) => (t <= r.par[0] ? 3 : t <= r.par[1] ? 2 : t <= r.par[2]
 async function owRaceAsk(r) {
   const S = HOME; if (S.lock || OWP2.run) return; S.lock = true; S.vel.x = S.vel.z = 0; if (S.ride) S.ride.sp = 0; const W = owW(), b = W.r[r.id], riv = r.road && r.need !== 'sled';
   homeHint(r.name + ' · ' + r.sub.toUpperCase() + ' · GOLD ' + owT(r.par[0]) + (b ? ' · YOUR BEST ' + owT(b) : ''));
-  const c = await homeChoice(['AGAINST THE CLOCK ▸'].concat(riv ? ['RACE THREE RIVALS ▸'] : [], ['NOT NOW'])); homeHint(''); if (!S.on) return; S.lock = false;
-  if (c === (riv ? 2 : 1)) return; owRaceGo(r, riv && c === 1);
+  const pal = wfHere().length > 0, L = [['AGAINST THE CLOCK ▸', () => owRaceGo(r, false)]].concat(riv ? [['RACE THREE RIVALS ▸', () => owRaceGo(r, true)]] : [], pal ? [['RACE YOUR FRIENDS ▸', () => wfRaceCall(r)]] : [], [['NOT NOW', null]]);   // (v16.4: your friends)
+  const c = await homeChoice(L.map((q) => q[0])); homeHint(''); if (!S.on) return; S.lock = false; if (L[c] && L[c][1]) L[c][1]();
 }
-function owRaceGo(r, rivals) {
-  const S = HOME, C = owCourse(r), P = OWP2; owPlayBuildIf();
-  if (r.need === 'foot') owRideOff(); else if (r.need === 'glider') { owRideOff(); OW.loan = true; owGlider(); } else if (r.need === 'boat') { owTo(C.start[0], 0, C.start[2], C.face); owLoan(S.ride && S.ride.water && VEH[S.ride.veh].kind === 'water' ? S.ride.veh : r.loan); }
+function owRaceGo(r, rivals, wc) {
+  const S = HOME, C = owCourse(r), P = OWP2; owPlayBuildIf(); const off = wc ? wfRaceSlot(C) : [0, 0];   // (v16.4: wc: with friends, your place on the line)
+  if (r.need === 'foot') owRideOff(); else if (r.need === 'glider') { owRideOff(); OW.loan = true; owGlider(); } else if (r.need === 'boat') { owTo(C.start[0] + off[0], 0, C.start[2] + off[1], C.face); owLoan(S.ride && S.ride.water && VEH[S.ride.veh].kind === 'water' ? S.ride.veh : r.loan); }
   else { const Rd = S.ride, V = Rd && Rd.veh ? VEH[Rd.veh].kind : null, ok = r.need === 'car' ? V === 'car' : r.need === 'sled' ? V === 'snow' : r.need === 'bike' ? Rd && !Rd.veh : Rd && (V === 'car' || V === 'snow' || !Rd.veh); if (!ok) owLoan(r.loan); }
-  if (r.need !== 'boat') owTo(C.start[0], C.start[1], C.start[2], C.face); S.lock = true; if (S.ride) { S.ride.h = C.face; S.ride.sp = 0; S.face = C.face; } S.yaw = C.face + Math.PI;
-  P.run = { kind: 'race', r, C, i: 0, t: 0, cd: 3.6, go: false, riv: [], stops: [], last: 4, stray: 0 };
+  if (r.need !== 'boat') owTo(C.start[0] + off[0], C.start[1], C.start[2] + off[1], C.face); S.lock = true; if (S.ride) { S.ride.h = C.face; S.ride.sp = 0; S.face = C.face; } S.yaw = C.face + Math.PI;
+  P.run = { kind: 'race', r, C, i: 0, t: 0, cd: 3.6, go: false, riv: [], stops: [], last: 4, stray: 0 }; if (wc) { P.run.rc = wc.id; P.run.at = wc.at; P.run.last = 99; }
   if (rivals) owRivals(P.run, S.ride && S.ride.veh && VEH[S.ride.veh].kind === 'car' ? VEH[S.ride.veh].max : 0);
   owQuitBtn(true); hdGameHud(r.name, 'GET READY');
 }
@@ -46643,7 +46694,7 @@ function owRivalStep(run, dt) {
 function owRaceTick(dt, x, y, z) {
   const S = HOME, P = OWP2, U = P.run, r = U.r, C = U.C;
   if (!U.go) {
-    if (S.ride) S.ride.sp = 0; U.cd -= dt; const n = Math.ceil(U.cd - 0.6); if (n !== U.last && n >= 0) { U.last = n; if (n > 0) { hdFlash(String(n)); homeSnd('coin', 0.5); } else { hdFlash('GO!'); homeSnd('whoosh', 1); U.go = true; S.lock = false; } } owRivalStep(U, dt);
+    if (S.ride) S.ride.sp = 0; U.cd -= dt; if (U.rc) U.cd = Math.max(0.6, wfRaceWait(U) + 0.6); const n = Math.ceil(U.cd - 0.6); if (n !== U.last && n >= 0) { U.last = n; if (U.rc && n > 3) hdGameHud(r.name, 'STARTS IN ' + n + '  ·  ' + (wfRacers(U.rc).length + 1) + ' IN'); else if (n > 0) { hdFlash(String(n)); homeSnd('coin', 0.5); } else { hdFlash('GO!'); homeSnd('whoosh', 1); U.go = true; S.lock = false; } } owRivalStep(U, dt);
   } else {
     U.t += dt; if (U.riv.length) owRivalStep(U, dt); const c = C.cps[U.i], n = C.cps[U.i + 1], last = U.i === C.cps.length - 1;
     const hit = C.roof ? Math.abs(x - c[0]) < c[3] && Math.abs(z - c[2]) < c[3] && y > c[1] - 2.2 && S.ground : C.air ? Math.hypot(x - c[0], y - c[1], z - c[2]) < c[3] + 2 : Math.hypot(x - c[0], z - c[2]) < c[3] + (S.ride && S.ride.sp > 20 ? 2.5 : 0) && Math.abs(y - c[1]) < 9;
@@ -46652,7 +46703,7 @@ function owRaceTick(dt, x, y, z) {
     if (C.air) { if (S.ride && S.ride.fly) { if (S.ride.flyT > 3) U.flew = true; } else if (U.flew || U.t > 16 || !S.ride) { owRaceFail(U, 'DOWN TOO SOON'); return; } }
     if (C.roof && y < C.start[1] - 9 && S.ground && S.y + OW.o[1] < 9) { owRaceFail(U, 'YOU TOUCHED THE STREET'); return; }
     if (U.t > r.par[2] * 2.6 + 25) { owRaceFail(U, 'OUT OF TIME'); return; }
-    if (Math.floor(U.t * 10) !== Math.floor((U.t - dt) * 10)) { const pl = U.riv.length ? 1 + U.riv.filter((v) => v.done || v.s > owRaceS(U, x, z)).length : 0; U.place = pl; hdGameHud(r.name, owT(U.t) + (pl ? '  ·  ' + ['', '1ST', '2ND', '3RD', '4TH'][pl] : '  ·  ' + U.i + '/' + C.cps.length)); }
+    if (Math.floor(U.t * 10) !== Math.floor((U.t - dt) * 10)) { const pl = U.riv.length ? 1 + U.riv.filter((v) => v.done || v.s > owRaceS(U, x, z)).length : U.rc ? wfPlace(U, owRaceS(U, x, z)) : 0; if (U.rc && WF.race && !WF.race.done) WF.race.m = owRaceS(U, x, z); U.place = pl; hdGameHud(r.name, owT(U.t) + (pl ? '  ·  ' + WF_NTH[pl] : '  ·  ' + U.i + '/' + C.cps.length)); }
     owGate(P.gate[0], C.cps[U.i], C.cps[U.i - 1] || C.start, C); owGate(P.gate[1], n, c, C); OW.goal = [C.cps[U.i][0], C.cps[U.i][2], last ? 'FINISH' : 'NEXT']; OW.marks = [[C.cps[U.i][0], C.cps[U.i][2], '#ffd23f', '', true, 6]].concat(U.riv.map((v) => [v.x, v.z, '#ff5a3c', '', false, 4]));
   }
 }
@@ -46661,13 +46712,15 @@ function owGate(m, c, from, C) { if (!c) { m.visible = false; return; } m.visibl
 function owRaceDone(U) {
   const r = U.r, W = owW(), t = Math.round(U.t * 100) / 100, m = owMedal(r, t), was = W.m[r.id] || 0, first = !W.r[r.id] || t < W.r[r.id], share = [0, 0.35, 0.65, 1], won = U.riv.length && U.riv.every((v) => !v.done), items = []; let pts = 0;
   if (m > was) { pts += Math.round(r.pts * (share[m] - share[was]) / 10) * 10; W.m[r.id] = m; } if (won && !(W.m[r.id + '!'])) { pts += 250; W.m[r.id + '!'] = 1; } if (first) W.r[r.id] = t; owPay(pts);
+  if (U.rc) { if (pts) items.push({ pts, sub: r.name + ' in ' + owT(t) + (m ? ' · ' + OW_MEDAL[m] : '') }); owRunEnd(); wfRaceDone(U, t, items); owAllDone(); return; }   // (v16.4: with your friends)
   hdFlash(U.riv.length ? (won ? 'YOU WIN!' : ['', '1ST', '2ND', '3RD', '4TH'][1 + U.riv.filter((v) => v.done).length] + ' PLACE') : m ? OW_MEDAL[m] + '!' : 'FINISHED'); homeSnd('reveal', 0.8);
   if (pts) items.push({ pts, sub: r.name + ' in ' + owT(t) + (m ? ' · ' + OW_MEDAL[m] : '') + (won ? ' · first past the line' : '') });
   const run = U; owRunEnd(); homeWait(0.9).then(() => { if (!HOME.on) return; if (items.length) homeCard(r.name, items); else hdPop(owT(run.t) + (m < 3 ? '  ·  ' + OW_MEDAL[m + 1] + ' ' + owT(r.par[2 - m]) : ''), '#ffd23f'); }); owAllDone();
 }
 function owRaceFail(U, why) { hdFlash(why, true); homeSnd('thud', 0.7); owRunEnd(); }
 function owRunEnd() {
-  const S = HOME, U = OWP2.run; if (!U) return; OWP2.run = null; if (S.ride && S.ride.loan && !S.ride.fly && U.kind === 'race' && S.ride.water) { /* (a boat's left you where you are) */ }
+  const S = HOME, U = OWP2.run; if (!U) return; OWP2.run = null; if (U.rc && WF.race && !WF.race.done) { WF.race = null; WF.call = null; }   // (v16.4: out of it)
+  if (S.ride && S.ride.loan && !S.ride.fly && U.kind === 'race' && S.ride.water) { /* (a boat's left you where you are) */ }
   for (const v of U.riv || []) { scene.remove(v.g); if (v.rig) disposeRig(v.rig); } for (const m of U.bits || []) { if (m) scene.remove(m); } for (const g of OWP2.gate) g.visible = false; OW.goal = null; OW.marks = []; OW.onGlide = null; hdGameHud(null); owQuitBtn(false); if (S.lock && !S.say && !S.choice) S.lock = false; OWP2.stT = 0;
 }
 function owQuitBtn(on) { const b = $('owQuit'); if (b) b.hidden = !on; }
@@ -46804,16 +46857,19 @@ function owPaintBig(c, v, t) {
     if (near && known) { c.font = `italic 800 ${11.5 * k}px sans-serif`; c.lineWidth = 3.4 * k; c.strokeStyle = 'rgba(6, 13, 30, 0.85)'; c.strokeText(m.name, m.x, m.z + 19 * k); c.fillStyle = '#ffffff'; c.fillText(m.name, m.x, m.z + 19 * k); }
   }
   const W = OWB.way; if (W) { const b = Math.abs(Math.sin(t * 3)) * 3 * k; c.fillStyle = '#17110d'; c.fillRect(W[0] - 1 * k, W[1] - 25 * k - b, 2 * k, 25 * k); c.fillStyle = '#ff4fd8'; c.strokeStyle = '#ffffff'; c.lineWidth = 1.6 * k; c.beginPath(); c.moveTo(W[0], W[1] - 26 * k - b); c.lineTo(W[0] + 15 * k, W[1] - 20.5 * k - b); c.lineTo(W[0], W[1] - 14.5 * k - b); c.closePath(); c.fill(); c.stroke(); }
+  wfPaintBig(c, k, big, t);   // (v16.4)
   if (OWB.on && OWB.pad > 0) { c.strokeStyle = 'rgba(255,255,255,0.9)'; c.lineWidth = 2 * k; c.beginPath(); for (const [u, w] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { c.moveTo(MV.x + u * 6 * k, MV.y + w * 6 * k); c.lineTo(MV.x + u * 15 * k, MV.y + w * 15 * k); } c.stroke(); }   // (a controller: what's in the middle)
   const Y = owYou(); if (Y) { const f = (t * 0.8) % 1; c.globalAlpha = 1 - f; c.strokeStyle = '#ffd23f'; c.lineWidth = 2.4 * k; c.beginPath(); c.arc(Y[0], Y[1], (9 + f * 20) * k, 0, TAU); c.stroke(); c.globalAlpha = 1; c.translate(Y[0], Y[1]); c.rotate(Math.PI - Y[2]); c.fillStyle = '#ffd23f'; c.strokeStyle = '#17110d'; c.lineWidth = 2.2 * k; c.beginPath(); c.moveTo(0, -12 * k); c.lineTo(8.5 * k, 9 * k); c.lineTo(0, 4.4 * k); c.lineTo(-8.5 * k, 9 * k); c.closePath(); c.fill(); c.stroke(); }
   c.restore();
 }
 function owBigHit(sx, sy) {   // (the thing nearest your finger, and how near)
-  if (!legend.home || !legend.home.walked) return null; let b = null, bd = 24; for (const m of owBigList()) { if (!owBigShown(m)) continue; const [x, y] = cmToScreen(m.x, m.z), d = Math.hypot(x - sx, y - sy); if (d < bd) { bd = d; b = m; } } return b ? [b, bd] : null;
+  if (!legend.home || !legend.home.walked) return null; let b = null, bd = 24; for (const m of wfBigList()) { const [x, y] = cmToScreen(m.x, m.z), d = Math.hypot(x - sx, y - sy); if (d < bd) { bd = d; b = m; } } if (b) return [b, Math.min(bd, 4)];   // (v16.4: a friend first)
+  for (const m of owBigList()) { if (!owBigShown(m)) continue; const [x, y] = cmToScreen(m.x, m.z), d = Math.hypot(x - sx, y - sy); if (d < bd) { bd = d; b = m; } } return b ? [b, bd] : null;
 }
 function owBigPick(m) { OWB.sel = m; MV.card = true; cmCard(); cmGoTo(m.x, m.z - 10, Math.max(MV.z, MV.zmin * 1.9)); MV.placed = ''; }
 const owDist = (x, z) => { const Y = owYou(), d = Y ? Math.hypot(Y[0] - x, Y[1] - z) : 0; return d > 995 ? (d / 1000).toFixed(1) + ' KM' : Math.round(d / 5) * 5 + ' M'; };
 function owBigCard() {
+  if (OWB.sel.k === 'mate') { wfBigCard(); return; }   // (v16.4)
   const m = OWB.sel, P = $('mapPanel'), known = owKnown(m), W = owW(); let what = '', sub = '', bits = '';
   if (m.k === 'race') { const r = m.r, b = W.r[r.id], g = W.m[r.id] || 0; what = 'RACE'; sub = r.sub.toUpperCase(); bits = 'GOLD ' + owT(r.par[0]) + (b ? ' · YOU ' + owT(b) + (g ? ', ' + OW_MEDAL[g] : '') : ' · NOT RUN YET'); }
   else if (m.k === 'quest') { what = 'SIDE QUEST'; sub = 'FROM ' + m.q.who; bits = W.q.includes(m.q.id) ? 'DONE' : m.q.pts.toLocaleString('en-US') + ' PTS'; }
@@ -46823,7 +46879,7 @@ function owBigCard() {
     <div class="pr"><div class="t"><span>FAST TRAVEL</span><b id="mpGoT"></b></div><button type="button" class="tv" id="mpGo">GO</button></div>` + (OWB.on ? '<div class="pr"><div class="t"><span>SHOW THE WAY</span><b id="mpWayT"></b></div><button type="button" class="wh" id="mpWay">MARK</button></div>' : '');
   P.querySelector('.pw').textContent = known ? what : 'NOT FOUND YET'; P.querySelector('.ph b').textContent = known ? m.name : '???'; cmFitName(P.querySelector('.ph b')); P.querySelector('.ph small').textContent = known ? sub : 'SOMETHING\'S GOING ON HERE. GO AND SEE'; P.querySelector('.crews').textContent = known ? bits : '';
   const why = OWP2.run ? 'NOT RIGHT NOW' : !known ? 'FIND IT FIRST' : ''; $('mpGoT').textContent = why || 'RIGHT THERE'; $('mpGo').disabled = !!why;
-  $('mpGo').addEventListener('click', partyGuard(() => { playTap(); owBigGo(m); })); $('mpClose').addEventListener('click', () => { playTap(); MV.card = false; OWB.sel = null; P.classList.add('off'); P.setAttribute('aria-hidden', 'true'); MV.placed = ''; });
+  $('mpGo').addEventListener('click', () => { playTap(); owBigGo(m); }); $('mpClose').addEventListener('click', () => { playTap(); MV.card = false; OWB.sel = null; P.classList.add('off'); P.setAttribute('aria-hidden', 'true'); MV.placed = ''; });
   owWayRow(m.x, m.z, !known ? 'A QUESTION' : { race: 'RACE', quest: 'QUEST', glide: 'GLIDERS', jump: 'BIG JUMP' }[m.k]);
 }
 function owWayRow(x, z, name) {
@@ -46857,7 +46913,7 @@ function owBigTap(sx, sy) {   // (a tap on nothing, out in the world: your mark 
   OWB.way = [clamp(x, OW_X0 + 30, OW_X1 - 40), clamp(z, OW_Z0 + 30, OW_Z1 - 30), 'YOUR MARK']; playTap();
 }
 function owWayStep(x, z) {   // (each frame: led to your mark; there, it's gone)
-  const w = OWB.way; if (!w) return; if (Math.hypot(w[0] - x, w[1] - z) < 14) { OWB.way = null; OW.goal = null; OW.marks = []; hdPop('YOU MADE IT', '#ff4fd8'); homeSnd('coin', 0.7); return; }
+  const w = OWB.way; if (!w) return; if (Math.hypot(w[0] - x, w[1] - z) < (w[3] ? 6 : 14)) { OWB.way = null; OW.goal = null; OW.marks = []; hdPop('YOU MADE IT', '#ff4fd8'); homeSnd('coin', 0.7); return; }
   OW.goal = [w[0], w[1], w[2] === 'YOUR MARK' ? 'MARK' : w[2]]; OW.marks = [[w[0], w[1], '#ff4fd8', '', true, 6]];
 }
 onTap($('hdMap'), (e) => { if (e) e.stopPropagation(); owBigOpen(); });
@@ -46962,8 +47018,8 @@ function hpSolidAt(lx, ly, lz) {   // (something the toy bounces off)
 }
 // riding along: out of sight in there; out it hops when you do. True: that's all there is to do this frame
 function hpAboard() {
-  const S = HOME, P = HP, aboard = OW.on && P.mode === 'leash' && !!(S.ride && S.ride.veh);
-  if (aboard) { P.aboard = true; P.x = S.pos.x; P.z = S.pos.z; P.y = S.y; P.face = S.ride.h; P.vy = 0; P.ground = true; P.trail.length = 0; P.act = null; P.m.root.visible = false; hpLeashDraw(false); hpButton(); return true; }
+  const S = HOME, P = HP, aboard = OW.on && P.mode === 'leash' && !!((S.ride && S.ride.veh) || S.pass);
+  if (aboard) { P.aboard = true; P.x = S.pos.x; P.z = S.pos.z; P.y = S.y; P.face = S.ride ? S.ride.h : S.face; P.vy = 0; P.ground = true; P.trail.length = 0; P.act = null; P.m.root.visible = false; hpLeashDraw(false); hpButton(); return true; }
   if (P.aboard) { P.aboard = false; const f = S.face + 1.9; P.x = S.pos.x + Math.sin(f) * 0.9; P.z = S.pos.z + Math.cos(f) * 0.9; P.y = S.y + 0.2; P.vy = 3.2; P.ground = false; P.trail = []; P.m.root.visible = true; if (P.mode === 'leash') hpVoice(0.5); }
   // at home, and you're nowhere near: nothing to see
   if (OW.on && P.mode === 'home' && Math.hypot(S.pos.x - P.x, S.pos.z - P.z) > 70) { const h = hpHomeSpot(); P.x = h.x; P.z = h.z; P.y = h.y; if (P.m.root.visible) { P.m.root.visible = false; hpLeashDraw(false); } hpButton(); return true; }
@@ -49275,6 +49331,639 @@ window.addEventListener('keydown', (e) => { if (!HOME.on) owBookKey(e); }, true)
 /* =====================================================================
    v16.3: how the new places sit in the world that was there: put down after everything else, on the map, in your save.
    ===================================================================== */
+/* =====================================================================
+   v16.4: FRIENDS IN THE WORLD. Everyone in your party who's out in the world is there with you: on foot, on their ride,
+   up in a glider, out in a boat; their name over them, a dot on your map, GO THERE in a tap. Say something, wave, dance,
+   high five; PEPPER, two of you and a ball; any race on one countdown; a match at whatever court you're standing at.
+   Each phone says where it is about eight times a second on the party's own line (the live message a watcher's dog
+   uses: the relay hands it round and never keeps it). Nobody's phone runs the world, so nobody waits for anybody.
+   Traffic, animals and people are each phone's own.
+   ===================================================================== */
+const WF = {
+  mates: new Map(),                     // everyone else in the party who's been out here: peer -> M
+  ev: [], evN: 0,                       // what I've said and done: [number, kind, ...]; each goes out a few times (a message can be lost)
+  out: false, bye: 0, sendT: 0, sentKey: '', moveT: 0, t: 0,
+  act: null, actN: 0, actK: '', tr: null, trN: 0, trK: '', fl: null, flN: 0,   // (my last press, trick, flip)
+  rideKey: '', keptKey: '', call: null, race: null, pep: null, ask: null, card: null, tagT: 0, buildT: 0, told: 0,
+};
+const WF_COL = ['#4fd2ff', '#ff8ad1', '#9dff6b', '#ffb35c', '#c9a2ff', '#7df0d8', '#ff9d8a', '#d8e36a'];   // (a friend's colour: their tag, their dot)
+const WF_BIT = { ground: 1, swim: 2, climb: 4, slide: 8, down: 16, charge: 32, fly: 64, busy: 128, grind: 256, pet: 512, ter: 1024, run: 2048 };
+const wfNum = (v, lo, hi) => { v = Number(v); return Number.isFinite(v) ? clamp(v, lo, hi) : 0; };
+// can I be seen out here? (in a party, in the world, past the first walk)
+const wfOn = () => !!(NET.party && NET.room && NET.state === 'lobby' && HOME && HOME.on && legend.home && legend.home.walked && !(HOME.opts && HOME.opts.mission));
+// where: '' = out in the world (its own coordinates), else the room I'm in (that room's)
+const wfZone = () => (OW.on ? '' : WD.area === 'block' ? 'crib' : String(WD.area || 'crib'));
+// who's out here with me, or anywhere out here at all
+const wfOut = () => [...WF.mates.values()].filter((M) => M.st && !M.gone);
+const wfHere = () => { const z = wfZone(); return wfOut().filter((M) => M.z === z && !M.quiet); };
+const wfColOf = (id) => WF_COL[Math.max(0, netPeople().filter((p) => p.peer !== NET.me).findIndex((p) => p.peer === id)) % WF_COL.length];
+
+// ---- out: where I am
+function wfPacket(now) {
+  const S = HOME, z = wfZone(), o = z ? [0, 0, 0] : OW.o, R = S.ride && !S.inside ? S.ride : null, B = WF_BIT;
+  if (S.act && S.act !== WF.act) { WF.act = S.act; WF.actN++; WF.actK = String(S.act.kind); }
+  if (S.trick && S.trick !== WF.tr) { WF.tr = S.trick; WF.trN++; WF.trK = String(S.trick.name); }
+  if (S.flip && S.flip !== WF.fl) { WF.fl = S.flip; WF.flN++; }
+  const busy = OWB.on || GUIDE.on || !!OWX.scope || !!OWX.organ || G.panel !== 'homeUI';
+  const f = (S.ground ? B.ground : 0) | (S.swim && !R ? B.swim : 0) | (S.climb ? B.climb : 0) | (S.sliding > 0 ? B.slide : 0) | (S.down > 0 ? B.down : 0) | (S.charge ? B.charge : 0) | (R && R.fly ? B.fly : 0) |
+    (busy ? B.busy : 0) | (S.grind ? B.grind : 0) | (wfPetOut() ? B.pet : 0) | (S.onTer !== false ? B.ter : 0) | (OWP2 && OWP2.run ? B.run : 0);
+  const D = { w: 1, t: Math.round(now), p: [r2(S.pos.x + o[0]), r2(S.y + o[1]), r2(S.pos.z + o[2])], h: r2(R ? R.h : S.face), v: [r2(S.vel.x), S.ground ? 0 : r2(S.vy), r2(S.vel.z)], f };
+  if (z) D.z = z; if (S.pass) D.in = S.pass.id;
+  if (R) D.r = [String(R.kind), r2(R.lean), r2(R.sp), r2(R.climb || 0)];
+  if (WF.actN) D.a = [WF.actK, WF.actN];
+  if (WF.trN) D.k = [WF.trK, WF.trN];
+  if (WF.flN) D.fl = WF.flN;
+  const E = WF.ev.filter((e) => now - e.at < 2600).slice(-4); if (E.length) D.e = E.map((e) => e.m);
+  const Q = WF.race; if (Q) D.q = [Q.id, Math.round(Q.m || 0), Q.done ? r2(Q.done) : 0];
+  if (WF.call) D.rc = [WF.call.id, WF.call.r, Math.max(0, Math.round(WF.call.at - now))];
+  return D;
+}
+function wfPetOut() { return !!(legend.dog && legend.dog.made && HP && HP.m && (HP.mode === 'leash' || HP.mode === 'come') && OW.on); }
+// what the others need once, not eight times a second: my team colour, my pet, my ride's paint (kept by the room)
+function wfKept(on) {
+  const S = HOME, R = on && S.ride && !S.inside ? S.ride : null, dog = on && legend.dog && legend.dog.made ? packDog(legend.dog) : null;
+  let wr = null; if (R && R.veh) { const c = vehCol(R.veh); wr = [String(R.kind), c.paint | 0, c.trim | 0, c.glow | 0]; }
+  const k = on ? JSON.stringify([profile.color, dog, wr]) : ''; if (k === WF.keptKey) return; WF.keptKey = k;
+  netPresence(on ? { wo: 1, wc: profile.color, wd: dog, wr } : { wo: null, wd: null, wr: null });
+}
+function wfEvent(...m) {   // (say it, do it: everyone gets it once, however often it goes out)
+  const n = ++WF.evN, e = { at: performance.now(), m: [n].concat(m) }; WF.ev.push(e); if (WF.ev.length > 8) WF.ev.shift(); WF.sendT = 0; return n;
+}
+// every frame, whatever's on the screen: how often depends on who's there to see it
+function wfPump(dt) {
+  const now = performance.now(); WF.t += dt;
+  if (!wfOn()) {
+    if (WF.out) { WF.out = false; WF.bye = 3; WF.sendT = 0; wfKept(false); wfAllOff(); }
+    if (WF.bye > 0 && NET.room && (WF.sendT -= dt) <= 0) { WF.bye--; WF.sendT = 0.35; netPresence({ D: { w: 0, t: Math.round(now) } }); }
+    if (!NET.room && WF.mates.size) wfReset(); else wfStale(now);
+    return;
+  }
+  if (!WF.out) { WF.out = true; WF.bye = 0; WF.sendT = 0; WF.evN = Math.max(WF.evN, Math.floor(Date.now() / 1000) % 1e6 * 10); }
+  wfKept(true); wfStale(now);
+  const S = HOME, mv = Math.hypot(S.vel.x, S.vel.z) > 0.05 || !S.ground || !!S.act || !!(S.ride && Math.abs(S.ride.sp) > 0.05), o = OW.on ? OW.o : [0, 0, 0];
+  WF.moveT = mv ? 0.6 : Math.max(0, WF.moveT - dt);
+  let near = false, any = false; for (const M of wfOut()) { any = true; if (M.z !== wfZone() || Math.hypot(M.x - S.pos.x - o[0], M.zz - S.pos.z - o[2]) < 700) near = true; }
+  WF.sendT -= dt; if (WF.sendT > 0) return;
+  WF.sendT = !any ? 1 : !near ? 0.5 : WF.moveT > 0 || WF.race ? 0.125 : 0.45;
+  netPresence({ D: wfPacket(now) });
+}
+
+// ---- in: where they are
+function wfPeers(peers) {
+  if (!NET.party) return; const now = performance.now(), here = new Set();
+  for (const p of peers) {
+    const pr = p.presence; if ((p.isMe && p.sameTab) || !pr || pr.v !== NET_V || (pr.r !== 'h' && pr.r !== 'g')) continue;
+    here.add(p.peer); const D = pr.D && typeof pr.D === 'object' && !Array.isArray(pr.D) ? pr.D : null; let M = WF.mates.get(p.peer);
+    if (!M) { if (!D || !D.w) continue; M = { id: p.peer, st: null, q: [], off: null, jit: 20, gap: 180, delay: 260, lastT: -1, evN: null, x: 0, y: 0, zz: 0, z: '', body: null, gone: false, name: '' }; WF.mates.set(p.peer, M); }
+    M.pr = pr; M.name = cleanName(pr.n); M.col = wfColOf(p.peer); if (D && D.t !== M.lastT) wfTake(M, D, now);
+  }
+  for (const [id, M] of WF.mates) if (!here.has(id)) { wfBodyOff(M); WF.mates.delete(id); wfLost(M); }
+}
+function wfSame(peers) {   // (is there anything new but where they are?)
+  const was = WF.prev || new Map(), now = new Map(), out = wfOut().length; let same = peers.length === was.size && out === WF.prevOut;
+  for (const p of peers) {
+    const a = was.get(p.peer), b = p.presence || {}; now.set(p.peer, b); if (!same) continue; if (!a) { same = false; continue; }
+    for (const k in b) if (k !== 'D' && a[k] !== b[k] && (typeof b[k] !== 'object' || JSON.stringify(a[k]) !== JSON.stringify(b[k]))) { same = false; break; }
+    if (same) for (const k in a) if (k !== 'D' && !(k in b)) { same = false; break; }
+  }
+  WF.prev = now; WF.prevOut = out; return same;
+}
+function wfTake(M, D, now) {   // (nothing from another phone is trusted to be a number, or near)
+  const t = wfNum(D.t, 0, 1e12);
+  if (M.lastT >= 0 && t < M.lastT) { if (t > M.lastT - 4000) return; M.q = []; M.off = null; M.evN = null; }   // (an old one; or their page started again)
+  if (!D.w) { M.lastT = t; if (M.st) { M.st = null; M.q = []; wfBodyOff(M); wfLost(M); } return; }
+  const o = now - t, dT = M.lastT >= 0 ? t - M.lastT : 200; M.off = M.off == null || dT > 8000 ? o : Math.min(M.off + clamp(dT * 0.01, 0, 6), o);   // (the quickest a message has come: that's how far apart our clocks are)
+  M.jit = lerp(M.jit, clamp(o - M.off, 0, 500), 0.12); M.gap = lerp(M.gap, clamp(dT, 60, 1100), dT < M.gap ? 0.4 : 0.15); M.lastT = t; M.at = now;
+  const p = Array.isArray(D.p) ? D.p : [], v = Array.isArray(D.v) ? D.v : [], r = Array.isArray(D.r) ? D.r : null;
+  const s = { t, x: wfNum(p[0], -4000, 6000), y: wfNum(p[1], -200, 900), zz: wfNum(p[2], -4000, 6000), h: wfNum(D.h, -1e5, 1e5), vx: wfNum(v[0], -70, 70), vy: wfNum(v[1], -60, 60), vz: wfNum(v[2], -70, 70), f: wfNum(D.f, 0, 65535) | 0,
+    z: typeof D.z === 'string' && /^[A-Za-z0-9]{1,16}$/.test(D.z) ? D.z : '', r: r && wfRideOk(r[0]) ? String(r[0]) : '', lean: r ? wfNum(r[1], -1.5, 1.5) : 0, sp: r ? wfNum(r[2], -20, 80) : 0, cl: r ? wfNum(r[3], -40, 40) : 0 };
+  M.pass = typeof D.in === 'string' ? D.in.slice(0, 64) : '';
+  const first = !M.st, L = M.q[M.q.length - 1]; if (L && (L.z !== s.z || Math.hypot(L.x - s.x, L.zz - s.zz) > 12 + 90 * (t - L.t) / 1000)) { M.q = []; M.snap = true; }   // (somewhere else all at once: a fast travel, a door)
+  M.q.push(s); if (M.q.length > 14) M.q.shift(); M.st = s; M.gone = false; M.quiet = !!(s.f & WF_BIT.busy);
+  const A = Array.isArray(D.a) ? D.a : null; if (A && A[1] !== M.actN) { if (M.actN != null) M.actNew = String(A[0]).slice(0, 8); M.actN = A[1]; }
+  const K = Array.isArray(D.k) ? D.k : null; if (K && K[1] !== M.trN) { if (M.trN != null) M.trNew = String(K[0]).slice(0, 16); M.trN = K[1]; }
+  if (D.fl && D.fl !== M.flN) { if (M.flN != null) M.flNew = true; M.flN = D.fl; } else if (M.flN == null) M.flN = D.fl || 0;
+  const Q = Array.isArray(D.q) ? D.q : null; M.race = Q && typeof Q[0] === 'string' ? { id: Q[0].slice(0, 8), m: wfNum(Q[1], 0, 1e5), done: wfNum(Q[2], 0, 1e5) } : null;
+  if (Array.isArray(D.rc) && typeof D.rc[0] === 'string') wfRaceHeard(M, D.rc, now);
+  if (first) wfFound(M);
+  // what they've said and done, each once
+  const E = Array.isArray(D.e) ? D.e.filter((e) => Array.isArray(e) && Number.isFinite(e[0])).slice(-6).sort((a, b) => a[0] - b[0]) : [];
+  if (M.evN == null) { M.evN = 0; for (const e of E) if (now - M.at < 1) M.evN = Math.max(M.evN, e[0] - 1); }
+  for (const e of E) if (e[0] > M.evN) { M.evN = e[0]; try { wfHeard(M, e); } catch (err) { console.error(err); } }
+}
+const wfRideOk = (k) => { k = String(k); return !!HD_RIDES[k] || (k.slice(0, 4) === 'veh:' && !!VEH[k.slice(4)]); };
+// not a word for a while: standing where they were, then gone (they'll be back the moment their phone is)
+function wfStale(now) {
+  for (const M of WF.mates.values()) { if (!M.st) continue; const q = now - (M.at || 0); if (q > 14000) { M.st = null; M.q = []; M.gone = true; wfBodyOff(M); wfLost(M); } }
+}
+function wfReset() { for (const M of WF.mates.values()) wfBodyOff(M); WF.mates.clear(); WF.call = null; WF.race = null; WF.pep = null; WF.keptKey = ''; WF.out = false; if (WF.ask) wfAskOff(); wfCardOff(); }
+// where a friend is now: a little behind their last word, smoothly between the two either side of it
+const WF_P = { x: 0, y: 0, zz: 0, h: 0, vx: 0, vy: 0, vz: 0, lean: 0, sp: 0, cl: 0, f: 0, r: '', z: '' };
+function wfWhereAt(M, now, dt) {
+  const q = M.q, out = WF_P; if (!q.length) return null;
+  const want = clamp(M.gap * 1.12 + M.jit * 1.7 + 18, 120, 900); M.delay += (want - M.delay) * Math.min(1, dt * 1.6);
+  const tt = now - M.off - M.delay; let i = q.length - 1; while (i > 0 && q[i].t > tt) i--;
+  const a = q[i], b = q[i + 1];
+  if (b && tt > a.t) {
+    const T = (b.t - a.t) / 1000, u = clamp((tt - a.t) / (b.t - a.t), 0, 1), u2 = u * u, u3 = u2 * u, k = T < 0.6 ? T : 0;   // (a long gap: straight across)
+    const H = (p0, p1, v0, v1) => (k ? (2 * u3 - 3 * u2 + 1) * p0 + (u3 - 2 * u2 + u) * k * v0 + (-2 * u3 + 3 * u2) * p1 + (u3 - u2) * k * v1 : p0 + (p1 - p0) * u);
+    out.x = H(a.x, b.x, a.vx, b.vx); out.zz = H(a.zz, b.zz, a.vz, b.vz); out.y = (a.f & 1) && (b.f & 1) ? a.y + (b.y - a.y) * u : H(a.y, b.y, a.vy, b.vy); out.h = a.h + angTo(a.h, b.h) * u;
+    out.vx = lerp(a.vx, b.vx, u); out.vy = lerp(a.vy, b.vy, u); out.vz = lerp(a.vz, b.vz, u); out.lean = lerp(a.lean, b.lean, u); out.sp = lerp(a.sp, b.sp, u); out.cl = lerp(a.cl, b.cl, u);
+    const c = u < 0.5 ? a : b; out.f = c.f; out.r = c.r; out.z = c.z;
+  } else {   // (past their last word: on the way they were going, a moment, then still)
+    const e = clamp((tt - a.t) / 1000, 0, 0.45), k = e - e * e / 0.9, on = tt - a.t < 700 && tt > a.t ? 1 : tt <= a.t ? 1 : 0; out.x = a.x + a.vx * k; out.zz = a.zz + a.vz * k; out.y = a.f & 1 ? a.y : a.y + a.vy * k * 0.5; out.h = a.h;
+    out.vx = a.vx * on; out.vy = a.vy * on; out.vz = a.vz * on; out.lean = a.lean; out.sp = a.sp * on; out.cl = a.cl; out.f = a.f; out.r = a.r; out.z = a.z;
+  }
+  return out;
+}
+
+/* =====================================================================
+   v16.4: a friend, drawn: the look they've made, posed by the very same code that poses you (their numbers are put where
+   yours are for a moment, then yours put back), so whatever you can do out here, you can see them do.
+   ===================================================================== */
+const WF_KEYS = ['me', 'pos', 'y', 'vy', 'vel', 'face', 'ground', 'stride', 'act', 'charge', 'sliding', 'down', 'flip', 'pose', 'ride', 'trick', 'grind', 'onRamp', 'onTer', 'qpAir', 'inside', 'climb', 'climbP', 'swim', 'props', 'hand', 'em', 'fxW'];
+const WF_KEEP = {}, WF_PROPS = { swing: { ride: null } }, _wfV = new V3();
+function wfAs(M, fn) {
+  const S = HOME, s = M.body.s; for (const k of WF_KEYS) { WF_KEEP[k] = S[k]; S[k] = s[k]; }
+  try { fn(); } finally { for (const k of WF_KEYS) { s[k] = S[k]; S[k] = WF_KEEP[k]; } }
+}
+function wfLookOf(M) { const pr = M.pr, L = unpackProfile(pr.look), c = TEAM_COLORS[clamp(Math.round(Number(pr.wc)) || 0, 0, TEAM_COLORS.length - 1)]; return Object.assign(dzPeerLook(lookFromProfile(L, c), M.id), { custom: true }); }
+const wfLookKey = (M) => { const pr = M.pr; if (M.lkA === pr.look && M.lkB === pr.wc && M.lkC === pr.lg && M.lkD === pr.tt) return M.lk; M.lkA = pr.look; M.lkB = pr.wc; M.lkC = pr.lg; M.lkD = pr.tt; return (M.lk = JSON.stringify([pr.look, pr.wc, pr.lg, pr.tt])); };
+const wfInto = () => (HOME.on && WD.view) || HOME.scene;
+function wfTag(text, col) {   // (a dark tag, a stripe in their colour)
+  const W = 320, tex = canvasTex(W, 64, (g) => {
+    g.font = 'italic 800 36px "Barlow Condensed", "Arial Narrow", Arial, sans-serif'; const w = Math.min(286, g.measureText(text).width), x = (W - w) / 2;
+    g.fillStyle = 'rgba(9, 20, 40, 0.9)'; g.beginPath(); g.moveTo(x - 14, 8); g.lineTo(x + w + 22, 8); g.lineTo(x + w + 12, 56); g.lineTo(x - 24, 56); g.closePath(); g.fill();
+    g.fillStyle = col; g.beginPath(); g.moveTo(x - 14, 8); g.lineTo(x - 5, 8); g.lineTo(x - 15, 56); g.lineTo(x - 24, 56); g.closePath(); g.fill();
+    g.fillStyle = '#ffffff'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(text, x, 34, w);
+  });
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true, fog: false })); s.renderOrder = 6; return s;
+}
+function wfBodyOn(M) {
+  const rig = makeRig(wfLookOf(M)); rig.sayUp = 1.0; rig.pose = Object.assign({}, BASE_POSE); const into = wfInto(); into.add(rig.root); const tag = wfTag(M.name, M.col); into.add(tag);
+  M.body = { trail: unpackProfile(M.pr.look).trail || '', rig, tag, tagK: M.name + M.col, into, lk: wfLookKey(M), rides: {}, pet: null, n: 0,
+    s: { me: rig, pos: new V3(), y: 0, vy: 0, vel: new V3(), face: 0, ground: true, stride: 0, act: null, charge: null, sliding: 0, down: 0, flip: null, pose: null, ride: null, trick: null, grind: null, onRamp: null, onTer: true, qpAir: null, inside: false, climb: null, climbP: 0, swim: false, props: WF_PROPS, hand: unpackProfile(M.pr.look).hand, em: null, fxW: 0 } };
+}
+function wfBodyOff(M) {
+  const B = M.body; if (!B) return; M.body = null; if (B.rig.root.parent) B.rig.root.parent.remove(B.rig.root); disposeRig(B.rig);
+  if (B.tag.parent) B.tag.parent.remove(B.tag); B.tag.material.map.dispose(); B.tag.material.dispose();
+  for (const k in B.rides) wfRideOff(B.rides[k]); if (B.pet) { if (B.pet.m.root.parent) B.pet.m.root.parent.remove(B.pet.m.root); disposeWatchDog(B.pet.m); }
+  if (typeof HDL !== 'undefined') HDL.bubbles = HDL.bubbles.filter((b) => { if (b.rig !== B.rig) return true; b.el.remove(); return false; });
+}
+function wfRideOff(m) { if (m.g.parent) m.g.parent.remove(m.g); m.g.traverse((o) => { if (o.isMesh && o.geometry) o.geometry.dispose(); }); }
+function wfAllOff() { for (const M of WF.mates.values()) wfBodyOff(M); if (WF.pep) wfPepEnd(true); }
+// their ride: the same model yours would be, in their paint
+function wfRide(M, P) {
+  const B = M.body, s = B.s, k = P.r; if (!k) { if (s.ride) { if (s.ride.m.g.parent) s.ride.m.g.parent.remove(s.ride.m.g); s.ride = null; B.rig.root.visible = true; } return; }
+  const wr = Array.isArray(M.pr.wr) && M.pr.wr[0] === k ? M.pr.wr : null, veh = k.slice(0, 4) === 'veh:' ? k.slice(4) : null, key = k + (wr ? wr.slice(1, 4).join() : '') + (veh ? '' : ':' + M.pr.wc);
+  if (!s.ride || s.ride.key !== key) {
+    if (s.ride && s.ride.m.g.parent) s.ride.m.g.parent.remove(s.ride.m.g);
+    let m = B.rides[key]; if (!m) {
+      if (veh) { const V = VEH[veh], c = wr ? { paint: wfNum(wr[1], 0, 0xffffff), trim: wfNum(wr[2], 0, 0xffffff), glow: wfNum(wr[3], 0, 0xffffff) } : { paint: VEH_PAINT[V.pd || 0] || 0xd8303a, trim: VEH_TRIM[0], glow: VEH_GLOW[0] }, Q = vehModel(veh, c); m = { g: Q.g, wheels: Q.wheels.map((w) => ({ m: w, r: 0.36 })), veh }; }
+      else m = hdRideModel(k, TEAM_COLORS[clamp(Math.round(Number(M.pr.wc)) || 0, 0, TEAM_COLORS.length - 1)]);
+      B.rides[key] = m;
+    }
+    s.ride = { key, kind: k, veh: veh || undefined, water: veh ? VEH[veh].kind === 'water' || VEH[veh].kind === 'surf' : false, R: veh ? VEH_R(veh) : HD_RIDES[k], m, sp: P.sp, h: P.h, lean: P.lean, spin: 0, pedal: 0, roll: 0, push: 0, bars: 0, flip: 0, yaw: 0, airYaw: 0, fly: false, climb: 0 };
+    B.into.add(m.g);
+  }
+}
+// ---- each frame: where they are now, what they're doing, their ride, their pet, their name
+function wfFrame(dt) {
+  if (!WF.mates.size) return; const now = performance.now(), S = HOME, z = wfZone(), o = z ? [0, 0, 0] : OW.o, into = wfInto(); let mx = S.pos.x + o[0], mz = S.pos.z + o[2]; WF.buildT -= dt; if (S.pass) { const M = WF.mates.get(S.pass.id); if (!M || !M.st) wfHopOut('left'); }
+  for (const M of WF.mates.values()) {
+    if (!M.st) continue; const P = wfWhereAt(M, now, dt); if (!P) continue; M.x = P.x; M.y = P.y; M.zz = P.zz; M.z = P.z; M.h = P.h; M.f = P.f; M.r = P.r; M.sp = Math.hypot(P.vx, P.vz);
+    if (M.pass) wfWith(M, P, o);   // (in somebody's car: where the car is)
+    if (S.pass && S.pass.id === M.id && !S.pass.going) { wfPassAt(M, P); mx = S.pos.x + (z ? 0 : OW.o[0]); mz = S.pos.z + (z ? 0 : OW.o[2]); }
+    const d = M.d = P.z === z ? Math.hypot(P.x - mx, P.zz - mz) : 1e9, big = P.r.slice(0, 4) === 'veh:', far = big ? 420 : 190;
+    if (P.z !== z || d > far + 60) { if (M.body) wfShow(M, false); if (d > 900 && M.body && !(M.offT > now)) wfBodyOff(M); continue; }
+    M.offT = now + 20000;
+    if (!M.body) { if (WF.buildT > 0) continue; WF.buildT = 0.35; wfBodyOn(M); M.snap = true; } else if (M.body.lk !== wfLookKey(M) && WF.buildT <= 0) { WF.buildT = 0.35; wfBodyOff(M); wfBodyOn(M); M.snap = true; }
+    const B = M.body, s = B.s, bit = WF_BIT, f = P.f; if (B.into !== into) { B.into = into; into.add(B.rig.root); into.add(B.tag); if (s.ride) into.add(s.ride.m.g); if (B.pet) into.add(B.pet.m.root); }
+    const vis = d < far; B.n++;
+    // their numbers, where mine would be
+    s.pos.set(P.x - o[0], 0, P.zz - o[2]); s.y = P.y - o[1]; s.vel.set(P.vx, 0, P.vz); s.vy = P.vy; s.ground = !!(f & bit.ground); s.swim = !!(f & bit.swim); s.climb = f & bit.climb ? s.climb || [0, 0, 0, 0, 0] : null; if (s.climb) { s.climbP += Math.abs(P.vy || 1.2) * dt * 2.4; s.ground = false; }
+    s.sliding = f & bit.slide ? 0.2 : 0; s.down = f & bit.down ? Math.max(s.down, 0.35) : Math.max(0, s.down - dt); s.charge = f & bit.charge ? { k: Math.min(1, ((s.charge && s.charge.k) || 0) + dt * 1.6) } : null; s.onTer = !!(f & bit.ter); s.grind = f & bit.grind ? s.grind || {} : null;
+    wfRide(M, P); const Rd = s.ride; if (Rd) { Rd.push = P.sp > 1 && P.sp >= Rd.sp - 0.02 ? Math.min(1, Rd.push + dt * 3) : Math.max(0, Rd.push - dt * 3); Rd.sp = P.sp; Rd.h = P.h; Rd.lean = P.lean; Rd.fly = !!(f & bit.fly); Rd.climb = P.cl; Rd.roll += P.sp * dt; s.face = Rd.kind === 'board' ? P.h - Math.PI / 2 : P.h; } else s.face = P.h;
+    if (M.actNew) { const k = M.actNew; M.actNew = ''; if (['hit', 'set', 'dig', 'jump'].includes(k)) s.act = { kind: k, t: 0, dur: k === 'dig' ? 0.62 : k === 'set' ? 0.5 : k === 'jump' ? 0.3 : 0.46 }; if (d < 30 && k !== 'jump') homeSnd(k, 0.3 * (1 - d / 40)); }
+    if (s.act) { s.act.t += dt; if (s.act.t > s.act.dur) s.act = null; }
+    if (M.trNew) { const n = M.trNew; M.trNew = ''; if (Rd) { const T = Object.values(Rd.R.tricks || {}).find((q) => q[0] === n); if (T) { s.trick = { kind: 'hit', name: T[0], pts: 0, T: T[2], t: 0 }; if (d < 45) wfPopAt(M, n); } } }
+    if (s.trick) { s.trick.t += dt; if (s.trick.t > s.trick.T || s.ground) s.trick = null; }
+    if (M.flNew) { M.flNew = false; s.flip = { t: 0, T: 0.95 }; }
+    if (s.em) { s.em.t += dt; if (s.em.t > s.em.T || (M.sp > 0.9 && s.em.k !== 'five') || Rd || !s.ground) s.em = null; }
+    M.snap = false; B.rig.root.visible = vis; if (Rd) Rd.m.g.visible = vis;
+    if (vis && (d < 70 || B.n % 2 === 0)) wfAs(M, () => { homePoseMe(d < 70 ? dt : dt * 2); if (OW.on && !HOME.ride) { if (HOME.climb) owClimbPose(); else if (HOME.swim) owSwimPose(); } });
+    if (Rd && Rd.veh && VEH[Rd.veh].kind === 'car') B.rig.root.visible = false;   // (at the wheel, out of sight: as you are)
+    let row = 0; if (M.pass) { const D = M.pass === NET.me ? S.ride && S.ride.m : (WF.mates.get(M.pass) || {}).body && WF.mates.get(M.pass).body.s.ride && WF.mates.get(M.pass).body.s.ride.m, k = M.pass === NET.me ? S.ride && wfSeatKind(S.ride.kind) : wfSeatKind((WF.mates.get(M.pass) || {}).r || ''); if (k && k !== 'car' && D && vis) wfSeatPose(B.rig, D.g, k, s.pos, s.y); else B.rig.root.visible = false; row = 1 + [...WF.mates.values()].filter((Q) => Q.st && Q.pass === M.pass && Q.id < M.id).length; }   // (riding along: in their seat; in a car, out of sight, their name over the driver's)
+    wfPet(M, P, vis && d < 90 && OW.q !== 0, dt);
+    if (vis && d < 45 && s.ground && !Rd && S.fx && B.trail && M.sp > 0.5) trailEmit(S.fx, M.id, s.pos.x, s.pos.z, s.y, P.vx * 1.6, P.vz * 1.6, B.trail, dt);   // (their trail)
+    // their name, over their head (over the roof, in a car), bigger the further off, so you can always find each other
+    if (B.tagK !== M.name + M.col) { B.tagK = M.name + M.col; const t = wfTag(M.name, M.col); into.remove(B.tag); B.tag.material.map.dispose(); B.tag.material.dispose(); B.tag = t; into.add(t); }
+    const T = B.tag, cq = S.cam.position, dc = Math.hypot(cq.x - s.pos.x, cq.y - s.y - 2.2, cq.z - s.pos.z), sc = dc < 12 ? Math.max(0.4, dc * 0.12) : Math.min(13, 1.44 + (dc - 12) * 0.045), up = row ? 2.0 + row * sc * 0.4 : Rd && Rd.veh ? (VEH[Rd.veh].kind === 'car' ? 2.0 : 2.4) : Rd ? 2.45 : s.swim ? 1.1 : 2.25; B.rig.sayUp = Math.max(0.6, up + sc * 0.36 - 1.5); T.visible = !(WDC.on || CR.open); T.position.set(s.pos.x, s.y + up + sc * 0.14, s.pos.z); T.scale.set(sc * 2.1, sc * 0.42, 1); T.material.opacity = S.pass && S.pass.id === M.id ? 0.55 : 1;
+  }
+}
+function wfWith(M, P, o) {   // (their numbers a trip behind the driver's: use the driver's)
+  const S = HOME, me = M.pass === NET.me, D = me ? null : WF.mates.get(M.pass); if (me) { if (!S.ride || !WF.out) return; P.x = S.pos.x + o[0]; P.y = S.y + o[1]; P.zz = S.pos.z + o[2]; P.h = S.ride.h; P.vx = S.vel.x; P.vz = S.vel.z; } else if (D && D.st && D.z === M.z) { P.x = D.x; P.y = D.y; P.zz = D.zz; P.h = D.h || 0; } else return; P.r = ''; P.f |= 1; M.snap = true;
+}
+function wfShow(M, on) { const B = M.body; if (!B) return; B.rig.root.visible = on; B.tag.visible = on; if (B.s.ride) B.s.ride.m.g.visible = on; if (B.pet) B.pet.m.root.visible = on; }
+// a trick's name, over them
+function wfPopAt(M, text) { hdBubble(M.body.rig, text + '!'); }
+// their pet, if it's out with them: a step behind, trotting to keep up
+function wfPet(M, P, vis, dt) {
+  const B = M.body, on = vis && !!(P.f & WF_BIT.pet) && Array.isArray(M.pr.wd) && !(P.r.slice(0, 4) === 'veh:'); let q = B.pet;
+  if (!on) { if (q) q.m.root.visible = false; return; }
+  const key = JSON.stringify(M.pr.wd); if (q && q.key !== key) { if (q.m.root.parent) q.m.root.parent.remove(q.m.root); disposeWatchDog(q.m); q = B.pet = null; }
+  const s = B.s; if (!q) { if (WF.buildT > 0) return; WF.buildT = 0.3; const D = unpackDog(M.pr.wd), m = makeWatchDog(D); B.into.add(m.root); q = B.pet = { m, key, x: s.pos.x, z: s.pos.z, y: s.y, face: s.face, sp: 0, idle: 0 }; }
+  const gap = 1.2 + 0.35 * (q.m.B ? q.m.B.size : 1), dx = s.pos.x - q.x, dz = s.pos.z - q.z, dd = Math.hypot(dx, dz); let mv = 0;
+  if (dd > 16) { q.x = s.pos.x - Math.sin(s.face) * gap; q.z = s.pos.z - Math.cos(s.face) * gap; q.y = s.y; } else if (dd > gap) { mv = Math.min(dd - gap, Math.max(M.sp, 1.5) * 1.15 * dt + (dd - gap) * Math.min(1, dt * 3)); q.x += dx / dd * mv; q.z += dz / dd * mv; }
+  const fl = OW.on ? hdFloorAt(q.x, q.z, Math.max(q.y, s.ground ? s.y : q.y) + 0.2) : s.y; q.y += (fl - q.y) * Math.min(1, dt * 14); q.sp += (mv / Math.max(dt, 1e-3) - q.sp) * Math.min(1, dt * 10); if (dd > 0.4) q.face += angTo(q.face, Math.atan2(dx, dz)) * Math.min(1, dt * 9);
+  q.idle = q.sp > 0.25 ? 0 : q.idle + dt; const st = q.sp > 3 ? 'run' : q.sp > 0.25 ? 'walk' : q.idle > 1.4 ? 'sit' : 'stand'; q.m.root.visible = true; dogPose(q.m, st, q.sp, dt, HOME.t); placeDog(q.m, q.x, q.y, q.z, q.face, st, HOME.t);
+}
+(OW.shift = OW.shift || []).push((dx, dy, dz) => { for (const M of WF.mates.values()) { const q = M.body && M.body.pet; if (q) { q.x += dx; q.y += dy; q.z += dz; } } });   // (over an area's edge: their pets come along)
+// ---- waving, dancing, a high five: yours and theirs (the pose is laid over whatever you're standing in)
+const WF_EMS = { wave: 2.0, cheer: 2.2, dance: 6, move: 2.6, five: 5, clap: 0.7, point: 1.8 };
+function wfEmPose(o, dt) {
+  const S = HOME, E = S.em; if (!E) return; const t = E.t, on = Math.min(1, t / 0.16, Math.max(0, (E.T - t) / 0.2)), tr = Object.assign({}, o), k = E.k;
+  if (k === 'wave') { tr.shRx = -2.85; tr.shRz = -0.35 - 0.32 * Math.sin(t * 11); tr.elR = -0.35; tr.headX = -0.06; tr.lean = -0.03; }
+  else if (k === 'point') { tr.shRx = -1.5; tr.shRz = -0.12; tr.elR = -0.05; tr.twist = -0.15; }
+  else if (k === 'cheer') { const j = Math.abs(Math.sin(t * 8)); crouch(tr, 0.12 * (1 - j), 0.1); tr.shLx = tr.shRx = -2.9 + 0.2 * j; tr.shLz = 0.4; tr.shRz = -0.4; tr.elL = tr.elR = -0.3; tr.headX = -0.2; }
+  else if (k === 'dance') { const b = t * 7.4, s = Math.sin(b), c = Math.sin(b * 0.5); crouch(tr, 0.1 + 0.07 * Math.abs(s), 0.12); tr.twist = 0.35 * c; tr.roll = 0.14 * s; tr.shLx = -1.1 - 0.7 * Math.max(0, c); tr.shRx = -1.1 - 0.7 * Math.max(0, -c); tr.shLz = 0.7 * Math.max(0, c); tr.shRz = -0.7 * Math.max(0, -c); tr.elL = tr.elR = -1.5 + 0.3 * s; tr.headX = 0.1 * s; }
+  else if (k === 'move') celebratePose(tr, E.c || 'flex', t);   // (your own celebration)
+  else if (k === 'five') { tr.shRx = -2.55; tr.shRz = -0.12; tr.elR = -0.35 + 0.08 * Math.sin(t * 5); tr.lean = 0.04; }
+  else if (k === 'clap') { const p = clamp(t / 0.12, 0, 1), q = clamp((t - 0.2) / 0.3, 0, 1); tr.shRx = lerp(lerp(-2.9, -1.9, p), -0.5, q); tr.shRz = 0.05; tr.elR = lerp(-0.9, -0.2, p); tr.lean = 0.16 * p * (1 - q); tr.twist = 0.25 * p * (1 - q); }
+  for (const n in tr) if (typeof tr[n] === 'number' && typeof o[n] === 'number') o[n] += (tr[n] - o[n]) * on;
+}
+function wfEmote(k) {   // (me)
+  const S = HOME; if (S.ride || !S.ground || S.swim || S.climb || S.lock || S.down > 0) return false;
+  const c = k === 'move' ? celebSlot(crLookSrc(), 'win') || profile.celebrate : ''; S.em = { k, t: 0, T: WF_EMS[k] || 2, c }; wfEvent('em', k, k === 'move' ? CELEBRATIONS.indexOf(c) : 0); return true;
+}
+function wfEmStep(dt) { const S = HOME, E = S.em; if (!E) return; E.t += dt; if (E.t > E.T || S.ride || !S.ground || S.swim || S.climb || S.down > 0 || (Math.hypot(S.vel.x, S.vel.z) > 1.2 && E.t > 0.15) || (S.act && S.act.t < 0.05 && E.t > 0.1)) S.em = null; }
+
+/* =====================================================================
+   v16.4: where they are: dots on the corner map and the big one (and on COURTS, from the menu), the name of the place,
+   and there in a tap: beside them if they're outside, in with them if they're in a shop.
+   ===================================================================== */
+// a room's door, out in the world: [x, z, the way out]
+function wfDoor(z) {
+  if (z === 'vegas' || z === 'proIn') return [262, 512.4, 0]; const P = Object.values(WD_PLACES).find((q) => q.go && q.go[0] === z), A = P && OWA[P.area];
+  return A ? [A.at[0] + P.see[0], A.at[2] + P.see[1], 0] : [OWA.block.at[0] + HW.door, OWA.block.at[2] + 3.4, 0];
+}
+function wfArea(x, y, z) {   // (which court's area, whether or not it's been built on this phone yet)
+  for (const id of ['dokjaRoof', 'dokjaLot', 'dokja', 'block', 'city', 'pier', 'isles', 'pole', 'krampus']) { const A = OWA[id], r = A.r, lx = x - A.at[0], lz = z - A.at[2]; if (A.up && y < A.at[1] - 2.2) continue; if (id === 'isles' ? islesIn(lx, lz, 0) : lx > r[0] && lx < r[1] && lz > r[2] && lz < r[3]) return id; } return 'open';
+}
+function wfPlaceName(x, y, zz) {   // (what's there, by name)
+  try { const id = wfArea(x, y, zz); if (id !== 'open') { const L = owLandAt(x, y, zz); return L ? L[0].name : wdDef(id).name; } return owRegion(x, zz, y) || 'THE COUNTRY'; } catch (e) { return 'THE WORLD'; }
+}
+function wfWhere(M) {   // (looked up about once a second)
+  const now = performance.now(); if (M.whT > now && M.whZ === M.z) return M.wh; M.whT = now + 900 + Math.random() * 300; M.whZ = M.z;
+  return (M.wh = !M.st ? 'IN THE MENUS' : M.z === 'crib' ? 'AT HOME' : M.z ? 'IN ' + ((WD_AREAS[M.z] || {}).name || 'A SHOP') : wfPlaceName(M.x, M.y, M.zz));
+}
+const wfSpot = (M) => { if (!M.z) return [M.x, M.zz]; const d = wfDoor(M.z); return [d[0], d[1]]; };   // (on the map)
+const wfAway = (M) => { const p = wfSpot(M), Y = owYou(); return Y ? Math.hypot(p[0] - Y[0], p[1] - Y[1]) : 0; };
+const wfMeters = (d) => (d > 995 ? (d / 1000).toFixed(1) + ' KM' : d < 4 ? 'RIGHT HERE' : Math.max(5, Math.round(d / 5) * 5) + ' M');
+// where they are, told off the last word itself when nobody's drawing the world (the menus' COURTS map)
+function wfTrack() { if (HOME && HOME.on) return; const now = performance.now(); for (const M of WF.mates.values()) if (M.st) { const P = wfWhereAt(M, now, 0.016); if (P) { M.x = P.x; M.y = P.y; M.zz = P.zz; M.z = P.z; M.h = P.h; M.r = P.r; } } }
+// ---- the corner map
+function wfMarks(out) { for (const M of WF.mates.values()) if (M.st) { const p = wfSpot(M); out.push([p[0], p[1], M.col, M.name[0], true, 7]); } }
+// ---- the big one
+function wfBigList() {
+  wfTrack(); const L = [];
+  for (const M of WF.mates.values()) { if (!M.st) continue; const p = wfSpot(M), b = M.big || (M.big = { k: 'mate', id: 'm:' + M.id }); b.M = M; b.x = p[0]; b.z = p[1]; b.name = M.name; b.col = M.col; L.push(b); }
+  return L;
+}
+function wfPaintBig(c, k, big, t) {
+  const TAU = Math.PI * 2; for (const m of wfBigList()) {
+    const sel = OWB.sel === m, r = (big ? 11.5 : 9) * (sel ? 1.2 : 1) * k, f = (t * 0.7) % 1; c.globalAlpha = (1 - f) * 0.8; c.strokeStyle = m.col; c.lineWidth = 2 * k; c.beginPath(); c.arc(m.x, m.z, r + f * 12 * k, 0, TAU); c.stroke();
+    c.globalAlpha = 1; c.fillStyle = m.col; c.strokeStyle = sel ? '#ffffff' : '#0a1530'; c.lineWidth = 2.6 * k; c.beginPath(); c.arc(m.x, m.z, r, 0, TAU); c.fill(); c.stroke(); c.fillStyle = '#0a1530'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `900 ${(big ? 14 : 11) * k}px sans-serif`; c.fillText(m.name[0], m.x, m.z + 0.8 * k);
+    c.font = `italic 800 ${12.5 * k}px sans-serif`; c.lineWidth = 3.6 * k; c.strokeStyle = 'rgba(6, 13, 30, 0.88)'; c.strokeText(m.name, m.x, m.z - r - 9 * k); c.fillStyle = '#ffffff'; c.fillText(m.name, m.x, m.z - r - 9 * k);
+  }
+  if (OWB.sel && OWB.sel.k === 'mate' && !(OWB.sel.M && OWB.sel.M.st)) { OWB.sel = null; if (MV.card) { MV.card = false; $('mapPanel').classList.add('off'); $('mapPanel').setAttribute('aria-hidden', 'true'); MV.placed = ''; } }
+}
+function wfBigCard() {
+  const m = OWB.sel, M = m.M, P = $('mapPanel'); P.style.setProperty('--c', m.col); P.classList.toggle('off', !MV.card); P.setAttribute('role', 'region'); P.setAttribute('aria-label', m.name + ', your friend'); P.setAttribute('aria-hidden', String(!MV.card));
+  P.innerHTML = `<div class="ph"><div class="pn"><span class="pw">IN YOUR PARTY</span><button type="button" id="mpClose" aria-label="Close" title="Close"><span aria-hidden="true">&times;</span></button></div><b></b><small></small><i class="crews"></i></div>
+    <div class="pr"><div class="t"><span>FAST TRAVEL</span><b id="mpGoT"></b></div><button type="button" class="tv" id="mpGo">GO</button></div>` + (OWB.on ? '<div class="pr"><div class="t"><span>SHOW THE WAY</span><b id="mpWayT"></b></div><button type="button" class="wh" id="mpWay" style="letter-spacing:0;font-size:15px">FOLLOW</button></div>' : '');
+  P.querySelector('.ph b').textContent = m.name; cmFitName(P.querySelector('.ph b')); M.whT = 0; P.querySelector('.ph small').textContent = wfWhere(M); P.querySelector('.crews').textContent = wfDoing(M);
+  const why = OWP2.run ? 'NOT RIGHT NOW' : !(legend.home && legend.home.walked) ? 'YOUR FIRST WALK COMES FIRST' : ''; $('mpGoT').textContent = why || 'BESIDE THEM'; $('mpGo').disabled = !!why;
+  $('mpGo').addEventListener('click', () => { playTap(); wfGoTo(M); }); $('mpClose').addEventListener('click', () => { playTap(); MV.card = false; OWB.sel = null; P.classList.add('off'); P.setAttribute('aria-hidden', 'true'); MV.placed = ''; });
+  const w = $('mpWay'); if (w) { const on = OWB.way && OWB.way[3] === M.id; $('mpWayT').textContent = wfMeters(wfAway(M)) + (wfAway(M) < 4 ? '' : ' AWAY'); w.textContent = on ? 'STOP' : 'FOLLOW'; w.addEventListener('click', () => { playTap(); if (on) { OWB.way = null; OW.goal = null; OW.marks = []; cmCard(); } else { wfFollow(M); owBigClose(); } }); }
+}
+function wfDoing(M) { const r = M.r || ''; if (M.z) return ''; if (M.f & WF_BIT.run) return 'IN A RACE, OR ON A QUEST'; if (r.slice(0, 4) === 'veh:') { const V = VEH[r.slice(4)]; return M.f & WF_BIT.fly ? 'FLYING' : V ? 'IN ' + (/^(THE|A) /.test(V.name) ? '' : 'THE ') + V.name : ''; } return r === 'board' ? 'SKATEBOARDING' : r === 'bike' ? 'ON A BIKE' : r === 'scooter' ? 'ON A SCOOTER' : M.f & WF_BIT.swim ? 'SWIMMING' : 'ON FOOT'; }
+function wfFollow(M) { const p = wfSpot(M); OWB.way = [p[0], p[1], M.name, M.id]; hdPop('FOLLOWING ' + M.name, M.col); }
+// (the way to a friend moves when they do; you're there when you're there)
+function wfWay() { const w = OWB.way; if (!w || !w[3]) return; const M = WF.mates.get(w[3]); if (!M || !M.st) { OWB.way = null; OW.goal = null; OW.marks = []; return; } const p = wfSpot(M); w[0] = p[0]; w[1] = p[1]; }
+// ---- there: two steps from them, looking at them (outside), or in at the door of the shop they're in
+function wfGoTo(M) {
+  if (!M || !M.st || OWP2.run || !(legend.home && legend.home.walked) || ENTQ.on || G.match || WD.busy) return false;
+  const inW = HOME && HOME.on; if (inW && (HOME.say || HOME.choice || HOME.card || HOME.lock)) return false; let to = 'open', at = null; const room = M.z && M.z !== 'crib' && WD_AREAS[M.z] ? M.z : '';
+  if (room) { to = room; const F = WD_AREAS[room].from || {}, b = F.menu || Object.values(F)[0]; if (b) { const w = Math.hypot(M.x - b[0], M.zz - b[1]) < 1.6 ? 1.25 : 0; at = [b[0] + Math.cos(b[2]) * w, b[1] - Math.sin(b[2]) * w, b[2]]; } } else if (M.z) { const d = wfDoor(M.z); at = [d[0], d[1], d[2]]; }
+  else {
+    const f = M.h || 0; let b = null; for (const a of [0.9, -0.9, 1.7, -1.7, 2.6, -2.6, 0, Math.PI]) { const x = M.x + Math.sin(f + a) * 2.4, z = M.zz + Math.cos(f + a) * 2.4; if (!owBlocked(x, M.y, z)) { b = [x, z]; break; } } b = b || [M.x, M.zz];
+    const g = Math.max(owGround(b[0], b[1]), -0.4), up = M.y > g + 3 && !(M.f & WF_BIT.fly) && (M.f & WF_BIT.ground); at = [b[0], b[1], Math.atan2(M.x - b[0], M.zz - b[1])]; if (up) at.push(M.y);
+  }
+  if (OWB.on) owBigClose(); wfCardOff(); OWB.way = null; const pal = M.name;
+  if (inW) { wdTravel(to, 'menu', at).then(() => { if (HOME.on) hdPop('WITH ' + pal, M.col); }); return true; }
+  panelStack.length = 0; openHome({ resume: 'street', area: to, wat: at }); return true;
+}
+function owBlocked(x, y, z) {   // (is there something solid there, at about that height?)
+  const n = OW.near; if (!OW.on || !n || Math.hypot(n.x - x, n.z - z) > 60) return false;
+  for (const b of n.b || []) { if (b[6] < y + 0.4 || b[7] > y + 1.6) continue; const dx = x - b[0], dz = z - b[1], u = dx * b[4] - dz * b[5], w = dx * b[5] + dz * b[4]; if (Math.abs(u) < b[2] + 0.45 && Math.abs(w) < b[3] + 0.45) return true; }
+  for (const r of n.r || []) if (Math.hypot(r[0] - x, r[1] - z) < r[2] + 0.45 && r[3] > y + 0.4) return true; return false;
+}
+
+/* =====================================================================
+   v16.4: YOUR CREW, out in the world. The button on the corner map (T on keys, RB on a controller): who's in your party
+   and where, GO to any of them, invite whoever's on; a word over your head, a wave, a dance, a high five. Words to pick,
+   nothing to type. What a friend asks of you (come here, race, play, join) waits at the top with a yes and a no: you go
+   on doing what you're doing.
+   ===================================================================== */
+const WF_SAY = ['HI!', 'OVER HERE!', 'FOLLOW ME!', 'RACE?', 'NICE!', 'HA HA!', 'WAIT UP!', 'LET\'S PLAY!', 'WOW!', 'THANKS!', 'YES!', 'NO!'];   // (sent by where they stand: new ones at the END)
+const WF_MOVES = [['wave', 'WAVE'], ['cheer', 'CHEER'], ['dance', 'DANCE'], ['move', 'MY MOVE'], ['five', 'HIGH FIVE']];
+const WF_EMK = ['wave', 'cheer', 'dance', 'move', 'five', 'clap', 'point'];
+const wfCan = () => HOME.on && legend.home && legend.home.walked && !(HOME.opts && HOME.opts.mission) && G.panel === 'homeUI' && !OWB.on && !GUIDE.on;
+// ---- a word
+function wfSay(i) {
+  const now = performance.now(); if (now - (WF.sayT || 0) < 700) return; WF.sayT = now; const w = WF_SAY[i]; if (!w) return;
+  if (HOME.me && !(HOME.ride && HOME.ride.veh && VEH[HOME.ride.veh].kind === 'car')) hdBubble(HOME.me, w); else hdPop('YOU: ' + w, '#ffd23f'); homeSnd('coin', 0.25);
+  if (inParty()) wfEvent('say', i); if (i === 0 || i === 1) wfEmote(i ? 'point' : 'wave');
+}
+// ---- what a friend's phone says: [number, what, ...]
+function wfHeard(M, e) {
+  const k = e[1], now = performance.now(), seen = M.body && M.body.rig.root.visible, mine = e[2] === NET.me; M.evT = (M.evT || []).filter((t) => now - t < 5000); if (M.evT.length > 14) return; M.evT.push(now);
+  if (k === 'say') { const w = WF_SAY[wfNum(e[2], 0, WF_SAY.length - 1) | 0]; if (!w || !HOME.on) return; if (M.body && M.d < 70 && !(M.r.slice(0, 4) === 'veh:' && VEH[M.r.slice(4)].kind === 'car')) hdBubble(M.body.rig, w); else hdPop(M.name + ': ' + w, M.col); homeSnd('coin', 0.22);
+    if ((e[2] === 1 || e[2] === 2) && wfAway(M) > 40) wfAsk({ key: 'come:' + M.id, col: M.col, title: M.name + ': ' + w, sub: () => wfWhere(M) + ' · ' + wfMeters(wfAway(M)), yes: 'GO', ttl: 14, ok: () => M.st && !OWP2.run, fn: () => wfGoTo(M) }); }
+  else if (k === 'em') { const q = WF_EMK.includes(e[2]) ? e[2] : 'wave'; if (M.body) M.body.s.em = { k: q, t: 0, T: WF_EMS[q] || 2, c: CELEBRATIONS[wfNum(e[3], 0, CELEBRATIONS.length - 1) | 0] }; void seen; if (q === 'five') wfFiveFrom(M, e[4] === NET.me, now); }
+  else if (k === 'clap') wfClap(M, mine);
+  else if (k === 'in') { if (mine && HOME.on) { hdPop(M.name + ' HOPPED IN', M.col); homeSnd('door', 0.7); } }
+  else if (k === 'horn') { if (HOME.on && M.body && M.d < 90) homeSnd('horn', 0.8 * (1 - M.d / 100)); }
+  else if (k === 'pb' || k === 'pd') wfPepHeard(M, e, now);
+  else if (k === 'court') { if (NET.role === 'host' && HOME.on && COURTS.some((c) => c.park === e[2])) { const c = COURTS.find((q) => q.park === e[2]); wfAsk({ key: 'court', col: M.col, title: M.name + ' WANTS TO PLAY', sub: 'AT ' + c.name, yes: 'SET IT UP', ttl: 20, fn: () => wfPlayHere(c.park) }); } }
+  else if (k === 'setup') { const c = COURTS.find((q) => q.park === e[2]); if (HOME.on && c && NET.role === 'guest') wfAsk({ key: 'setup', col: M.col, title: M.name + '\'S SETTING UP A MATCH', sub: 'AT ' + c.name + ' · YOU\'LL GO STRAIGHT IN', yes: 'PICK MY SIDE', ttl: 30, fn: () => { homeOff(); panelStack.length = 0; openOnline('party'); } }); }
+}
+function wfFound(M) { if (NET.wdJoin && M.pr.r === 'h') { NET.wdJoin = false; if (!(HOME && HOME.on) && G.panel === 'onlinePanel' && NET.state === 'lobby') setTimeout(() => { if (NET.state === 'lobby' && !(HOME && HOME.on)) wfGoOut(null); }, 700); } if (!HOME || !HOME.on || !legend.home.walked) return; hdPop(M.name + ' IS OUT HERE', M.col); homeSnd('reveal', 0.3); wfTold(); }
+function wfLost(M) { if (HOME && HOME.on && legend.home.walked && inParty()) hdPop(M.name + ' WENT IN', '#cfd8ea'); if (WF.pep && WF.pep.id === M.id) wfPepEnd(false, M.name + ' LEFT'); if (WF.ask && String(WF.ask.key).endsWith(':' + M.id)) wfAskOff(); }
+function wfTold() {   // (the first time a friend's out here with you: what the button does)
+  const W = wdW(); if (W.told.includes('crew164')) return; W.told.push('crew164'); saveLegend(); homeWait(2.2).then(() => { if (!HOME.on || !wfOut().length) return; homeHint(hmTouch() ? 'THE BUTTON BY THE MAP: WHERE YOUR FRIENDS ARE, AND WHAT TO SAY' : 'T: WHERE YOUR FRIENDS ARE, AND WHAT TO SAY'); WD.hintT = 8; });
+}
+// ---- asked: at the top, yes or no, gone by itself
+function wfAsk(q) {
+  if (!HOME.on) return; const el = $('wfAsk'); WF.ask = Object.assign({ t: q.ttl || 15 }, q); el.style.setProperty('--c', q.col || '#ffd23f'); $('wfaT').textContent = q.title; const sub = typeof q.sub === 'function' ? q.sub() : q.sub || ''; $('wfaS').textContent = sub; $('wfaS').hidden = !sub;
+  $('wfaY').textContent = q.yes || 'YES'; el.hidden = false; el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); homeSnd('reveal', 0.35);
+}
+function wfAskOff() { WF.ask = null; const el = $('wfAsk'); if (el) el.hidden = true; }
+function wfAskYes() { const q = WF.ask; if (!q) return; if (HOME.say || HOME.choice || HOME.card || (q.ok && !q.ok())) { hdPop('IN A MOMENT', '#ffffff'); return; } wfAskOff(); playTap(); q.fn(); }
+function wfAskNo() { const q = WF.ask; if (!q) return; wfAskOff(); playTap(); if (q.no) q.no(); }
+function wfAskStep(dt) { const q = WF.ask; if (!q) return; q.t -= dt; if (q.t <= 0) { wfAskOff(); if (q.no) q.no(); return; } $('wfaB').style.transform = 'scaleX(' + clamp(q.t / (q.ttl || 15), 0, 1).toFixed(3) + ')'; if (typeof q.sub === 'function' && (q.n = (q.n || 0) + 1) % 30 === 0) $('wfaS').textContent = q.sub(); const hid = OWB.on || !!HOME.card || GUIDE.on || !!WF.card; if ($('wfAsk').hidden !== hid) $('wfAsk').hidden = hid; }
+// ---- the card: who, where; words; moves
+function wfCardOpen() {
+  if (WF.card || !wfCan() || HOME.say || HOME.choice || HOME.card || HOME.lock) return false; WF.card = { i: -1, t: 0, key: '' }; input.pjx = input.pjy = 0; releaseAll(); $('wfCard').hidden = false; $('app').classList.add('wfopen'); wfCardDraw(true); homeSnd('coin', 0.3);
+  if (legend.fc && legend.friends.length && performance.now() - FR.pollT > 12000) friendsPoll(); return true;
+}
+function wfCardOff() { if (!WF.card) return; WF.card = null; $('wfCard').hidden = true; $('app').classList.remove('wfopen'); HOME.dragT = -9; }
+function wfRows() {   // [kind, name, where, colour, button, what it does]
+  const out = [], people = netPeople().filter((p) => p.peer !== NET.me);
+  if (inParty()) for (const p of people) { const M = WF.mates.get(p.peer), on = !!(M && M.st); out.push({ k: 'm:' + p.peer, name: cleanName(p.presence.n), sub: on ? wfWhere(M) + ' · ' + wfMeters(wfAway(M)) : NET.role === 'guest' && NET.hostSt && NET.hostSt !== 'lobby' ? 'IN A MATCH' : p.presence.wo ? 'ON THE WAY' : 'IN THE MENUS', col: wfColOf(p.peer), btn: on ? 'GO' : '', dis: !!OWP2.run, fn: () => wfGoTo(M) }); }
+  for (const [c, iv] of PARTY.invites) out.push({ k: 'i:' + c, name: iv.n, sub: 'INVITES YOU', col: '#ffd23f', btn: 'JOIN', fn: () => { wfCardOff(); partyJoin(iv.pc, c); } });
+  const mine = new Set(people.map((p) => p.presence.fc));
+  for (const f of legend.friends) { if (mine.has(f.c) || PARTY.invites.has(f.c)) continue; const pk = FR.peeked.get(f.c); if (!pk || !pk.st || pk.st === 'off') continue; const inv = WF.inv && WF.inv[f.c], theirs = pk.pt && !(inParty() && pk.pt[0] === NET.code); out.push({ k: 'f:' + f.c, name: pk.n || f.n, sub: inv ? inv : theirs ? 'IN A PARTY' : friendStatus(pk.st), col: '#6f82a8', btn: theirs ? 'JOIN' : 'INVITE', dis: !!inv && /^INVIT/.test(inv), fn: () => (theirs ? (wfCardOff(), partyJoin(pk.pt[0], f.c)) : wfInvite(f.c, pk.n || f.n)) }); }
+  return out;
+}
+function wfCardDraw(all) {
+  const C = WF.card; if (!C) return; const n = inParty() ? Math.max(1, netPeople().length) : 0, rows = wfRows(), key = JSON.stringify([n, rows.map((r) => [r.k, r.name, r.col, r.btn, !!r.dis]), !!legend.friends.length, FR.polling]);
+  $('wfT').textContent = n ? 'YOUR PARTY · ' + n : 'WALK THE WORLD WITH FRIENDS';
+  if (all || C.key !== key) {
+    C.key = key; C.rows = rows; const L = $('wfL'); L.textContent = '';
+    for (const r of rows) { const d = document.createElement('div'); d.className = 'wfrow'; d.style.setProperty('--c', r.col); const i = document.createElement('i'); i.textContent = r.name[0] || '?'; const t = document.createElement('span'), b = document.createElement('b'), s = document.createElement('small'); b.textContent = r.name; s.textContent = r.sub; t.append(b, s); d.append(i, t); r.s = s; if (r.btn) { const g = document.createElement('button'); g.type = 'button'; g.textContent = r.btn; g.disabled = !!r.dis; g.setAttribute('aria-label', r.btn + ' ' + r.name); onTap(g, (e) => { if (e) e.stopPropagation(); if (!g.disabled) { playTap(); r.fn(); } }); d.append(g); } L.append(d); }
+    if (!rows.length || (n && !rows.some((r) => r.btn === 'INVITE' || r.btn === 'JOIN'))) { const p = document.createElement('p'); p.className = 'wfnone'; p.textContent = !legend.friends.length ? 'NO FRIENDS YET. ADD THEM BY CODE: FRIENDS, IN THE MENU.' + (legend.fc ? ' YOURS IS ' + legend.fc + '.' : '') : FR.polling ? 'LOOKING FOR WHO\'S ON…' : rows.length ? 'NOBODY ELSE IS ON RIGHT NOW.' : 'NONE OF YOUR FRIENDS ARE ON RIGHT NOW.'; L.append(p); }
+    $('wfLv').hidden = !n;
+  } else rows.forEach((r, i) => { const o = C.rows[i]; o.fn = r.fn; if (o.s && o.s.textContent !== r.sub) o.s.textContent = r.sub; });
+  const near = wfNear(3.4); for (const b of $('wfM').children) if (b.dataset.k === 'five') { b.disabled = !near; b.title = near ? '' : 'GET CLOSE TO A FRIEND'; }
+}
+async function wfInvite(fc, name) {   // (a party starts if you're not in one)
+  WF.inv = WF.inv || {}; WF.inv[fc] = 'INVITING…'; wfCardDraw(true); if (!settings.palSeen) { settings.palSeen = true; saveSettings(); }
+  const had = inParty(); if (!(await partyCreate())) { WF.inv[fc] = 'NO CONNECTION'; wfCardDraw(true); setTimeout(() => { delete WF.inv[fc]; }, 4000); return; }
+  if (!had && HOME.on && NET.role === 'host') { NET.kind = 'world'; NET.wdN = 1; netPresence({ L: netLobbyInfo() }); }   // (asked from out here: whoever says yes comes straight out)
+  const r = await palPeek(fc, Object.assign({ r: 'i', pc: NET.code }, myCard())); WF.inv[fc] = r ? 'INVITED' : 'NOT ON RIGHT NOW'; if (HOME.on) hdPop(r ? 'INVITED ' + (r.n || name) : name + ' ISN\'T ON RIGHT NOW', r ? '#9dff6b' : '#ffffff'); wfCardDraw(true); setTimeout(() => { delete WF.inv[fc]; }, r ? 30000 : 5000);
+}
+const wfNear = (r) => { if (HOME.ride || !HOME.on) return null; const z = wfZone(); let b = null, bd = r; for (const M of WF.mates.values()) if (M.st && M.z === z && M.body && !M.r && !M.pass && M.d < bd && Math.abs(M.y - HOME.y - (z ? 0 : OW.o[1])) < 2) { bd = M.d; b = M; } return b; };
+function wfMove(k) { wfCardOff(); if (k === 'five') { wfFive(); return; } if (!wfEmote(k)) hdPop(HOME.ride ? 'GET OFF YOUR RIDE FIRST' : 'NOT RIGHT NOW', '#ffffff'); }
+// ---- keys and buttons: true if it was ours
+function wfKey(e) {
+  if (!HOME.on || !$('confirm').hidden) return false; const c = e.code, own = () => { e.preventDefault(); e.stopImmediatePropagation(); return true; };
+  if (WF.card) {
+    const m = /^(?:Digit|Numpad)([1-9])$/.exec(c), B = wfFocusables(); if (e.repeat) return own();
+    if (m) { const i = +m[1] - 1; wfCardOff(); wfSay(i); } else if (['KeyT', 'Escape', 'Backspace'].includes(c)) wfCardOff(); else if (['ArrowRight', 'ArrowDown', 'KeyD', 'KeyS', 'Tab'].includes(c)) wfFoc(B, 1); else if (['ArrowLeft', 'ArrowUp', 'KeyA', 'KeyW'].includes(c)) wfFoc(B, -1); else if (['Enter', 'Space', 'NumpadEnter'].includes(c) && B[WF.card.i]) B[WF.card.i].click(); return own();
+  }
+  if (e.repeat || G.panel !== 'homeUI' || OWB.on || GUIDE.on) return false;
+  if (WF.ask && !$('wfAsk').hidden) { if (c === 'KeyY') { wfAskYes(); return own(); } if (c === 'KeyN') { wfAskNo(); return own(); } }
+  if (c === 'KeyT' && wfCardOpen()) return own(); return false;
+}
+const wfFocusables = () => [...$('wfCard').querySelectorAll('button')].filter((b) => !b.disabled && b.offsetWidth);
+function wfFoc(B, d) { const C = WF.card; if (!C || !B.length) return; C.i = C.i < 0 ? (d > 0 ? 0 : B.length - 1) : (C.i + d + B.length) % B.length; B.forEach((b, i) => b.classList.toggle('foc', i === C.i)); B[C.i].scrollIntoView({ block: 'nearest' }); }
+function wfPad(now, was) {   // (a controller: RB says yes, or opens the card; in the card the stick or d-pad moves, A picks, B shuts)
+  const hit = (i) => now[i] && !was[i]; if (WF.card) { const B = wfFocusables(); if (hit(1) || hit(5) || hit(8)) wfCardOff(); else if (hit(0)) { if (B[WF.card.i]) B[WF.card.i].click(); } else if (hit(15) || hit(13)) wfFoc(B, 1); else if (hit(14) || hit(12)) wfFoc(B, -1); return true; }
+  if (hit(5)) { if (WF.ask && !$('wfAsk').hidden) wfAskYes(); else wfCardOpen(); return true; } return false;
+}
+// the button on the corner map: there once the world's open to you; how many friends are out here on it
+function wfButton() {
+  const b = $('wfBtn'), on = wfCan() && !HOME.lock && !HOME.inside && HOME.camMode === 'street' && !OWX.scope && !OWX.organ && !WDC.on, solo = $('hdMap').hidden; if (b.hidden === on) b.hidden = !on; if (!on) return; if (b.classList.contains('solo') !== solo) b.classList.toggle('solo', solo);   // (in a shop there's no map: it's in the corner)
+  const n = wfOut().length, t = n ? String(n) : inParty() ? '0' : '+'; if ($('wfN').textContent !== t) $('wfN').textContent = t; b.classList.toggle('live', n > 0); b.classList.toggle('inv', PARTY.invites.size > 0);
+}
+function wfUiFrame(dt) { wfButton(); wfAskStep(dt); if (!wdBlock()) hdBubbles(dt); if (WF.card) { WF.card.t += dt; if (HOME.lock || HOME.say || HOME.choice || HOME.card || G.panel !== 'homeUI') { wfCardOff(); return; } if ((WF.card.d = (WF.card.d || 0) - dt) <= 0) { WF.card.d = 0.5; wfCardDraw(); } } }
+// ---- a party that ends while you're out here: the world goes on
+function wfPartyOver(msg) { if (!(HOME && HOME.on)) return false; WF.call = null; if (WF.race) WF.race = null; hdPop(msg, '#ffffff'); wfAskOff(); return true; }
+{ // the card's words and moves
+  const S = $('wfS'), M = $('wfM');
+  WF_SAY.forEach((w, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = w; onTap(b, (e) => { if (e) e.stopPropagation(); wfCardOff(); wfSay(i); }); S.append(b); });
+  WF_MOVES.forEach(([k, n]) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.textContent = n; onTap(b, (e) => { if (e) e.stopPropagation(); if (!b.disabled) wfMove(k); }); M.append(b); });
+  onTap($('wfX'), (e) => { if (e) e.stopPropagation(); wfCardOff(); }); onTap($('wfBtn'), (e) => { if (e) e.stopPropagation(); audioInit(); if (WF.card) wfCardOff(); else wfCardOpen(); });
+  onTap($('wfaY'), (e) => { if (e) e.stopPropagation(); wfAskYes(); }); onTap($('wfaN'), (e) => { if (e) e.stopPropagation(); wfAskNo(); }); onTap($('wfLv'), async (e) => { if (e) e.stopPropagation(); if (await leaveParty(true)) { wfReset(); wfCardDraw(true); } });
+}
+
+/* =====================================================================
+   v16.4: THINGS TO DO TOGETHER. A high five; PEPPER (walk up to a friend: two of you and a ball, dig a hit, set a dig,
+   hit a set, as many as you can keep up); a race with everybody on one countdown; a match at the court you're standing
+   at, sides picked in the party; and GO OUT TOGETHER from the party's own screen.
+   ===================================================================== */
+function wfClean(o) {   // (kept: today's high fives, your best pepper, today's races with friends)
+  o = o && typeof o === 'object' ? o : {}; const n = (v, m) => clamp(Math.round(Number(v)) || 0, 0, m), d = (v) => (typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v) ? v : '');
+  return { hd: d(o.hd), hf: Array.isArray(o.hf) ? o.hf.filter((k) => typeof k === 'string' && k.length < 10).slice(0, 20) : [], pep: n(o.pep, 9999), pm: n(o.pm, 9), rd: d(o.rd), rn: n(o.rn, 99) };
+}
+const wfW = () => { const W = wdW(); return W.wf || (W.wf = wfClean(null)); }, wfDay = () => new Date().toISOString().slice(0, 10);
+// ---- a high five: put yours up; if theirs is up too, or goes up, that's it
+function wfFace(M) { const S = HOME, o = wfZone() ? [0, 0, 0] : OW.o; S.face = Math.atan2(M.x - o[0] - S.pos.x, M.zz - o[2] - S.pos.z); }
+// the camera, a little to one side of the two of you, so you're not in the way of each other (whichever side is nearer; you can still turn it)
+function wfSide(M, k) { const S = HOME, h = Math.atan2(M.x - S.pos.x - (wfZone() ? 0 : OW.o[0]), M.zz - S.pos.z - (wfZone() ? 0 : OW.o[2])) + Math.PI, d = angTo(h, S.yaw), s = d >= 0 ? 1 : -1; if (Math.abs(d) < k * 0.75 || Math.abs(d) > 2) WF.cam = { yaw: h + s * k, t: 0 }; }
+function wfSideStep(dt) { const S = HOME, C = WF.cam; if (!C) return; C.t += dt; if (C.t > 1.1 || S.t - (S.dragT || -9) < 0.4 || Math.abs(S.camStick || 0) > 0.1 || S.camMode !== 'street') { WF.cam = null; return; } S.yaw += angTo(S.yaw, C.yaw) * Math.min(1, dt * 5); if (C.pit != null) S.pitch += (C.pit - S.pitch) * Math.min(1, dt * 5); }
+function wfFive() {
+  const M = wfNear(3.4), S = HOME, now = performance.now(); if (!M) { hdPop('GET CLOSE TO A FRIEND FIRST', '#ffffff'); return; } if (S.ride || !S.ground || S.swim) return; wfFace(M);
+  if (WF.fiveIn && WF.fiveIn.id === M.id && WF.fiveIn.until > now) { wfFiveDo(M, false); return; }
+  wfSide(M, 0.75); S.em = { k: 'five', t: 0, T: 5 }; WF.fiveOut = { id: M.id, until: now + 5000 }; wfEvent('em', 'five', 0, M.id); hdPop('HAND\'S UP…', '#ffffff');
+}
+function wfFiveFrom(M, mine, now) { if (!mine || !HOME.on) return; if (WF.fiveOut && WF.fiveOut.id === M.id && WF.fiveOut.until > now) { wfFiveDo(M, true); return; } WF.fiveIn = { id: M.id, until: now + 5000 }; homeSnd('coin', 0.25); }
+function wfFiveDo(M, both) { WF.fiveIn = WF.fiveOut = null; if (!both) wfEvent('clap', M.id); wfSlap(M); }
+function wfClap(M, mine) { if (M.body) M.body.s.em = { k: 'clap', t: 0, T: WF_EMS.clap }; if (mine) { WF.fiveIn = WF.fiveOut = null; wfSlap(M); } }
+function wfSlap(M) {
+  const S = HOME; wfFace(M); wfSide(M, 0.75); S.em = { k: 'clap', t: 0, T: WF_EMS.clap }; if (M.body) { M.body.s.em = { k: 'clap', t: 0, T: WF_EMS.clap }; const p = M.body.s.pos; homeWait(0.11).then(() => { homeSnd('slap', 1); homeFx('five', (S.pos.x + p.x) / 2, S.y + 1.95, (S.pos.z + p.z) / 2, 'sparkle', 30, 1, 0.3); }); }
+  hdPop('HIGH FIVE!', '#ffd23f'); const W = wfW(), c = M.pr.fc || M.name; if (W.hd !== wfDay()) { W.hd = wfDay(); W.hf = []; } if (!W.hf.includes(c)) { W.hf.push(c); owPay(50); hdPop('+50 PTS', '#ffffff'); }
+}
+// ---- PEPPER: whoever touched it last says where it's going and how long it takes; the other phone does the rest
+const WF_NEXT = { hit: 'dig', dig: 'set', set: 'hit', toss: 'set' }, WF_TOUCH_Y = { hit: 2.25, set: 2.1, dig: 0.75, toss: 1.5 }, WF_TIME = { hit: 0.72, set: 1.36, dig: 1.24, toss: 1.16 }, WF_NEXTC = { dig: '#4fd2ff', set: '#ffd23f', hit: '#ff6a4a' };
+function wfStops(out) {   // (what a friend beside you is good for)
+  const S = HOME; if (S.pass) { out.length = 0; return; } wfPassStop(out); if (WF.pep || S.ride || S.swim || OWP2.run || WF.card || !S.ground) return; const now = performance.now(), at = (M, id, r, lab, act) => out.push({ id, x: M.body.s.pos.x, z: M.body.s.pos.z, y: M.body.s.y + 2.75, r, btn: 'set', lab, act });
+  if (WF.fiveOut && WF.fiveOut.until > now && S.em) return; const I = WF.fiveIn; if (I && I.until > now) { const M = WF.mates.get(I.id); if (M && M.st && M.body && !M.r) at(M, 'wf_five', 3.4, 'HIGH FIVE ' + M.name, wfFive); return; }
+  const M = wfNear(2.6); if (M && !(M.f & (WF_BIT.busy | WF_BIT.run | WF_BIT.swim)) && (M.f & WF_BIT.ground)) at(M, 'wf_pep', 2.6, 'PEPPER WITH ' + M.name, () => wfPepGo(M));
+}
+function wfPepNew(M) { if (!WF.ballM) wfPepMade(); WF.pep = { id: M.id, n: 0, F: null, turn: '', lag: WF.lag || 0.24, at: 0, T: 0 }; HOME.em = null; WF.dead = null; owPlayBuildIf(); wfSide(M, 0.62); WF.pep.pit = HOME.pitch; WF.pep.zoom = HOME.camZoom; HOME.camZoom = 1.28 * (HOME.camZoom || 1); if (WF.cam) WF.cam.pit = 0.06; else WF.cam = { yaw: HOME.yaw, pit: 0.06, t: 0 }; return WF.pep; }
+function wfPepMade() {
+  const m = new THREE.Mesh(PG.ball, toonMat({ map: ballTexOf(ballArt(legend.ball || 'classic')).tex, gradientMap: toonGrad })); m.scale.setScalar(0.42); m.castShadow = true; m.visible = false; scene.add(m); WF.ballM = m;
+  const rg = new THREE.RingGeometry(0.86, 1, 40), mk = (o) => { const r = new THREE.Mesh(rg, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: o, depthWrite: false, fog: false })); r.rotation.x = -Math.PI / 2; r.renderOrder = 4; r.visible = false; scene.add(r); return r; }; WF.rings = [mk(0.95), mk(0.7)];
+}
+function wfPepGo(M) {   // (a toss, and it's begun)
+  const P = wfPepNew(M); wfFace(M); HOME.act = { kind: 'set', t: 0, dur: 0.5 }; homeSnd('set', 0.7); wfPepSend(P, M, 'toss', 1); if (!wdW().told.includes('pepper')) { wdW().told.push('pepper'); saveLegend(); homeHint('PEPPER · GET UNDER IT, AND PRESS AS THE RING CLOSES: DIG A HIT, SET A DIG, HIT A SET'); WD.hintT = 9; }
+}
+function wfPepSend(P, M, kind, q) {
+  const S = HOME, o = OW.o, x = S.pos.x + o[0], y = S.y + o[1], z = S.pos.z + o[2], h = Math.atan2(M.x - x, M.zz - z), dd = Math.hypot(M.x - x, M.zz - z), er = (1 - q) * 2.2, a = Math.random() * 6.28, nx = WF_NEXT[kind];
+  const p0 = [x + Math.sin(h) * 0.35, y + WF_TOUCH_Y[kind], z + Math.cos(h) * 0.35], p1 = [M.x - Math.sin(h) * 0.35 + Math.cos(a) * er, M.y + WF_TOUCH_Y[nx], M.zz - Math.cos(h) * 0.35 + Math.sin(a) * er], T = WF_TIME[kind] + (kind === 'hit' ? dd * 0.02 : dd * 0.03);
+  P.F = { kind, p0, p1, t: 0, T }; P.turn = 'them'; P.at = performance.now(); P.T = T; wfEvent('pb', P.n, kind, ...p0.concat(p1).map(r2), r2(T), M.id); wfPepHud(P);
+}
+function wfPepHud(P) { hdGameHud('PEPPER', P.n + '  ·  BEST ' + Math.max(wfW().pep, P.n)); }
+function wfPepHeard(M, e, now) {
+  if (e[1] === 'pd') { const P = WF.pep; if (P && P.id === M.id && e[3] === NET.me) { P.n = Math.max(P.n, wfNum(e[2], 0, 9999) | 0); wfPepDrop(P); wfPepEnd(false, ''); } else if (WF.show && WF.show.id === M.id) WF.show = null; return; }
+  const kind = WF_TIME[e[3]] ? e[3] : 'toss', v = e.slice(4, 10).map((q) => wfNum(q, -4000, 6000)), T = wfNum(e[10], 0.3, 4), S = HOME, o = OW.o, F = { kind, p0: v.slice(0, 3), p1: v.slice(3, 6), t: 0, T };
+  if (e[11] !== NET.me) { if (!WF.pep && OW.on) { if (!WF.ballM) wfPepMade(); WF.show = { F, id: M.id }; } return; }   // (somebody else's: you can watch it)
+  if (!OW.on || S.ride || S.swim || OWP2.run || Math.hypot(F.p1[0] - S.pos.x - o[0], F.p1[2] - S.pos.z - o[2]) > 14) return;
+  let P = WF.pep; if (P && P.id !== M.id) return; if (!P) { P = wfPepNew(M); wfCardOff(); if (!wdW().told.includes('pepper')) { wdW().told.push('pepper'); saveLegend(); homeHint(M.name + ' TOSSED YOU A BALL · GET UNDER IT, AND PRESS SET AS THE RING CLOSES'); WD.hintT = 7; } else hdPop('PEPPER!', M.col); }
+  if (P.at) { const lag = clamp((now - P.at) / 1000 - P.T, 0.03, 0.9); P.lag = WF.lag = lerp(P.lag, lag, 0.45); }   // (how long the trip there and back takes, on top of the ball's own time)
+  P.n = Math.max(P.n, wfNum(e[2], 0, 9999) | 0); P.F = F; P.turn = 'me'; P.pressed = false; homeSnd(kind === 'toss' ? 'set' : kind, 0.6); wfPepHud(P);
+}
+function wfPepTouch(kind) {   // (a press while it's on: yours, if it's coming to you and you're under it as the ring closes)
+  const P = WF.pep; if (!P) return false; if (P.turn !== 'me' || !P.F) return true; const S = HOME, F = P.F, M = WF.mates.get(P.id), off = F.t - F.T, d = Math.hypot(S.pos.x + OW.o[0] - F.p1[0], S.pos.z + OW.o[2] - F.p1[2]);
+  if (!M || off < -0.45) return true; if (d > 2.0) { hdPop('GET UNDER IT', '#ffffff'); return true; }
+  const a = Math.abs(off), tm = a < 0.1 ? 1 : a < 0.22 ? 0.82 : 0.55, ok = kind === WF_NEXT[F.kind] || F.kind === 'toss', q = clamp(tm * (ok ? 1 : 0.62) * (d < 1.0 ? 1 : 0.85), 0.2, 1);
+  P.n++; wfFace(M); homeSnd(kind, 0.9); hdPop(tm === 1 && ok ? 'PERFECT  ' + P.n : String(P.n), tm === 1 && ok ? '#ffd23f' : '#ffffff'); wfPepSend(P, M, kind, q); return true;
+}
+function wfPepDrop(P) { const F = P && P.F; if (F) WF.dead = { x: F.p1[0], z: F.p1[2], y: (WF.ballM ? WF.ballM.position.y + OW.o[1] : F.p1[1]), vy: -1, t: 0 }; }
+function wfPepEnd(quiet, why) {
+  const P = WF.pep; WF.pep = null; if (P && P.pit != null && HOME.pitch < 0.14) WF.cam = { yaw: HOME.yaw, pit: P.pit, t: 0 };   // (the camera back down)
+  if (P) HOME.camZoom = P.zoom;
+  if (WF.rings) for (const r of WF.rings) r.visible = false; if (WF.ballM && !WF.dead) WF.ballM.visible = false; if (!P) return; hdGameHud(null); if (quiet || !HOME.on) return;
+  const W = wfW(), n = P.n, best = n > W.pep, steps = [10, 25, 50, 100, 200]; let pts = n >= 4 ? Math.min(n, 100) * 2 : 0; if (best) W.pep = n; while (W.pm < steps.length && n >= steps[W.pm]) { pts += [100, 250, 500, 1000, 2000][W.pm]; W.pm++; }
+  hdFlash(why || (n < 4 ? 'DROPPED' : 'PEPPER ' + n)); homeSnd('thud', 0.4); if (pts) owPay(pts); else saveLegend(); homeHint('PEPPER · ' + n + ' IN A ROW' + (best && n > 3 ? ', YOUR BEST' : ' · BEST ' + W.pep) + (pts ? ' · +' + fmtPts(pts) + ' PTS' : '')); WD.hintT = 4.5;
+}
+const _wfB = [0, 0, 0];
+function wfArc(F, u) { const g = 9.8, h = 0.5 * g * F.T * F.T * u * (1 - u); for (let i = 0; i < 3; i++) _wfB[i] = F.p0[i] + (F.p1[i] - F.p0[i]) * u; _wfB[1] += h; return _wfB; }
+function wfPepStep(dt) {
+  const P = WF.pep, S = HOME, B = WF.ballM, o = OW.o; if (!B) return; const put = (p) => { B.visible = OW.on; B.position.set(p[0] - o[0], p[1] - o[1], p[2] - o[2]); B.rotation.x += dt * 5; B.rotation.z += dt * 2; };
+  if (!P) {
+    for (const r of WF.rings) r.visible = false; const D = WF.dead, W = WF.show;
+    if (D) { D.t += dt; D.vy -= 14 * dt; D.y += D.vy * dt; const g = owLandYAt(D.x, D.z, D.y) + 0.21; if (D.y < g) { D.y = g; D.vy = Math.abs(D.vy) > 1.2 ? Math.abs(D.vy) * 0.5 : 0; if (D.vy) homeSnd('dig', 0.25); } put([D.x, D.y, D.z]); if (D.t > 1.8) { WF.dead = null; B.visible = false; } }
+    else if (W && OW.on) { W.F.t += dt; if (W.F.t > W.F.T + 1.6) { WF.show = null; B.visible = false; } else put(wfArc(W.F, Math.min(1, W.F.t / W.F.T))); } else B.visible = false; return;
+  }
+  const M = WF.mates.get(P.id), F = P.F; if (!M || !M.st) { wfPepEnd(false, ''); return; } if (!OW.on || S.ride || S.swim || M.r || M.d > 17 || OWP2.run || S.lock) { if (P.turn === 'me') wfEvent('pd', P.n, M.id); wfPepDrop(P); wfPepEnd(false, ''); return; } if (!F) return; F.t += dt;
+  if (P.turn === 'me') {
+    if (F.t > F.T + 0.42) { wfEvent('pd', P.n, M.id); wfPepDrop(P); wfPepEnd(false, ''); return; }
+    const u = F.t / F.T; if (u <= 1) put(wfArc(F, u)); else { const e = F.t - F.T, vy = (F.p1[1] - F.p0[1]) / F.T - 4.9 * F.T; put([F.p1[0], F.p1[1] + vy * e - 4.9 * e * e, F.p1[2]]); }
+    const g = owLandYAt(F.p1[0], F.p1[2], F.p1[1]) + 0.05, k = clamp(1 - F.t / F.T, 0, 1), c = WF_NEXTC[WF_NEXT[F.kind]] || '#ffd23f'; WF.rings.forEach((r, i) => { r.visible = true; r.material.color.set(c); r.position.set(F.p1[0] - o[0], g - o[1], F.p1[2] - o[2]); const s = i ? 0.62 + k * 2.2 : 0.62; r.scale.set(s, s, 1); });
+    const nx = WF_NEXT[F.kind]; if (P.cueF !== F && F.t > F.T * 0.25) { P.cueF = F; wfCue(nx); }
+  } else {   // (theirs: it takes the trip there and back longer to come out of their hands)
+    for (const r of WF.rings) r.visible = false; const T2 = F.T + P.lag, u = F.t / T2; if (u <= 1) put(wfArc(F, u)); else { const e = Math.min(0.5, (F.t - T2) * 0.25); put([F.p1[0], F.p1[1] - e * 1.1, F.p1[2]]); } if (F.t > T2 + 3.4) { wfPepDrop(P); wfPepEnd(false, ''); }
+  }
+}
+function owLandYAt(x, z, y) { const f = OW.on ? hdFloorAt(x - OW.o[0], z - OW.o[2], y - OW.o[1]) + OW.o[1] : 0; return Number.isFinite(f) && f > -500 ? f : y - 1.5; }
+function wfCue(kind) { const b = document.querySelector('#pad .btn[data-act="' + kind + '"]') || (btnEls[kind] || null); if (!b) return; b.classList.remove('wfcue'); void b.offsetWidth; b.classList.add('wfcue'); setTimeout(() => b.classList.remove('wfcue'), 900); }
+// ---- a race, everybody in: one phone calls it, whoever says yes is put on the line, one countdown for all of them
+const wfRacers = (id) => [...WF.mates.values()].filter((M) => M.st && M.race && M.race.id === id);
+function wfRaceCall(r) { const C = { id: rid(4), r: r.id, at: performance.now() + 14000, mine: true }; WF.call = C; wfRaceJoin(C); }
+function wfRaceJoin(C) { const r = OW_RACES.find((q) => q.id === C.r); if (!r || OWP2.run || !OW.on) { WF.call = null; return; } wfPepOut(); WF.race = { id: C.id, m: 0, done: 0 }; WF.sendT = 0; owRaceGo(r, false, C); }
+function wfPepOut() { if (WF.pep) { const M = WF.mates.get(WF.pep.id); if (M && WF.pep.turn === 'me') wfEvent('pd', WF.pep.n, M.id); wfPepEnd(true); } }
+function wfRaceSlot(C) {   // (side by side on the line, everybody in the same order on every phone)
+  const i = Math.max(0, netPeople().findIndex((p) => p.peer === NET.me)), w = C.roof ? 1.3 : C.air ? 3.2 : C.R ? Math.min(2.6, Math.max(1.6, C.R.w / 3.4)) : 4.2, s = [0, 1, -1, 2, -2, 0.5, -0.5, 1.5][i % 8] * w, b = i > 4 ? 4.5 : 0; return [Math.cos(C.face) * s - Math.sin(C.face) * b, -Math.sin(C.face) * s - Math.cos(C.face) * b];
+}
+function wfRaceHeard(M, rc, now) {
+  const id = rc[0].slice(0, 8), r = OW_RACES.find((q) => q.id === rc[1]), ms = wfNum(rc[2], 0, 30000), U = OWP2.run; if (!r) return;
+  if (U && U.rc === id) { if (!U.go && ms > 0 && now + ms < U.at - 25) U.at = now + ms; return; }
+  if (M.rcSeen === id || ms < 2500 || !HOME.on || !OW.on || U) return; M.rcSeen = id; const at = now + ms;
+  wfAsk({ key: 'race:' + M.id, col: M.col, title: M.name + ': RACE?', sub: () => r.name + ' · STARTS IN ' + Math.max(0, Math.ceil((at - performance.now()) / 1000)), yes: 'JOIN', ttl: ms / 1000 - 1.6, ok: () => !OWP2.run && !HOME.lock, fn: () => wfRaceJoin({ id, r: r.id, at }) });
+}
+function wfRaceWait(U) {   // (on the line: how long, who's in; everybody here's in? no need to wait)
+  const now = performance.now(), n = wfRacers(U.rc).length, C = WF.call; if (C && C.mine && !C.cut && n && n >= wfHere().length && U.at - now > 4500) { C.cut = true; C.at = U.at = now + 4000; }
+  return (U.at - now) / 1000;
+}
+const wfPlace = (U, m) => (U.rc ? 1 + wfRacers(U.rc).filter((M) => M.race.done || M.race.m > m + 0.5).length : 0), WF_NTH = ['', '1ST', '2ND', '3RD', '4TH', '5TH', '6TH', '7TH', '8TH'];
+function wfRaceDone(U, t, items) {   // (in: your time to everybody, then the order once they're all in, or in ten seconds)
+  const id = U.rc, S = HOME, in0 = wfRacers(id), pl = 1 + in0.filter((M) => M.race.done && M.race.done < t).length; WF.race = { id, m: 1e5, done: t }; WF.call = null; WF.sendT = 0; hdFlash(in0.length ? WF_NTH[pl] + (pl === 1 ? '!' : ' PLACE') : 'FINISHED'); homeSnd('reveal', 0.8);
+  const seen = new Map(in0.map((M) => [M.id, { n: M.name, t: M.race.done }])), t0 = performance.now(), run = S.run; let left = 0;
+  const look = () => {
+    left = 0; for (const M of wfRacers(id)) { seen.set(M.id, { n: M.name, t: M.race.done }); if (!M.race.done) left++; } if (!S.on || S.run !== run) return; if (left && performance.now() - t0 < 10000) { setTimeout(look, 250); return; }
+    const L = [...seen.values()].concat([{ n: cleanName(profile.name), t, me: true }]).sort((a, b) => (a.t || 1e9) - (b.t || 1e9)), at = L.findIndex((q) => q.me), beat = L.length - 1 - at, W = wfW(); if (W.rd !== wfDay()) { W.rd = wfDay(); W.rn = 0; }
+    const out = items.slice(); if (beat > 0 && W.rn < 5) { W.rn++; const p = Math.min(3, beat) * 100; owPay(p); out.unshift({ pts: p, sub: 'ahead of ' + L.slice(at + 1).map((q) => q.n).join(', ') }); }
+    if (L.length > 1) out.push({ icon: 'shoe', name: L.map((q, i) => WF_NTH[Math.min(8, i + 1)] + ' ' + q.n).join('  ·  '), sub: L.map((q) => q.n + ' ' + (q.t ? owT(q.t) : 'still out there')).join(' · ') }); if (out.length && !S.card && !S.say && !S.choice && !OWP2.run) homeCard(U.r.name, out); else if (!out.length) hdPop(owT(t), '#ffd23f');
+  };
+  setTimeout(look, 900); setTimeout(() => { if (WF.race && WF.race.id === id && WF.race.done) WF.race = null; }, 25000);
+}
+// ---- a match where you're standing: the leader sets it up (anybody else asks them to)
+async function wfPlayHere(park) {
+  const c = COURTS.find((q) => q.park === park), S = HOME; if (!c || NET.role !== 'host' || !inParty() || !S.on) return; S.lock = true; NET.wdBack = true; wfEvent('setup', park); Object.assign(NET, { kind: 'pickup', story: null, prac: null, diff: DIFF[NET.pDiff] ? NET.pDiff : settings.difficulty, park: parkFor(park), msg: '' });
+  netPresence({ L: netLobbyInfo() }); await homeFade(null); if (!S.on) return; homeOff(); panelStack.length = 0; openOnline('party');
+}
+function wfCourtLine() { return !inParty() ? null : NET.role === 'host' ? 'WITH YOUR PARTY ▸' : 'ASK ' + (partyLeaderName() || 'THE LEADER') + ' FOR A MATCH HERE ▸'; }
+function wfCourtPick(park) { if (NET.role === 'host') { HOME.lock = false; wfPlayHere(park); return; } HOME.lock = false; wfEvent('court', park); hdPop('ASKED ' + (partyLeaderName() || 'THE LEADER'), '#ffd23f'); if (!wfOut().some((M) => M.pr.r === 'h')) { homeHint((partyLeaderName() || 'THE LEADER') + ' ISN\'T OUT HERE RIGHT NOW: THEY\'LL SEE IT WHEN THEY ARE'); WD.hintT = 5; } }
+// ---- out into the world: everybody at once (the leader's GO OUT TOGETHER), or after them
+function wfAllOut() {
+  if (!(legend.home && legend.home.walked)) { NET.msg = 'Your first walk comes first: open THE NEIGHBORHOOD on PLAY.'; renderOnline(); return; } const Y = owYou(); NET.wdN = (NET.wdN | 0) + 1; NET.wdAt = Y ? [Math.round(Y[0]), Math.round(Y[1])] : null; netPresence({ L: netLobbyInfo() }); wfGoOut(NET.wdAt);
+}
+function wfGoOut(at) {   // (beside whoever's out there already; else where the leader said; else where you were)
+  if (HOME && HOME.on) return true; if (!(legend.home && legend.home.walked)) { NET.msg = 'Your first walk comes first: open THE NEIGHBORHOOD on PLAY, then come and find them.'; renderOnline(); return false; } if (ENTQ.on || G.match) return false;
+  const L = wfOut().sort((a, b) => (b.pr.r === 'h') - (a.pr.r === 'h'))[0]; wfTrack(); if (L && wfGoTo(L)) return true; panelStack.length = 0; const i = Math.max(0, netPeople().findIndex((p) => p.peer === NET.me)), a = i * 2.1; if (at) openHome({ resume: 'street', area: 'open', wat: [at[0] + Math.sin(a) * 2.2 * Math.min(1, i), at[1] + Math.cos(a) * 2.2 * Math.min(1, i), a + Math.PI] }); else openHome({ resume: 'street' }); return true;
+}
+function wfFromHost(L) { const n = L.wd | 0; if (NET.wdSeen == null) { NET.wdSeen = n; NET.wdJoin = n > 0 && L.kind === 'world'; return; }   // (they're out there already: out beside them, as soon as we know where)
+  if (n > NET.wdSeen) { NET.wdSeen = n; if (NET.state === 'lobby' && !(HOME && HOME.on)) wfGoOut(Array.isArray(L.wa) ? [wfNum(L.wa[0], -200, 2600), wfNum(L.wa[1], -200, 1400)] : null); } }
+
+/* =====================================================================
+   v16.4: HOP IN. A friend pulls up: get in with them (three in a car, one on a jet ski or a snowmobile, one more in the
+   speedboat). They drive; you look round, and JUMP lets you out. When they go somewhere by the map, you go too. Their
+   horn's yours to hear.
+   ===================================================================== */
+const WF_SEATS = { car: 3, speed: 1, jetski: 1, snowmobile: 1 }, WF_SEATAT = { speed: [-0.45, 0.86, -0.4], jetski: [0, 0.62, -0.9], snowmobile: [0, 0.98, -0.95] };
+const wfSeatKind = (r) => { if (String(r).slice(0, 4) !== 'veh:') return ''; const id = r.slice(4), V = VEH[id]; return !V ? '' : V.kind === 'car' ? 'car' : WF_SEATAT[id] ? id : ''; };
+const wfRiding = (id) => [...WF.mates.values()].filter((M) => M.st && M.pass === id).length;   // (who's in with them already)
+function wfPassStop(out) {   // (a friend with room, pulled up beside you)
+  const S = HOME; if (S.pass || S.ride || WF.pep || OWP2.run || S.swim && !S.ground) return; const z = wfZone(); let b = null, bd = 4.2;
+  for (const M of WF.mates.values()) { const k = M.st && M.z === z && M.body && !M.pass ? wfSeatKind(M.r) : ''; if (!k || M.sp > 2.5 || M.f & WF_BIT.run || M.d >= bd || Math.abs(M.y - S.y - (z ? 0 : OW.o[1])) > 2.2 || wfRiding(M.id) >= WF_SEATS[k]) continue; bd = M.d; b = M; }
+  if (b) out.push({ id: 'wf_in', x: b.body.s.pos.x, z: b.body.s.pos.z, y: b.body.s.y + 2.7, r: 4.2, btn: 'set', lab: 'HOP IN WITH ' + b.name, act: () => wfHopIn(b) });
+}
+function wfHopIn(M) {
+  const S = HOME; if (S.pass || S.ride || S.lock || !M.st || !wfSeatKind(M.r)) return false; S.pass = { id: M.id, t: 0, k: wfSeatKind(M.r), seat: wfRiding(M.id) }; S.em = null; S.act = null; S.charge = null; hdChargeUi(0); S.climb = null; S.swim = false; S.near = null; S.yaw = (M.h || 0) + Math.PI; WF.sendT = 0; wfEvent('in', M.id);
+  homeSnd('door', 0.8); homeHint(hmTouch() ? 'ALONG FOR THE RIDE WITH ' + M.name + ' · JUMP: HOP OUT' : 'ALONG FOR THE RIDE WITH ' + M.name + ' · SPACE: HOP OUT'); WD.hintT = 5; hdRideSync(); return true;
+}
+function wfHopOut(how) {   // (how: 'jump' you; 'left' they're gone or on foot; '' something else has you)
+  const S = HOME, P = S.pass; if (!P) return; S.pass = null; const M = WF.mates.get(P.id); S.me.root.visible = true; if (/^ALONG FOR/.test($('hmHint').textContent)) homeHint(''); hdRideSync(); if (!how) return;
+  const h = M ? M.h || 0 : S.face, sp = M ? M.sp || 0 : 0, side = P.seat % 2 ? 1 : -1, w = P.k === 'car' ? 1.75 : 1.2, x = S.pos.x - Math.cos(h) * w * side, z = S.pos.z + Math.sin(h) * w * side; homeSnd('door', 0.6);
+  if (P.k !== 'speed' && P.k !== 'jetski' && !owBlocked(x + OW.o[0], S.y + OW.o[1], z + OW.o[2])) { S.pos.x = x; S.pos.z = z; } S.y += 0.15; S.ground = false; S.vy = 2.4 + Math.min(3, sp * 0.16); const k = sp > 5 ? 0.75 : 0.2; S.vel.x = Math.sin(h) * sp * k - Math.cos(h) * side * 1.4; S.vel.z = Math.cos(h) * sp * k + Math.sin(h) * side * 1.4; S.face = h; if (sp > 5) S.fling = 0.8; OW.near.x = 1e9; if (sp > 12) hdFlash('OUT AT ' + Math.round(sp * 3.6) + '!');
+}
+// in the friend's frame: you're wherever their seat is
+function wfPassAt(M, P) {
+  const S = HOME, Q = S.pass; if (!Q || Q.id !== M.id) return; Q.t += 1; if (P.z !== wfZone() || !wfSeatKind(P.r)) { if (P.z === wfZone()) wfHopOut('left'); else if (!WD.busy) { const n = M; wfHopOut(''); wfAsk({ key: 'come:' + n.id, col: n.col, title: n.name + ' WENT IN', sub: () => wfWhere(n), yes: 'GO TOO', ttl: 12, ok: () => n.st, fn: () => wfGoTo(n) }); } return; }
+  const o = wfZone() ? [0, 0, 0] : OW.o, x = P.x - o[0], z = P.zz - o[2], y = P.y - o[1], j = Math.hypot(x - S.pos.x, z - S.pos.z);
+  if (j > 90 && Q.t > 3) { if (!WD.busy && !S.lock) wfRideOn(M); return; }   // (they've gone by the map: after them, and still in)
+  S.pos.x = x; S.pos.z = z; S.y = y; S.vel.x = P.vx; S.vel.z = P.vz; S.vy = 0; S.ground = !!(P.f & WF_BIT.ground); S.onTer = !!(P.f & WF_BIT.ter); S.onRamp = null; S.face = P.h; S.floor = y; S.down = 0; S.goto = null;
+}
+async function wfRideOn(M) {
+  const S = HOME, Q = S.pass, run = S.run; if (!Q) return; Q.going = true; S.lock = true; await homeFade(() => { if (S.on && S.run === run && M.st) { S.pass = null; owTo(M.x, M.y, M.zz, M.h || 0); S.pass = Q; Q.t = 0; } }); if (!S.on || S.run !== run) return; S.lock = false; if (S.pass) S.pass.going = false;
+}
+// on the boats and the snowmobile you're seen, in your seat (drawn after them, off their own model)
+function wfPassPose() {
+  const S = HOME, Q = S.pass; if (!Q) return; const M = WF.mates.get(Q.id), B = M && M.body; if (Q.k === 'car' || !B || !B.s.ride) { S.me.root.visible = false; return; }
+  wfSeatPose(S.me, B.s.ride.m.g, Q.k, S.pos, S.y);
+}
+function wfSeatPose(rig, g, k, pos, y) {
+  const at = WF_SEATAT[k], o = rig.pose, v = _wfV.set(at[0], at[1], at[2]).applyEuler(g.rotation); Object.assign(o, BASE_POSE); o.hipY = -0.42; o.thL = o.thR = -1.3; o.knL = o.knR = 1.25; o.lean = 0.08;
+  if (k === 'speed') { o.shLx = o.shRx = -0.55; o.elL = o.elR = -0.7; } else { o.abL = 0.35; o.abR = -0.35; o.shLx = o.shRx = -1.05; o.shLz = 0.2; o.shRz = -0.2; o.elL = o.elR = -0.35; o.lean = 0.25; }   // (hands on whoever's driving)
+  applyRig(rig, o); rig.root.visible = true; rig.root.position.set(g.position.x + v.x, g.position.y + v.y, g.position.z + v.z); rig.root.rotation.copy(g.rotation); placeBlob(rig);
+}
+let wfHornT = 0;
+function wfHorn() { const now = performance.now(); if (!WF.out || now - wfHornT < 900) return; wfHornT = now; wfEvent('horn'); }
+
 const OW_FOLK = OW_QUESTS.concat(OW_HOSTS);
 function owLandTake() {
   for (let z = 128; z < 214; z += 7) owTake(owFallX(z), z, 5 + (z - 128) * 0.07);   // (nothing grows in the falls)
