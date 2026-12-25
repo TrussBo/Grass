@@ -3534,7 +3534,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
 (() => {
 'use strict';
 // The version: shown in SETTINGS and on the cover of the guide book. Raise it with every update, then rebuild the guide.
-const VERSION = '17.0.1';
+const VERSION = '17.1';
 const $ = (id) => document.getElementById(id);
 const errBox = $('err');
 function showError(msg) { errBox.textContent = msg; errBox.hidden = false; }
@@ -8752,12 +8752,14 @@ function addTree(L, x, z, s, i, cols) {
   L.solid.push({ geo: PG.leaf, matrix: partMatrix(base, 0, 2.7, 0, { r: [0, i, 0] }), color: C3(leaf[i % 3]) });
   L.solid.push({ geo: PG.leaf, matrix: partMatrix(base, 0.6, 2.2, 0.3, { k: 0.7 }), color: C3(leaf[(i + 1) % 3]) });
   L.blobs.push({ geo: blobGeo, matrix: partMatrix(null, x + 0.9 * s, 0.006, z - 0.5 * s, { k: 3.6 * s }), color: WHITE });
+  (L.crowns || (L.crowns = [])).push([x, 2.7 * s, z, 1.5 * s, 1.8 * s], [x + 0.6 * s, 2.2 * s, z + 0.3 * s, 1.05 * s]);   // (v17.1: for the camera)
 }
 function addPine(L, x, z, s, i) {
   const base = partMatrix(null, x, 0, z, { k: s }), g = [0x1f5f3a, 0x2a6e40, 0x24683c];
   L.solid.push({ geo: PG.trunk, matrix: partMatrix(base, 0, 0.7, 0, { s: [0.8, 0.8, 0.8] }), color: C3(0x5b3d2b) });
   for (let k = 0; k < 3; k++) L.solid.push({ geo: PG.cone, matrix: partMatrix(base, 0, 2.0 + k * 1.15, 0, { k: 1 - k * 0.24, r: [0, i + k, 0] }), color: C3(g[(i + k) % 3]) });
   L.blobs.push({ geo: blobGeo, matrix: partMatrix(null, x + 0.6 * s, 0.006, z - 0.4 * s, { k: 3.2 * s }), color: WHITE });
+  (L.crowns || (L.crowns = [])).push([x, 1.9 * s, z, 1.15 * s, 1.4 * s], [x, 3.1 * s, z, 0.9 * s]);   // (v17.1)
 }
 function addPalm(L, x, z, s, i) {
   const base = partMatrix(null, x, 0, z, { k: s, r: [0, i * 1.7, 0] });
@@ -8854,6 +8856,7 @@ const windowTex = (() => {
 })();
 // A park's lists turn into meshes in its group
 function finishPark(group, L) {
+  if (L.crowns) group.userData.crowns = (group.userData.crowns || []).concat(L.crowns);   // (v17.1)
   if (L.solid.length) group.add(addOutline(new THREE.Mesh(mergeParts(L.solid), VCOL), OUTLINE_BIG));
   if (L.small.length) group.add(addOutline(new THREE.Mesh(mergeParts(L.small), VCOL), OUTLINE));
   if (L.glow.length) group.add(new THREE.Mesh(mergeParts(L.glow), GLOW));
@@ -37641,7 +37644,7 @@ function hmFloor(G, x0, x1, z0, z1, tex, y) {
 // a neighbour's house: walls, a roof, a door and windows on the front (z1 is the front), a step
 function hmHouse(P, x0, x1, z0, z1, wall, roof, o) {
   o = o || {};
-  const w = x1 - x0, d = z1 - z0, h = o.h || 3.0, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, C = hmCol;
+  const w = x1 - x0, d = z1 - z0, h = o.h || 3.0, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, C = hmCol; if (HOME.rf) HOME.rf.push([cx, cz, w / 2, d / 2, h, 1.9, w * 0.398, d * 0.4137, 0]);   // (v17.1: its roof)
   P.push({ geo: PG.box, matrix: partMatrix(null, cx, h / 2, cz, { s: [w, h, d] }), color: C(wall) });
   P.push({ geo: PG.roof, matrix: partMatrix(null, cx, h + 0.95, cz, { s: [w * 0.75, 1.9, d * 0.78] }), color: C(roof) });
   P.push({ geo: PG.box, matrix: partMatrix(null, cx, 0.12, z1 + 0.02, { s: [w + 0.1, 0.24, 0.1] }), color: C(0x8a8f96) });
@@ -37743,7 +37746,8 @@ function hdHouse(P, cx, cz, rot, w, d, o) {
     const rise = 1.5 + rnd() * 0.5, rd = d + 0.7, slope = Math.hypot(rd / 2, rise);
     for (const s of [-1, 1]) put(PG.box, 0, h + rise / 2, s * rd / 4, [w + 0.5, 0.14, slope + 0.1], roof, [s * Math.atan2(rise, rd / 2), 0, 0]);
     for (const s of [-1, 1]) put(HD_GAB, s * w / 2, h, 0, [0.1, rise, d], wall);
-  } else put(PG.roof, 0, h + 0.95, 0, [w * 0.75, 1.9, d * 0.78], roof);
+    if (HOME.rf) HOME.rf.push(Math.abs(Math.sin(rot)) > 0.5 ? [cx, cz, d / 2, w / 2, h, rise, rd / 2, w / 2 + 0.25, 2] : [cx, cz, w / 2, d / 2, h, rise, w / 2 + 0.25, rd / 2, 1]);   // (v17.1: its roof)
+  } else { put(PG.roof, 0, h + 0.95, 0, [w * 0.75, 1.9, d * 0.78], roof); if (HOME.rf) HOME.rf.push(Math.abs(Math.sin(rot)) > 0.5 ? [cx, cz, d / 2, w / 2, h, 1.9, d * 0.4137, w * 0.398, 0] : [cx, cz, w / 2, d / 2, h, 1.9, w * 0.398, d * 0.4137, 0]); }
   if (o.deco) { OW_DECO.push(['deco', partMatrix(null, cx, 0, cz, { r: [0, rot + Math.PI, 0] }), w, d, h]); put(PG.box, 0, 1.05, d / 2 + 0.03, [0.95, 2.1, 0.06], 0x5a3a2a); for (const sx of [-1, 1]) put(PG.box, sx * w * 0.28, 1.65, d / 2 + 0.04, [1.1, 1.0, 0.06], 0x9fc6e6); return; }
   const dx = o.door != null ? o.door : (rnd() < 0.5 ? -1 : 1) * w * (0.1 + rnd() * 0.12);
   put(PG.box, dx, 1.05, d / 2 + 0.03, [0.95, 2.1, 0.06], o.doorCol || [0x5a3a2a, 0x2f86e8, 0xc8402a, 0x2a2a30, 0x2fbf71][Math.floor(rnd() * 5)]);
@@ -37765,7 +37769,7 @@ function hdHouse(P, cx, cz, rot, w, d, o) {
   if (o.chimney) put(PG.box, w * 0.28, h + 1.5, -d * 0.12, [0.55, 1.4, 0.55], 0x8a5a3a);
   if (o.garage) {   // on one side: its door to the front
     const gx = o.garage * (w / 2 + 1.7);
-    put(PG.box, gx, 1.45, 0.2, [3.4, 2.9, d - 0.4], wall); put(PG.box, gx, 3.0, 0.2, [3.6, 0.22, d - 0.2], roof);
+    put(PG.box, gx, 1.45, 0.2, [3.4, 2.9, d - 0.4], wall); put(PG.box, gx, 3.0, 0.2, [3.6, 0.22, d - 0.2], roof); if (HOME.rf) HOME.rf.push([cx + gx * Math.cos(rot), cz + 0.2 * Math.cos(rot), 1.8, d / 2 - 0.1, 3.11, 0, 0, 0, 3]);   // (v17.1)
     put(PG.box, gx, 1.12, d / 2 + 0.03, [2.8, 2.2, 0.06], trim);
     for (let k = 0; k < 4; k++) put(PG.box, gx, 0.3 + k * 0.55, d / 2 + 0.07, [2.8, 0.03, 0.04], 0xd8d2c6);
   }
@@ -37983,7 +37987,7 @@ function hdBuildWorld(S, L) {
   // a bus stop on Oak (its roof: a MAX JUMP), a bench in it
   box(town, -16, 2.24, 44.9, 3.4, 0.12, 1.5, 0x2a2f3a); for (const s of [-1, 1]) hmPost(town, -16 + s * 1.6, 44.3, 2.22, 0x8a8f96, 0.06);
   box(town, -16, 1.25, 44.25, 3.2, 1.7, 0.05, 0x8fc0dc); addBench(L, -16, 44.9, 0); solid(-17.75, -14.25, 44.15, 45.65, 2.3, true, 2.18); solid(-17.7, -14.3, 44.15, 44.4, 2.18); solid(-16.9, -15.1, 44.6, 45.2, 0.5, true);
-  hdOutskirts(S);   // (v15.3)
+  { const q = HOME.rf; HOME.rf = null; hdOutskirts(S); HOME.rf = q; }   // (v15.3; v17.1)
 }
 // ---- v15.3: past the edges: the roads out going on, houses and trees along them, trees off between, the skyline
 function hdOutskirts(S) {
@@ -38742,7 +38746,7 @@ function buildHome() {
   box(fp, HW.door, 0.08, 0.5, 2.2, 0.16, 1.0, 0xb9bdc4); box(fp, HW.door, 2.35, 0.55, 2.4, 0.1, 1.1, 0x5a6b7a);   // the step, the porch roof
   for (const sx of [-1, 1]) cyl(fp, HW.door + sx * 1.05, 1.18, 0.95, 0.06, 2.3, 0xf4f1ea);
   // the roof: two slopes and the gable ends
-  const rw = fx1 - fx0 + 0.6, rd = -HW.z0 + 0.8, rise = 1.7, slope = Math.hypot(rd / 2, rise);
+  const rw = fx1 - fx0 + 0.6, rd = -HW.z0 + 0.8, rise = 1.7, slope = Math.hypot(rd / 2, rise); HOME.rf = [[(fx0 + fx1) / 2, HW.z0 / 2, (fx1 - fx0) / 2, -HW.z0 / 2, H, rise, rw / 2, rd / 2, 1], [10.9, -3.6, 1.8, 3.1, 3.4, 0, 0, 0, 3]];   // (v17.1: yours; House A's garage)
   for (const s of [-1, 1]) box(fp, (fx0 + fx1) / 2, H + rise / 2, HW.z0 / 2 + s * rd / 4, rw, 0.14, slope + 0.1, 0x7a4a3a, [s * Math.atan2(rise, rd / 2), 0, 0]);
   const gab = new THREE.BufferGeometry(); gab.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, -rd / 2 + 0.4, 0, 0, rd / 2 - 0.4, 0, rise, 0], 3)); gab.computeVertexNormals();
   for (const x of [fx0, fx1]) { const m = new THREE.Mesh(gab, toonMat({ color: 0x9fd8cf, gradientMap: toonGrad, side: THREE.DoubleSide })); m.position.set(x, H, HW.z0 / 2); OUT.add(m); }
@@ -38840,7 +38844,7 @@ function buildHome() {
   homeWallDraw();
   // ---- your trail's particles, the leaves' bits, the fire
   HOME.fx = makeTrailFx(S, 300);
-  hdBuildWorld(S, L);   // (v14.0: the neighbourhood)
+  hdBuildWorld(S, L); HOME.crowns = L.crowns || [];   // (v14.0: the neighbourhood; v17.1)
   HOME.chunks = hdMergeChunks(S, town.concat(small), true);
   if (L.glow.length) S.add(new THREE.Mesh(mergeParts(L.glow), GLOW));
   if (L.blobs.length) { const bm = new THREE.Mesh(mergeParts(L.blobs), blobMat); bm.renderOrder = -1; S.add(bm); }
@@ -39046,7 +39050,8 @@ function homeCamWant(outPos, outLook) {
   if (m === 'fix' && HOME.camFix) { outPos.copy(HOME.camFix.pos); outLook.copy(HOME.camFix.look); return; }
   hdCamWant(outPos, outLook);   // (v14.0: behind you, round you)
 }
-function homeCamSnap() { homeCamWant(HOME.camPos, HOME.camLook); }
+function homeCamSnap() { HOME.camOut = null; homeCamWant(HOME.camPos, HOME.camLook); }
+function hdCamOut(t, i) { const S = HOME, Q = S.camOut || (S.camOut = []), q = Q[i]; if (q && S.t >= q[0] && S.t - q[0] < 0.25) t = Math.min(t, q[1] + (S.t - q[0]) * 6.5); Q[i] = t >= 0 ? [S.t, t] : null; return t; }   // (v17.1: in at once, out again at a walk)
 // ---- each frame: you walk (or don't, while someone's talking), jump and do things; everyone else does theirs
 function homePadTick(dt) {   // (a controller: walking, its buttons as you've set them; A goes on with whoever's talking)
   if (padPan(dt)) return;   // (v17.0)
@@ -39061,7 +39066,7 @@ function homePadTick(dt) {   // (a controller: walking, its buttons as you've se
   const free = G.panel === 'homeUI' && $('hmStyle').hidden && $('logoPick').hidden;
   input.pjx = free ? x : 0; input.pjy = free ? y : 0;
   HOME.camStick = free && Math.abs(ax[2] || 0) > 0.2 ? ax[2] : 0;   // (v14.0: the right stick looks round)
-  if (free && Math.abs(ax[3] || 0) > 0.2) HOME.pitch = clamp((HOME.pitch || 0.3) + ax[3] * 0.02, 0.04, 0.95);
+  HOME.padUp = free && Math.abs(ax[3] || 0) > 0.2; if (HOME.padUp) { hdTilt(ax[3] * 0.0286); HOME.dragT = HOME.t; }   // (v17.1)
   const was = HOME.pad || [];
   if (free && wfPad(now, was)) { HOME.pad = now; if (WF.card) input.pjx = input.pjy = 0; return; }   // (v16.4)
   for (let i = 0; i < n; i++) {
@@ -39189,10 +39194,68 @@ function hdChargeUi(k) { const b = btnEls.jump; if (!b) return; const on = k > 0
 // the camera: round you (yaw, pitch), a little ahead of you, pulled in off walls; it swings in behind you as you go
 // forward (riding, more), never while you've just dragged it
 const _hdA = new V3(), _hdB = new V3();
+/* =====================================================================
+   v17.1: LOOKING UP (Truss: "In free roam, you should be able to look up, and your head follows the direction you point
+   the camera as if looking there"). Drag up past level and the camera comes down low behind you and in closer, tilting up:
+   the towers, the mountain, whatever's flying over, the stars. You're still there along the bottom of it, looking at the
+   same thing: your head turns and tips back to wherever the camera points (your chest and your eyes go some of the way).
+   On your feet, on a ride, in the water, up in space and below deck; and your friends see where you're looking.
+   ===================================================================== */
+const HD_LEV = 0.04, HD_TOP = -1.2, HD_LOW = 0.95;   // (the camera's tilt: 0.95 high over you, 0.04 level, -1.2 all but straight up)
+const hdTop = () => (UF.io ? HD_LEV : OW.on || WD.area === 'deck' ? HD_TOP : WD.room || (WD.def && WD.def.room) ? -0.5 : -0.8);   // (a room's got a ceiling)
+function hdTilt(v) {   // (a drag, a stick: down past level it goes a bit quicker, so one good swipe gets you to the sky)
+  const S = HOME, p = S.pitch == null ? 0.3 : S.pitch; S.pitch = clamp(p + v * (p + v * 0.7 < HD_LEV ? 1.35 : 0.7), hdTop(), HD_LOW);
+}
+// how high up you are on what you're riding, and how near the camera may come to it
+function hdUpSize(Rd) {
+  if (!Rd) return HOME.swim ? [0.62, 1.4, 0.36] : [1.72, 0.9, 0.5]; const V = Rd.veh && VEH[Rd.veh]; if (!V) return [1.86, 1.3, 0.5];   // (swimming: from the water up)
+  return V.kind === 'ufo' ? [1.9, 5.2, 0.7] : V.kind === 'mount' ? [2.35, 2.7, 0.6] : V.kind === 'car' ? [1.55, (V.L || 4.4) / 2 + 1.5, 0.7] : V.kind === 'air' ? [1.5, 3.4, 0.4] : [1.7, (V.L || 3) / 2 + 1.3, 0.8];
+}
+function hdCamUp(outPos, outLook, fx, fz, ahead, ly, d, y0, th) {
+  const S = HOME, P = S.pos, Rd = S.ride || null, sea = OW.on ? -OW.o[1] : -1e9; if (y0 < sea) y0 = sea; const [hh, dm, hl] = S.pass ? [1.6, 3.6, 0.7] : hdUpSize(Rd), e = _sm(clamp((th + HD_LEV) / 0.36, 0, 1)), D0 = Math.cos(HD_LEV) * d - ahead;
+  let y = lerp(ly + Math.sin(HD_LEV) * d, y0 + hl, e), D = th > 0.3 ? clamp((y0 + hh - y) / Math.tan(th - 0.27), Math.min(dm, D0), D0) : D0;   // (you, always as far below the middle)
+  if (OW.on) { const l = owLandY(P.x - fx * D + OW.o[0], P.z - fz * D + OW.o[2], null) - OW.o[1] + 0.45; if (l > y) y = Math.min(l, y0 + 4); }   // (a hill behind you: up it, not into it)
+  const out = WD.def && WD.def.camOver && !OW.on; if (out) { WD.def.camOver(outPos, P.x - fx * D, y, P.z - fz * D); S.fpv = false; }
+  else {
+    const vy = y - ly, L = Math.hypot(D, vy); let t = L; for (let u = 0.3; u < 60; u += 0.3) { const w = Math.min(u, L), f = w / L; if (hdCamHit(P.x - fx * D * f, ly + vy * f, P.z - fz * D * f)) { t = Math.max(0.2, w - 0.45); break; } if (w >= L) break; }
+    let tr = t; if (!(WD.def && WD.def.cam && !OW.on)) { t = Math.min(L, hdCamOut(t, 0)); tr = hdCamTree(t, -fx * D / L, vy / L, -fz * D / L, ly, S.fpv); t = Math.min(L, hdCamOut(tr < 0 ? t : tr, 1)); }
+    const f = t / L; S.fpv = !S.ride && !S.pass && (tr < 0 || t < (S.fpv ? 1.0 : 0.75));   // (something right at your back: out of your own eyes)
+    const own = () => outPos.set(P.x + fx * 0.1, y0 + 1.66, P.z + fz * 0.1);
+    if (S.fpv) own(); else {
+      // (a steep hill at your back: closer in as you look further up, so you're still in the picture; no room at all: your own eyes)
+      const low = Math.tan(clamp(th - 0.36, -0.6, 1)), at = (q) => { outPos.set(P.x - fx * D * q, ly + vy * q, P.z - fz * D * q); const fl = hdFloorAt(outPos.x, outPos.z, Math.max(outPos.y, y0) + 0.3) + 0.38; if (outPos.y < fl) outPos.y = fl; return y0 + hh - outPos.y >= D * q * low; };
+      if (!at(f)) { let q = f; while (q > f * 0.16 && !at(q)) q -= f * 0.1; let a = q, b = Math.min(f, q + f * 0.1); for (let i = 0; i < 4; i++) { const m = (a + b) / 2; if (at(m)) a = m; else b = m; } if (!at(a) && !S.ride && !S.pass) { S.fpv = true; own(); } }
+      if (outPos.y < sea + 0.3) outPos.y = sea + 0.3;
+      const cb = WD.def && WD.def.cam; if (cb && !OW.on) { outPos.x = clamp(outPos.x, cb[0] + 0.3, cb[1] - 0.3); outPos.z = clamp(outPos.z, cb[2] + 0.3, cb[3] - 0.3); outPos.y = Math.min(outPos.y, cb[4]); }
+    }
+  }
+  const c = Math.cos(th) * 6.4; outLook.set(outPos.x + fx * c, outPos.y + Math.sin(th) * 6.4, outPos.z + fz * c); S.camT = 9;
+}
+// on your way again and not looking about: it comes back down by itself
+function hdCamLevel(dt, sp) {
+  const S = HOME; if (!(S.pitch < HD_LEV)) return; if (HDD.id != null || S.t - (S.dragT || -9) < 2 || sp < 2.4 || !S.ground || ufOn() || S.padUp) return; S.pitch = Math.min(0.1, S.pitch + dt * 0.75);
+}
+// ---- your head
+function hdEyes() {   // (where the camera points: which way, the world's; how far up. Near level is level: it sits a little over you as it is)
+  const S = HOME, on = S.camMode === 'street' && !S.lock && !S.say && !S.choice && !S.card && !OWX.scope && !OWX.organ, p = Math.max(S.pitch == null ? 0.3 : S.pitch, hdTop());
+  S.lookA = on ? S.yaw + Math.PI : null; S.lookU = p < HD_LEV ? HD_LEV - p : p > 0.42 ? (0.42 - p) * 0.9 : 0;
+}
+// o: the pose so far; face: which way the body's turned; tip: how far it's tipped forward (flat out: 1.25)
+function homeHead(o, dt, face, tip) {
+  const S = HOME, r = S.me, H = S.hd1 || (S.hd1 = { y: 0, u: 0, k: 0 }), A = S.act; if (!r || !r.v2) return;
+  if (r.neck.rotation.order !== 'YXZ') { r.neck.rotation.order = r.head.rotation.order = 'YXZ'; }   // (turned first, then tipped: looking up over your shoulder is up)
+  const on = S.lookA != null, a = on ? angTo(face, S.lookA) : 0, back = 1 - _sm(clamp((Math.abs(a) - 2.2) / 0.55, 0, 1)), busy = S.flip || S.down > 0 || S.em || S.pose || S.sliding > 0 || S.climb;   // (the camera in front of you: no neck goes that far round)
+  const ty = clamp(a, -1.35, 1.35) * back, tu = clamp(S.lookU || 0, -0.5, 1.16) * back, e = Math.min(1, dt * 9);
+  H.y += (ty - H.y) * e; H.u += (tu - H.u) * e; H.k += ((!on || busy ? 0 : A && A.kind !== 'jump' && A.kind !== 'mcall' && A.kind !== 'mtk' ? 0.35 : 1) - H.k) * Math.min(1, dt * 7); if (H.k < 0.004) return;
+  const flat = clamp((tip || 0) / 1.25, 0, 1), y = H.y * H.k * (1 - 0.6 * flat), u = H.u * H.k, lean = (tip || 0) + Math.max(0, (o.lean || 0) * 0.8 + Math.min(0, o.headX || 0)), hx = clamp(-u * 0.84 - lean * H.k, -1.0 - Math.min(0, o.headX || 0), 0.55);
+  o.hdY = (o.hdY || 0) + y * 0.8; o.chY = (o.chY || 0) + y * 0.13; o.spY = (o.spY || 0) + y * 0.07; o.hdX = (o.hdX || 0) + hx; if (u > 0) { o.chX = (o.chX || 0) - u * 0.11; o.spX = (o.spX || 0) - u * 0.05; }
+  o.gzX = clamp((a * back - H.y) / 0.4, -1, 1) * H.k; o.gzY = clamp(((S.lookU || 0) * back - H.u * 0.95) / 0.25, -1, 1) * H.k;
+}
 function hdCamWant(outPos, outLook) {
-  const S = HOME, P = S.pos, ride = !!S.ride || !!S.pass, big = (S.pass ? S.pass.k : ride && S.ride.veh) === 'ufo' ? 1.95 : UF.io ? 1.9 : S.pass ? (S.pass.k === 'car' ? 1.45 : 1.3) : ride && S.ride.veh ? (VEH[S.ride.veh].kind === 'car' ? 1.45 : 1.3) : 1, d = (ride ? 7.4 : 6.4) * big * (S.camZoom || 1), yaw = S.yaw, pit = S.pitch;
+  const S = HOME, P = S.pos, ride = !!S.ride || !!S.pass, big = (S.pass ? S.pass.k : ride && S.ride.veh) === 'ufo' ? 1.95 : UF.io ? 1.9 : S.pass ? (S.pass.k === 'car' ? 1.45 : 1.3) : ride && S.ride.veh ? (VEH[S.ride.veh].kind === 'car' ? 1.45 : 1.3) : 1, d = (ride ? 7.4 : 6.4) * big * (S.camZoom || 1), yaw = S.yaw, pit = Math.max(S.pitch == null ? 0.3 : S.pitch, hdTop());
   const fx = -Math.sin(yaw), fz = -Math.cos(yaw), lift = Math.max(0, S.y - (S.camY || 0)), ly = (S.camY || 0) + 1.3 + lift * 0.55 + (big - 1) * 1.2;
   const ahead = hdCamHit(P.x + fx * 1.4, ly, P.z + fz * 1.4) ? 0 : 1.4;   // (a little ahead of you: not inside a wall)
+  if (pit < HD_LEV) { hdCamUp(outPos, outLook, fx, fz, ahead, ly, d, (S.camY || 0) + lift * 0.55, -pit); return; } const was = S.fpv; S.fpv = false;   // (v17.1)
   outLook.set(P.x + fx * ahead, ly + (UF.io ? 1.9 : 0), P.z + fz * ahead);   // (v16.6: up at it, coming)
   const cp = Math.cos(pit), sp = Math.sin(pit);
   const cx = outLook.x + Math.sin(yaw) * cp * d, cy = ly + sp * d, cz = outLook.z + Math.cos(yaw) * cp * d;
@@ -39200,7 +39263,8 @@ function hdCamWant(outPos, outLook) {
   // then pulled in toward you off anything solid between (and up a bit, to see over your shoulder)
   const vx = cx - P.x, vy = cy - ly, vz = cz - P.z, L = Math.hypot(vx, vy, vz), inR = !!(WD.def && WD.def.cam && !wdBlock());
   let t = L;
-  for (let u = 0.3; ; u += 0.3) { const w = Math.min(u, L); if (hdCamHit(P.x + vx / L * w, ly + vy / L * w, P.z + vz / L * w)) { t = Math.max(0.2, w - 0.45); break; } if (w >= L) break; }   // (v15.3: right up to it, never into it; to its very end)
+  for (let u = 0.3; u < 90; u += 0.3) { const w = Math.min(u, L); if (hdCamHit(P.x + vx / L * w, ly + vy / L * w, P.z + vz / L * w)) { t = Math.max(0.2, w - 0.45); break; } if (w >= L) break; }   // (v15.3: right up to it, never into it; to its very end)
+  if (!inR) t = hdCamOut(t, 0);   // (v17.1)
   S.camT = inR || ride ? 9 : t;
   const k = inR ? 0 : clamp((1.6 - t) / 1.4, 0, 1);   // (v15.3: a wall right at your back: up over you, looking down at you instead of past you)
   let up = (1 - t / L) * (inR ? 0.5 : 1.4) * (1 - k) + 1.05 * k;   // (indoors: not so far up, looking down on you)
@@ -39208,7 +39272,9 @@ function hdCamWant(outPos, outLook) {
   const ox = P.x + vx / L * t, oy = ly + vy / L * t, oz = P.z + vz / L * t;
   if (up > 0.05 && hdCamHit(ox, oy + up, oz)) up = !hdCamHit(ox, oy + up * 0.66, oz) ? up * 0.66 : !hdCamHit(ox, oy + up * 0.33, oz) ? up * 0.33 : 0;   // (v15.0: not up into a tree; v15.3: as high as there's room)
   if (up > 0.05 && hdCamRoofed(P.x, ly + 0.35, P.z, ox, oy + up, oz, S.y || 0)) up = !hdCamRoofed(P.x, ly + 0.35, P.z, ox, oy + up * 0.5, oz, S.y || 0) ? up * 0.5 : 0;   // (v15.3: not looking at you through a porch roof)
-  outPos.set(ox, oy + up, oz);
+  outPos.set(ox, oy + up, oz); let own = false;
+  if (!inR) { const qx = ox - P.x, qy = oy + up - ly, qz = oz - P.z, M = Math.hypot(qx, qy, qz) || 1, tr = hdCamTree(M, qx / M, qy / M, qz / M, ly, was), m = tr < 0 ? M : Math.min(M, hdCamOut(tr, 1)); own = tr < 0; if (m < M) outPos.set(P.x + qx / M * m, ly + qy / M * m, P.z + qz / M * m); }   // (v17.1: past a treetop)
+  if (!ride && !inR && !UF.io && (own || (t < 0.85 && up < 0.45))) { S.fpv = true; outPos.set(P.x + fx * 0.1, (S.camY || 0) + lift * 0.55 + 1.66, P.z + fz * 0.1); outLook.set(outPos.x + fx * cp * 6.4, outPos.y - sp * 6.4, outPos.z + fz * cp * 6.4); return; }   // (v17.1)
   const fl = hdFloorAt(outPos.x, outPos.z, outPos.y) + 0.4; if (outPos.y < fl) outPos.y = fl;
   const cb = WD.def && WD.def.cam; if (cb) { outPos.x = clamp(outPos.x, cb[0] + 0.3, cb[1] - 0.3); outPos.z = clamp(outPos.z, cb[2] + 0.3, cb[3] - 0.3); outPos.y = Math.min(outPos.y, cb[4]); }   // (v15.0: indoors, inside its walls)
 }
@@ -39236,11 +39302,11 @@ function hdCamHit(x, y, z) {   // (something big and solid there: a house, a wal
     const w = s[1] - s[0], d = s[3] - s[2];
     if (w * d > 2.5 || (w > 0.9 && d > 0.9) || (Math.max(w, d) > 2.5 && s[4] > 3 && s[4] - (s[6] || 0) > 2)) return true;   // (v15.0: a crown; a wall one plank thick)
   }
-  if (wdBlock()) for (const s of HD_CAMSOLID) if (s[4] > y && (s[5] || 0) < y && x > s[0] && x < s[1] && z > s[2] && z < s[3]) return true;
+  if (wdBlock()) { for (const s of HD_CAMSOLID) if (s[4] > y && (s[5] || 0) < y && x > s[0] && x < s[1] && z > s[2] && z < s[3]) return true; if (y > 2.2 && y < 6 && hdCamRoof(HOME.rf || [], x, y, z)) return true; }   // (v17.1)
   return false;
 }
 function hdCamFollow(dt) {
-  const S = HOME, sp = Math.hypot(S.vel.x, S.vel.z);
+  const S = HOME, sp = Math.hypot(S.vel.x, S.vel.z); hdCamLevel(dt, sp);   // (v17.1)
   S.yaw -= (S.camStick || 0) * 2.4 * dt;
   if (S.camKeys) S.yaw -= S.camKeys * 2.0 * dt;
   // v15.3: jammed against something right behind you (and you're not turning it yourself): it swings round to where
@@ -39275,7 +39341,7 @@ window.addEventListener('pointermove', (e) => {
   HDD.x = e.clientX; HDD.y = e.clientY; HDD.moved += Math.abs(dx) + Math.abs(dy);
   if (HDD.moved < 7) return;
   const k = 5.2 / Math.max(320, VIEW.w);
-  HOME.yaw -= dx * k * 1.15; HOME.pitch = clamp(HOME.pitch + dy * k * 0.7, 0.04, 0.95); HOME.dragT = HOME.t;
+  HOME.yaw -= dx * k * 1.15; hdTilt(dy * k); HOME.dragT = HOME.t;
 });
 ['pointerup', 'pointercancel'].forEach((ev) => window.addEventListener(ev, (e) => {
   if (HDD.id == null || e.pointerId !== HDD.id) return;
@@ -39639,10 +39705,10 @@ function homeFrame(dt) {
   S.fog.mesh.visible = !S.fog.done || S.fog.k > 0;
   if (S.fog.done && S.fog.k > 0) { S.fog.k = Math.max(0, S.fog.k - dt * 1.6); S.fog.mesh.material.opacity = S.fog.k; }
   // you
-  homePoseMe(dt);
+  hdEyes(); homePoseMe(dt);   // (v17.1)
   if (OW.on && !S.ride) { if (S.climb) owClimbPose(); else if (S.swim) owSwimPose(); }   // (v16.0)
   if (S.mirW && CR.open) S.me.root.rotation.y -= CR.yawS + CR.spin;   // (v16.1: turned the way you've dragged it)
-  S.me.root.visible = !inMirror && !OWX.scope && !(S.ride && S.ride.veh && VEH[S.ride.veh].kind === 'car') && !(WDC.on && isGiftCard(WDC.o));   // (v15.0: in a car, out of sight; v15.4: at a present or a charm)
+  S.me.root.visible = !inMirror && !(S.fpv && S.camMode === 'street') && !OWX.scope && !(S.ride && S.ride.veh && VEH[S.ride.veh].kind === 'car') && !(WDC.on && isGiftCard(WDC.o));   // (v15.0: in a car, out of sight; v15.4: at a present or a charm)
   wfFrame(dt); if (S.pass) wfPassPose(); if (S.em) wfEmStep(dt); wfPepStep(dt); wfSideStep(dt); wfWay(); wfUiFrame(dt);   // (v16.4: friends in the world)
   // you in the mirror: the same, through the glass
   if (S.refl) {
@@ -39770,7 +39836,7 @@ function homeHand() { const r = HOME.me, h = (profile.hand === 'left' ? r.handL 
 // ---- poses: walking, standing, the four moves, knocked down, riding the tire swing
 function homePoseMe(dt) {
   const S = HOME, me = S.me, o = me.pose, B = BASE_POSE;
-  if (S.ride && !S.inside) { hdRidePose(o, dt); applyRig(me, o); placeBlob(me); return; }   // (v14.0: on your ride)
+  if (S.ride && !S.inside) { hdRidePose(o, dt); const fly = S.ride.veh === 'glider' && S.ride.fly; homeHead(o, dt, S.ride.kind === 'board' ? S.ride.h - Math.PI / 2 : S.ride.h, fly ? 1.25 : 0); applyRig(me, o); placeBlob(me); return; }   // (v14.0: on your ride; v17.1)
   Object.assign(o, B);
   const sp = Math.hypot(S.vel.x, S.vel.z), w = Math.min(1, sp / 2.4), run = S.ground ? clamp((sp - 3.2) / 3, 0, 1) : 0;   // (v14.0: a run)
   S.stride += sp * dt * (2.5 - 0.95 * run);
@@ -39807,6 +39873,7 @@ function homePoseMe(dt) {
   if (S.flip) { S.flip.t += dt; const k = clamp(S.flip.t / S.flip.T, 0, 1); if (k > 0.15 && k < 0.85) { crouch(o, 0.32, 0.2); o.thL = o.thR = -1.6; o.knL = o.knR = 2.1; o.shLx = o.shRx = -1.2; o.elL = o.elR = -1.8; o.lean = 0.5; } if (S.ground && S.flip.t > 0.2) S.flip = null; }
   if (S.em) wfEmPose(o, dt);   // (v16.4: waving, dancing)
   if (S.pose) S.pose(o, dt);   // (an encounter's: on the tire swing, at the mirror)
+  if (!(OW.on && (S.swim || S.climb))) homeHead(o, dt, S.face);   // (v17.1)
   applyRig(me, o);
   const sw2 = S.props.swing.ride;
   if (sw2) { const g = S.props.swing.g; me.root.position.set(g.position.x + Math.sin(S.props.swing.a) * 2.4, g.position.y - 2.4 - 0.12 + (1 - Math.cos(S.props.swing.a)) * 2.4, g.position.z); me.root.rotation.set(0, S.face, 0); }
@@ -40547,7 +40614,7 @@ async function homeStreet() {
   homeWait(8).then(() => {
     if ($('hmHint').textContent === hint) homeHint('');
     if (S.on && S.run === run && S.dragT < 0 && !$('hmHint').textContent) {   // (never dragged: show them)
-      const t = (hmTouch() ? 'DRAG THE SCREEN TO LOOK ROUND' : 'DRAG WITH THE MOUSE TO LOOK ROUND') + '  ·  HOLD JUMP FOR A MAX JUMP';
+      const t = (hmTouch() ? 'DRAG THE SCREEN TO LOOK ROUND, AND UP' : 'DRAG WITH THE MOUSE TO LOOK ROUND, AND UP') + '  ·  HOLD JUMP FOR A MAX JUMP';
       homeHint(t); homeWait(6).then(() => { if ($('hmHint').textContent === t) homeHint(''); });
     }
   });
@@ -47098,6 +47165,57 @@ function owLight(dt, snap) {   // (how much each place's look counts here; a ste
   if (OW.sun) { const d = _owSun.copy(E.sd).normalize(); OW.sun.g.position.copy(HOME.cam.position).addScaledVector(d, 285); OW.sun.g.lookAt(HOME.cam.position); OW.sun.d.material.color.copy(E.glow).lerp(OW_WHITE, 0.45); OW.sun.h.material.color.copy(E.glow); }
 }
 const OW_WHITE = new THREE.Color(1, 1, 1), _owSun = new V3(), _owD = new V3(), _owC2 = new THREE.Color();
+/* =====================================================================
+   v17.1: SOMETHING UP THERE. Now that you can look up: clouds right overhead by day, going by slowly; stars over the
+   places where it's night, and one falls now and then.
+   ===================================================================== */
+const OWSK = { c: null, m: null, t: 0, sh: null, next: 5, k: 0 };
+function owNight() {   // (how dark it is right overhead)
+  if (!OW.on || !OWE.top) return 0; const T = OWE.top, l = T.r * 0.3 + T.g * 0.59 + T.b * 0.11; return clamp((0.23 - l) / 0.15, 0, 1);
+}
+// four clouds seen from underneath, in one picture: two heaped ones, two thin high ones combed out by the wind
+function owHighTex() {
+  return canvasTex(1024, 512, (g) => {
+    const rnd = grassRnd(29);
+    for (let n = 0; n < 2; n++) {   // (heaps: big rounds that run together, a paler middle, the shade along one side)
+      const X = n * 512 + 256, Y = 128, B = []; for (let i = 0; i < 9; i++) { const u = (i / 8) * 2 - 1, e = Math.sqrt(1 - u * u * 0.8); B.push([X + u * 158 + (rnd() - 0.5) * 18, Y + (rnd() - 0.5) * 46 * e, 34 + 40 * e * (0.7 + rnd() * 0.45)]); }
+      const lay = (c, dx, dy, k) => { g.fillStyle = c; for (const [x, y, r] of B) { g.beginPath(); g.arc(x + dx, y + dy, Math.max(1, r * k), 0, 7); g.fill(); } }; lay('#d9cfe2', 0, 0, 1); lay('#f1ebf2', -5, -7, 0.9); lay('#ffffff', -12, -16, 0.68);
+    }
+    for (let n = 0; n < 2; n++) {   // (combs: long, thin, coming to a point at both ends)
+      const X = n * 512 + 256, Y = 384; g.save(); g.translate(X, Y); g.rotate(n ? 0.12 : -0.1);
+      for (let i = 0; i < 8; i++) { const k = i / 7 * 2 - 1, L = 226 * Math.sqrt(1 - k * k * 0.72) * (0.72 + rnd() * 0.28), y = k * 74, x = (rnd() - 0.5) * 70 + k * 34, h = 5 + rnd() * 8, b = 14 + rnd() * 12; g.fillStyle = 'rgba(255,255,255,' + (0.5 + rnd() * 0.36).toFixed(2) + ')'; g.beginPath(); g.moveTo(x - L, y + b); g.quadraticCurveTo(x - L * 0.2, y - h - b * 0.4, x + L, y - b * 0.4); g.quadraticCurveTo(x - L * 0.1, y + h, x - L, y + b); g.fill(); }
+      g.restore();
+    }
+  });
+}
+function owHighMake() {
+  const P = [], U = [], I = [], q = new THREE.Object3D(), v = new V3(); let n = 0;
+  //  which way, how high up the sky, how wide, which of the four
+  for (const [a, e, w, f] of [[0.4, 0.62, 108, 0], [1.75, 0.76, 92, 1], [2.9, 0.62, 150, 2], [4.1, 0.8, 100, 0], [5.3, 0.68, 140, 3], [0.95, 1.02, 120, 3], [3.4, 1.12, 96, 1], [5.0, 1.24, 104, 2], [2.2, 1.34, 74, 0]]) {
+    const R = 250; q.position.set(Math.sin(a) * Math.cos(e) * R, Math.sin(e) * R, Math.cos(a) * Math.cos(e) * R); q.up.set(-Math.sin(a), 0.2, -Math.cos(a)); q.lookAt(0, 0, 0); q.updateMatrix(); const u = (f % 2) / 2, t = 1 - Math.floor(f / 2) / 2;
+    for (const [x, y, s, r] of [[-1, 1, 0, 0], [1, 1, 1, 0], [-1, -1, 0, 1], [1, -1, 1, 1]]) { v.set(x * w / 2, y * w / 4, 0).applyMatrix4(q.matrix); P.push(v.x, v.y, v.z); U.push(u + s / 2, t - r / 2); } I.push(n, n + 2, n + 1, n + 1, n + 2, n + 3); n += 4;
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setIndex(I);
+  const m = OWSK.m = new THREE.MeshBasicMaterial({ map: owHighTex(), transparent: true, depthWrite: false, fog: false, side: THREE.DoubleSide }), c = OWSK.c = new THREE.Mesh(g, m); c.frustumCulled = false; c.renderOrder = -1; c.userData.noShadow = true; c.scale.setScalar(7); c.visible = false; scene.add(c);
+}
+function owHighStep(dt) {
+  const S = HOME, c = S.cam.position, day = 1 - owNight(), up = OW.on && !SP.z && cloudGroup.visible; OWSK.t += dt;
+  if (up && !OWSK.c) owHighMake(); if (OWSK.c) { const o = up ? clamp(day * 1.2, 0, 1) * (1 - clamp((SP.hi || 0) * 1.6, 0, 1)) : 0; OWSK.c.visible = o > 0.02; if (OWSK.c.visible) { OWSK.m.color.copy(OWE.cl); OWSK.m.opacity = 0.94 * o; OWSK.c.position.set(c.x, 0, c.z); OWSK.c.rotation.y = OWSK.t * 0.0022; } }
+  // a star falls (only when there's somebody looking up to see it)
+  const nt = owNight(), H = OWSK.sh; if (OW.on && !SP.z && nt > 0.5 && S.pitch < -0.1) OWSK.next -= dt;
+  if (OWSK.next <= 0 && OW.on) {
+    OWSK.next = 6 + Math.random() * 9; if (!OWSK.sh) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([0, 1, 0, 0, -1, 0, 1, 0, 0], 3)); g.setAttribute('color', new THREE.Float32BufferAttribute([1, 1, 1, 1, 1, 1, 0.05, 0.08, 0.16], 3)); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xeaf1ff, vertexColors: true, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, side: THREE.DoubleSide })); m.frustumCulled = false; m.renderOrder = -1; m.userData.noShadow = true; scene.add(m); OWSK.sh = { m, t: 9, p: new V3(), d: new V3() }; }
+    const Q = OWSK.sh, a = S.yaw + Math.PI + (Math.random() - 0.5) * 1.2, e = clamp(-S.pitch + 0.1 + Math.random() * 0.3, 0.3, 1.3); Q.t = 0; Q.p.set(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)); const s = Math.random() < 0.5 ? 1 : -1; Q.d.set(Math.cos(a) * s, -0.35 - Math.random() * 0.3, -Math.sin(a) * s).normalize();
+  }
+  if (H) { H.t += dt; const u = H.t / 0.75; H.m.visible = OW.on && u < 1; if (H.m.visible) { const R = 1700, at = _owD.copy(H.p).addScaledVector(H.d, u * 0.5).normalize().multiplyScalar(R).add(c); H.m.position.copy(at); H.m.lookAt(c); const l = new V3(-1, 0, 0), back = H.d.clone().multiplyScalar(-1).applyQuaternion(H.m.quaternion.clone().invert()); back.z = 0; back.normalize(); H.m.rotateZ(Math.atan2(back.y, back.x)); H.m.scale.set(270 * Math.min(1, u * 3), 3.4, 1); H.m.material.opacity = 0.9 * Math.sin(Math.min(1, u) * Math.PI) * nt; } }
+}
+// the warm air's column, thinner toward its edges (from underneath it looked like a glass tube)
+const owLiftMat = (map) => {
+  const m = new THREE.ShaderMaterial({ uniforms: { map: { value: map }, off: { value: map.offset }, rep: { value: map.repeat }, o: { value: 0 } }, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+    vertexShader: 'attribute float al; uniform vec2 off, rep; varying vec2 vU; varying float vA, vF; void main() { vU = uv * rep + off; vA = al; vec4 p = modelViewMatrix * vec4(position, 1.0); vF = abs(dot(normalize(normalMatrix * normal), normalize(-p.xyz))); gl_Position = projectionMatrix * p; }',
+    fragmentShader: 'uniform sampler2D map; uniform float o; varying vec2 vU; varying float vA, vF; void main() { vec4 t = texture2D(map, vU); gl_FragColor = vec4(t.rgb, t.a * vA * o * smoothstep(0.04, 0.72, vF)); \n#include <tonemapping_fragment>\n#include <encodings_fragment>\n }' });
+  m.opacity = 0; return m;
+};
 function owPaintSky() {
   const E = OWE, pos = sky.geometry.attributes.position, col = sky.geometry.attributes.color, A = col.array, c = _owC2, s = _owSun.copy(E.sd).normalize();
   for (let i = 0; i < pos.count; i++) {
@@ -47144,7 +47262,7 @@ function owOff() {   // (indoors, or back to the menu)
   for (const o of OW.kit) o.visible = o !== apronMesh; NETM.visible = G.park !== 'mine'; OW.kitZ = null; for (const id in OW.kits || {}) OW.kits[id].visible = false;   // (v17.0.1: kitZ: looked at again when you're next out there. Until now, out of a store and back onto Maple Street, the net and the lines came too)
   const cam = S.cam; cam.near = 0.12; cam.far = 420; cam.updateProjectionMatrix();
   owLifeOff(); owPlayOff();
-  WD.key = null; yardClose(true); ctClosePan(true); spSync(); spHelmsOff(); if (SP.st) SP.st.visible = false; if (SP.film) { SP.film = null; spWarpCv().hidden = true; } SP.hi = 0; OW.o = [0, 0, 0];   // (v17.0)
+  WD.key = null; yardClose(true); ctClosePan(true); spSync(); spHelmsOff(); if (SP.st) SP.st.visible = false; if (OWSK.c) OWSK.c.visible = false; if (OWSK.sh) OWSK.sh.m.visible = false; if (SP.film) { SP.film = null; spWarpCv().hidden = true; } SP.hi = 0; OW.o = [0, 0, 0];   // (v17.0)
   if (S.swim) S.swim = false;
 }
 // v16.5: from 70 metres off its ink lines, its people and its animals are a pixel or two each, and most of what it costs
@@ -47313,12 +47431,13 @@ function owNear(force) {
     const [ox, oy, oz] = A.at;
     if (id === 'block') {   // (its own lists change as you play there: read as they are)
       const B = WD.block || { solids: S.solids, rounds: S.rounds };
-      for (const s of B.solids) { if (s[7]) { const q = s.q || (s.q = owPolyOf(s, ox, oy, oz)); if (Math.hypot(q.x - x, q.z - z) < R + q.rad) N.g.push(q); continue; } const b = [(s[0] + s[1]) / 2 + ox, (s[2] + s[3]) / 2 + oz, (s[1] - s[0]) / 2, (s[3] - s[2]) / 2, 1, 0, Math.min(400, s[4] == null ? 99 : s[4]) + oy, (s[6] || 0) + oy - ((s[6] || 0) < 0.3 ? 4 : 0), s[5] ? 1 : 0]; if (b[6] > 90) { b[6] = oy + (s[1] - s[0] > 5 && s[3] - s[2] > 4 ? 3.0 : 3.6); b[8] = 1; } if (hit(b)) N.b.push(b); }
+      for (const s of B.solids) { if (s[7]) { const q = s.q || (s.q = owPolyOf(s, ox, oy, oz)); if (Math.hypot(q.x - x, q.z - z) < R + q.rad) N.g.push(q); continue; } const b = [(s[0] + s[1]) / 2 + ox, (s[2] + s[3]) / 2 + oz, (s[1] - s[0]) / 2, (s[3] - s[2]) / 2, 1, 0, Math.min(400, s[4] == null ? 99 : s[4]) + oy, (s[6] || 0) + oy - ((s[6] || 0) < 0.3 ? 4 : 0), s[5] ? 1 : 0]; if (b[6] > 90) { b[6] = oy + (s[1] - s[0] > 5 && s[3] - s[2] > 4 ? 3.0 : 3.6); b[8] = 1; if (s.rf === undefined) { s.rf = null; for (const q of S.rf || []) if (q[0] > s[0] && q[0] < s[1] && q[1] > s[2] && q[1] < s[3] && (!s.rf || q[4] < s.rf)) s.rf = q[4]; } if (s.rf) { b[6] = oy + s.rf; b.hs = 1; } } if (hit(b)) N.b.push(b); }
       for (const b of OW_HOUSE) { const q = b.slice(); q[0] += ox; q[1] += oz; q[6] += oy; q[7] += oy; if (hit(q)) N.b.push(q); }
       for (const q of B.rounds) if (Math.abs(q[0] + ox - x) < R && Math.abs(q[1] + oz - z) < R) N.r.push([q[0] + ox, q[1] + oz, q[2], (q[3] == null ? 60 : q[3]) + oy]);
       for (const p of HD.ramps) N.p.push(owRampW(p, A.at));
     } else { const Q = owAreaSol(id); if (Q) { for (const b of Q.b) if (hit(b)) N.b.push(b); for (const q of Q.r) if (Math.abs(q[0] - x) < R && Math.abs(q[1] - z) < R) N.r.push(q); for (const q of Q.g || []) if (Math.hypot(q.x - x, q.z - z) < R + q.rad) N.g.push(q); } const D = wdDef(id); for (const q of D.rounds || []) N.r.push([q[0] + ox, q[1] + oz, q[2], (q[3] == null ? 60 : q[3]) + oy]); for (const p of D.ramps || []) N.p.push(owRampW(p, A.at)); for (const l of D.lad || []) N.l.push(l.w || (l.w = [l[0] + ox, l[1] + oz, l[2] + oy, l[3] + oy, l[4], l[5]])); }   // (v16.5: ladders)
   }
+  owCamNear(N, x, z, R);   // (v17.1)
   return N;
 }
 const owRampW = (p, at) => p.w || (p.w = Object.assign({}, p, p.lo != null ? { lo: p.lo + at[1] } : {}, { x0: p.x0 + at[0], x1: p.x1 + at[0], z0: p.z0 + at[2], z1: p.z1 + at[2], h0: p.h0 + at[1], h1: p.h1 + at[1], src: p }));
@@ -47347,7 +47466,8 @@ function owFloor(lx, lz, ly) {
   for (const b of N.b) {
     if (!b[8] || (b[6] > lim + (b.low || 0) && !b[9]) || (b[6] <= f && !b[9])) continue;
     const dx = x - b[0], dz = z - b[1], u = dx * b[4] - dz * b[5], v = dx * b[5] + dz * b[4]; if (Math.abs(u) > b[2] + 0.1 || Math.abs(v) > b[3] + 0.1) continue;
-    let t = b[6]; if (b[9]) { t += b[9] * (1 - Math.min(1, Math.abs(v) / b[3])); if (t > lim + 0.25 || t <= f) continue; }   // (a roof: up to its ridge)
+    let t = b[6]; if (b.hs) { const q = hdRoofY(N.rf || [], x, z); if (q != null) t = q; if (t > y + 1.2 || t <= f) continue; }   // (v17.1: up on a house)
+    if (b[9]) { t += b[9] * (1 - Math.min(1, Math.abs(v) / b[3])); if (t > lim + 0.25 || t <= f) continue; }   // (a roof: up to its ridge)
     f = t; OWF.ter = false; OWF.wet = false;
   }
   for (const q of N.g) if (q.top <= lim && q.top > f && owInPoly(q, x, z)) { f = q.top; OWF.ter = false; OWF.wet = false; }
@@ -47486,8 +47606,61 @@ function owSplash() {   // (your board, bike or car stays behind when you go in:
   homeHint('YOU\'RE SWIMMING. YOUR RIDE\'S BACK ON THE RIDE BUTTON ONCE YOU\'RE OUT'); WD.hintT = 4;
 }
 // ---- the camera: what stands in its way out here, and the land
+// v17.1: what else is in the camera's way that you'd never bump into yourself. The roofs of the neighbourhood's houses
+// stop it like a wall (it went up into the attic: a white screen). A treetop doesn't: one that comes between you and the
+// camera has it come in among the leaves, to where they don't hide you any more (from inside a crown you see straight out).
+// HOME.rf: every house in the neighbourhood: [its middle x, z, half its walls' width, depth, how high they are, how much
+// higher the roof goes, half the roof's width, depth, its shape (0 four slopes, 1 a ridge along x, 2 a ridge along z, 3 flat)]
+// N.rf: the ones near you, out in the world; N.tp: treetops near you: [x, y, z, how big round, how high its trunk goes]
+function owCamNear(N, x, z, R) {
+  N.rf = []; N.tp = []; const S = HOME, tops = (L, ox, oy, oz) => { for (const t of L || []) if (Math.abs(t[0] + ox - x) < R && Math.abs(t[2] + oz - z) < R) N.tp.push([t[0] + ox, t[1] + oy, t[2] + oz, t[3], t[4] ? t[4] + oy : 0]); };
+  for (const id of OWA_IDS) {
+    const A = OWA[id], r = A.n || A.f || A.r, lx = x - A.at[0], lz = z - A.at[2], [ox, oy, oz] = A.at; if (lx < r[0] - 34 || lx > r[1] + 34 || lz < r[2] - 34 || lz > r[3] + 34) continue;
+    if (id !== 'block') { const P = PARKS[A.park]; if (P && P.g && id !== 'dokjaRoof' && id !== 'dokjaLot') tops(P.g.group.userData.crowns, ox, oy, oz); continue; }
+    tops(S.crowns, ox, oy, oz); for (const q of S.rf || []) if (Math.abs(q[0] + ox - x) < R + q[2] && Math.abs(q[1] + oz - z) < R + q[3]) N.rf.push([q[0] + ox, q[1] + oz, q[2], q[3], q[4] + oy].concat(q.slice(5)));
+  }
+}
+function hdCamRoof(L, x, y, z) {   // (in a roof, up in the attic, or in the top of its walls)
+  for (const c of L) {
+    const u = y - c[4]; if (u < -0.35 || u > c[5] + 0.2) continue; const ax = Math.abs(x - c[0]), az = Math.abs(z - c[1]);
+    if (u < 0.15 && ax < c[2] + 0.15 && az < c[3] + 0.15) return true;
+    if (!c[5] || u < -0.16) continue; const k = 1 - clamp(u / c[5], 0, 1); if (ax < c[6] * (c[8] === 1 ? 1 : k) + 0.2 && az < c[7] * (c[8] === 2 ? 1 : k) + 0.2) return true;
+  }
+  return false;
+}
+function hdRoofY(L, x, z) {   // (up on top of a house: how high its roof is just there. Till now you stood in it, not on it)
+  let best = null;
+  for (const c of L) {
+    const ax = Math.abs(x - c[0]), az = Math.abs(z - c[1]); let t = ax < c[2] + 0.1 && az < c[3] + 0.1 ? 0 : null;
+    if (c[5] && ax < c[6] && az < c[7]) t = c[8] === 1 ? c[5] * (1 - az / c[7]) + 0.08 : c[8] === 2 ? c[5] * (1 - ax / c[6]) + 0.08 : c[5] * (1 - Math.max(ax / c[6], az / c[7]));
+    if (t != null && (best == null || c[4] + t > best)) best = c[4] + t;
+  }
+  return best;
+}
+// the camera t metres from you, off along (dx, dy, dz): how far off it can be with no treetop hiding you. (Not as you run
+// or ride by: a tree's past in a moment. One that's all round you: left where it was; or, if a wall at your back has it
+// right up against the leaves, -1: out of your own eyes)
+function hdCamTree(t, dx, dy, dz, ly, was) {
+  const S = HOME, on = OW.on, T = on ? OW.near.tp : wdBlock() ? S.crowns : null; if (!T || !T.length) return t;
+  S.camTr = (S.ride && !S.inside ? Math.abs(S.ride.sp || 0) : Math.hypot(S.vel.x, S.vel.z)) < (S.camTr ? 4.4 : 3.4); if (!S.camTr || S.pass) return t;
+  const hx = S.pos.x + (on ? OW.o[0] : 0), hy = ly + 0.2 + (on ? OW.o[1] : 0), hz = S.pos.z + (on ? OW.o[2] : 0); let b = t, n = -1;
+  for (const c of T) {
+    const wx = c[0] - hx, wy = c[1] - hy, wz = c[2] - hz, r = c[3], w2 = wx * wx + wy * wy + wz * wz; if (w2 > (t + r) * (t + r)) continue;
+    if (c[4]) { const h2 = dx * dx + dz * dz || 1, k = (wx * dx + wz * dz) / h2, lx = wx - dx * k, lz = wz - dz * k; if (k > 1.65 && k < t && lx * lx + lz * lz < 0.2 && hy + dy * k - 0.5 < c[4]) b = Math.min(b, k - 0.55); }   // (its trunk)
+    const tc = wx * dx + wy * dy + wz * dz, q = w2 - tc * tc, ro = r + 0.1, ri = r * 0.78; if (q > ro * ro) continue;
+    const far = tc + Math.sqrt(ro * ro - q), ins = tc + Math.sqrt(Math.max(0, ri * ri - q)); if (far <= 0 || t <= ins) continue;   // (in front of you; or the camera's this side of it, or in it)
+    if (ins >= 1.1) b = Math.min(b, ins); else n = Math.max(n, far);
+  }
+  if (n >= 0 && b - n < 0.9) { b = t; if (t - n < (was ? 1.3 : 0.7)) return -1; }   // (one close round you, and no room between it and the camera)
+  if (b >= t) return t;
+  // (not with its nose right up against a leaf there, either: a little nearer you, if need be)
+  const by = (q) => { for (const c of T) { const wx = c[0] - hx - dx * q, wy = c[1] - hy + 0.2 - dy * q, wz = c[2] - hz - dz * q, m = wx * wx + wy * wy + wz * wz, r = c[3]; if (m > (r + 0.3) * (r + 0.3) || m < r * r * 0.6) continue; if (-(wx * dx + wy * dy + wz * dz) > -0.4 * r) return true; } return false; };
+  for (let q = b; q >= 1.1; q -= 0.2) if (!by(q)) return q;
+  return b;
+}
 function owCamHit(lx, ly, lz) {
   const x = lx + OW.o[0], y = ly + OW.o[1], z = lz + OW.o[2];
+  if (OW.near.rf && OW.near.rf.length && hdCamRoof(OW.near.rf, x, y, z)) return true;   // (v17.1)
   if (y < owLandY(x, z, null) + 0.25) return true;
   for (const t of OW.near.t2 || []) if (y > t[3] - 0.2 && y < t[4]) { const dx = x - t[0], dz = z - t[1], r = t[2] * (1.12 - 0.5 * (y - t[3]) / (t[4] - t[3])); if (dx * dx + dz * dz < r * r) return true; }   // (a treetop)
   for (const r of OW.near.p || []) { if (Math.abs(r.h1 - r.h0) < 1.2 || x < r.x0 - 0.2 || x > r.x1 + 0.2 || z < r.z0 - 0.2 || z > r.z1 + 0.2) continue; const h = hdRampH(r, x, z); if (y < h + 0.25 && y > (r.lo != null ? h - 0.9 : Math.min(r.h0, r.h1) - 2)) return true; }   // (inside a ramp)
@@ -47521,6 +47694,7 @@ function owFrame(dt) {
   if ((OW.plT = (OW.plT || 0) - dt) <= 0) { OW.plT = 0.35; owPlace(); owFlipSigns(x); if (OW.zone === 'open') { const n = owRegion(x, z, y); if (n !== OW.region) { OW.region = n; $('hmLab').textContent = n; $('hmLabS').textContent = ''; } } else OW.region = null; }
   if (!SP.z && OW.told !== 1 && (OW.toldT = (OW.toldT || 0) + dt) > 3.5 && !S.lock && !S.say && !S.choice && !S.card && !(S.opts && S.opts.mission)) {   // (the first time out here: a word about it)
     OW.told = 1; const W = wdW(); if (legend.home.walked && !W.told.includes('openworld')) { W.told.push('openworld'); saveLegend(); homeHint('EVERY ROAD GOES SOMEWHERE NOW · TAP THE MAP TO SEE THE WHOLE WORLD'); WD.hintT = 11; const M = $('hdMap'); M.classList.add('new'); setTimeout(() => M.classList.remove('new'), 11000); } else if (legend.home.walked && !W.told.includes('lands')) { W.told.push('lands'); saveLegend(); homeHint('NEW OUT HERE: TEN LANDMARKS TO WALK INTO, SEVEN TRAILS, 24 ANIMALS. YOUR FIELD GUIDE IS ON THE MAP'); WD.hintT = 12; const M = $('hdMap'); M.classList.add('new'); setTimeout(() => M.classList.remove('new'), 11000); } else if (legend.home.walked && !W.told.includes('pals164')) { W.told.push('pals164'); saveLegend(); homeHint('NEW: YOUR FRIENDS CAN COME OUT HERE WITH YOU · THE BLUE BUTTON BY THE MAP'); WD.hintT = 10; const M = $('wfBtn'); M.classList.add('new'); setTimeout(() => M.classList.remove('new'), 10000); }   // (v16.4)
+    else if (legend.home.walked && !W.told.includes('lookup') && !window.__noLookTell) { W.told.push('lookup'); saveLegend(); if ((S.dragT || -9) < 0 || !(S.pitch < 0)) { homeHint((hmTouch() ? 'NEW: DRAG UP TO LOOK UP' : 'NEW: DRAG UP WITH THE MOUSE TO LOOK UP') + '. YOUR HEAD TURNS TO WHERE YOU\'RE LOOKING'); WD.hintT = 9; } }   // (v17.1)
   }
   // (standing about: the next area over gets built now, a bit at a time, not while you're driving up to it)
   OW.stillT = Math.hypot(S.vel.x, S.vel.z) + (S.ride ? Math.abs(S.ride.sp || 0) : 0) < 0.3 ? (OW.stillT || 0) + dt : 0;
@@ -47651,7 +47825,7 @@ function owPads() {
 // ---- swimming: flat in the water, one arm over the other
 function owSwimPose() {
   const S = HOME, me = S.me, o = me.pose, sp = Math.hypot(S.vel.x, S.vel.z), k = clamp(sp / 2, 0, 1), t = OW.t * (3 + 3 * k), sea = -OW.o[1];
-  Object.assign(o, BASE_POSE); o.shLx = -1.6 - 1.5 * Math.sin(t) * k; o.shRx = -1.6 + 1.5 * Math.sin(t) * k; o.shLz = 0.5 * (1 - k); o.shRz = -0.5 * (1 - k); o.elL = o.elR = -0.35; o.thL = 0.35 * Math.sin(t * 2); o.thR = -0.35 * Math.sin(t * 2); o.knL = o.knR = 0.25; o.headX = -0.5 * k;
+  Object.assign(o, BASE_POSE); o.shLx = -1.6 - 1.5 * Math.sin(t) * k; o.shRx = -1.6 + 1.5 * Math.sin(t) * k; o.shLz = 0.5 * (1 - k); o.shRz = -0.5 * (1 - k); o.elL = o.elR = -0.35; o.thL = 0.35 * Math.sin(t * 2); o.thR = -0.35 * Math.sin(t * 2); o.knL = o.knR = 0.25; o.headX = -0.5 * k; homeHead(o, 1 / 60, S.face, 1.25 * k);   // (v17.1)
   applyRig(me, o); me.root.position.set(S.pos.x - Math.sin(S.face) * 0.75 * k, sea - 1.12 + 0.75 * k + Math.sin(OW.t * 1.8) * 0.05, S.pos.z - Math.cos(S.face) * 0.75 * k); me.root.rotation.set(0, S.face, 0); me.root.rotateX(1.28 * k);
   if (k > 0.3 && (S.fxW = (S.fxW || 0) + 0.016) > 0.12) { S.fxW = 0; homeFx('spray', S.pos.x, sea + 0.1, S.pos.z, 'chalkdust', 20, 0.05, 0.25); }
 }
@@ -48334,7 +48508,7 @@ function owPlayBuild() {
   const rg = new THREE.TorusGeometry(1, 0.07, 8, 40), mk = (c, o) => { const m = new THREE.Mesh(rg, new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, fog: false })); m.visible = false; scene.add(m); return m; }; OWP2.gate = [mk(0xffd23f, 0.95), mk(0xffffff, 0.45)];
   // the warm air: a column of soft gold bands winding up, and rings rising in it
   const lt = canvasTex(64, 64, (g, w, h) => { const im = g.createImageData(w, h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const v = (x / w + y / h) % 1, a = Math.pow(0.5 + 0.5 * Math.cos(v * Math.PI * 2), 4), i = (y * w + x) * 4; im.data[i] = 255; im.data[i + 1] = 238; im.data[i + 2] = 190; im.data[i + 3] = 30 + a * 150; } g.putImageData(im, 0, 0); }); lt.wrapS = lt.wrapT = THREE.RepeatWrapping; lt.repeat.set(2, 4);
-  OWP2.liftT = lt; const cyl = new THREE.CylinderGeometry(1, 0.7, 1, 20, 4, true); cyl.translate(0, 0.5, 0); { const p = cyl.attributes.position, c = new Float32Array(p.count * 4); for (let i = 0; i < p.count; i++) { c.set([1, 1, 1, [0.55, 1, 0.9, 0.5, 0][Math.round(p.getY(i) * 4)]], i * 4); } cyl.setAttribute('color', new THREE.BufferAttribute(c, 4)); } OWP2.lifts = Array.from({ length: 3 }, () => { const m = new THREE.Mesh(cyl, new THREE.MeshBasicMaterial({ map: lt, transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: false, vertexColors: true, opacity: 0.5 })); m.visible = false; scene.add(m); return m; });
+  OWP2.liftT = lt; const cyl = new THREE.CylinderGeometry(1, 0.7, 1, 20, 4, true); cyl.translate(0, 0.5, 0); { const p = cyl.attributes.position, c = new Float32Array(p.count * 4); for (let i = 0; i < p.count; i++) { c.set([1, 1, 1, [0.55, 1, 0.9, 0.5, 0][Math.round(p.getY(i) * 4)]], i * 4); } cyl.setAttribute('al', new THREE.BufferAttribute(Float32Array.from({ length: p.count }, (_, i) => c[i * 4 + 3]), 1)); } OWP2.lifts = Array.from({ length: 3 }, () => { const m = new THREE.Mesh(cyl, owLiftMat(lt)); m.onBeforeRender = () => { m.material.uniforms.o.value = m.material.opacity; }; m.visible = false; scene.add(m); return m; });
   { const rg2 = new THREE.TorusGeometry(1, 0.012, 5, 40); rg2.rotateX(Math.PI / 2); OWP2.puffs = Array.from({ length: 5 }, () => { const m = new THREE.Mesh(rg2, new THREE.MeshBasicMaterial({ color: 0xffe9b0, transparent: true, opacity: 0.4, depthWrite: false, fog: false })); m.visible = false; scene.add(m); return m; }); }
   OW.lifts = OW_LIFTS;
 }
@@ -51338,7 +51512,8 @@ function spSkyOn(Z) {
 }
 // ---- each frame: everything far off keeps its distance
 function spSkyStep(dt) {
-  const Z = SP.z, S = HOME, c = S.cam.position, k = Z ? Z.lk.stars : SP.hi; if (k > 0.01) spStarsOn();
+  const Z = SP.z, S = HOME, c = S.cam.position, k = Z ? Z.lk.stars : Math.max(SP.hi || 0, owNight() * 0.9); owHighStep(dt); if (k > 0.01) spStarsOn();   // (v17.1: at night, down here too)
+ 
   if (SP.st) { SP.st.visible = OW.on && k > 0.01; if (SP.st.visible) { SP.st.position.copy(c); SP.stK(dt, k); } }
   if (Z) for (const b of Z.bod || []) { b.m.visible = OW.on; if (b.fix) b.m.position.set(Z.at[0] - OW.o[0] + b.q.x, Z.at[1] - OW.o[1] + b.q.y, Z.at[2] - OW.o[2] + b.q.z); else b.m.position.copy(c).add(b.q); const B = b.m.userData.ball; B.rotation.y += dt * (b.w > 40 ? 0.004 : 0.012); if (b.m.userData.cloud) { const c = b.m.userData.cloud; c.rotation.copy(B.rotation); c.rotation.y = B.rotation.y * 1.35; } }
   if (Z && Z.sheet) { Z.sheet.visible = OW.on; const b = Z.bod[0]; Z.sheet.position.copy(b.m.position); }
@@ -52418,7 +52593,7 @@ function wfPacket(now) {
   const f = (S.ground ? B.ground : 0) | (S.swim && !R ? B.swim : 0) | (S.climb ? B.climb : 0) | (S.sliding > 0 ? B.slide : 0) | (S.down > 0 ? B.down : 0) | (S.charge || (R && (R.beam || R.mine)) ? B.charge : 0) | (R && R.fly ? B.fly : 0) |
     (busy ? B.busy : 0) | (S.grind ? B.grind : 0) | (wfPetOut() ? B.pet : 0) | (S.onTer !== false ? B.ter : 0) | (OWP2 && OWP2.run ? B.run : 0);
   const D = { w: 1, t: Math.round(now), p: [r2(S.pos.x + o[0]), r2(S.y + o[1]), r2(S.pos.z + o[2])], h: r2(R ? R.h : S.face), v: [r2(S.vel.x), S.ground ? 0 : r2(S.vy), r2(S.vel.z)], f };
-  if (z) D.z = z; if (S.pass) D.in = S.pass.id;
+  if (z) D.z = z; if (S.pass) D.in = S.pass.id; if (S.lookA != null) D.l = [r2(angTo(0, S.lookA)), r2(S.lookU || 0)];   // (v17.1)
   if (R) D.r = [String(R.kind), r2(R.lean), r2(R.sp), r2(R.climb || 0)];
   if (WF.actN) D.a = [WF.actK, WF.actN];
   if (WF.trN) D.k = [WF.trK, WF.trN];
@@ -52450,7 +52625,7 @@ function wfPump(dt) {
   }
   if (!WF.out) { WF.out = true; WF.bye = 0; WF.sendT = 0; WF.evN = Math.max(WF.evN, Math.floor(Date.now() / 1000) % 1e6 * 10); }
   wfKept(true); wfStale(now);
-  const S = HOME, mv = Math.hypot(S.vel.x, S.vel.z) > 0.05 || !S.ground || !!S.act || !!(S.ride && Math.abs(S.ride.sp) > 0.05), o = OW.on ? OW.o : [0, 0, 0];
+  const S = HOME, mv = Math.hypot(S.vel.x, S.vel.z) > 0.05 || !S.ground || !!S.act || !!(S.ride && Math.abs(S.ride.sp) > 0.05) || Math.abs(angTo(WF.yw || 0, S.yaw)) + Math.abs((WF.pw || 0) - S.pitch) > 0.08, o = OW.on ? OW.o : [0, 0, 0]; if (mv) { WF.yw = S.yaw; WF.pw = S.pitch; }   // (v17.1: looking about counts)
   WF.moveT = mv ? 0.6 : Math.max(0, WF.moveT - dt);
   let near = false, any = false; for (const M of wfOut()) { any = true; if (M.z !== wfZone() || Math.hypot(M.x - S.pos.x - o[0], M.zz - S.pos.z - o[2]) < 700) near = true; }
   WF.sendT -= dt; if (WF.sendT > 0) return;
@@ -52487,7 +52662,7 @@ function wfTake(M, D, now) {   // (nothing from another phone is trusted to be a
   const p = Array.isArray(D.p) ? D.p : [], v = Array.isArray(D.v) ? D.v : [], r = Array.isArray(D.r) ? D.r : null;
   const s = { t, x: wfNum(p[0], -4000, 6000), y: wfNum(p[1], -200, 900), zz: wfNum(p[2], -4000, 6000), h: wfNum(D.h, -1e5, 1e5), vx: wfNum(v[0], -70, 70), vy: wfNum(v[1], -60, 60), vz: wfNum(v[2], -70, 70), f: wfNum(D.f, 0, 65535) | 0,
     z: typeof D.z === 'string' && /^[A-Za-z0-9]{1,16}$/.test(D.z) ? D.z : '', r: r && wfRideOk(r[0]) ? String(r[0]) : '', lean: r ? wfNum(r[1], -1.5, 1.5) : 0, sp: r ? wfNum(r[2], -20, 80) : 0, cl: r ? wfNum(r[3], -40, 40) : 0 };
-  M.pass = typeof D.in === 'string' ? D.in.slice(0, 64) : '';
+  M.pass = typeof D.in === 'string' ? D.in.slice(0, 64) : ''; M.hl = Array.isArray(D.l) ? [wfNum(D.l[0], -7, 7), wfNum(D.l[1], -1.6, 1.6)] : null;   // (v17.1)
   const first = !M.st, L = M.q[M.q.length - 1]; if (L && (L.z !== s.z || Math.hypot(L.x - s.x, L.zz - s.zz) > 12 + 90 * (t - L.t) / 1000)) { M.q = []; M.snap = true; }   // (somewhere else all at once: a fast travel, a door)
   M.q.push(s); if (M.q.length > 14) M.q.shift(); M.st = s; M.gone = false; M.quiet = !!(s.f & WF_BIT.busy);
   const A = Array.isArray(D.a) ? D.a : null; if (A && A[1] !== M.actN) { if (M.actN != null) M.actNew = String(A[0]).slice(0, 8); M.actN = A[1]; }
@@ -52531,7 +52706,7 @@ function wfWhereAt(M, now, dt) {
    v16.4: a friend, drawn: the look they've made, posed by the very same code that poses you (their numbers are put where
    yours are for a moment, then yours put back), so whatever you can do out here, you can see them do.
    ===================================================================== */
-const WF_KEYS = ['me', 'pos', 'y', 'vy', 'vel', 'face', 'ground', 'stride', 'act', 'charge', 'sliding', 'down', 'flip', 'pose', 'ride', 'trick', 'grind', 'onRamp', 'onTer', 'qpAir', 'inside', 'climb', 'climbP', 'swim', 'props', 'hand', 'em', 'fxW'];
+const WF_KEYS = ['me', 'pos', 'y', 'vy', 'vel', 'face', 'ground', 'stride', 'act', 'charge', 'sliding', 'down', 'flip', 'pose', 'ride', 'trick', 'grind', 'onRamp', 'onTer', 'qpAir', 'inside', 'climb', 'climbP', 'swim', 'props', 'hand', 'em', 'fxW', 'lookA', 'lookU', 'hd1'];   // (v17.1: where they're looking)
 const WF_KEEP = {}, WF_PROPS = { swing: { ride: null } }, _wfV = new V3();
 function wfAs(M, fn) {
   const S = HOME, s = M.body.s; for (const k of WF_KEYS) { WF_KEEP[k] = S[k]; S[k] = s[k]; }
@@ -52552,7 +52727,7 @@ function wfTag(text, col) {   // (a dark tag, a stripe in their colour)
 function wfBodyOn(M) {
   const rig = makeRig(wfLookOf(M)); rig.sayUp = 1.0; rig.pose = Object.assign({}, BASE_POSE); const into = wfInto(); into.add(rig.root); const tag = wfTag(M.name, M.col); into.add(tag);
   M.body = { trail: unpackProfile(M.pr.look).trail || '', rig, tag, tagK: M.name + M.col, into, lk: wfLookKey(M), rides: {}, pet: null, n: 0,
-    s: { me: rig, pos: new V3(), y: 0, vy: 0, vel: new V3(), face: 0, ground: true, stride: 0, act: null, charge: null, sliding: 0, down: 0, flip: null, pose: null, ride: null, trick: null, grind: null, onRamp: null, onTer: true, qpAir: null, inside: false, climb: null, climbP: 0, swim: false, props: WF_PROPS, hand: unpackProfile(M.pr.look).hand, em: null, fxW: 0 } };
+    s: { me: rig, pos: new V3(), y: 0, vy: 0, vel: new V3(), face: 0, ground: true, stride: 0, act: null, charge: null, sliding: 0, down: 0, flip: null, pose: null, ride: null, trick: null, grind: null, onRamp: null, onTer: true, qpAir: null, inside: false, climb: null, climbP: 0, swim: false, props: WF_PROPS, hand: unpackProfile(M.pr.look).hand, em: null, fxW: 0, lookA: null, lookU: 0, hd1: null } };
 }
 function wfBodyOff(M) {
   const B = M.body; if (!B) return; M.body = null; if (B.rig.root.parent) B.rig.root.parent.remove(B.rig.root); disposeRig(B.rig);
@@ -52601,6 +52776,7 @@ function wfFrame(dt) {
     if (M.flNew) { M.flNew = false; s.flip = { t: 0, T: 0.95 }; }
     if (s.em) { s.em.t += dt; if (s.em.t > s.em.T || (M.sp > 0.9 && s.em.k !== 'five') || Rd || !s.ground) s.em = null; }
     M.snap = false; B.rig.root.visible = vis; if (Rd) Rd.m.g.visible = vis;
+    s.lookA = M.hl ? M.hl[0] : null; s.lookU = M.hl ? M.hl[1] : 0;   // (v17.1)
     if (vis && (d < 70 || B.n % 2 === 0)) wfAs(M, () => { homePoseMe(d < 70 ? dt : dt * 2); if (OW.on && !HOME.ride) { if (HOME.climb) owClimbPose(); else if (HOME.swim) owSwimPose(); } });
     if (Rd && Rd.veh && VEH[Rd.veh].kind === 'car') B.rig.root.visible = false;   // (at the wheel, out of sight: as you are)
     let row = 0; if (M.pass) { const D = M.pass === NET.me ? S.ride && S.ride.m : (WF.mates.get(M.pass) || {}).body && WF.mates.get(M.pass).body.s.ride && WF.mates.get(M.pass).body.s.ride.m, k = M.pass === NET.me ? S.ride && wfSeatKind(S.ride.kind) : wfSeatKind((WF.mates.get(M.pass) || {}).r || ''); if (k && k !== 'car' && D && vis) wfSeatPose(B.rig, D.g, k, s.pos, s.y); else B.rig.root.visible = false; row = 1 + [...WF.mates.values()].filter((Q) => Q.st && Q.pass === M.pass && Q.id < M.id).length; }   // (riding along: in their seat; in a car, out of sight, their name over the driver's)
@@ -52867,7 +53043,8 @@ function wfStops(out) {   // (what a friend beside you is good for)
   if (WF.fiveOut && WF.fiveOut.until > now && S.em) return; const I = WF.fiveIn; if (I && I.until > now) { const M = WF.mates.get(I.id); if (M && M.st && M.body && !M.r) at(M, 'wf_five', 3.4, 'HIGH FIVE ' + M.name, wfFive); return; }
   const M = wfNear(2.6); if (M && !(M.f & (WF_BIT.busy | WF_BIT.run | WF_BIT.swim)) && (M.f & WF_BIT.ground)) at(M, 'wf_pep', 2.6, 'PEPPER WITH ' + M.name, () => wfPepGo(M));
 }
-function wfPepNew(M) { if (!WF.ballM) wfPepMade(); WF.pep = { id: M.id, n: 0, F: null, turn: '', lag: WF.lag || 0.24, at: 0, T: 0 }; HOME.em = null; WF.dead = null; owPlayBuildIf(); wfSide(M, 0.62); WF.pep.pit = HOME.pitch; WF.pep.zoom = HOME.camZoom; HOME.camZoom = 1.28 * (HOME.camZoom || 1); if (WF.cam) WF.cam.pit = 0.06; else WF.cam = { yaw: HOME.yaw, pit: 0.06, t: 0 }; return WF.pep; }
+function wfPepNew(M) { if (!WF.ballM) wfPepMade(); WF.pep = { id: M.id, n: 0, F: null, turn: '', lag: WF.lag || 0.24, at: 0, T: 0 }; HOME.em = null; WF.dead = null; owPlayBuildIf(); wfSide(M, 0.62); WF.pep.pit = Math.max(0.1, HOME.pitch);   // (v17.1)
+  WF.pep.zoom = HOME.camZoom; HOME.camZoom = 1.28 * (HOME.camZoom || 1); if (WF.cam) WF.cam.pit = 0.06; else WF.cam = { yaw: HOME.yaw, pit: 0.06, t: 0 }; return WF.pep; }
 function wfPepMade() {
   const m = new THREE.Mesh(PG.ball, toonMat({ map: ballTexOf(ballArt(legend.ball || 'classic')).tex, gradientMap: toonGrad })); m.scale.setScalar(0.42); m.castShadow = true; m.visible = false; scene.add(m); WF.ballM = m;
   const rg = new THREE.RingGeometry(0.86, 1, 40), mk = (o) => { const r = new THREE.Mesh(rg, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: o, depthWrite: false, fog: false })); r.rotation.x = -Math.PI / 2; r.renderOrder = 4; r.visible = false; scene.add(r); return r; }; WF.rings = [mk(0.95), mk(0.7)];
