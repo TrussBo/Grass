@@ -3534,7 +3534,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
 (() => {
 'use strict';
 // The version: shown in SETTINGS and on the cover of the guide book. Raise it with every update, then rebuild the guide.
-const VERSION = '17.0';
+const VERSION = '17.0.1';
 const $ = (id) => document.getElementById(id);
 const errBox = $('err');
 function showError(msg) { errBox.textContent = msg; errBox.hidden = false; }
@@ -13348,7 +13348,7 @@ Object.assign(PARKS, {
   ship: { name: 'THE SHIP', surface: 'deck', sky: [0x020208, 0x080616, 0x140e2a], sky2: { hor: 0x0c0a1e, low: 0x080716, mid: 0x050410, top: 0x02020a, sun: [0.9, 0.1, -0.3], glow: 0x3a5aa0, k: 0.3 }, apron: false, fog: [0x0c0a1e, 60, 260], hemi: [0xb4a8ff, 0x2a4a50, 0.62], sun: [0xe0f0ff, 0.66], rim: [0x7dffcf, 0.42], noScenery: true, build: buildShip5 },
 });
 function setPark(id) {
-  id = PARKS[id] ? id : 'hood'; if (id === 'mine' && !MINE.c) mineUse(); NETM.visible = id !== 'mine';   // (v17.0)
+  id = PARKS[id] ? id : 'hood'; if (id === 'mine' && !MINE.c) mineUse(); if (!OW.on) NETM.visible = id !== 'mine';   // (v17.0; v17.0.1: out in the world, owCourts says)
   const P = PARKS[id];
   if (!P.g) { P.g = P.build(); scene.add(P.g.group); if (window.WD_READY) wdDress(id, P.g); makeWalkers(P); warmShaders(); }   // (v15.0: THE WORLD's additions)
   if (P.g.people && !P.g.people.length && P.g.walkers && !P.g.owWalk) { P.g.owWalk = 1; makeWalkers(P); }   // (v16.0: built on the way there, its people not yet)
@@ -25800,6 +25800,13 @@ const appPoint = (cx, cy) => (VIEW.rot ? { x: cy, y: window.innerWidth - cx } : 
 // The floating stick: its base appears under your left thumb wherever it lands in the left part of the screen
 const joy = $('joy'), knob = $('knob'), zone = $('stickZone');
 let joyId = null, joyBase = { x: 0, y: 0 };
+const joyF = [];   // (v17.0.1: every finger on the stick's side, where it landed and where it is; joyId's the one that has the stick)
+const joyBy = (id) => joyF.find((f) => f.id === id);
+function joyDrop(id) { const k = joyF.findIndex((f) => f.id === id); if (k >= 0) joyF.splice(k, 1); }
+function joyTake(f) { joyId = f.id; joyPlace({ clientX: f.cx, clientY: f.cy }); joyMove({ clientX: f.x, clientY: f.y }); }
+function joyPull(f) { const a = appPoint(f.cx, f.cy), b = appPoint(f.x, f.y); return Math.hypot(b.x - a.x, b.y - a.y) / ((joy.offsetWidth || 120) * 0.36); }   // (how far it's come since it landed: 1 is all the way over)
+// a finger that was on the stick when everything was let go of (a cutscene, the count after a pause, somebody talking) has it back as soon as it moves
+const joyMay = () => !$('controls').hidden && !(HOME.on && (HOME.say || HOME.choice || HOME.card || HOME.lock));
 function joyPlace(e) {
   const p = appPoint(e.clientX, e.clientY), r = joy.offsetWidth / 2 || 60;
   const R = JOY && JOY.side === 'R';   // (v12.2: the layout can put the stick on the right)
@@ -25817,13 +25824,17 @@ function joyMove(e) {
   knob.style.transform = `translate(${dx}px, ${dy}px)`;
 }
 function joyRest() { joy.classList.remove('live'); knob.style.transform = ''; joyHome(); }   // (v12.2: back where the layout rests it)
-zone.addEventListener('pointerdown', (e) => {
-  if (joyId !== null) return;
-  joyId = e.pointerId; try { zone.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ }
-  joyPlace(e); joyMove(e); e.preventDefault();
+zone.addEventListener('pointerdown', (e) => {   // (v17.0.1: a new thumb has the stick, unless the one on it is moving this very moment)
+  joyDrop(e.pointerId); const now = performance.now(), had = joyBy(joyId), f = { id: e.pointerId, cx: e.clientX, cy: e.clientY, x: e.clientX, y: e.clientY, t: now };
+  joyF.push(f); if (joyF.length > 6) joyF.shift(); try { zone.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ }
+  if (!had || now - had.t > 120) joyTake(f); e.preventDefault();
 });
-zone.addEventListener('pointermove', (e) => { if (e.pointerId === joyId) joyMove(e); });
-const joyEnd = (e) => { if (e.pointerId !== joyId) return; joyId = null; input.tjx = input.tjy = 0; joyRest(); };
+zone.addEventListener('pointermove', (e) => {
+  const f = joyBy(e.pointerId); if (!f) return; if (e.pointerType === 'mouse' && !e.buttons) { joyEnd(e); return; }
+  const now = performance.now(); f.x = e.clientX; f.y = e.clientY; f.t = now; if (f.id === joyId) { joyMove(e); return; }
+  const had = joyBy(joyId); if (had ? joyPull(f) > 0.3 && (now - had.t > 120 || Math.hypot(input.tjx, input.tjy) < 0.3) : joyMay()) joyTake(f);   // (another finger that only rests there leaves it be)
+});
+const joyEnd = (e) => { joyDrop(e.pointerId); if (e.pointerId !== joyId) return; joyId = null; input.tjx = input.tjy = 0; joyRest(); };
 ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((ev) => zone.addEventListener(ev, joyEnd));
 for (const [a, el] of Object.entries(btnEls)) {
   el.addEventListener('pointerdown', (e) => { e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ } press(a); });
@@ -25838,6 +25849,56 @@ let gbPress = null;
 gbBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); try { gbBtn.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ } gbPress = { t0: performance.now(), pocketed: false }; });
 const gbUp = () => { if (gbPress && !gbPress.pocketed) input.edge.gbTap = true; gbPress = null; $('gbHold').style.width = '0%'; };
 ['pointerup', 'pointercancel'].forEach((ev) => gbBtn.addEventListener(ev, gbUp));
+/* =====================================================================
+   v17.0.1: FINGERS THE PHONE FORGETS (Truss: "Joy stick got stuck": the stick held over with nobody on it, his player
+   running off the court). An iPhone can stop telling a page about a finger partway: held still for a moment, a thumb can
+   turn into one of the phone's own gestures, and then neither "it moved" nor "it lifted" ever comes. Three things now:
+     1. on the game itself a finger is the game's from the moment it lands (its touchstart is taken), so the phone has
+        nothing to turn it into;
+     2. every finger is kept track of twice, by its pointer events and by its touch events. What the first miss (it moved,
+        it lifted, it landed), the second fill in, for everything in the game that follows a finger;
+     3. the stick always goes to the thumb that's really there: a new one takes over from one that's gone quiet.
+   ===================================================================== */
+const FG = { m: new Map(), ok: false, made: 0, n: { up: 0, move: 0, down: 0 } };   // (m: every finger down, by its pointer; ok: this browser sends both, the pointer's first)
+const fgOf = (tid) => { for (const p of FG.m.values()) if (p.tid === tid) return p; return null; };
+function fgSend(type, p, x, y) {   // (what the phone should have said)
+  if (typeof PointerEvent !== 'function') return; const up = type === 'pointerup' || type === 'pointercancel', el = p.el && p.el.isConnected ? p.el : document;
+  FG.n[up ? 'up' : type === 'pointermove' ? 'move' : 'down']++; FG.made++;
+  try { el.dispatchEvent(new PointerEvent(type, { pointerId: p.id, pointerType: p.kind || 'touch', isPrimary: p.first, bubbles: true, composed: true, cancelable: type !== 'pointercancel', clientX: x, clientY: y, screenX: x, screenY: y, button: type === 'pointermove' ? -1 : 0, buttons: up ? 0 : 1, pressure: up ? 0 : 0.5, width: 1, height: 1 })); } catch (_) { /* (an old phone: the stick lets go by itself, below) */ }
+  finally { FG.made--; if (up) FG.m.delete(p.id); }
+}
+// it's gone, and its pointer never said so (a moment later, in case that's still on its way)
+function fgGone(p, type) { if (p.end) return; p.end = true; setTimeout(() => { if (FG.m.get(p.id) === p) fgSend(type, p, p.x, p.y); }, 0); }
+window.addEventListener('pointerdown', (e) => {   // (a pen's one too: some tell the page about it both ways as well)
+  if (e.pointerType !== 'mouse') FG.m.set(e.pointerId, { id: e.pointerId, kind: e.pointerType || 'touch', el: e.target, x: e.clientX, y: e.clientY, tid: null, at: performance.now(), off: 0, lost: false, end: false, first: !!e.isPrimary });
+}, true);
+window.addEventListener('pointermove', (e) => { const p = FG.m.get(e.pointerId); if (p) { p.x = e.clientX; p.y = e.clientY; if (!FG.made) { p.off = 0; p.lost = false; } } }, true);
+for (const ev of ['pointerup', 'pointercancel']) window.addEventListener(ev, (e) => FG.m.delete(e.pointerId), true);
+function fgTouch(e) {
+  const T = [...e.changedTouches], now = performance.now(), live = new Set([...e.touches].map((t) => t.identifier));
+  if (e.type === 'touchstart') for (const t of T) {
+    const old = fgOf(t.identifier); if (old) { old.tid = null; fgSend('pointercancel', old, old.x, old.y); }   // (its number's been given to a new finger: it's long gone)
+    let b = null, bd = 7; for (const p of FG.m.values()) { const d = Math.abs(p.x - t.clientX) + Math.abs(p.y - t.clientY); if (p.tid == null && !p.end && d < bd && now - p.at < 900) { bd = d; b = p; } }
+    if (b) { b.tid = t.identifier; FG.ok = true; }
+    else if (FG.ok) { const p = { id: 70000 + (FG.n.down % 9000), el: t.target, x: t.clientX, y: t.clientY, first: e.touches.length === 1 }; fgSend('pointerdown', p, p.x, p.y); const q = FG.m.get(p.id); if (q) { q.tid = t.identifier; q.lost = true; } }
+  }
+  else if (e.type === 'touchmove') for (const t of T) {
+    const p = fgOf(t.identifier); if (!p || p.end) continue; if (Math.abs(p.x - t.clientX) + Math.abs(p.y - t.clientY) < 2) { if (!p.lost) p.off = 0; continue; }
+    if (p.lost || ++p.off > 2) { p.lost = true; fgSend('pointermove', p, t.clientX, t.clientY); }
+  }
+  else for (const t of T) { const p = fgOf(t.identifier); if (p) { p.x = t.clientX; p.y = t.clientY; fgGone(p, e.type === 'touchend' ? 'pointerup' : 'pointercancel'); } }
+  // anyone else we think is down who isn't on the glass
+  for (const p of FG.m.values()) if (p.tid != null && !live.has(p.tid)) fgGone(p, 'pointercancel');
+  if (FG.ok && FG.m.size > live.size) for (const p of FG.m.values()) if (p.tid == null && p.kind === 'touch' && now - p.at > 400) fgGone(p, 'pointercancel');
+}
+for (const ev of ['touchstart', 'touchmove', 'touchend', 'touchcancel']) window.addEventListener(ev, fgTouch, { capture: true, passive: true });
+// a finger that lands on the game is the game's (not in a box you're typing in, not on a menu: those keep their taps and their scrolling)
+const fgTake = (e) => { const a = document.activeElement; if (e.cancelable && !(a && /^(INPUT|TEXTAREA)$/.test(a.tagName))) e.preventDefault(); };
+for (const el of [$('game'), zone, swBtn, gbBtn, ...Object.values(btnEls)]) el.addEventListener('touchstart', fgTake, { passive: false });
+// away from the game (another app, the screen locked, turned round): nobody's finger is on anything
+const fgClear = () => { releaseAll(); joyF.length = 0; FG.m.clear(); };
+document.addEventListener('visibilitychange', () => { if (document.hidden) fgClear(); });
+for (const ev of ['pagehide', 'orientationchange']) window.addEventListener(ev, fgClear);
 function gbHoldTick() {
   if (!gbPress || gbPress.pocketed) return;
   const f = (performance.now() - gbPress.t0) / 600;
@@ -37894,11 +37955,13 @@ function hdBuildWorld(S, L) {
   for (let x = -37; x < 102; x += 22) { addLamp(L, x, 14.0, 0xfff2c8); round(x, 14.0, 0.16); }
   for (let x = -46; x < 102; x += 24) { const lx = Math.abs(x - HD.door.x) < 3 ? x - 5 : x; addLamp(L, lx, 46.05, 0xfff2c8); round(lx, 46.05, 0.16); addLamp(L, x + 12, -29.9, 0xfff2c8); round(x + 12, -29.9, 0.16); }
   for (const [x, z] of [[-30, 5.3], [33, 14.1], [70, 44.6], [-20, -28.5], [103.5, 25], [-53, -10]]) { cyl(small, x, 0.3, z, 0.14, 0.6, 0xd62d2d); cyl(small, x, 0.64, z, 0.1, 0.12, 0xd62d2d); round(x, z, 0.18, 0.7); }
-  const stop = (x, z, a) => {
+  const stopP = [], stopU = [], stopQ = new THREE.CircleGeometry(0.46, 8, Math.PI / 8).toNonIndexed(), stop = (x, z, a) => {   // (v17.0.1)
     hmPost(small, x, z, 2.2, 0x8a8f96, 0.07); round(x, z, 0.12);
-    const s = shopSign('STOP', 0.8, 0.8, '#d62d2d', '#ffffff', { fs: 150 }); s.position.set(x, 2.35, z); s.rotation.y = a; S.add(s);
+    for (const b of [a, a + Math.PI]) { const s = Math.sin(b), c = Math.cos(b), p = stopQ.attributes.position, u = stopQ.attributes.uv; for (let i = 0; i < p.count; i++) { stopP.push(x + p.getX(i) * c + s * 0.05, 2.35 + p.getY(i), z - p.getX(i) * s + c * 0.05); stopU.push(u.getX(i), u.getY(i)); } }
   };
   stop(-3.1, 15.9, Math.PI); stop(3.9, 3.1, 0); stop(3.9, 44.0, 0); stop(43.6, 44.0, 0); stop(37.0, 15.9, Math.PI); stop(-63.0, 14.9, -Math.PI / 2); stop(-52.6, 3.8, Math.PI / 2); stop(102.4, 15.2, -Math.PI / 2); stop(114.0, 44.4, 0);
+  { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(stopP, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(stopU, 2)); g.computeBoundingSphere();
+    S.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: hmTex(256, 256, (q, W) => { const oct = (r, c) => { q.fillStyle = c; q.beginPath(); for (let i = 0; i < 8; i++) q.lineTo(W / 2 + Math.cos(Math.PI / 8 + i * Math.PI / 4) * r, W / 2 + Math.sin(Math.PI / 8 + i * Math.PI / 4) * r); q.fill(); }; q.fillStyle = '#ffffff'; q.fillRect(0, 0, W, W); oct(W * 0.465, '#d62d2d'); q.fillStyle = '#ffffff'; q.font = '400 72px Bungee, Impact, sans-serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText('STOP', W / 2, W / 2 + 4, W * 0.8); }) }))); }
   // the parked cars along the curbs (climb them: the hood, then the roof)
   const park = (x, z, a, col) => {
     hdCarParts(town, partMatrix(null, x, 0, z, { r: [0, a, 0] }), col);
@@ -47060,7 +47123,7 @@ function owOn() {
   wdMainHide();
   if (!OW.kit) {   // (the match's court: its ground, lines, net and posts, the coach's chair: they stand at the origin of an area with a court)
     const bb = new THREE.Box3(), skip = new Set([sky, cloudGroup, OW.G, OW.sun.g]);
-    OW.kit = scene.children.filter((o) => { if (!o.isMesh || skip.has(o) || (!o.visible && o !== apronMesh)) return false; bb.setFromObject(o); return bb.max.x - bb.min.x < 40 && bb.min.y > -1 && bb.max.y < 4; });
+    OW.kit = scene.children.filter((o) => { if (o === NETM) return true; if (!o.isMesh || skip.has(o) || (!o.visible && o !== apronMesh)) return false; bb.setFromObject(o); return bb.max.x - bb.min.x < 40 && bb.min.y > -1 && bb.max.y < 4; });
   }
   scene.add(S.scene); owFakes(true);
   for (const k in PARKS) if (PARKS[k].g) PARKS[k].g.group.visible = false;
@@ -47078,7 +47141,7 @@ function owOff() {   // (indoors, or back to the menu)
   for (const k in PARKS) if (PARKS[k].g) { PARKS[k].g.group.position.set(0, 0, 0); PARKS[k].g.group.visible = k === G.park; owLod(PARKS[k].g, true); }
   const N = PARKS.neon.g; if (N) N.stages.forEach((g) => g.position.set(0, 0, 0));
   S.scene.position.set(0, 0, 0); S.scene.visible = true; scene.remove(S.scene);
-  for (const o of OW.kit) o.visible = o !== apronMesh; for (const id in OW.kits || {}) OW.kits[id].visible = false;
+  for (const o of OW.kit) o.visible = o !== apronMesh; NETM.visible = G.park !== 'mine'; OW.kitZ = null; for (const id in OW.kits || {}) OW.kits[id].visible = false;   // (v17.0.1: kitZ: looked at again when you're next out there. Until now, out of a store and back onto Maple Street, the net and the lines came too)
   const cam = S.cam; cam.near = 0.12; cam.far = 420; cam.updateProjectionMatrix();
   owLifeOff(); owPlayOff();
   WD.key = null; yardClose(true); ctClosePan(true); spSync(); spHelmsOff(); if (SP.st) SP.st.visible = false; if (SP.film) { SP.film = null; spWarpCv().hidden = true; } SP.hi = 0; OW.o = [0, 0, 0];   // (v17.0)
