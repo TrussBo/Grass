@@ -1830,6 +1830,80 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
 @media (pointer: fine) and (min-width: 900px) { #tacBar.nums #tacBtns i { display: inline-block; margin-right: 5px; font-style: normal; opacity: 0.55; } }
 #callBar.ask button::after { content: ''; position: absolute; inset: -3px; border: 3px solid var(--md-gold); border-radius: 3px; pointer-events: none; animation: mdcallask 0.45s ease-in-out infinite alternate; }
 @keyframes mdcallask { from { opacity: 0.15; } to { opacity: 1; } }
+/* ---------- v17.2: THE PLAY WHEEL: one round button by your four; held, the wheel opens round your thumb ---------- */
+#app.whl #callBar, #app.whl #tacBar, #app:not(.whl) #bPly, #app.whl.editing #callBar[hidden], #app.whl.editing #callBar { display: none !important; }
+#bPly {
+  position: absolute; z-index: 12; left: 0; top: 0; width: calc(var(--btn) * 0.8 * var(--s, 1)); height: calc(var(--btn) * 0.8 * var(--s, 1)); padding: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; transform: translate(-50%, -50%); border: 0; border-radius: 50%;
+  background: rgba(9, 20, 40, 0.62); color: #fff; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22); pointer-events: auto; touch-action: none; cursor: pointer; opacity: var(--o, 1);
+  font: italic 800 calc(var(--btn) * 0.178 * var(--s, 1))/1 var(--font-ui); letter-spacing: 0.01em; text-align: center; -webkit-user-select: none; user-select: none;
+}
+#bPly[hidden] { display: none; } #bPly > * { pointer-events: none; }
+#bPly svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+#bPly path { fill: none; stroke: rgba(255, 255, 255, 0.4); stroke-width: 7; } #bPly path.on { stroke: var(--md-gold); stroke-width: 10; }
+#bPly small { position: relative; font: 800 calc(var(--btn) * 0.128 * var(--s, 1))/1 var(--font-ui); letter-spacing: 0.1em; color: var(--md-gold); }
+#bPly span { position: relative; max-width: 76%; } #bPly.soft span { color: #c4d0e4; }
+#bPly.set { background: #fff; color: var(--md-navy2); } #bPly.set small { color: #6a5310; } #bPly.set path { stroke: rgba(9, 20, 42, 0.28); } #bPly.set path.on { stroke: #e39a00; }
+#bPly.down { background: rgba(9, 20, 40, 0.92); } #bPly.down > * { visibility: hidden; }
+#bPly.ask::after { content: ''; position: absolute; inset: -6px; border: 3px solid var(--md-gold); border-radius: 50%; pointer-events: none; animation: mdcallask 0.45s ease-in-out infinite alternate; }
+#plyWheel { position: absolute; z-index: 14; left: 0; top: 0; border-radius: 50%; pointer-events: none; opacity: 1; transform: translate(-50%, -50%); animation: plyin 0.09s ease-out; }
+#plyWheel[hidden] { display: none; } #app.plyopen #prompt { visibility: hidden; }
+#plyWheel.tap { pointer-events: auto; touch-action: none; cursor: pointer; }
+#plyWheel.out { opacity: 0; transition: opacity 0.14s ease-in 0.05s; pointer-events: none; }
+@keyframes plyin { from { opacity: 0.2; transform: translate(-50%, -50%) scale(0.72); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+.plysvg { display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; -webkit-user-select: none; user-select: none; }
+.plysvg .ws > path { fill: rgba(9, 20, 40, 0.76); stroke: rgba(255, 255, 255, 0.3); stroke-width: 1; }
+.plysvg .ws text { fill: #fff; font-family: var(--font-ui); font-style: italic; font-weight: 800; text-anchor: middle; letter-spacing: 0.02em; }
+.plysvg .ws .ic { fill: none; stroke: #fff; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.plysvg .ws .kn { font-style: normal; font-size: 9px; fill: rgba(255, 255, 255, 0.6); }
+.plysvg .ws .rim { fill: none; stroke: none; stroke-width: 4; }
+.plysvg .ws.def .rim { stroke: rgba(255, 255, 255, 0.75); } .plysvg .ws.on .rim { stroke: var(--md-gold); }
+.plysvg .ws.on text { fill: var(--md-gold); } .plysvg .ws.on .ic { stroke: var(--md-gold); }
+.plysvg .ws.no text, .plysvg .ws.no .ic { opacity: 0.36; }
+.plysvg .ws.at > path:first-child { fill: #fff; stroke: #fff; } .plysvg .ws.at text { fill: var(--md-navy2); } .plysvg .ws.at .ic { stroke: var(--md-navy2); } .plysvg .ws.at .rim { stroke: var(--md-gold); } .plysvg .ws.at .kn { fill: rgba(9, 20, 42, 0.6); }
+.plysvg .ws.at.no > path:first-child { fill: rgba(255, 255, 255, 0.42); }
+.plysvg .hub { fill: rgba(9, 20, 40, 0.62); } .plysvg .hx { fill: none; stroke: rgba(255, 255, 255, 0.55); stroke-width: 2.6; stroke-linecap: round; }
+#plySay { position: absolute; z-index: 15; left: 0; top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; padding: 4px 14px 5px; background: rgba(7, 14, 30, 0.92); border-bottom: 3px solid var(--md-gold); color: #fff; white-space: nowrap; pointer-events: none; }
+#plySay[hidden] { display: none; }
+#plySay b { font: italic 800 clamp(17px, 4.9vmin, 24px)/1.05 var(--font-ui); letter-spacing: 0.04em; } #plySay small { font: 700 clamp(11px, 2.9vmin, 13.5px)/1.15 var(--font-ui); letter-spacing: 0.03em; color: #c4d0e4; }
+#plySay.no { border-bottom-color: var(--md-go); } #plySay.no small { color: #ff9d94; }
+#plyTip { position: absolute; z-index: 12; left: 0; top: 0; padding: 6px 12px 7px; background: var(--md-gold); color: var(--md-navy2); white-space: nowrap; pointer-events: none; animation: plytip 0.8s ease-in-out infinite alternate; }
+#plyTip[hidden] { display: none; } #plyTip b { display: block; font: italic 800 15px/1.1 var(--font-ui); letter-spacing: 0.05em; } #plyTip small { font: 800 12px/1.15 var(--font-ui); letter-spacing: 0.03em; }
+@keyframes plytip { from { margin-left: 0; } to { margin-left: calc(var(--nx, 1) * 5px); } }
+/* a controller or a mouse: down in the corner, out of the way */
+#app.padon #bPly, #app.mouseon #bPly { left: auto !important; top: auto !important; right: calc(var(--inR) + 4px); bottom: calc(var(--inB) + 2px); transform: none; }
+#app.editing.whl #bPly[hidden] { display: flex !important; } #app.editing #bPly { outline: 2px dashed rgba(255, 255, 255, 0.5); outline-offset: 5px; animation: none; } #app.editing #bPly::after { display: none; }
+#app.shop #bPly, #app.home #bPly { display: none !important; }
+@media (prefers-reduced-motion: reduce) { #plyWheel, #plyTip, #bPly.ask::after { animation: none; } }
+
+/* SET UP YOUR WHEEL */
+.card.whcard { width: min(860px, 100%); max-height: 100%; display: grid; gap: 8px; text-align: left; overflow-y: auto; overscroll-behavior: contain; }
+.whtop { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 14px; } .whtop .h2 { margin: 0; }
+.whmain { display: grid; grid-template-columns: minmax(190px, 0.72fr) 1.28fr; gap: 6px 18px; align-items: center; }
+.whleft { display: grid; justify-items: center; gap: 6px; } #whBig { position: relative; width: min(100%, 52vh, 300px); touch-action: none; cursor: pointer; } #whBig::before { content: ''; display: block; padding-bottom: 100%; } #whBig .plysvg { position: absolute; left: 0; top: 0; }
+#whBig .plysvg .ws > path:first-child { fill: rgba(255, 255, 255, 0.1); } #whBig .plysvg .ws.at > path:first-child { fill: #fff; } #whBig .plysvg .ws.drop > path:first-child { fill: rgba(255, 200, 61, 0.55); } #whBig .plysvg .hub { fill: rgba(255, 255, 255, 0.06); }
+#whBig .plysvg .ws .kn { font-size: 10px; } #whBig .hubt { fill: var(--md-slate); font: 800 11px var(--font-ui); text-anchor: middle; letter-spacing: 0.06em; }
+.whn { display: flex; align-items: center; gap: 10px; font: 800 14px var(--font-ui); letter-spacing: 0.1em; color: var(--md-slate); } .whn b { min-width: 20px; text-align: center; color: #fff; font: italic 800 22px var(--font-ui); }
+.whn button { width: 44px; height: 36px; border: 0; background: var(--md-soft); box-shadow: inset 0 0 0 1.5px var(--md-edge); color: #fff; font: 800 20px/1 var(--font-ui); cursor: pointer; } .whn button:disabled { opacity: 0.35; cursor: default; }
+.whright { display: grid; gap: 5px; align-content: start; min-width: 0; } #whSel { margin: 0; font: italic 800 20px/1.1 var(--font-ui); letter-spacing: 0.03em; color: #fff; } #whSel u { text-decoration: none; color: var(--md-gold); } #whWhat { min-height: 1.2em; font: 700 13.5px/1.2 var(--font-ui); letter-spacing: 0.02em; color: var(--md-slate); }
+.whsl { display: flex; align-items: center; justify-content: space-between; gap: 10px; } .whsl .chip { padding: 3px 13px; min-height: 30px; font-size: 13px; flex: none; }
+.whk { margin-top: 2px; font: 800 12.5px var(--font-ui); letter-spacing: 0.1em; color: var(--md-gold); } .whch { display: flex; flex-wrap: wrap; gap: 6px; }
+.whch button { min-height: 38px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border: 0; background: var(--md-soft); box-shadow: inset 0 0 0 1.5px var(--md-line); color: #fff; font: italic 800 15px/1 var(--font-ui); letter-spacing: 0.02em; cursor: pointer; }
+.whch button svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; } .whch button i { font: 800 10.5px var(--font-ui); font-style: normal; color: var(--md-slate); letter-spacing: 0.04em; }
+.whch button.in { box-shadow: inset 0 0 0 1.5px var(--md-gold); } .whch button.on { background: #fff; color: var(--md-navy2); box-shadow: none; } .whch button.on i { color: #4a5874; } .whch button.no { opacity: 0.5; }
+.whrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; } .whrow .sub { margin: 0; flex: 1; min-width: 200px; text-align: left; } .whrow .big { min-width: 0; }
+@media (max-height: 400px) {
+  .card.whcard { gap: 5px; padding-top: 8px; padding-bottom: 8px; } .whtop { flex-wrap: nowrap; } .whtop .h2 { font-size: 20px; white-space: nowrap; } .whtop .seg button { padding: 5px 9px; font-size: 13.5px; white-space: nowrap; }
+  .whmain { grid-template-columns: 176px minmax(0, 1fr); gap: 4px 14px; } #whBig { width: 168px; } .whleft { gap: 3px; } .whn button { height: 32px; } .whrow .sub { display: none; } .whrow { justify-content: flex-end; } .whrow .big { padding-top: 5px; padding-bottom: 5px; }
+  .whright { gap: 3px; } #whSel { font-size: 18px; } #whWhat { font-size: 12.5px; } .whk { margin: 0; font-size: 11.5px; } .whch { gap: 5px; } .whch button { min-height: 31px; padding: 2px 8px; font-size: 13.5px; gap: 5px; } .whch button svg { width: 15px; height: 15px; }
+}
+@media (max-height: 350px) {
+  .card.whcard { gap: 4px; padding-top: 6px; padding-bottom: 6px; } .whtop .h2 { font-size: 18px; } .whmain { grid-template-columns: 170px minmax(0, 1fr); } #whBig { width: 158px; } .whn { gap: 7px; font-size: 12px; } .whn button { width: 38px; height: 30px; } .whn b { font-size: 19px; }
+  #whSel { font-size: 16.5px; } .whsl .chip { padding: 1px 10px; min-height: 27px; font-size: 12px; } #whWhat { font-size: 12px; } .whch { gap: 4px; } .whch button { min-height: 28px; padding: 1px 7px; font-size: 13px; } .whk { font-size: 11px; } .whrow .big { padding-top: 2px; padding-bottom: 2px; min-height: 30px; }
+}
+@media (max-height: 330px) { .whsl .chip { min-height: 25px; } .whch { gap: 3px 4px; } .whch button { min-height: 26px; } .whrow .big { min-height: 28px; } .whright { gap: 2px; } }
+@media (max-height: 310px) { #whWhat { display: none; } .whrow .big { min-height: 28px; } }
+@media (min-height: 370px) and (max-height: 400px) { .whmain { grid-template-columns: 216px minmax(0, 1fr); } #whBig { width: 208px; } .whch button { min-height: 34px; padding: 3px 10px; font-size: 14.5px; } }
 /* what to press now, and the dog's tricks: just above the buttons, on their outer side */
 #prompt {
   left: 0; top: 0; right: auto; bottom: auto; transform: translate(calc(-100% * var(--ax, 1)), -100%) skewX(-12deg); white-space: nowrap;
@@ -2726,6 +2800,10 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
     <div id="dogBar" hidden></div>
     <div id="tacBar" hidden role="group" aria-label="Team calls"><b class="tt"><u>TEAM CALL</u> <span id="tacTip"></span></b><div id="tacBtns"></div><button type="button" id="tacOne"></button></div>
     <div id="callBar" hidden role="group" aria-label="Call for a set"><button type="button" id="callQuick" data-call="quick">QUICK</button><button type="button" id="callHigh" data-call="high">HIGH</button><button type="button" id="callBack" data-call="back">BACK</button><button type="button" id="callSky" data-call="sky">SKY</button><button type="button" id="callShoot" data-call="shoot" hidden>SHOOT</button><button type="button" id="callPipe" data-call="pipe" hidden>PIPE</button></div>
+    <button id="bPly" type="button" hidden></button>
+    <div id="plyWheel" hidden aria-hidden="true"></div>
+    <div id="plySay" hidden role="status"><b></b><small></small></div>
+    <div id="plyTip" hidden><b></b><small></small></div>
   </div>
 
   <!-- v12.2 PLAY (matchday): your next Be a Legend game, your quick game, online and practice as cards on the right;
@@ -2787,6 +2865,18 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
   </div>
   <div id="gdRing" hidden aria-hidden="true"></div>
   <div id="gdSay" hidden role="status"><small id="gdN"></small><b id="gdT"></b><span id="gdD"></span><div class="gdbtns"><button type="button" id="gdX"></button><button type="button" id="gdGo"></button></div></div>
+  <!-- v17.2: SET UP YOUR WHEEL -->
+  <div class="overlay" id="wheelPanel" hidden>
+    <div class="card whcard">
+      <div class="whtop"><h2 class="h2">YOUR PLAY WHEEL</h2><div class="seg" id="whTabs" role="group" aria-label="Which wheel"><button type="button" data-v="r">IN A RALLY</button><button type="button" data-v="t">BETWEEN POINTS</button></div></div>
+      <div class="whmain">
+        <div class="whleft"><div id="whBig"></div><div class="whn"><span>SLOTS</span><button type="button" id="whLess" aria-label="One fewer">−</button><b id="whN">6</b><button type="button" id="whMore" aria-label="One more">+</button></div></div>
+        <div class="whright"><div class="whsl"><p id="whSel"></p><button type="button" class="chip" id="whEmpty">EMPTY IT</button></div><small id="whWhat"></small><div class="whk">SET CALLS</div><div class="whch" id="whSets"></div><div class="whk">TEAM CALLS</div><div class="whch" id="whTeams"></div></div>
+      </div>
+      <div class="whrow"><p class="sub small">TAP A SLOT, THEN WHAT IT DOES. DRAG ONE ONTO ANOTHER TO SWAP THEM.</p><button class="big alt" id="whReset" type="button">RESET</button><button class="big" id="whDone" type="button">DONE</button></div>
+    </div>
+  </div>
+
   <div class="overlay" id="buttonsPanel" hidden>
     <div class="card settings buttons" id="btnsCard"></div>
   </div>
@@ -2951,8 +3041,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
         <dt>BLOCK</dt><dd>On defense HIT turns into BLOCK. Press it at the net as they swing; hold it to reach higher. At the top of your jump is best <kbd data-k="hit">L</kbd></dd>
         <dt>DIG</dt><dd>Pass. Hold it while you run. Double-tap to dive the way you're pushing <kbd data-k="dig">J</kbd></dd>
         <dt>SET</dt><dd>Hold as it drops. Stick: side, up quick, down sky. Cursor: where along the net (just in front of you quick, deep sky) <kbd data-k="set">K</kbd></dd>
-        <dt>CALL</dt><dd>Tap QUICK, HIGH, BACK or SKY on the call bar for the set you want <kbd data-k="calls">1-4</kbd></dd>
-        <dt>TEAM CALL</dt><dd>Between points, tap how your teammates should play: FEED ME, RUN QUICKS, DIG DEEP, SERVE TOUGH, BIG BLOCK. It stays on until you change it <kbd>1-6</kbd></dd>
+        <dt>CALL</dt><dd><span id="howCall"></span> <kbd data-k="calls">1-4</kbd></dd>
+        <dt>TEAM CALL</dt><dd><span id="howTeam"></span> <kbd>1-6</kbd></dd>
         <dt>SERVE</dt><dd>Back up, hold TOSS or HIGH TOSS, run in, jump before the line, HIT</dd>
         <dt>SWITCH</dt><dd>Take over a teammate. Auto-switch (Settings) can do it for you <kbd data-k="switch">E</kbd></dd>
         <dt>GAMEBREAKER</dt><dd>When the meter is full: tap to fire, hold to pocket it. Pocketed, the meter fills again as LEVEL 2: full, it's GAMEBREAKER 2 <kbd data-k="gb">G</kbd></dd>
@@ -3237,6 +3327,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
   <div class="overlay" id="settingsPanel" hidden>
     <div class="card settings">
       <h2 class="h2">SETTINGS</h2>
+      <div class="setrow"><span>Your play wheel: what each slot does</span><button class="chip" id="whGo" type="button">SET IT UP ›</button></div>
       <div class="setrow"><span>Camera</span><div class="seg" data-set="camera"><button type="button" data-v="behind">BEHIND</button><button type="button" data-v="follow">FOLLOW</button><button type="button" data-v="broadcast">SIDE</button></div></div>
       <div class="setrow"><span>Block counts as a touch</span><div class="seg" data-set="blockTouch"><button type="button" data-v="false">OFF</button><button type="button" data-v="true">ON</button></div></div>
       <div class="setrow"><span>Auto-switch to the player on the ball</span><div class="seg" data-set="autoSwitch"><button type="button" data-v="true">ON</button><button type="button" data-v="false">OFF</button></div></div>
@@ -3534,7 +3625,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-off
 (() => {
 'use strict';
 // The version: shown in SETTINGS and on the cover of the guide book. Raise it with every update, then rebuild the guide.
-const VERSION = '17.1';
+const VERSION = '17.2';
 const $ = (id) => document.getElementById(id);
 const errBox = $('err');
 function showError(msg) { errBox.textContent = msg; errBox.hidden = false; }
@@ -5524,9 +5615,9 @@ const TRICKS = [
   { id: 'poke', name: 'KNUCKLE POKE', how: 'Stick pulled back as you HIT into a block: a short, hard poke just over their fingers (with no block up, it\'s a tip)', price: 400 },
   { id: 'combatroll', name: 'COMBAT ROLL', how: 'JUMP as you land from a dive: you roll straight back up onto your feet', price: 400 },
   { id: 'swingblock', name: 'SWING BLOCK', how: 'BLOCK while you run along the net: you go up higher and cover more of it', price: 450 },
-  { id: 'nolookset', name: 'NO-LOOK SET', how: 'Setting: call your set on the call bar, then SET with the stick pointing the other way. You look there, their block follows your eyes', price: 500 },
+  { id: 'nolookset', name: 'NO-LOOK SET', how: 'Setting: call your set, then SET with the stick pointing the other way. You look there, their block follows your eyes', price: 500 },
   { id: 'joust', name: 'JOUST', how: 'A hit meets the block (yours or theirs) with you both up at the net, or a ball sits on the net: it sticks on top between your hands. Mash HIT: more taps than them wins, and it goes down on their side', price: 500 },
-  { id: 'pipe', name: 'PIPE', how: 'A new set call (PIPE on the call bar, key 6): fast to the middle, off the net, for a hitter running in from deep', price: 600 },
+  { id: 'pipe', name: 'PIPE', how: 'A new set call (PIPE, with your other plays, key 6): fast to the middle, off the net, for a hitter running in from deep', price: 600 },
   { id: 'tweener', name: 'TWEENER', how: 'A ball flying away from you: run it down and DIG. You hit it between your legs, back over your head to your team', price: 600 },
   { id: 'tornado', name: 'TORNADO SERVE', how: 'Serving: after the toss, double-tap JUMP, then HIT. A full spin in the air: faster, and a big Gamebreaker boost', price: 650, serve: true },
 ];
@@ -16106,7 +16197,7 @@ const mtipMode = () => (settings.mouseTip === 'stay' || settings.mouseTip === 'o
 function mtipKey() { const el = $('mouseTip'), up = !el.hidden && !el.classList.contains('off'); MTIP.left = up ? 0 : 9; MTIP.away = up; }
 function mtipHtml(mouse) {
   const k = (a) => { const c = Object.keys(settings.keys || {}).find((x) => settings.keys[x] === a); return c ? keyName(c).toUpperCase().replace(/[<>&]/g, '') : ''; }, it = (key, what) => (key ? '<span><kbd>' + key + '</kbd>' + what + '</span>' : '');
-  return mouse ? '<b>MOUSE ON</b>' + it('LEFT CLICK', 'HIT') + it('RIGHT CLICK', 'DIG') + it('WHEEL CLICK', 'SET') + it(k('jump'), 'JUMP') + (mouseAimOn() ? '<span>THE CURSOR AIMS</span>' : '') + '<i>H: SHOW OR HIDE THIS</i>'
+  return mouse ? '<b>MOUSE ON</b>' + it('LEFT CLICK', 'HIT') + it('RIGHT CLICK', 'DIG') + it('WHEEL CLICK', 'SET') + it(k('jump'), 'JUMP') + (whOn() ? it('TURN THE WHEEL', 'PLAYS') : '') + (mouseAimOn() ? '<span>THE CURSOR AIMS</span>' : '') + '<i>H: SHOW OR HIDE THIS</i>'
     : '<b>KEYS</b>' + it('WASD', 'MOVE') + it(k('hit'), 'HIT') + it(k('dig'), 'DIG') + it(k('set'), 'SET') + it(k('jump'), 'JUMP') + it(k('switch'), 'SWITCH') + '<i>H: SHOW OR HIDE THIS</i>';
 }
 function mtipFrame() {
@@ -16128,7 +16219,7 @@ const mouseAimOn = () => settings.mouseAim !== false;
 // a click that plays: in a match, not over a button or a menu
 const mouseLive = () => !!localCtl && !G.demo && G.phase !== 'over' && !G.paused && !G.panel && !G.scene && !G.replay && !G.spectate && !G.cut
   && $('confirm').hidden && !(SHOP && SHOP.on) && !(HOME && HOME.on);
-const mouseOnCourt = (t) => !!t && !(t.closest && t.closest('button, a, input, select, textarea, label, [role="button"], .overlay, #pad, #callBar, #dogBar, #hostPause'));
+const mouseOnCourt = (t) => !!t && !(t.closest && t.closest('button, a, input, select, textarea, label, [role="button"], .overlay, #pad, #callBar, #plyWheel, #dogBar, #hostPause'));
 function mouseUse(on) {
   if (MOUSE.on === on) return;
   MOUSE.on = on;
@@ -16144,6 +16235,7 @@ function mouseButtons(e) {
   let used = false;
   for (const [bit, a] of MOUSE_BITS) {
     if (!(changed & bit)) continue;
+    if ((now & bit) && bit === 4 && WH.open && WH.src === 'scroll') { whPick(WH.at); used = true; continue; }   // (v17.2: clicked while it's turning: that play)
     if (now & bit) { if (mouseLive() && mouseOnCourt(e.target)) { MOUSE.held |= bit; actDown(a, 'm'); used = true; } }
     else if (MOUSE.held & bit) { MOUSE.held &= ~bit; actUp(a, 'm'); used = true; }
   }
@@ -23190,7 +23282,11 @@ function makeCall(p, type) {
 }
 // Your call from the call bar (online, the host makes it: a guest's call goes up with their next report)
 function pressCall(type) {
+  if (whOn() && WH.kind) { whKey(type); return; }   // (v17.2: the wheel's slots)
   if (tacKey(type)) return;   // (v16.2: between points, a call for the whole team)
+  callSet(type);
+}
+function callSet(type) {
   const p = G.human;
   if (!p || G.demo || G.spectate || G.replay || !(G.phase === 'serve' || G.phase === 'live' || (PRAC.on && G.phase === 'drill')) || !CALL_TEXT[type]) return;
   if ((type === 'shoot' || type === 'pipe') && !canTrick(p, type)) return;   // (v11.2: only once you have it)
@@ -25691,7 +25787,7 @@ function rosterBlurb(d) {
   const ovr = STAT_KEYS.reduce((s, k) => s + st[k], 0) / STAT_KEYS.length;
   return d.role.toUpperCase() + ' · OVR ' + ovr.toFixed(1).replace(/\.0$/, '') + ' · ' + STAT_INFO[best].label.slice(0, 3) + ' ' + st[best] + (recruitLevel(d.id) && legend.roster.includes(d.id) ? ' · +' + recruitLevel(d.id) : '');
 }
-const PANELS = ['menu', 'courtsPanel', 'buttonsPanel', 'creator', 'legendPanel', 'storyPanel', 'rosterPanel', 'pickupPanel', 'scene', 'howPanel', 'settingsPanel', 'tricksPanel', 'onlinePanel', 'netHelpPanel', 'netTestPanel', 'pause', 'over',
+const PANELS = ['menu', 'courtsPanel', 'buttonsPanel', 'wheelPanel', 'creator', 'legendPanel', 'storyPanel', 'rosterPanel', 'pickupPanel', 'scene', 'howPanel', 'settingsPanel', 'tricksPanel', 'onlinePanel', 'netHelpPanel', 'netTestPanel', 'pause', 'over',
   'friendsPanel', 'dogPanel', 'watchPanel', 'ballsPanel', 'practicePanel', 'shopUI', 'homeUI', 'rankPanel', 'passPanel', 'cine', 'sackPanel'];
 function showPanel(id) {
   if (SHOP && SHOP.on && id !== 'shopUI' && id !== 'ballsPanel' && !(id === 'creator' && SHOP.mirW)) shopOff();   // (v12.4: out of the Sweat Stop)
@@ -25706,7 +25802,7 @@ function showPanel(id) {
   matchUi();   // (v15.5: no match on: none of its words)
   if (id === 'pause') pauseTests();   // (v16.2)
 }
-function hideGameUi() { $('hud').hidden = true; $('controls').hidden = true; setHidden(callBar, true); setHidden($('tacBar'), true); setHidden($('hostPause'), true); $('prompt').hidden = true; $('tossMeter').hidden = true; $('replayTag').hidden = true; $('btnReplay').hidden = true; }
+function hideGameUi() { if (WH) { whHud(null, false, null); WH.q = null; } $('hud').hidden = true; $('controls').hidden = true; setHidden(callBar, true); setHidden($('tacBar'), true); setHidden($('hostPause'), true); $('prompt').hidden = true; $('tossMeter').hidden = true; $('replayTag').hidden = true; $('btnReplay').hidden = true; }
 function showMenu() {
   if (NET.room && !NET.party) netLeave();
   else if (NET.room && (NET.state === 'play' || NET.state === 'over')) netBackToLobby();   // v10.1: the party stays; out of the game
@@ -25787,7 +25883,7 @@ const input = { jx: 0, jy: 0, tjx: 0, tjy: 0, held: { jump: false, hit: false, d
 const btnEls = { hit: $('bHit'), dig: $('bDig'), set: $('bSet'), jump: $('bJump') };
 function press(a) { if (!input.held[a]) { input.held[a] = true; input.edge[a + 'Down'] = true; } btnEls[a].classList.add('down'); }
 function release(a) { if (input.held[a]) { input.held[a] = false; input.edge[a + 'Up'] = true; } btnEls[a].classList.remove('down'); }
-function releaseAll() { for (const a in input.held) release(a); input.tjx = input.tjy = 0; input.keys.clear(); joyId = null; joyRest(); gbPress = null; }
+function releaseAll() { for (const a in input.held) release(a); input.tjx = input.tjy = 0; input.keys.clear(); joyId = null; joyRest(); gbPress = null; if (WH) whClose(); }
 function readStick() {
   const k = input.keys;
   const kx = (k.has('KeyD') || k.has('ArrowRight') ? 1 : 0) - (k.has('KeyA') || k.has('ArrowLeft') ? 1 : 0);
@@ -25963,6 +26059,7 @@ function tacShow(h) {
 const tacOpen = (h) => G.phase === 'dead' || TACU.open || (!G.ptCount && G.server !== h);
 function tacHud(h) {
   if (TACU.ans && G.time > TACU.ans.at) { const A = TACU.ans; TACU.ans = null; if (allPlayers.includes(A.p) && !G.paused) sayLine(A.p, A.w, 1.2, true); }
+  if (whOn()) { TACU.on = tacShow(h); return; }   // (v17.2)
   const on = tacShow(h), el = $('tacBar'); if (!on) TACU.open = false; if (TACU.on !== on) TACU.fit = ''; TACU.on = on; setHidden(el, !on); if (!on) return;
   const open = tacOpen(h), who = TACU.say && performance.now() - TACU.sayT < 2600 ? TACU.say : '', gb = !$('bGB').hidden, sig = [tacOf(h.team), h.team.players.length, settings.autoSwitch, who, G.phase, open].join('|'), fit = [VIEW.w, VIEW.h, settings.lay, open, gb].join('|');
   if (sig !== TACU.sig) { TACU.sig = sig; tacPaint(); } if (fit !== TACU.fit) { TACU.fit = fit; tacFit(open, gb); }
@@ -25999,6 +26096,207 @@ const tac2 = (team) => team.players.length < 3;   // (two a side: everyone back'
 const tacBlk = (team) => (tacIs(team, 'block') ? 1.15 : tacIs(team, 'dig') ? (tac2(team) ? 0.35 : 0.6) : 1), tacDeep = (team) => (tacIs(team, 'dig') ? 0.3 : 0);
 // two up in front of you: you see it late. Everyone back and ready: sooner
 const tacReact = (team) => (tacIs(team, 'dig') ? (tac2(team) ? 0.8 : 0.3) : tacIs(team, 'block') ? tac4(team) : 1), tacScreen = (team) => (tacIs(team, 'block') ? tac4(team) : tacIs(team, 'dig') ? (tac2(team) ? 0.9 : 0.55) : 1), tacRead = (team) => (tacIs(team, 'dig') ? (tac2(team) ? 0.1 : 0.5) : 0);
+/* =====================================================================
+   v17.2: THE PLAY WHEEL (Truss: "Make the plays in game a touch and scroll wheel that you can customize what slot does
+   what"; quiz: hold it, slide, let go; two that swap by themselves, your set calls in a rally, your team calls between
+   points; 4 to 8 slots, your pick). One round button by your four. Hold it and the wheel opens round your thumb: slide
+   round it (a tick for each slot) and let go on a play to call it; in the middle, nothing. A quick tap opens it beside the
+   buttons and leaves it up a moment, to tap a play. A mouse's wheel turns it, a controller's right stick points at it,
+   keys 1 to 8 are its slots. What goes where: SETTINGS > BUTTONS > SET UP YOUR WHEEL. The old rows are still there
+   (settings.plays: 'bars'). Nothing about it goes online: a call from it is the same call as ever.
+   ===================================================================== */
+// every play: [its name, what it does, its icon]. s: the set you want; t: how your teammates play
+const PLY = {
+  's:quick': ['QUICK', 'Low and fast, right by the setter', '<path d="M3 18.5C4.5 11.5 8.5 8.6 13.2 9"/><circle cx="17.4" cy="10.2" r="2.8"/>'],
+  's:high': ['HIGH', 'A tall one: time to run in', '<path d="M3.5 20C4.5 4.5 14.5 1 17.3 11"/><circle cx="18.2" cy="14.6" r="2.8"/>'],
+  's:back': ['BACK', 'Behind the setter, away from their block', '<path d="M20.5 19C19.5 6 10 3.5 7 11"/><circle cx="6" cy="14.6" r="2.8"/>'],
+  's:sky': ['SKY', 'Way up there: everybody waits for it', '<path d="M12 21.5V11M8.2 14.4L12 10.6l3.8 3.8"/><circle cx="12" cy="5" r="2.8"/>'],
+  's:shoot': ['SHOOT', 'Flat and fast, out to the antenna', '<path d="M2.5 8.5h7M4.5 13h6M2.5 17.5h7"/><circle cx="17" cy="13" r="3.4"/>'],
+  's:pipe': ['PIPE', 'Down the middle, for a hitter from deep', '<path d="M3 5h18M12 21.5V10M8.2 13.6L12 9.8l3.8 3.8"/>'],
+};
+{ const ic = {
+  mix: '<path d="M3 7h4.2l8.6 10H21M18 13.8L21.2 17 18 20.2M3 17h4.2l2-2.4M13.4 9.6L15.8 7H21M18 3.8L21.2 7 18 10.2"/>',
+  me: '<circle cx="12" cy="8" r="3.4"/><path d="M5 20.5c.5-5 3-7 7-7s6.5 2 7 7M4 4.5l2.4 2.4M20 4.5l-2.4 2.4"/>',
+  quick: '<path d="M4.5 18l6-6-6-6M12.5 18l6-6-6-6"/>',
+  dig: '<path d="M12 3l7.5 2.8v5.4c0 4.6-3 7.8-7.5 9.6-4.5-1.8-7.5-5-7.5-9.6V5.8z"/>',
+  serve: '<circle cx="15.6" cy="8.4" r="4.4"/><path d="M3 20.5l6.5-6.5M3.5 14l3-3M10 20.5l3-3"/>',
+  block: '<path d="M4 20.5h16M6.3 20V7M10.1 20V4.2M13.9 20V4.2M17.7 20V7"/>',
+}; for (const T of TACS) PLY['t:' + T.id] = [T.name, T.tip, ic[T.id] || '']; }
+const PLY_S = CALL_TYPES.map((t) => 's:' + t), PLY_T = TACS.map((t) => 't:' + t.id), PLY_IDS = PLY_S.concat(PLY_T), PLY_SHORT = { 't:mix': 'MIX', 't:quick': 'QUICKS', 't:serve': 'SERVE', 't:block': 'BLOCK' };
+const WH_MIN = 4, WH_MAX = 8, WH_ACTS = CALL_TYPES.concat('slot7', 'slot8');   // (the keys and controller buttons of its slots, in order)
+var WH = { kind: null, open: false, src: '', id: null, L: [], at: -1, cx: 0, cy: 0, R: 100, x0: 0, y0: 0, t0: 0, ts: 0, moved: false, tap: 0, q: null, sig: '', lookT: 0, stepT: 0, scA: 0, scT: 0, lock: false, out: 0, M: null, tipM: -1, n: 0 };
+const bPly = $('bPly'), plyW = $('plyWheel');
+const whOn = () => settings.plays !== 'bars';
+// ---- what's on it: yours, once you've changed anything; till then, the plays you have, in the order they've always been
+(function whClean() {
+  const W = settings.wheel, ok = (L) => { if (!Array.isArray(L) || L.length < WH_MIN || L.length > WH_MAX) return null; const seen = new Set(); return L.map((id) => { if (!PLY[id] || seen.has(id)) return null; seen.add(id); return id; }); };
+  settings.wheel = { r: ok(W && W.r), t: ok(W && W.t) }; if (settings.plays !== 'bars') settings.plays = 'wheel';
+})();
+const whMine = (kind) => (settings.wheel && settings.wheel[kind]) || null;
+const whInMatch = () => !G.demo && !!localCtl && !!localCtl.p;
+const whHas = (t) => (t !== 'shoot' && t !== 'pipe') || (whInMatch() && localCtl.tricks ? localCtl.tricks.has(t) : myTricks().has(t));
+function whAuto(kind) {
+  if (kind === 'r') return PLY_S.filter((id) => whHas(id.slice(2)));
+  const h = whInMatch() ? localCtl.p : null; return PLY_T.filter((id) => { const T = TAC_BY[id.slice(2)]; return h ? tacOk(T, h.team) : !(T.theirs && settings.autoSwitch !== false); });
+}
+const whList = (kind) => whMine(kind) || whAuto(kind);
+// ---- can you call it right now, is it what's on, and if you can't: why not
+function whCall(h) { const T = h.team; return T.call && T.call.by === h ? T.call.type : G.client && NET.callAt && performance.now() - NET.callAt < 700 ? NET_SETS[NET.callT] : null; }
+function whState(id, h) {
+  if (!id) return { ok: false, on: false, why: 'NOTHING IN THIS SLOT' }; const t = id.slice(2);
+  if (id[0] === 's') return whHas(t) ? { ok: true, on: (WH.q || (h && whCall(h))) === t, def: !!h && defaultSetOf(h) === t } : { ok: false, on: false, why: 'PUT THE ' + PLY[id][0] + ' CARD ON FIRST' };
+  const T = TAC_BY[t]; if (!h) return T.theirs && settings.autoSwitch !== false ? { ok: false, on: false, why: 'NOT WITH AUTO-SWITCH ON' } : { ok: true, on: false };
+  if (PRAC.on) return { ok: false, on: false, why: 'NOT IN PRACTICE' }; if (T.min && h.team.players.length < T.min) return { ok: false, on: false, why: T.min + ' A SIDE AND UP' };
+  if (!tacOk(T, h.team)) return { ok: false, on: false, why: 'NOT WITH AUTO-SWITCH ON' };
+  const T0 = TAC_BY[tacOf(h.team)]; return { ok: true, on: (tacOk(T0, h.team) ? T0.id : 'mix') === t };
+}
+// ---- calling it
+function whTeam(t) {
+  const h = G.human || (localCtl && localCtl.p), i = TACS.findIndex((q) => q.id === t), T = TACS[i]; if (!h || !T || G.demo || PRAC.on || !tacOk(T, h.team)) return false;
+  if (G.client) { TACU.sent++; TACU.idx = i; h.team.tac = T.id; tacHeard(h.team, T.id, h); } else if (tacOf(h.team) === T.id) tacHeard(h.team, T.id, h); else tacSet(h.team, T.id, h); return true;
+}
+function whDo(id) {
+  const t = id.slice(2); WH.sig = ''; WH.lookT = 0;   // (the button says so right away)
+  if (id[0] === 't') return whTeam(t);
+  if (G.phase === 'dead' && !PRAC.on) { WH.q = t; sfx('call', 1, true); return true; }   // (between points: for the next rally)
+  callSet(t); return true;
+}
+function whKey(type) {   // (a key or a controller button for a slot: 1 to 6 are the plays by name till you've moved things)
+  const i = WH_ACTS.indexOf(type), kind = WH.kind; if (whMine(kind)) { whSlot(i); return; }
+  if (kind === 't') { if (TACS[i]) whTeam(TACS[i].id); } else if (CALL_TEXT[type]) whDo('s:' + type);
+}
+function whSlot(i) { const id = whList(WH.kind)[i], h = G.human; if (!id || !h) return false; const S = whState(id, h); if (S.ok) return whDo(id); whFlash(id, S.why); return false; }
+function whFlash(id, why) { whSay(PLY[id] ? PLY[id][0] : 'EMPTY', why, true); WH.sayT = performance.now() + 1100; }
+// ---- which of the two: your team's calls between points (and while your side holds the ball to serve), your set's the rest of the time
+function whKind(h, callOn) {
+  if (tacShow(h) && (G.phase === 'dead' || (G.phase === 'serve' && G.servePhase === 'hold' && !G.tossHeld && ((G.server && G.server.team === h.team) || !(G.ptCount || teams[0].score || teams[1].score))))) return 't';   // (before the first point too)
+  return callOn ? 'r' : null;
+}
+function whHud(h, callOn, kind) {   // (each frame of a match)
+  if (!whOn()) return; const now = performance.now(), ph = G.phase; if (kind === undefined) kind = h ? whKind(h, callOn) : null;
+  if (WH.q) { if (ph === 'serve') { const q = WH.q; WH.q = null; callSet(q); } else if (ph !== 'dead') WH.q = null; }
+  if (kind !== WH.kind) { WH.kind = kind; WH.sig = ''; setHidden(bPly, !kind); } else if (bPly.hidden === !!kind) setHidden(bPly, !kind);
+  if (!kind) { if (WH.open) whClose(); whTipHide(); if (WH.sayT) { WH.sayT = 0; $('plySay').hidden = true; } return; }
+  const T = h.team, set = ph === 'live' && T.need === 2 && !!T.assignee && T.assignee !== h && aiControlled(T.assignee); setClass(bPly, 'ask', PRAC.on ? !whCall(h) : kind === 'r' && set && !whCall(h) && !defaultSetOf(h));
+  if (now - WH.lookT > 80) { WH.lookT = now; whLook(h, kind); }
+  if (WH.sayT && now > WH.sayT) { WH.sayT = 0; if (!WH.open) $('plySay').hidden = true; }
+  if (WH.open) {
+    if (WH.src === 'scroll' && now - WH.stepT > 300) whPick(WH.at);
+    else if (WH.tap && WH.id === null && (now > WH.tap || input.held.hit || input.held.dig || input.held.set || input.held.jump)) whClose();
+  } else whTip(kind, now);
+}
+// the button: what's called now, and a little wheel round it with that slot lit
+function whLook(h, kind) {
+  const L = whList(kind), st = L.map((id) => whState(id, h)), i = st.findIndex((s) => s.on), type = kind === 'r' ? WH.q || whCall(h) : null, def = kind === 'r' ? defaultSetOf(h) : null;
+  const team = kind === 't' ? (WH.q ? 's:' + WH.q : 't:' + (tacOk(TAC_BY[tacOf(h.team)], h.team) ? tacOf(h.team) : 'mix')) : '', id = kind === 't' ? team : type ? 's:' + type : def ? 's:' + def : '', sig = kind + '|' + L.length + '|' + i + '|' + id + '|' + !!type;
+  if (sig === WH.sig) return; WH.sig = sig; const n = Math.max(2, L.length), w = 360 / n;
+  let s = '<svg viewBox="0 0 100 100" aria-hidden="true">'; for (let k = 0; k < n; k++) { const a0 = (-90 + (k - 0.5) * w + 5) * Math.PI / 180, a1 = (-90 + (k + 0.5) * w - 5) * Math.PI / 180, p = (a) => (50 + Math.cos(a) * 45).toFixed(1) + ' ' + (50 + Math.sin(a) * 45).toFixed(1); s += '<path' + (k === i ? ' class="on"' : '') + ' d="M' + p(a0) + 'A45 45 0 0 1 ' + p(a1) + '"/>'; }
+  const small = kind === 't' ? (WH.q ? 'NEXT' : 'TEAM') : id ? 'SET' : '', name = id ? PLY_SHORT[id] || PLY[id][0] : 'PLAYS';
+  bPly.innerHTML = s + '</svg>' + (small ? '<small>' + small + '</small>' : '') + '<span></span>'; bPly.lastChild.textContent = name; bPly.classList.toggle('set', !!type); bPly.classList.toggle('soft', kind === 'r' && !type && !!def);
+  bPly.setAttribute('aria-label', 'Plays. ' + (kind === 't' ? 'Team call: ' : 'Your set: ') + (id ? PLY[id][0] : 'none') + '. Hold, slide to one, let go');
+}
+// ---- drawing it: a ring of slots, the first straight up, on round to the right (100 is its edge)
+function whSeg(i, n, r0, r1, gap) {
+  const w = Math.PI * 2 / n, m = -Math.PI / 2 + i * w, a = (r) => w / 2 - gap / 2 / r, p = (r, t) => (Math.cos(t) * r).toFixed(2) + ' ' + (Math.sin(t) * r).toFixed(2);
+  return 'M' + p(r1, m - a(r1)) + 'A' + r1 + ' ' + r1 + ' 0 0 1 ' + p(r1, m + a(r1)) + 'L' + p(r0, m + a(r0)) + 'A' + r0 + ' ' + r0 + ' 0 0 0 ' + p(r0, m - a(r0)) + 'Z';
+}
+function whSvg(L, o) {   // (L: [{ id, ok, on, def, key }])
+  const n = L.length, fs = n <= 5 ? 13 : n === 6 ? 12.5 : n === 7 ? 11.5 : 10.5, rl = n > 6 ? 68 : n === 6 ? 66 : 63, ik = n > 6 ? 0.66 : 0.78; let s = '<svg class="plysvg" viewBox="-101 -101 202 202" aria-hidden="true"><circle class="hub" r="29"/>' + (o && o.hub ? '<text class="hubt" y="4">' + o.hub + '</text>' : '<path class="hx" d="M-7 -7L7 7M7 -7L-7 7"/>');
+  L.forEach((q, i) => {
+    const m = -Math.PI / 2 + i * Math.PI * 2 / n, rr = rl + (q.key ? 2 : 0), x = Math.cos(m) * rr, y = Math.sin(m) * rr, P = PLY[q.id], w = Math.PI * 2 / n, e = (t) => (Math.cos(t) * 96).toFixed(2) + ' ' + (Math.sin(t) * 96).toFixed(2), g = w / 2 - 0.05;
+    const words = P ? P[0].split(' ') : [o && o.edit ? 'EMPTY' : ''], one = P && P[0].length <= (n === 2 || (n === 3 && !i) ? 12 : 5) ? [P[0]] : words.length > 2 ? [words.slice(0, -1).join(' '), words[words.length - 1]] : words, two = one.length > 1, dy = two ? (q.key ? -5 : -2) : 1;
+    s += '<g class="ws' + (q.on ? ' on' : '') + (q.def ? ' def' : '') + (q.ok ? '' : ' no') + (P ? '' : ' nil') + '" data-i="' + i + '"><path d="' + whSeg(i, n, 33, 98, 3) + '"/><path class="rim" d="M' + e(m - g) + 'A96 96 0 0 1 ' + e(m + g) + '"/>'
+      + (P ? '<g class="ic" transform="translate(' + (x - 12 * ik).toFixed(1) + ' ' + (y - 24 * ik + dy + 2).toFixed(1) + ') scale(' + ik + ')">' + P[2] + '</g>' : '')
+      + one.map((t, k) => '<text x="' + x.toFixed(1) + '" y="' + (y + dy + fs * (P ? 0.92 : 0.35) + k * fs * 0.9).toFixed(1) + '" font-size="' + fs + '">' + t + '</text>').join('') + (q.key ? '<text class="kn" x="' + (Math.cos(m) * 38.5).toFixed(1) + '" y="' + (Math.sin(m) * 38.5 + 3).toFixed(1) + '">' + q.key + '</text>' : '') + '</g>';
+  });
+  return s + '</svg>';
+}
+// the key that calls it, on a computer
+function whKeyFor(id, i, kind) { if (isTouch) return ''; const a = whMine(kind) ? WH_ACTS[i] : id ? CALL_TYPES[(id[0] === 's' ? PLY_S : PLY_T).indexOf(id)] : '', c = a && Object.keys(settings.keys || {}).find((k) => settings.keys[k] === a); return c ? keyName(c).slice(0, 3).replace(/[<>&]/g, '') : ''; }
+// ---- open
+function whOpen(src, x, y) {
+  const h = G.human, kind = WH.kind; if (!h || !kind || G.paused || G.panel || G.replay || G.cut || G.scene) return false;
+  const s = LAY && LAY.ply ? clamp(LAY.ply.s, 0.8, 1.35) : 1, R = WH.R = Math.round(Math.min(clamp(VIEW.h * 0.27, 84, 128) * s * (whList(kind).length > 6 ? 1.1 : 1), VIEW.h / 2 - 12, VIEW.w / 2 - 12)), M = WH.M;
+  if (src === 'scroll' || src === 'pad') { x = VIEW.w - R - 14 - (M ? M.inR : 0); y = VIEW.h - R - 14; }
+  Object.assign(WH, { open: true, src, was: kind, at: -1, moved: false, tap: 0, t0: performance.now(), sayT: 0, out: WH.out + 1, n: WH.n + 1 });
+  WH.L = whList(kind).map((id, i) => Object.assign({ id, key: whKeyFor(id, i, kind) }, whState(id, h)));
+  whPut(x, y); plyW.innerHTML = whSvg(WH.L); plyW.classList.remove('out', 'tap'); plyW.hidden = false; plyW.style.animation = 'none'; void plyW.offsetWidth; plyW.style.animation = ''; $('app').classList.add('plyopen'); whTipHide(); whMark(); return true;
+}
+function whPut(x, y) { const R = WH.R; WH.cx = clamp(x, R + 6, VIEW.w - R - 6); WH.cy = clamp(y, R + 6, VIEW.h - R - 6); Object.assign(plyW.style, { left: WH.cx + 'px', top: WH.cy + 'px', width: R * 2 + 'px', height: R * 2 + 'px' }); }
+function whStay() {   // (a tap: it stays up a moment, clear of your four buttons, for you to tap a play)
+  const it = LAY; if (it) { const b = (WH.M ? WH.M.btn : 60) / 2, X = PAD4.map((k) => [it[k].x - b * it[k].s, it[k].x + b * it[k].s, it[k].y]), l = Math.min(...X.map((q) => q[0]), it.ply.x - b * 0.8 * it.ply.s), r = Math.max(...X.map((q) => q[1]), it.ply.x + b * 0.8 * it.ply.s), y = (Math.min(...X.map((q) => q[2])) + Math.max(...X.map((q) => q[2]))) / 2; whPut((l + r) / 2 > VIEW.w / 2 ? l - WH.R - 8 : r + WH.R + 8, y); }
+  WH.tap = performance.now() + 3000; WH.at = -1; plyW.classList.add('tap'); whMark();
+}
+function whClose(picked) {
+  if (!WH.open) return; WH.open = false; WH.id = null; WH.tap = 0; bPly.classList.remove('down'); $('app').classList.remove('plyopen'); if (!WH.sayT) $('plySay').hidden = true; const k = ++WH.out; plyW.classList.remove('tap');
+  if (picked == null) { plyW.hidden = true; return; } plyW.classList.add('out'); setTimeout(() => { if (WH.out === k) { plyW.hidden = true; plyW.classList.remove('out'); } }, 200);
+}
+// ---- pointing at one
+function whSlotAt(dx, dy, was) {
+  const n = WH.L.length, w = Math.PI * 2 / n, a = Math.atan2(dy, dx) + Math.PI / 2, i = ((Math.round(a / w) % n) + n) % n;
+  if (was >= 0 && was !== i) { let d = a - was * w; d = Math.atan2(Math.sin(d), Math.cos(d)); if (Math.abs(d) < w / 2 + 0.07) return was; }   // (no flicker on the line between two)
+  return i;
+}
+function whAt(i) { if (i === WH.at) return; WH.at = i; if (i >= 0) sfx('tick', 0.35, true); whMark(); }
+function whMark() {
+  for (const g of plyW.querySelectorAll('.ws')) g.classList.toggle('at', +g.dataset.i === WH.at); const q = WH.L[WH.at];
+  if (q) whSay(q.id ? PLY[q.id][0] : 'EMPTY', q.ok ? PLY[q.id][1] : q.why, !q.ok); else whSay(WH.was === 't' ? 'TEAM CALL' : 'YOUR SET', WH.tap ? 'Tap a play' : WH.src === 'touch' ? 'Slide to a play, let go' : '', false);
+}
+function whSay(name, tip, no) {   // (over the wheel, clear of your thumb: under it if there's no room)
+  const el = $('plySay'); el.firstChild.textContent = name; el.lastChild.textContent = tip || ''; el.lastChild.hidden = !tip; el.classList.toggle('no', !!no); el.hidden = false; const w = el.offsetWidth, hh = el.offsetHeight;
+  let x = WH.cx, y = WH.cy - WH.R - hh - 6; if (!WH.open) { const b = gdBox(bPly); x = b.x + b.w / 2; y = b.y - hh - 8; }
+  if (y < 4) y = WH.open && WH.cy + WH.R + 6 + hh < VIEW.h - 2 ? WH.cy + WH.R + 6 : 4; el.style.left = clamp(x, w / 2 + 6, VIEW.w - w / 2 - 6) + 'px'; el.style.top = y + 'px';
+}
+function whPick(i) {
+  const q = WH.L[i], h = G.human, was = WH.was; if (!q || !h) { whClose(); return false; }
+  const S = whState(q.id, h); if (!S.ok) { whClose(); whFlash(q.id, S.why); return false; }
+  if (settings.whTold !== 9) { settings.whTold = 9; saveSettings(); } whClose(i); if (was === 'r' && G.phase === 'dead' && q.id[0] === 's') return false;   // (the point ended under your thumb)
+  return whDo(q.id);
+}
+// ---- a thumb (or a mouse) on the button, or on the wheel while it's up by itself
+function whTouch(x, y) { const dx = x - WH.cx, dy = y - WH.cy; whAt(Math.hypot(dx, dy) < WH.R * 0.25 ? -1 : whSlotAt(dx, dy, WH.at)); }
+bPly.addEventListener('pointerdown', (e) => {
+  e.preventDefault(); e.stopPropagation(); audioInit(); if (ED.on || (WH.id !== null && WH.id !== e.pointerId && WH.open && performance.now() - WH.t0 < 4000)) return; const was = WH.open && WH.tap, p = appPoint(e.clientX, e.clientY); if (WH.open) whClose(); if (was) return;
+  try { bPly.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ } if (!whOpen('touch', p.x, p.y)) return; WH.id = e.pointerId; WH.x0 = p.x; WH.y0 = p.y; WH.ts = e.timeStamp; bPly.classList.add('down');
+});
+plyW.addEventListener('pointerdown', (e) => {
+  e.preventDefault(); e.stopPropagation(); if (!WH.open || !WH.tap || WH.id !== null) return; try { plyW.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ }
+  WH.id = e.pointerId; WH.moved = true; const p = appPoint(e.clientX, e.clientY); whTouch(p.x, p.y);
+});
+const whMove = (e) => {
+  if (e.pointerId !== WH.id || !WH.open) return; const p = appPoint(e.clientX, e.clientY); if (!WH.moved && Math.hypot(p.x - WH.x0, p.y - WH.y0) > 11) WH.moved = true; if (WH.moved) whTouch(p.x, p.y);
+};
+const whUp = (e) => {
+  if (e.pointerId !== WH.id) return; WH.id = null; bPly.classList.remove('down'); if (!WH.open) return;
+  if (e.type !== 'pointerup') { whClose(); return; } if (!WH.moved && !WH.tap && e.timeStamp - WH.ts < 420) { whStay(); return; }
+  if (WH.at >= 0) whPick(WH.at); else whClose();
+};
+for (const el of [bPly, plyW]) { el.addEventListener('pointermove', whMove); for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(ev, whUp); el.addEventListener('touchstart', (e) => fgTake(e), { passive: false }); }
+// ---- a mouse's wheel: a notch is a slot; stop, and that's the one (or click it)
+const whUsable = (i) => WH.L[i] && WH.L[i].ok;
+function whStep(d) { const n = WH.L.length; let i = WH.at; for (let k = 0; k < n; k++) { i = i < 0 ? (d > 0 ? 0 : n - 1) : (i + d + n) % n; if (whUsable(i)) break; } if (whUsable(i)) whAt(i); }
+window.addEventListener('wheel', (e) => {
+  if (!whOn() || !WH.kind || !mouseLive() || (e.target && e.target.closest && e.target.closest('.overlay'))) return; e.preventDefault(); if (WH.open && WH.src !== 'scroll') return; const now = performance.now(), d = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaMode === 2 ? e.deltaY * 300 : e.deltaY;
+  if (now - WH.scT > 260 || Math.sign(d) !== Math.sign(WH.scA)) WH.scA = 0; WH.scT = now; WH.scA += d; if (Math.abs(WH.scA) < (Math.abs(d) < 40 ? 64 : 30) || now - WH.stepT < 55) return; const way = Math.sign(WH.scA); WH.scA = 0; WH.stepT = now;
+  if (!WH.open) { if (!whOpen('scroll')) return; WH.at = WH.L.findIndex((q) => q.on); } whStep(way);
+}, { passive: false });
+// ---- a controller's right stick: tilt it at one, let it go
+function whStick(x, y) {
+  const m = Math.hypot(x, y); if (!whOn()) return; if (WH.lock) { if (m < 0.3) WH.lock = false; return; }
+  if (WH.open && WH.src === 'pad') { if (m < 0.34) { if (WH.at >= 0) whPick(WH.at); else whClose(); } else if (m > 0.55) whAt(whSlotAt(x, y, WH.at)); return; }
+  if (m > 0.62 && WH.kind && !WH.open && whOpen('pad')) whAt(whSlotAt(x, y, -1));
+}
+// ---- the first few points: what it is
+function whTipHide() { const el = $('plyTip'); if (!el.hidden) el.hidden = true; }
+function whTip(kind, now) {
+  const told = settings.whTold | 0, el = $('plyTip'); if (told >= 4 || window.__noWheelTell || WH.sayT) { whTipHide(); return; }
+  const on = !G.paused && !G.replay && !G.cut && (G.phase === 'dead' || (G.phase === 'serve' && G.servePhase === 'hold') || PRAC.on); if (!on) { whTipHide(); return; }
+  if (WH.tipM !== G.match) { WH.tipM = G.match; settings.whTold = told + 1; saveSettings(); } if (!el.hidden && now - (WH.tipT || 0) < 250) return; WH.tipT = now;
+  const pad = $('app').classList.contains('padon'), mouse = MOUSE.on, a = 'YOUR PLAY WHEEL', b = pad ? 'TILT THE RIGHT STICK AT A PLAY, LET IT GO' : mouse || !isTouch ? 'TURN THE MOUSE\'S WHEEL TO A PLAY' : 'HOLD IT, SLIDE TO A PLAY, LET GO'; if (el.firstChild.textContent !== a || el.lastChild.textContent !== b) { el.firstChild.textContent = a; el.lastChild.textContent = b; }
+  el.hidden = false; const r = gdBox(bPly), w = el.offsetWidth, hh = el.offsetHeight, right = r.x + r.w / 2 > VIEW.w / 2; el.style.left = clamp(right ? r.x - w - 16 : r.x + r.w + 10, 6, VIEW.w - w - 10) + 'px'; el.style.top = clamp(r.y + r.h / 2 - hh / 2, 4, VIEW.h - hh - 4) + 'px'; el.style.setProperty('--nx', right ? 1 : -1);
+}
+function whMode() { $('app').classList.toggle('whl', whOn()); if (!whOn()) { whClose(); whTipHide(); WH.kind = null; } }
+whMode();
 const MOVEKEYS = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
 let gKeyT = 0;
 window.addEventListener('keydown', (e) => {
@@ -26012,7 +26310,7 @@ window.addEventListener('keydown', (e) => {
   if (G.replay && !e.repeat) { endReplay(); if (keyAct(e.code) || MOVEKEYS.has(e.code)) e.preventDefault(); return; }
   if (e.code === 'Escape' || e.code === 'KeyP') {
     if (ED.on) { if (e.code === 'Escape') edClose(false); return; }   // (v12.2: out of EDIT LAYOUT, nothing saved)
-    if (['settingsPanel', 'tricksPanel', 'legendPanel', 'howPanel', 'rosterPanel', 'netHelpPanel', 'netTestPanel', 'buttonsPanel', 'courtsPanel'].includes(G.panel) || (G.panel === 'creator' && !creatingLegend)) closePanel();
+    if (['settingsPanel', 'tricksPanel', 'legendPanel', 'howPanel', 'rosterPanel', 'netHelpPanel', 'netTestPanel', 'buttonsPanel', 'wheelPanel', 'courtsPanel'].includes(G.panel) || (G.panel === 'creator' && !creatingLegend)) closePanel();
     else togglePause();
     return;
   }
@@ -26927,6 +27225,7 @@ function updateHud() {
     for (const b of callBtns) { setClass(b, 'on', b.dataset.call === mine); setClass(b, 'def', !mine && b.dataset.call === def); }
     setClass(callBar, 'ask', !!(G.phase === 'live' && T.need === 2 && T.assignee && T.assignee !== h && aiControlled(T.assignee) && !mine && !def));
   }
+  if (!PRAC.on) whHud(h, callOn);   // (v17.2)
   const showToss = holding && G.tossHeld;
   setHidden($('tossMeter'), !showToss);
   if (showToss) { $('tossFill').style.width = Math.round(G.tossCharge * 100) + '%'; setClass($('tossMeter'), 'high', !!G.tossHigh); }
@@ -26944,6 +27243,7 @@ function practiceHud(h, cue) {
     for (const b of callBtns) { setClass(b, 'on', b.dataset.call === call); setClass(b, 'def', false); }
     setClass(callBar, 'ask', !call);
   }
+  whHud(h, hitting, hitting ? 'r' : null);   // (v17.2)
   let txt = '';
   if (!h) txt = '';
   else if (PRAC.st === 'intro') txt = 'CHAI T: ' + DRILLS[PRAC.drill].name;
@@ -26958,6 +27258,7 @@ function practiceHud(h, cue) {
 
 // Watching a friend: the score's on Chai T's board; the buttons are your dog's
 function spectateHud() {
+  whHud(null, false, null);   // (v17.2)
   setHidden(callBar, true); setHidden($('tacBar'), true); setClass($('status'), 'tc', false); syncPips(-1, true);
   setHidden($('meter'), true); setHidden($('watching'), true); setHidden(gbBtn, true); setHidden($('prompt'), true); setHidden($('tossMeter'), true);
   const a = teams[0].score, b = teams[1].score, hi = Math.max(a, b);
@@ -27062,6 +27363,7 @@ function onPanelShown(id) {
   if (id === 'watchPanel') renderWatch();
   if (id === 'ballsPanel') renderBalls();
   if (id === 'buttonsPanel') renderButtons();   // (v12.2)
+  if (id === 'wheelPanel') whpDraw();   // (v17.2)
   if (id === 'howPanel') syncHowKeys();   // (v12.2: your keys)
   if (id === 'rankPanel') renderRank();   // (v13.2)
   if (id === 'passPanel') renderPass();   // (v13.4)
@@ -27659,7 +27961,7 @@ const GD_HERE = {
   friendsPanel: ['FRIENDS', 'Your code\'s here. Add theirs, and you can party up and play.'],
   settingsPanel: ['SETTINGS · GAME', 'Sound, camera, auto-switch, team calls, how it all plays.'],
   howPanel: ['SETTINGS · HOW TO PLAY', 'Every button and move, and what it does.'],
-  buttonsPanel: ['SETTINGS · BUTTONS', 'Move the buttons, size them, swap what they do.'],
+  buttonsPanel: ['SETTINGS · BUTTONS', 'Move the buttons, size them, set up your play wheel.'],
 };
 // [what you want, [[what to press, what it says there, true: only look], ...]]
 const GD_DO = [
@@ -27691,6 +27993,7 @@ const GD_DO = [
     ['MEET FRIENDS IN THE WORLD', [['tabPlay', 'TAP PLAY'], ['btnHood', 'OUT THE DOOR, THEN THE FRIENDS BUTTON BY THE MAP']]],   // (v16.4)
     ['LEARN THE BUTTONS', [['btnSettings', 'TAP SETTINGS'], ['btnHow', 'TAP HOW TO PLAY']]],
     ['MOVE THE BUTTONS', [['btnSettings', 'TAP SETTINGS'], ['stButtons', 'TAP BUTTONS']]],
+    ['SET UP MY PLAY WHEEL', [['btnSettings', 'TAP SETTINGS'], ['whGo', 'PICK WHAT EACH SLOT DOES']]],   // (v17.2)
   ]],
 ];
 const GD_TOUR = [
@@ -28899,8 +29202,8 @@ function cmChime() {
    the left stick moves. All of it is this phone's setting: nothing about it goes online, so older phones see no change.
    ===================================================================== */
 var LAYOUTS = [['classic', 'CLASSIC', 'SWITCH UP TOP'], ['lefty', 'LEFT-HANDED', 'BUTTONS ON THE LEFT'], ['big', 'BIG BUTTONS', 'BIGGER TO HIT'], ['legacy', 'LEGACY', 'THE 12.1 LAYOUT'], ['custom', 'YOUR OWN', 'YOUR EDIT']];
-var LAY_KEYS = ['hit', 'dig', 'set', 'jump', 'sw', 'call', 'gb', 'joy'];   // (the order they're picked up in when they overlap: small ones first)
-var LAY_NAME = { hit: 'HIT', dig: 'DIG', set: 'SET', jump: 'JUMP', joy: 'STICK', sw: 'SWITCH', call: 'CALL BAR', gb: 'GAMEBREAKER' };
+var LAY_KEYS = ['ply', 'hit', 'dig', 'set', 'jump', 'sw', 'call', 'gb', 'joy'];   // (the order they're picked up in when they overlap: small ones first)
+var LAY_NAME = { hit: 'HIT', dig: 'DIG', set: 'SET', jump: 'JUMP', joy: 'STICK', sw: 'SWITCH', call: 'CALL BAR', gb: 'GAMEBREAKER', ply: 'PLAY WHEEL' };
 var PAD4 = ['hit', 'dig', 'set', 'jump'];
 var KEY_ACTS = ['jump', 'dig', 'set', 'hit', 'switch', 'gb', 'replay', 'quick', 'high', 'back', 'sky', 'shoot', 'pipe'];
 var ACT_NAME = { jump: 'JUMP', dig: 'DIG', set: 'SET', hit: 'HIT / BLOCK', switch: 'SWITCH', gb: 'GAMEBREAKER', replay: 'REPLAY', quick: 'CALL QUICK', high: 'CALL HIGH', back: 'CALL BACK', sky: 'CALL SKY', shoot: 'CALL SHOOT', pipe: 'CALL PIPE', pause: 'PAUSE' };
@@ -28912,7 +29215,7 @@ var KEYS_FIXED = new Set(['Escape', 'KeyP', 'KeyW', 'KeyA', 'KeyS', 'KeyD', 'Arr
 var SW_W = 108, SW_H = 38, CB_W = 62, CB_H = 36, CB_GAP = 4, GB_W = 190, GB_H = 54, PZ_W = 42, PZ_H = 38;   // (their sizes in the sheet, at 100%)
 function layOk(c) {
   if (!c || c.v !== 1 || !c.it || typeof c.it !== 'object') return false;
-  return LAY_KEYS.every((k) => { const o = c.it[k]; return o && [o.x, o.y, o.s, o.o].every((v) => typeof v === 'number' && isFinite(v)) && o.x >= 0 && o.x <= 1 && o.y >= 0 && o.y <= 1 && o.s >= 0.5 && o.s <= 1.8 && o.o >= 0.15 && o.o <= 1; });
+  return LAY_KEYS.every((k) => { const o = c.it[k]; if (k === 'ply' && !o) return true; return o && [o.x, o.y, o.s, o.o].every((v) => typeof v === 'number' && isFinite(v)) && o.x >= 0 && o.x <= 1 && o.y >= 0 && o.y <= 1 && o.s >= 0.5 && o.s <= 1.8 && o.o >= 0.15 && o.o <= 1; });
 }
 (function cleanButtons() {   // saves from before 12.2 have none of these; a broken one goes back to the start
   if (!LAYOUTS.some((l) => l[0] === settings.lay)) settings.lay = 'classic';
@@ -28940,6 +29243,7 @@ function laySize(k, o, M) {   // half its width and height
   const s = o.s;
   if (PAD4.includes(k)) return [M.btn * s / 2, M.btn * s / 2];
   if (k === 'joy') return [M.jd * s / 2, M.jd * s / 2];
+  if (k === 'ply') return [M.btn * 0.4 * s, M.btn * 0.4 * s];   // (v17.2)
   if (k === 'sw') return [SW_W * s / 2, SW_H * s / 2];
   if (k === 'call') return [(4 * CB_W + 3 * CB_GAP) * s / 2, CB_H * s / 2];
   return [GB_W * s / 2, GB_H * s / 2];
@@ -28972,13 +29276,24 @@ function layPreset(id, M) {
   const gbHalf = GB_W * e / 2, pl = Math.min(it.dig.x, it.hit.x) - btn * it.dig.s / 2, pr = Math.max(it.set.x, it.hit.x) + btn * it.set.s / 2;
   const gx = pl > W / 2 ? Math.min(W / 2, pl - gbHalf - 10) : Math.max(W / 2, pr + gbHalf + 10);
   it.gb = one(gx, H - inB - 0.3 * btn - GB_H * e / 2, e);
+  it.ply = plyHome(it, M);   // (v17.2)
   return it;
+}
+// v17.2: the play wheel's button: in the corner between HIT and DIG, where your thumb's near (left-handed: HIT and SET);
+// a layout of your own from before it: beside your four, wherever there's room for it
+function plyHome(it, M) {
+  const s = clamp(PAD4.reduce((a, k) => a + it[k].s, 0) / 4, 0.7, 1.4), r = M.btn * 0.4 * s, cx = PAD4.reduce((a, k) => a + it[k].x, 0) / 4, cy = PAD4.reduce((a, k) => a + it[k].y, 0) / 4, inn = cx > M.W / 2 ? -1 : 1;
+  const clear = (x, y) => x - r >= 6 && x + r <= M.W - 6 && y - r >= 6 && y + r <= M.H - 6 && PAD4.every((k) => Math.hypot(it[k].x - x, it[k].y - y) >= r + M.btn * it[k].s / 2 + 4) && Math.hypot(it.joy.x - x, it.joy.y - y) >= r + M.jd * it.joy.s / 2 + 4
+    && ['sw', 'gb'].every((k) => { const [hw, hh] = laySize(k, it[k], M); return Math.abs(it[k].x - x) > hw + r + 4 || Math.abs(it[k].y - y) > hh + r + 4; });
+  for (let d = M.btn * 0.9; d < M.btn * 5; d += 3) for (const [ux, uy] of [[inn, -1], [inn, 1], [-inn, -1], [-inn, 1], [inn * 1.41, 0], [0, -1.41], [0, 1.41]]) { const x = cx + ux * d * 0.707, y = cy + uy * d * 0.707; if (clear(x, y)) return { x, y, s, o: 1 }; }
+  return { x: M.W / 2, y: M.H * 0.3, s, o: 1 };
 }
 var LAY = null;   // the layout in use (pixels)
 function layNow(M) {
   M = M || layMetrics();
   const it = layPreset(settings.lay === 'custom' ? 'classic' : settings.lay, M);
   if (settings.lay === 'custom' && settings.layC) for (const k of LAY_KEYS) { const c = settings.layC.it[k]; if (c) it[k] = { x: c.x * M.W, y: c.y * M.H, s: c.s, o: c.o }; }
+  if (settings.lay === 'custom' && settings.layC && !settings.layC.it.ply) it.ply = plyHome(it, M);   // (v17.2)
   return it;
 }
 function layFit(it, M) {   // all of it on the screen, and none of it over pause (which stays put)
@@ -28999,7 +29314,7 @@ function setAnchor(el, x, y, ax) { if (!el) return; el.style.left = x + 'px'; el
 function layStyle(it, M) {
   const put = (el, o) => { const S = el.style; S.left = o.x + 'px'; S.top = o.y + 'px'; S.setProperty('--s', o.s.toFixed(3)); S.setProperty('--o', o.o.toFixed(2)); };
   for (const k of PAD4) put(btnEls[k], it[k]);
-  put(swBtn, it.sw); put(gbBtn, it.gb);
+  put(swBtn, it.sw); put(gbBtn, it.gb); put(bPly, it.ply);
   const c = it.call, ax = c.x > M.W / 2 ? 1 : 0, half = (4 * CB_W + 3 * CB_GAP) * c.s / 2;   // (it grows inward from its outer end: SHOOT and PIPE join some games)
   put(callBar, { x: c.x + (ax ? half : -half), y: c.y, s: c.s, o: c.o }); callBar.style.setProperty('--ax', ax);
   const j = it.joy;
@@ -29023,12 +29338,12 @@ function applyLayout() {
   if (!ED || !$('app') || !(VIEW.w > 0)) return;
   const M = layMetrics(), it = ED.on ? ED.it : layNow(M);
   layFit(it, M); layStyle(it, M);
-  LAY = it;
+  LAY = it; WH.M = M; if (WH.open) whClose();   // (v17.2)
 }
 
 // ---- EDIT LAYOUT: drag anything but pause; tap one for its size, how see-through it is and (the four) what it does
 var ED = { on: false, it: null, sel: null, drag: null };
-const edEls = () => ({ hit: btnEls.hit, dig: btnEls.dig, set: btnEls.set, jump: btnEls.jump, sw: swBtn, call: callBar, gb: gbBtn, joy });
+const edEls = () => ({ hit: btnEls.hit, dig: btnEls.dig, set: btnEls.set, jump: btnEls.jump, sw: swBtn, call: callBar, gb: gbBtn, joy, ply: bPly });
 function editLayout() {
   const M = layMetrics(), cur = layFit(layNow(M), M);
   ED.it = {}; for (const k of LAY_KEYS) ED.it[k] = Object.assign({}, cur[k]);
@@ -29136,8 +29451,52 @@ function edPlace() {   // the little panel goes beside what you picked, where it
   pop.style.left = best[0] + 'px'; pop.style.top = best[1] + 'px';
 }
 
+/* ---- v17.2: SET UP YOUR WHEEL (from SETTINGS > BUTTONS, SETTINGS > GAME, or the pause menu): both wheels, a tab each. Tap
+   a slot, then what it does; drag one slot onto another and they swap. 4 to 8 slots. RESET: the plays you have, in the
+   order they've always been (and new ones join it as you get their cards). This phone's own setting, like the buttons. */
+const WHP = { kind: 'r', sel: 0, drag: null, over: -1 };
+const whpKeep = () => { saveSettings(); WH.sig = ''; whpDraw(); };
+function whpOwn() {   // (yours from here on)
+  const W = settings.wheel, k = WHP.kind; if (W[k]) return W[k]; const L = whAuto(k); for (const id of (k === 'r' ? PLY_S.filter((q) => whHas(q.slice(2))) : PLY_T).concat(PLY_S, PLY_T)) { if (L.length >= WH_MIN) break; if (!L.includes(id) && whState(id, null).ok) L.push(id); }
+  while (L.length < WH_MIN) L.push(null); return (W[k] = L.slice(0, WH_MAX));
+}
+function whpPut(id) {   // (what it did goes where this was, if it was on here already)
+  const L = whpOwn(), i = clamp(WHP.sel, 0, L.length - 1), j = id ? L.indexOf(id) : -1; if (L[i] === id) return; if (j >= 0) L[j] = L[i]; L[i] = id; whpKeep();
+}
+function whpSlots(d) {
+  const few = !whMine(WHP.kind) && whAuto(WHP.kind).length < WH_MIN, L = whpOwn(); if (few) WHP.sel = L.length - 1; else if (d > 0) { if (L.length >= WH_MAX) return; L.push((WHP.kind === 'r' ? PLY_S.concat(PLY_T) : PLY_T.concat(PLY_S)).find((id) => !L.includes(id) && whState(id, whInMatch() ? localCtl.p : null).ok) || null); WHP.sel = L.length - 1; } else { if (L.length <= WH_MIN) return; L.pop(); WHP.sel = Math.min(WHP.sel, L.length - 1); }
+  whpKeep();
+}
+function whpDraw() {
+  if (G.panel !== 'wheelPanel') return; const k = WHP.kind, L = whList(k), mine = !!whMine(k), h = whInMatch() ? localCtl.p : null; WHP.sel = clamp(WHP.sel, 0, L.length - 1);
+  $('whBig').innerHTML = whSvg(L.map((id, i) => Object.assign({ id, key: i + 1 }, whState(id, h), { on: false, def: false })), { edit: true, hub: k === 'r' ? 'RALLY' : 'POINTS' });
+  for (const g of $('whBig').querySelectorAll('.ws')) { g.classList.toggle('at', +g.dataset.i === WHP.sel); g.classList.toggle('drop', +g.dataset.i === WHP.over && WHP.over !== WHP.sel); }
+  document.querySelectorAll('#whTabs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === k)));
+  $('whN').textContent = L.length; $('whLess').disabled = L.length <= WH_MIN; $('whMore').disabled = L.length >= WH_MAX; $('whReset').disabled = !mine;
+  const id = L[WHP.sel], S = whState(id, h), u = document.createElement('u'); u.textContent = id ? PLY[id][0] : 'EMPTY'; $('whSel').textContent = 'SLOT ' + (WHP.sel + 1) + ' · '; $('whSel').append(u); $('whWhat').textContent = id ? PLY[id][1] + (S.ok ? '' : ' (' + S.why.toLowerCase() + ')') : 'Nothing in it. Pick what it does.';
+  const chips = (box, ids) => {
+    box.textContent = ''; for (const q of ids) { const b = document.createElement('button'), j = L.indexOf(q), st = whState(q, h), card = q[0] === 's' && !whHas(q.slice(2)); b.type = 'button'; b.dataset.id = q; b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + PLY[q][2] + '</svg><span></span>'; b.children[1].textContent = PLY[q][0]; b.classList.toggle('in', j >= 0); b.classList.toggle('on', j === WHP.sel); b.classList.toggle('no', !st.ok);
+      if (j >= 0 || card) { const n = document.createElement('i'); n.textContent = card ? 'CARD' : String(j + 1); b.append(n); } b.setAttribute('aria-pressed', String(j === WHP.sel)); b.addEventListener('click', () => { playTap(); whpPut(q); }); box.append(b); }
+  };
+  chips($('whSets'), PLY_S); chips($('whTeams'), PLY_T); $('whEmpty').disabled = !id;
+}
+function whpOpen() { WHP.kind = WHP.kind || 'r'; WHP.sel = 0; WHP.over = -1; WHP.drag = null; openPanel('wheelPanel'); whpDraw(); }
+{ // the wheel on the page: tap a slot, or drag it onto another
+  const box = $('whBig'), at = (e) => { const b = gdBox(box), p = appPoint(e.clientX, e.clientY), dx = p.x - b.x - b.w / 2, dy = p.y - b.y - b.h / 2, n = whList(WHP.kind).length, r = Math.hypot(dx, dy) / (b.w / 2); return r < 0.3 || r > 1.12 ? -1 : ((Math.round((Math.atan2(dy, dx) + Math.PI / 2) / (Math.PI * 2 / n)) % n) + n) % n; };
+  box.addEventListener('pointerdown', (e) => { e.preventDefault(); const i = at(e); if (i < 0) return; audioInit(); try { box.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ } WHP.drag = { id: e.pointerId, i, x: e.clientX, y: e.clientY, moved: false }; if (WHP.sel !== i) sfx('tick', 0.5, true); WHP.sel = i; WHP.over = -1; whpDraw(); });
+  box.addEventListener('pointermove', (e) => { const d = WHP.drag; if (!d || d.id !== e.pointerId) return; if (!d.moved && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 14) return; d.moved = true; const i = at(e); if (i !== WHP.over) { WHP.over = i; whpDraw(); } });
+  const up = (e) => { const d = WHP.drag; if (!d || d.id !== e.pointerId) return; WHP.drag = null; const to = WHP.over; WHP.over = -1; if (e.type === 'pointerup' && d.moved && to >= 0 && to !== d.i) { const L = whpOwn(), t = L[to]; L[to] = L[d.i]; L[d.i] = t; WHP.sel = to; playTap(); whpKeep(); } else whpDraw(); };
+  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) box.addEventListener(ev, up);
+}
+$('whTabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; playTap(); WHP.kind = b.dataset.v; WHP.sel = 0; whpDraw(); });
+$('whLess').addEventListener('click', () => { playTap(); whpSlots(-1); }); $('whMore').addEventListener('click', () => { playTap(); whpSlots(1); });
+$('whEmpty').addEventListener('click', () => { playTap(); whpPut(null); });
+$('whReset').addEventListener('click', () => { playTap(); settings.wheel[WHP.kind] = null; WHP.sel = 0; whpKeep(); });
+onTap($('whDone'), () => closePanel());
+$('whGo').addEventListener('click', () => { playTap(); whpOpen(); });
+
 // ---- keys and controller buttons, in a match
-const keyAct = (code) => (settings.keys && settings.keys[code]) || null;
+const keyAct = (code) => (settings.keys && settings.keys[code]) || (whOn() && { Digit7: 'slot7', Digit8: 'slot8' }[code]) || null;   // (v17.2: 7 and 8)
 const GBT = { k: 0, p: 0 };   // GAMEBREAKER from a key or a controller: let go within 0.6 s fires it, hold longer pockets it
 function actDown(a, src) {
   if (btnEls[a]) press(a);
@@ -29145,6 +29504,7 @@ function actDown(a, src) {
   else if (a === 'gb') GBT[src || 'k'] = performance.now();
   else if (a === 'replay') playMyReplay();
   else if (CALL_TYPES.includes(a)) pressCall(a);
+  else if (WH_ACTS.includes(a) && whOn() && WH.kind) whKey(a);   // (v17.2)
 }
 function actUp(a, src) {
   if (btnEls[a]) release(a);
@@ -29174,15 +29534,16 @@ function padTick() {
     return;
   }
   const ax = gp.axes || [], sx = Math.abs(ax[0] || 0) > 0.22 ? ax[0] : 0, sy = Math.abs(ax[1] || 0) > 0.22 ? ax[1] : 0;
-  if (sx || sy || now.some(Boolean)) { PAD.used = performance.now(); if (!G.demo) $('app').classList.add('padon'); }
+  if (sx || sy || now.some(Boolean) || Math.hypot(+ax[2] || 0, +ax[3] || 0) > 0.5) { PAD.used = performance.now(); if (!G.demo) $('app').classList.add('padon'); }
   for (let i = 0; i < n; i++) {
     if (now[i] && !was[i]) padDown(settings.pad[i], i);
     else if (!now[i] && was[i] && settings.pad[i]) actUp(settings.pad[i], 'p');
   }
   const live = !G.demo && G.phase !== 'over' && !G.paused && !G.scene && !G.replay;
-  input.pjx = live ? sx : 0; input.pjy = live ? sy : 0;
+  input.pjx = live ? sx : 0; input.pjy = live ? sy : 0; whStick(live ? +ax[2] || 0 : 0, live ? +ax[3] || 0 : 0);   // (v17.2)
 }
 function padDown(a, i) {
+  if (WH.open && WH.src === 'pad' && i === 11) { whClose(); WH.lock = true; return; }   // (v17.2: the stick's click: never mind)
   if (G.scene && G.scene.cine) { if (a === 'pause') scSkip(); return; }   // (v14.2)
   if (G.scene) { if (i === 0 || a === 'pause') sceneNext(); return; }
   if (!$('confirm').hidden) return;
@@ -29249,8 +29610,9 @@ function renderMapLists(badKey) {
     b.append(s, k); list.append(b);
   };
   kl.textContent = ''; pl.textContent = '';
-  for (const a of KEY_ACTS) row(a, ACT_NAME[a], Object.keys(settings.keys).filter((c) => settings.keys[c] === a).map(keyName).join(' / ') || '—', KEYWAIT === a, kl, KEYWAIT === a && !!badKey);
-  for (const a of KEY_ACTS.concat('pause')) row(a, ACT_NAME[a], Object.keys(settings.pad).filter((i) => settings.pad[i] === a).map((i) => padName(+i)).join(' / ') || '—', PADWAIT === a, pl, false);
+  const nm = (a) => { const i = CALL_TYPES.indexOf(a), L = whMine('r'); return i < 0 || !whOn() || !(L || whMine('t')) ? ACT_NAME[a] : 'SLOT ' + (i + 1) + (L ? L[i] ? ' · ' + PLY[L[i]][0] : '' : ' · ' + PLY['s:' + a][0]); };   // (v17.2: a wheel you've changed: what's in its slots)
+  for (const a of KEY_ACTS) row(a, nm(a), Object.keys(settings.keys).filter((c) => settings.keys[c] === a).map(keyName).join(' / ') || '—', KEYWAIT === a, kl, KEYWAIT === a && !!badKey);
+  for (const a of KEY_ACTS.concat('pause')) row(a, nm(a), Object.keys(settings.pad).filter((i) => settings.pad[i] === a).map((i) => padName(+i)).join(' / ') || '—', PADWAIT === a, pl, false);
 }
 function renderButtons() {
   const C = $('btnsCard');
@@ -29261,9 +29623,10 @@ function renderButtons() {
     + '<div class="bsec"><div class="bhead"><b>TOUCH</b><small>WHERE THE BUTTONS SIT · PAUSE STAYS TOP RIGHT</small></div>'
     + '<div class="lyrow" id="layRow"></div>'
     + '<div class="row left"><button type="button" class="big alt" id="btnEditLay">EDIT LAYOUT</button></div></div>'
+    + '<div class="bsec"><div class="bhead"><b>PLAYS</b><small>SET CALLS IN A RALLY · TEAM CALLS BETWEEN POINTS</small></div><div class="row left"><div class="seg" id="plySeg" role="group" aria-label="How you call plays"><button type="button" data-v="wheel">THE WHEEL</button><button type="button" data-v="bars">ROWS OF BUTTONS</button></div><button type="button" class="big alt" id="btnWheel">SET UP YOUR WHEEL</button></div></div>'   // (v17.2)
     + '<div class="bsec"><div class="bhead"><b>CONTROLLER</b><small class="padstate" id="padState"></small><button type="button" class="chip" id="btnPadReset">RESET</button></div>'
-    + '<div class="maplist" id="padList"></div><p class="sub small left">THE LEFT STICK MOVES. TAP ONE, THEN PRESS A BUTTON ON THE CONTROLLER.</p></div>'
-    + (isTouch && !MOUSE.on ? '' : '<div class="bsec"><div class="bhead"><b>MOUSE</b><small>LEFT CLICK HIT · RIGHT CLICK DIG · WHEEL CLICK SET · THE KEYS MOVE</small></div>'
+    + '<div class="maplist" id="padList"></div><p class="sub small left">THE LEFT STICK MOVES, THE RIGHT ONE IS YOUR PLAY WHEEL: TILT IT AT A PLAY, LET IT GO. TAP ONE HERE, THEN PRESS A BUTTON ON THE CONTROLLER.</p></div>'
+    + (isTouch && !MOUSE.on ? '' : '<div class="bsec"><div class="bhead"><b>MOUSE</b><small>LEFT CLICK HIT · RIGHT CLICK DIG · WHEEL CLICK SET · TURN THE WHEEL: YOUR PLAYS · THE KEYS MOVE</small></div>'
     + '<div class="seg" id="mouseAimSeg" role="group" aria-label="What aims"><button type="button" data-v="on">THE CURSOR AIMS</button><button type="button" data-v="off">THE STICK AIMS</button></div>'
     + '<div class="setrow"><span>The hint along the bottom</span><div class="seg" id="mouseTipSeg" role="group" aria-label="The hint along the bottom"><button type="button" data-v="fade">FADES · H SHOWS IT</button><button type="button" data-v="stay">STAYS</button><button type="button" data-v="off">OFF</button></div></div>'
     + '<p class="sub small left">THE CURSOR ON THEIR SIDE: WHERE YOUR SPIKE OR SERVE GOES (BY THE NET: A TIP). ON YOURS: WHERE ALONG THE NET YOUR SET GOES.</p></div>')   // (v13.3: on a computer, or a tablet with a mouse)
@@ -29280,6 +29643,7 @@ function renderButtons() {
     row.append(b);
   }
   $('btnEditLay').addEventListener('click', () => { playTap(); editLayout(); });
+  $('btnWheel').addEventListener('click', () => { playTap(); whpOpen(); }); document.querySelectorAll('#plySeg button').forEach((b) => { b.setAttribute('aria-pressed', String((b.dataset.v === 'wheel') === whOn())); b.addEventListener('click', () => { playTap(); settings.plays = b.dataset.v; saveSettings(); whMode(); applyLayout(); renderButtons(); }); });   // (v17.2)
   $('btnKeysReset').addEventListener('click', () => { playTap(); settings.keys = Object.assign({}, KEYS_DEF); KEYWAIT = null; saveSettings(); renderMapLists(); });
   $('btnPadReset').addEventListener('click', () => { playTap(); settings.pad = Object.assign({}, PAD_DEF); PADWAIT = null; saveSettings(); renderMapLists(); });
   $('keyList').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; playTap(); PADWAIT = null; KEYWAIT = KEYWAIT === b.dataset.a ? null : b.dataset.a; renderMapLists(); });
@@ -29308,6 +29672,8 @@ function syncPips(n, mine) {
 if ($('btnsGo')) $('btnsGo').addEventListener('click', () => { playTap(); openPanel('buttonsPanel'); });
 // HOW TO PLAY shows your keys
 function syncHowKeys() {
+  const w = whOn(); $('howCall').textContent = w ? 'Hold the PLAYS button, slide to the set you want, let go. On a computer, turn the mouse\'s wheel; on a controller, tilt the right stick' : 'Tap QUICK, HIGH, BACK or SKY on the call bar for the set you want';   // (v17.2)
+  $('howTeam').textContent = (w ? 'Between points, the same button has how your teammates should play' : 'Between points, tap how your teammates should play') + ': FEED ME, RUN QUICKS, DIG DEEP, SERVE TOUGH, BIG BLOCK. It stays on until you change it' + (w ? '. What each slot does is up to you: SETTINGS, SET IT UP' : '');
   const of = (a) => Object.keys(settings.keys).filter((c) => settings.keys[c] === a).map(keyName);
   document.querySelectorAll('#howPanel kbd[data-k]').forEach((k) => {
     const a = k.dataset.k;
@@ -36882,7 +37248,7 @@ function showcaseBag() {
    snapshots (G[22]), like everything else.
    ===================================================================== */
 const DRILLS = {
-  hit: { name: 'HITTING LINES', short: 'HITTING', intro: [['HITTING LINES!', 'I toss and set on my own count. Call your set before I set it.'], ['NO CALL, NO SET!', 'QUICK, HIGH, BACK or SKY: tap one over your buttons, then time your run.']] },
+  hit: { name: 'HITTING LINES', short: 'HITTING', get intro() { return [['HITTING LINES!', 'I toss and set on my own count. Call your set before I set it.'], ['NO CALL, NO SET!', whOn() ? 'Hold PLAYS, slide to a set, let go. Then time your run.' : 'QUICK, HIGH, BACK or SKY: tap one over your buttons, then time your run.']]; } },   // (v17.2)
   pass: { name: 'RECEIVING', short: 'RECEIVING', intro: [['RECEIVING!', 'Serves, and down balls off my box. Pass it to the ring by the net.'], ['STAY LOW!', 'Get your feet to it. DIG as it drops.']] },
   serve: { name: 'SERVING', short: 'SERVING', intro: [['SERVING!', 'I call a zone over there. It lights up. Put your serve in it.'], ['AIM WITH THE STICK!', 'Push it to go deep, pull it back to go short.']] },
   set: { name: 'SETTING', short: 'SETTING', intro: [['SETTING!', 'I toss you a free ball and call the set. Give me that set.'], ['THE STICK PICKS IT!', 'Up: QUICK. Middle: HIGH. Right: BACK. Down: SKY.']] },
